@@ -1,6 +1,27 @@
 # Estado del proyecto
 
-**Al 2026-11-22.** Los estados anteriores están en el historial de git.
+**Al 2026-11-28.** Los estados anteriores están en el historial de git.
+
+---
+
+## Qué se hizo el 2026-11-28 · torneo 10 de Layos (Major) cargado
+
+Cargado con `herramientas/cargar_torneo.py` desde los tres Excel del día. La comprobación previa
+reprodujo la general (41 jugadores) y la de equipos publicadas, y el orden del Excel de hándicap
+coincide con el criterio RFEG. **Gana Luis Fernandez con 68 netos** (600 puntos); Alfonso Hidalgo
+segundo con 70 y Javier Arcos tercero con 73. 18 tarjetas, sin bajas ni no clasificados.
+
+- **Lucas Arcos, invitado** (ya dado de alta como `Inv`): octavo en neto, sin puntos y fuera de
+  equipos. Los socios que van detrás cobran el puesto de socio.
+- **Thomas Dauterman** figura en el equipo 4 en el Excel y en el 7 en el maestro: manda el maestro
+  (Gimbros). **Carlos Maestro** trae otra licencia en el Excel; casado por nombre.
+- Gana el día **No Te La Lleves Mamado** (530); en la temporada sigue primero **Me Alivio Golf Club**
+  (3.090), con La Orden del Swing Sagrado a 50.
+- Décimo torneo: cuentan las **8 mejores** (`nTornPunt` 8, ya en el calendario).
+
+**Con esto quedan fijados los golpes de ventaja para la Final** (Santander, 19/12): José Pablo Guil
++15, Luis Fernandez +13, Miche Lopez y Javier Chiralt +12, Álvaro Aguirre +11, y David Sequera,
+Alfonso Hidalgo, Álvaro Nieto y José Antonio Santana +10.
 
 ---
 
