@@ -483,12 +483,25 @@ function torneoPrevio(t){
 }
 
 /* ---------- VENTANA DE TARJETA ---------- */
-function abrirTarjeta(i){
+function abrirTarjeta(i,desdeJugador){
   var r=TJ.cl[i]; if(!r) return;
   var nom=nombreDe(r.idTempJugador);
   var cards=TJ.tj.filter(function(c){return (r.licencia&&c.licencia===r.licencia)||norm(c.nombre)===norm(nom);});
-  S.sheet={r:r,nom:nom,cards:cards,k:0,modo:'bruto',hoyo:null};
+  S.sheet={r:r,nom:nom,cards:cards,k:0,modo:'bruto',hoyo:null,desdeJugador:!!desdeJugador,t:TJ.t};
   pintarSheet();
+}
+// Desde la ficha del jugador: su vuelta en ese torneo, sin salir de la ficha.
+function abrirVueltaJugador(tid,nom){
+  load('calendario.json').then(function(cal){
+    var t=(cal||[]).filter(function(c){return c.id===tid;})[0]; if(!t) return;
+    var T=t.temporada;
+    return Promise.all([load('clasificacion_'+T+'.json'),load('tarjetas_'+T+'.json'),hoyosCampo(t.campo,t.barras)]).then(function(x){
+      var cl=(x[0]||[]).filter(function(r){return r.idTorneo===t.id;});
+      TJ={t:t,cl:cl,tj:(x[1]||[]).filter(function(c){return c.ntorn===t.nTorneo;}),hoyos:x[2]};
+      var i=cl.map(function(r){return norm(nombreDe(r.idTempJugador));}).indexOf(norm(nom));
+      if(i>=0) abrirTarjeta(i,true); else location.hash='#/torneo/'+encodeURIComponent(t.id);
+    });
+  });
 }
 function pintarSheet(){
   var st=S.sheet, el=document.getElementById('sheet');
@@ -498,7 +511,9 @@ function pintarSheet(){
   var h='<div class="sheet"><button class="back-drop" data-act="cerrar" aria-label="Cerrar la tarjeta"></button><div class="panel" role="dialog" aria-modal="true" aria-label="Tarjeta de '+esc(st.nom)+'">'+
     '<div class="ph"><span class="grab"></span><div style="display:flex;align-items:center;gap:12px"><span class="pos'+(!nc&&r.posicionTorneo<=3?' top':'')+'">'+(nc?'–':r.posicionTorneo)+'</span>'+
     '<span style="flex:1;min-width:0"><a href="#/jugador/'+encodeURIComponent(st.nom)+'" style="display:block;font-weight:700;font-size:16px;color:var(--ink)">'+esc(st.nom)+'</a><span class="xs muted">HJ '+(r.handicapJuego!=null?r.handicapJuego:'–')+' · bruto '+(r.bruto||'–')+' · neto '+(nc?'–':r.neto)+' · '+(nc?'no clasificado':inv?'invitado':(r.puntos||0)+' pts')+'</span></span>'+
-    '<button class="x" data-act="cerrar" aria-label="Cerrar">'+ico('x',20)+'</button></div></div>';
+    '<button class="x" data-act="cerrar" aria-label="Cerrar">'+ico('x',20)+'</button></div>'+
+    (st.desdeJugador&&st.t?'<a href="#/torneo/'+encodeURIComponent(st.t.id)+'" style="display:flex;justify-content:space-between;align-items:center;min-height:40px;border-top:1px solid #EAD9A0;margin-top:2px;font-size:14px;font-weight:600"><span>'+esc(nombreTorneo(st.t))+' · '+fCorta(st.t.fecha)+'</span><span>Ver el torneo completo →</span></a>':'')+
+    '</div>';
   if(!st.cards.length){
     h+='<div class="sec">No hay tarjeta hoyo a hoyo de este jugador en este torneo.</div></div></div>';
     el.innerHTML=h;return;
@@ -610,7 +625,7 @@ VISTAS.jugador=function(nom){
         h+='<section class="card"><div class="head"><h2>Temporada '+T+'</h2><span class="xs muted">'+r.nJugados+' jugados · cuentan '+(r.computan||[]).length+'</span></div>'+
           jug.slice().reverse().filter(function(t){return r.torneos[t.id]!=null||cl.some(function(c){return c.idTorneo===t.id;});}).map(function(t){
             var p=r.torneos[t.id], c=(r.computan||[]).indexOf(t.id)>=0, fila=cl.filter(function(q){return q.idTorneo===t.id;})[0];
-            return '<a class="row" style="min-height:50px" href="#/torneo/'+encodeURIComponent(t.id)+'"><span style="width:34px;font-size:13px;font-weight:700;color:var(--navy)">T'+t.nTorneo+'</span><span class="grow"><span class="name" style="font-weight:500;font-size:14px">'+esc(t.campo)+'</span><span class="sub">'+(fila?(fila.noClasificado?'no clasificado':(fila.posicionTorneo+'º · neto '+fila.neto)):'')+'</span></span><span style="min-width:52px;text-align:center;font-size:14px;padding:4px 8px;border-radius:999px;'+(p==null?'color:var(--soft)':c?'font-weight:700;background:var(--tint);color:var(--navy)':'background:var(--bg);color:var(--soft);text-decoration:line-through')+'">'+(p==null?'–':p)+'</span></a>';
+            return '<button class="row" style="min-height:50px" data-act="vueltaJ" data-t="'+esc(t.id)+'" data-n="'+esc(nom)+'" aria-label="Ver la vuelta de '+esc(nom)+' en el T'+t.nTorneo+'"><span style="width:34px;font-size:13px;font-weight:700;color:var(--navy)">T'+t.nTorneo+'</span><span class="grow"><span class="name" style="font-weight:500;font-size:14px">'+esc(t.campo)+'</span><span class="sub">'+(fila?(fila.noClasificado?'no clasificado':(fila.posicionTorneo+'º · neto '+fila.neto)):'')+'</span></span><span style="min-width:52px;text-align:center;font-size:14px;padding:4px 8px;border-radius:999px;'+(p==null?'color:var(--soft)':c?'font-weight:700;background:var(--tint);color:var(--navy)':'background:var(--bg);color:var(--soft);text-decoration:line-through')+'">'+(p==null?'–':p)+'</span><span class="chev">'+ico('chev',16)+'</span></button>';
           }).join('')+'<div class="xs muted" style="margin-top:8px">Tachado, lo que no cuenta.</div></section>';
       } else {
         h+='<div class="card">No jugó ningún torneo en '+T+'.</div>';
@@ -755,6 +770,7 @@ document.addEventListener('click',function(e){
   else if(a==='etiF'){S.etiF=v;rerender();}
   else if(a==='temp'&&v){S.temp=+v;rerender();}
   else if(a==='tarjeta'){abrirTarjeta(+b.getAttribute('data-i'));}
+  else if(a==='vueltaJ'){abrirVueltaJugador(b.getAttribute('data-t'),b.getAttribute('data-n'));}
   else if(a==='cerrar'){cerrarSheet();}
   else if(a==='modo'){S.sheet.modo=v;pintarSheet();}
   else if(a==='vuelta'){S.sheet.k=+v;S.sheet.hoyo=null;pintarSheet();}
