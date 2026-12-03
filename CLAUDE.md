@@ -21,6 +21,13 @@ página estática que se sirve tal cual y lee ficheros JSON de la carpeta `datos
 - `img/` — logo del club y escudos de los equipos del circuito interno.
 - `docs/` — documentación del proyecto y fuentes originales.
 
+## Dos organizadores y un repo público
+
+A partir de 2027 el microsite lo llevan **Álvaro y David Sequera**, cada uno con su Claude. El reparto
+de tareas, por qué **nada privado (economía, claves) puede ir al repo**, el Worker y el área de
+organizadores previstos, y cómo trabajar con git entre dos están en
+[`docs/organizacion-2027.md`](docs/organizacion-2027.md). Leerlo antes de tocar datos de otra área.
+
 ## Dos competiciones distintas, que no hay que mezclar
 
 1. **El circuito interno del club** (torneos propios, equipos como «Gimbros» o «Cerdos Arqueros»,
