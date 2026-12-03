@@ -62,6 +62,10 @@ secretos de Cloudflare, nunca en el repo.
   comprueba que el jugador es elegible y que el partido está abierto, y escribe **de una en una**, así
   que dos inscripciones simultáneas ya no se pisan (hoy el microsite descarga la lista entera, la
   modifica y la vuelve a subir).
+- **Inscritos y salidas de golfdirecto**: la ficha de cada torneo los pide al Worker, que los lee de
+  la API pública de golfdirecto con una caché corta. El navegador no puede leerlos directamente
+  porque golfdirecto solo admite llamadas desde su propia web. Detalle en
+  [`golfdirecto.md`](golfdirecto.md).
 - **Operaciones de organizador**: desapuntar o modificar a otros, leer y apuntar movimientos
   económicos. Exigen clave.
 - **Una clave por persona** (Álvaro y David). Queda registrado quién hizo cada cambio, y la de uno se
