@@ -56,6 +56,15 @@ pública más:
 Como la API no es un servicio documentado ni pensado para terceros, **puede cambiar sin aviso**. Por
 eso el Worker es el único sitio que la conoce: si cambia, se arregla ahí sin tocar el microsite.
 
+## Mientras no hay Worker: la foto
+
+`herramientas/golfdirecto_inscritos.py` hace lo mismo que hará el Worker, pero una vez: lee
+`active`, `player` y `card` y escribe `datos/golfdirecto/<id de golfdirecto>.json` con nombre (el del
+club, casado por `nombreCompleto` de `jugadores.json`), hándicap de juego, equipo y partida, y las
+partidas con hora de Madrid, tee y jugadores. `app.html` lo lee en la ficha de un torneo sin jugar
+si existe. **Hay que relanzarlo** para actualizar: al cerrar la inscripción y al salir las salidas.
+Probado el 2026-12-03 con el T10: los 18 inscritos casan y salen las 5 partidas.
+
 ## Pendiente
 
 - La Final (T11, Santander, 19/12) aún no tiene `urlGolfDirecto` en el calendario. Cuando la tenga,
