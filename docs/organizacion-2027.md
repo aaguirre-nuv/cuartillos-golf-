@@ -1,0 +1,155 @@
+# Organización a partir de 2027 · dos organizadores, un área privada
+
+Plan acordado el 2026-12-03 para la temporada 2027: **Álvaro y David Sequera llevan el microsite entre
+los dos**, cada uno con su propia cuenta de Claude, y se revisa y amplía el microsite. Este documento
+recoge el reparto, la arquitectura que lo hace posible sin exponer nada privado y el orden de trabajo.
+
+**Si eres Claude y trabajas en este repo, lee esto antes de tocar datos que no son de tu persona**, y
+pregunta quién es tu usuario si no está claro.
+
+---
+
+## 1. Reparto de responsabilidades
+
+| Área | Responsable | Cómo se toca |
+|---|---|---|
+| Calendario: fechas, horarios, precios, enlaces de golfdirecto | **David** | `datos/calendario.json`, por git |
+| Inscripciones a las Ligas de Clubes sin Campo (CSC) | **David** | Área de organizadores (cuando exista). Nunca por git |
+| Economía: cuotas, pagos, deudas, gastos | **David** | Área de organizadores. **Nunca por git** (ver §2) |
+| Carga de torneos, clasificaciones, equipos | **Álvaro** | `herramientas/cargar_torneo.py` |
+| Resultados de las CSC (`datos/csc.json`) | **Álvaro** | Por git, leyendo antes `docs/reglamento-csc-2026.md` y `docs/rediseno-csc.md` |
+| Incidencias (bajas, no clasificados, socios nuevos, desempates) | **Álvaro** | Por git, con la decisión anotada en `docs/` |
+| Mejoras del microsite | **Los dos** | Rama + pull request (ver §4) |
+
+Si una tarea cae en el área del otro, se le avisa antes de hacerla.
+
+---
+
+## 2. Regla de oro: el repo es público
+
+El repo `aaguirre-nuv/cuartillos-golf-` es **público**, porque GitHub Pages solo sirve gratis repos
+públicos. Todo lo que se sube se puede leer en internet, **historial incluido**: borrarlo después no
+lo oculta. Hacer el repo privado no lo arreglaría, porque la web de Pages seguiría siendo pública y
+serviría todos los ficheros.
+
+Por tanto:
+
+- **Nunca van al repo**: datos económicos por persona, teléfonos, correos, claves, PINs, tokens,
+  justificantes ni facturas.
+- **Ninguna clave escrita en el HTML protege nada.** Cualquiera puede leer el código de la página.
+  Hoy hay dos así, heredadas: la clave maestra de JSONBin y el PIN de organizador de la sección CSC.
+  Las dos dejan de usarse con el Worker (§3) y la de JSONBin se regenera al final.
+- Si algo privado llega a subirse por error, no basta con borrarlo: hay que dar por comprometido el
+  dato y, si es una clave, regenerarla.
+
+---
+
+## 3. Arquitectura
+
+| Capa | Qué tiene | Dónde vive | Quién lo ve |
+|---|---|---|---|
+| **Pública** | Calendario, resultados, clasificaciones, equipos, estadísticas | Repo de GitHub (`datos/*.json`), como ahora | Todo el mundo |
+| **Inscripciones** | Quién se apunta a cada partido de las CSC | JSONBin, **solo a través del Worker** | Todos leen; apuntarse o desapuntarse pasa por el Worker |
+| **Privada** | Economía y cualquier dato solo para organizadores | Almacén detrás del Worker (base de datos gratuita de Cloudflare o un bin privado de JSONBin) | Solo con clave |
+| **Documentos** | Facturas, justificantes, PDF | Carpeta de Google Drive compartida entre los dos | Solo los organizadores; el área privada solo enlaza |
+
+### El Worker (Cloudflare Workers, plan gratuito)
+
+Un intermediario pequeño entre el microsite y los datos que se escriben. Guarda las claves como
+secretos de Cloudflare, nunca en el repo.
+
+- **Operaciones públicas**: leer las inscripciones; apuntarse y desapuntarse uno mismo. El Worker
+  comprueba que el jugador es elegible y que el partido está abierto, y escribe **de una en una**, así
+  que dos inscripciones simultáneas ya no se pisan (hoy el microsite descarga la lista entera, la
+  modifica y la vuelve a subir).
+- **Operaciones de organizador**: desapuntar o modificar a otros, leer y apuntar movimientos
+  económicos. Exigen clave.
+- **Una clave por persona** (Álvaro y David). Queda registrado quién hizo cada cambio, y la de uno se
+  puede revocar sin tocar la del otro.
+- La página manda la clave al Worker y es el Worker quien la comprueba. Los datos privados solo viajan
+  a quien la ha dado.
+
+Límites del plan gratuito, según Cloudflare a finales de 2026 (comprobar en su página de precios antes
+de montarlo): unas 100.000 peticiones al día por cuenta y del orden de 100 Workers. Sobra de lejos.
+
+### Área de organizadores
+
+Dentro del mismo microsite (botón como el actual «Admin») o en una página aparte. Pide la clave, la
+valida el Worker y habilita: gestión de inscripciones CSC y, en una segunda fase, economía. El código
+de la página sigue siendo público, y no importa: enseña *cómo* se piden los datos, no los datos.
+
+### Otras aplicaciones con la misma cuenta de JSONBin
+
+La clave maestra de JSONBin es **de toda la cuenta**, y la usan también otras aplicaciones de Álvaro
+(por ejemplo la de Mari Carmen) en otros repos. Regenerarla las rompe todas a la vez. Por eso la
+migración va aplicación por aplicación:
+
+1. **Inventario**: qué aplicaciones usan JSONBin, qué bin usa cada una y si su repo es público.
+2. **Cada aplicación por separado**: su propio Worker con su propia clave de acceso de JSONBin
+   (no la maestra); se cambia la aplicación para llamar al Worker; se comprueba que funciona. Mientras
+   tanto la clave maestra vieja sigue valiendo y las demás aplicaciones no se rompen.
+3. **Al final, con todas pasadas**, se regenera la clave maestra.
+
+Un Worker por aplicación: cada uno con sus reglas y sin depender de los demás. El microsite del club
+va primero y sirve de modelo.
+
+---
+
+## 4. Cómo se trabaja con git entre dos
+
+### Alta de David
+
+1. David crea su cuenta de GitHub.
+2. Álvaro le invita: *Settings → Collaborators → Add people*. David acepta desde el correo.
+3. David conecta su GitHub a su Claude (claude.ai/connect-github). La app de Claude para GitHub ya
+   está instalada en el repo; si no le aparece al abrir una sesión, revisar la instalación ahí mismo.
+4. David abre Claude Code con este repo. Su Claude lee el mismo `CLAUDE.md` y los mismos `docs/`.
+
+En un repo personal **no hay permisos intermedios**: un colaborador puede escribir en `main`, que es lo
+que está en producción. Se controla con las normas de abajo y, si se quiere, con una regla de GitHub
+(*Settings → Rules*) que exija pull request para entrar en `main`.
+
+### Normas
+
+- **Empezar siempre trayendo lo último de `main`.** Los dos Claude, en cada sesión.
+- **Cambios del día a día** (un precio, un horario, cargar un torneo): pequeños y directos a `main`
+  cuando estén comprobados, para no frenar.
+- **Mejoras del microsite**: cada una en su rama y con pull request que revisa el otro.
+- **Las decisiones se escriben en `docs/`**, sobre todo en `docs/ESTADO.md`. Las conversaciones con
+  Claude no se comparten entre los dos: lo que no está en el repo, el otro no lo sabe.
+
+### El punto de choque: `calendario.json`
+
+Los ficheros de `datos/` están en **una sola línea**. Si dos personas tocan el mismo a la vez, git no
+puede mezclar los cambios y el conflicto es casi imposible de resolver a mano.
+
+El caso real es `datos/calendario.json`: es de David (horarios y precios), pero
+`herramientas/cargar_torneo.py` también lo escribe al marcar el torneo como `jugado`. Mientras siga
+así:
+
+- No editar el calendario el mismo día que se carga un torneo, o avisarse.
+- Si aun así hay conflicto, no resolverlo a mano: descartar el cambio propio, traer `main` y volver a
+  aplicarlo.
+
+**Arreglo definitivo, dentro de la revisión del microsite**: sacar la marca de jugado (y el resto de lo
+que escribe la carga) a un fichero propio, para que el calendario solo lo toque David.
+
+---
+
+## 5. Orden de trabajo para 2027
+
+1. **Worker del microsite**, con claves por persona. Sustituye a la clave de JSONBin en el HTML y al
+   PIN de adorno. Es la base de todo lo demás.
+2. **Alta de David**: cuenta de GitHub, colaborador del repo y este reparto enlazado desde `CLAUDE.md`.
+3. **Área de organizadores**: primero lo que ya existe (gestionar inscripciones CSC), después la
+   economía.
+4. **Migración del resto de aplicaciones de JSONBin** y regeneración de la clave maestra.
+5. **Revisión y mejoras del microsite**, ya trabajando los dos, empezando por separar lo que escribe
+   la carga de torneos del calendario.
+
+## Pendiente de decidir
+
+- Si el área de organizadores va dentro del microsite o en una página aparte.
+- Dónde se guarda la economía: base de datos de Cloudflare o bin privado de JSONBin.
+- Si se activa la regla de GitHub que exige pull request para `main`.
+- Lista concreta de mejoras del microsite para 2027.
