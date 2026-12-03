@@ -1,6 +1,30 @@
 # Estado del proyecto
 
-**Al 2026-11-28.** Los estados anteriores están en el historial de git.
+**Al 2026-12-03.** Los estados anteriores están en el historial de git.
+
+---
+
+## Qué se hizo el 2026-12-03 · microsite nuevo para el móvil, en prueba
+
+Álvaro quiere estrenarlo con la Final (Santander, 19/12): **objetivo, anunciarlo el martes 8**. Diseño
+acordado sobre una maqueta en claude.ai. Es **`app.html`**, una página nueva junto a `microsite.html`,
+que no se toca y queda enlazado desde el pie. Lee los mismos `datos/`.
+
+- Pantallas: inicio (próximo torneo, golpes para la Final, último resultado, general, equipos),
+  calendario con el circuito y las **ligas CSC juntas** (filtros y aviso si coinciden el mismo fin
+  de semana), torneo jugado (clasificación; al tocar un jugador, **su tarjeta en una ventana**, bruto
+  o neto, ficha de cada hoyo con la media del día y «la vuelta a fondo»), torneo sin jugar (datos del
+  calendario, golpes de ventaja, inscritos y salidas de golfdirecto si hay foto, el campo en
+  nuestros torneos), clasificación (lista en móvil, tabla torneo a torneo en ordenador), jugador,
+  estadísticas, ligas CSC (solo consulta) y guía de etiqueta.
+- **Fuera para el martes**: reglas locales (faltan las de Cuartillos), área de organizadores y
+  economía, e inscripción CSC (todo eso espera al Worker).
+- Probado en Chromium a 390 y 1280 px con todas las rutas, 2021 y 2026, el torneo a dos vueltas
+  (2026:7) y nombres con tilde: sin errores de consola. **Falta probarlo en móviles de verdad.**
+- Foto de golfdirecto: `herramientas/golfdirecto_inscritos.py` (ver `docs/golfdirecto.md`). La
+  Final aún no tiene `urlGolfDirecto`; cuando lo tenga, lanzarlo y subir el JSON.
+- El hándicap de la ficha del jugador es el último de `handicaps.json` (noviembre de 2025) y la
+  ficha enseña su fecha.
 
 ---
 
