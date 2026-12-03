@@ -44,6 +44,13 @@ simula; con `--aplicar` escribe los cuatro JSON, marca el torneo jugado y sube `
 aplica y cómo trata invitados, bajas y no clasificados están en la cabecera del propio guion. Los
 guiones del repo van en `herramientas/`.
 
+## golfdirecto: inscritos y salidas
+
+Los socios se inscriben a cada torneo en golfdirecto (`urlGolfDirecto` en el calendario). Su API
+pública da sin sesión inscritos, hándicap de juego, partidas y horas de salida, pero **no admite
+llamadas desde el navegador del microsite**: hay que pasar por un servidor. Llamadas, campos y diseño
+previsto en [`docs/golfdirecto.md`](docs/golfdirecto.md).
+
 ## Incorporación de socios y puntos del circuito interno
 
 Cómo se reconocen los puntos de alguien que jugó un torneo sin ser socio y se incorpora después, qué
