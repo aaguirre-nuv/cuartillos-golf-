@@ -15,10 +15,12 @@ dos cosas: cada ronda tiene su configuración. Proceso, medidas y riesgos sin me
 
 - En el **primer** torneo de prueba se usó una vez «Enviar tarjetas» (les llegó un correo a los tres,
   avisados antes). El segundo, que es el proceso bueno, no mandó nada.
-- **Pendiente: borrar los dos torneos de prueba** en golfdirecto (Configuración → Eliminar), cuando
-  Álvaro lo confirme.
-- **Pendiente: crear el torneo de la Final** siguiendo el proceso, con la inscripción abierta.
-  `calendario.json` aún no tiene `urlGolfDirecto` del T11.
+- **Los dos torneos de prueba están borrados** (confirmado por Álvaro; la lista de golfdirecto vuelve
+  a los 11 de antes).
+- Decidido por Álvaro: la inscripción solo en la ronda 1, y el socio verá de ella lo importado.
+- **Pendiente: crear el torneo de la Final** siguiendo el proceso, con la inscripción abierta en la
+  ronda 1. Faltan hora, precio, comida y cierre de la inscripción. `calendario.json` aún no tiene
+  `urlGolfDirecto` del T11.
 
 ---
 

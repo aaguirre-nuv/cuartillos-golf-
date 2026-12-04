@@ -109,19 +109,35 @@ en el segundo, que es el proceso bueno, no.
 6. Salidas de la ronda 2 y, el día de antes, **Enviar tarjetas** de la ronda 2.
 7. Comprobar en Resultados → Totales que cada uno sale con su ventaja antes de jugar.
 
-### Riesgos sin medir
+### Decidido por Álvaro (2026-12-04)
+
+- **La inscripción solo se abre en la ronda 1.** La 2 copia la lista al crearla. Quien se apunte
+  después de crear la 2 habría que añadirlo a mano en las dos.
+- **El socio verá de la ronda 1 todos los datos que se importen** (una vuelta de 60 y pocos golpes),
+  y se da por bueno.
+
+### Fechas de cada ronda
+
+Cada ronda tiene su **día y hora de comienzo** en su propio formulario. En la prueba, la ronda 1 se
+creó con el día que propone el formulario (el siguiente, 05/12) y, al añadir la 2, golfdirecto
+propuso el día después (06/12), editable. **Que las dos rondas vayan el mismo día no está probado.**
+Lo seguro es poner la ronda 1 en un día anterior a la Final (por ejemplo, el del cierre de la
+inscripción).
+
+### Riesgo sin medir
 
 - **El hándicap de la ronda 1 no se debe actualizar después de importar.** El neto ficticio es bruto −
   hándicap de juego. Si alguien pulsa «actualizar hándicap» en la ronda 1, cambia su neto y con él la
   ventaja. Si hay que actualizar, se hace **antes** de generar el fichero, o se regenera e importa otra
   vez.
-- **La ronda 1 con inscripción y la 2 sin ella.** No se probó cómo convive la inscripción online con
-  dos rondas: los socios se apuntan en la 1 y la 2 copia la lista al crearla. Quien se apunte después
-  de crear la 2 habría que añadirlo a mano en las dos.
-- **Qué ve el socio de la ronda 1** en el micrositio o en la app (una vuelta de 60 y pocos golpes). No se
-  ha mirado con un torneo público.
-- **Fecha de la ronda 1.** En la prueba fue un día antes que la 2. Si las dos van el mismo día, no está
-  medido que golfdirecto lo acepte.
+
+### Borrar un torneo
+
+Configuración → **Eliminar**, que **solo aparece con el torneo en «Programado»** (en marcha o
+finalizado hay que cambiar antes el estado). En un torneo a varias rondas, **borra solo la ronda en la
+que se está**: el 2026-12-04 hubo que borrar la ronda 2 y después la 1. Pide confirmación («esta
+acción no puede deshacerse»). Los dos torneos de prueba se borraron así; la lista quedó en los 11
+torneos de antes.
 
 ## Pendiente
 
