@@ -69,6 +69,12 @@ dos cosas: cada ronda tiene su configuración. Proceso, medidas y riesgos sin me
   inicio de la app, no la ficha del torneo (decisión de Álvaro: el inicio ya abre con la Final).
 - **Vídeo explicativo de la app**: pendiente de que Álvaro elija entre voz sintética (usaría el Azure
   de Nuvirta, que es de la empresa) o sin voz con rótulos, y si enseña toda la app o solo la Final.
+- **20:53-20:54: inscripción de Álvaro arreglada.** Se canceló la vieja desde el área de organizador
+  (sale «Cancelada (organización)») y Álvaro se reinscribió: cena «Sí, me quedo» y DNI rellenado.
+  Con eso la API pública ya devuelve **los dos** inscritos y la foto de la app tiene 2: antes faltaba él,
+  y lo único distinto era su inscripción sin las respuestas obligatorias (cuadra, pero no está
+  demostrado que sea la causa). **El Excel de inscripciones incluye las canceladas**: para el número del
+  campo, contar solo las «Confirmada».
 - **Inscritos al 2026-12-04, 20:13**: Álvaro y David (Excel de Inscrip. (online), leído sin copiar datos
   personales). David entra completo: «Sí, me quedo» a la cena y DNI rellenado (va en la columna
   `D - DNI`, no en la fija `DNI`). **Álvaro sale sin respuesta a la cena y sin DNI**: contestó a la
