@@ -63,6 +63,12 @@ dos cosas: cada ronda tiene su configuración. Proceso, medidas y riesgos sin me
   la API pública no devuelve a Álvaro. **Relanzar el guion** cuando Álvaro se reinscriba y al cerrar
   la inscripción. El guion ahora funciona en Windows sin el paquete `tzdata` (calcula la hora de
   Madrid con la regla europea; probado con los dos cambios de hora de 2026).
+- **Vista previa al compartir la app** (WhatsApp): `app.html` lleva título, descripción e imagen
+  (`img/og-app.jpg`, 1.200 × 630, la de la Final). Publicada y comprobada en GitHub Pages el
+  2026-12-04. **Cambiarla después del 19/12**, que anuncia la Final. El anuncio al grupo enlaza el
+  inicio de la app, no la ficha del torneo (decisión de Álvaro: el inicio ya abre con la Final).
+- **Vídeo explicativo de la app**: pendiente de que Álvaro elija entre voz sintética (usaría el Azure
+  de Nuvirta, que es de la empresa) o sin voz con rótulos, y si enseña toda la app o solo la Final.
 - **Inscritos al 2026-12-04, 20:13**: Álvaro y David (Excel de Inscrip. (online), leído sin copiar datos
   personales). David entra completo: «Sí, me quedo» a la cena y DNI rellenado (va en la columna
   `D - DNI`, no en la fija `DNI`). **Álvaro sale sin respuesta a la cena y sin DNI**: contestó a la
