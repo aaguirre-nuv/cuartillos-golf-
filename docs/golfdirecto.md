@@ -133,8 +133,11 @@ inscripción).
 
 ### Preguntas obligatorias en la inscripción
 
-Los **productos** de la inscripción (Inscripciones → Productos) solo tienen nombre y cantidad; con el
-cobro desactivado no hay forma de hacerlos obligatorios. Para obligar a contestar algo se usa
+Los **productos** de la inscripción (Inscripciones → Productos → Añadir → «Otro producto») solo tienen
+nombre y cantidad; con el cobro desactivado no hay forma de hacerlos obligatorios. **Medido el
+2026-12-04 en el formulario de la Final, sin finalizar la inscripción**: en el paso «Inscripción» el
+producto sale como un **interruptor apagado**, y se llega al resumen y al botón «Finalizar» sin
+marcarlo. Para obligar a contestar algo se usa
 **Inscripciones → Diseño → Añadir**: un campo personalizado de tipo «Lista de opciones» (una opción
 por línea) con **Obligatorio** activado. Así se pregunta en la Final si se quedan al cóctel. «Equipo
 obligatorio» está en Inscripciones → Avanzado.
