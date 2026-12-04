@@ -28,7 +28,9 @@ y una quinta a las 9:10 por el 14. `teeTime` viene en UTC (`08:00Z` son las 9:00
 > devolvió **un jugador (David) de los dos inscritos**; la inscripción que falta es la de Álvaro, a la
 > que le faltan las respuestas obligatorias. Sin explicar todavía: volver a medir cuando se reinscriba.
 > Ojo: la app es pública en internet, así que lo que se copie de golfdirecto a `datos/` lo puede ver
-> cualquiera que tenga la dirección de la app, como ya pasa con las clasificaciones.
+> cualquiera que tenga la dirección de la app, como ya pasa con las clasificaciones. **Decidido por
+> Álvaro el mismo día: la app enseña los inscritos**; a la app solo se llega si alguien te da la
+> dirección, que no es lo mismo que salir en los listados de golfdirecto.
 
 **Privacidad.** El torneo trae `privacy: {privacy: "public", publicEntries: true, publicTeeTimes: true,
 publicResults: true}`: el organizador ha hecho públicos inscritos, salidas y resultados, y el propio
