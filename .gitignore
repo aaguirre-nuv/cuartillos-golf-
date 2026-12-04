@@ -1,0 +1,7 @@
+# Caché de Python, se regenera al ejecutar los guiones de herramientas/
+__pycache__/
+*.pyc
+
+# Configuración local del editor y de Claude Code en cada máquina
+.claude/
+.vscode/
