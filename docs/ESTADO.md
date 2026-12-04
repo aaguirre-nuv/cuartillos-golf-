@@ -4,6 +4,25 @@
 
 ---
 
+## Lo siguiente (al cerrar el 2026-12-04)
+
+**La Final y la app están anunciadas**: Álvaro mandó al grupo de socios el mensaje con el enlace a la
+app y el vídeo de presentación (`docs/video-app/app-cuartillos.mp4`) el 2026-12-04 por la noche.
+
+1. **Green fee**: cuando David confirme el precio con Santander, cambiar el texto de la Final en
+   golfdirecto (quitar «el precio de febrero, pendiente…») y `precio`/`observaciones` del T11 en
+   `calendario.json`.
+2. **Inscritos en la app**: relanzar `python herramientas/golfdirecto_inscritos.py --id 2026:11` de vez
+   en cuando y al cerrar la inscripción (viernes 18/12, 16:00), y subir el JSON.
+3. **Número para la cena**: del Excel de Inscrip. (online), solo las «Confirmada» con «Sí, me quedo».
+4. **Al cerrar la inscripción**, el proceso de las dos rondas de [`golfdirecto.md`](golfdirecto.md):
+   generar e importar la ronda de ventaja con `herramientas/golfdirecto_ronda_ventaja.py`, finalizar la
+   ronda 1, añadir la 2 con procesable y marcador, y salidas consecutivas desde las 11:00.
+5. **Después del 19/12**: cambiar la vista previa de la app (`img/og-app.jpg` y las etiquetas `og:` de
+   `app.html`), que anuncian la Final.
+
+---
+
 ## Qué se hizo el 2026-12-04 · cómo montar la Final en golfdirecto con la ventaja de la liga
 
 Probado con dos torneos **privados** de prueba en golfdirecto («PRUEBA FINAL - NO INSCRIBIRSE» y
