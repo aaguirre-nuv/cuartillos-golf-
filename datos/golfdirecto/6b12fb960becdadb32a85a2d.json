@@ -2,12 +2,36 @@
  "game": "6b12fb960becdadb32a85a2d",
  "nombre": "CUARTILLOS LIGA 2026 - THE FINAL",
  "estado": "scheduled",
- "actualizado": "4/12 a las 20:55",
+ "actualizado": "4/12 a las 22:20",
  "jugadores": [
   {
    "nombre": "Alvaro Aguirre",
    "hj": 8,
    "equipo": "La Orden del Swing Sagrado",
+   "partida": null
+  },
+  {
+   "nombre": "Eduardo Buendía",
+   "hj": 9,
+   "equipo": "Cerdos Arqueros",
+   "partida": null
+  },
+  {
+   "nombre": "Nacho Casas",
+   "hj": 6,
+   "equipo": "La Orden del Swing Sagrado",
+   "partida": null
+  },
+  {
+   "nombre": "Angel Hernandez",
+   "hj": 8,
+   "equipo": "Me Alivio Golf Club",
+   "partida": null
+  },
+  {
+   "nombre": "Jorge Alberto Martínez Sánchez",
+   "hj": 16,
+   "equipo": "Guardianes del Datáfono",
    "partida": null
   },
   {
