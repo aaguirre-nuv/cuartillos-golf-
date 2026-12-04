@@ -24,7 +24,9 @@ dos cosas: cada ronda tiene su configuración. Proceso, medidas y riesgos sin me
   **sin procesable**, **Live Scoring, tarjeta online y marcador apagados**, los 7 equipos más «Sin
   equipo», inscripción del 04/12 00:00 al **18/12 16:00** (la misma pauta del T10: el día antes a
   las 16:00; revisable), **equipo obligatorio**, solo contactos de «Cuartillos 2026», sin productos y
-  con un **campo obligatorio** «¿Te quedas al Cóctel de Navidad?» (Sí, me quedo / No). El texto de
+  con un **campo obligatorio** «¿Te quedas al Cóctel de Navidad?» (Sí, me quedo / No). Decidido por
+  Álvaro el 2026-12-04 después de medirlo: la pregunta y no el producto, porque el producto es un
+  interruptor que no obliga a contestar. Producto quitado y comprobado tras guardar. El texto de
   información pone 63 € de green fee y el cóctel subvencionado, todavía sin precio. **Carro y buggy
   quitados del texto** (decisión de Álvaro: no se publica un precio que el campo no ha dado), guardado
   y comprobado el mismo día. La petición estándar de datos al campo queda como mejora para 2027 en
