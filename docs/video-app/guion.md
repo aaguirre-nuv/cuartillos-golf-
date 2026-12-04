@@ -21,6 +21,20 @@ node herramientas/video_app/grabar.mjs --salida <carpeta>      # fotogramas y li
   campanillas.
 - `montar.ps1`: genera la música de la duración del vídeo y compone el MP4 con ffmpeg.
 
+**Música, decidido el 2026-12-04.** La generada por código no le gustó a Álvaro («bastante mala»): es
+síntesis por fórmulas y suena a música de ordenador por mucho que se retoque. Tampoco quiere nada
+navideño: «algo con marcha y animado». Se eligió (Claude, a petición de Álvaro: «elige una») **«Breezy
+Strings (Light Disco Beat)»**, de 9JackJack8, en Pixabay, entre cuatro candidatas no navideñas con
+marcha (las otras: un rock de tráiler, «Slap House» y un future bass, descartadas por agresivas).
+Licencia de contenido de Pixabay, leída el 2026-12-04: uso gratis, sin atribución, se puede modificar e
+incluir en obras; **no se puede distribuir la pista suelta**, así que el MP3 vive fuera del repo
+(`%LOCALAPPDATA%\cuartillos-video\musica\`) y `montar.ps1 -Musica` anota de dónde bajarlo y su huella.
+`musica.mjs` se queda como alternativa sin terceros.
+
+**Versión 3, del 2026-12-04**: grabada de nuevo con los dos inscritos (Álvaro y David) y montada con
+esa pista: 78 s, 1.080 × 1.920, H.264 a 30 fps y AAC, 14 MB, pico de audio −1,8 dB. Copiada a
+Descargas como `app-cuartillos.mp4`. **Pendiente: que Álvaro la oiga y la apruebe.**
+
 **Borrador 2, del 2026-12-04**: 78 s, 878 fotogramas, 14 MB. Revisado por hoja de fotogramas cada 2 s.
 Con inscritos, la ficha de la Final enseña la lista de inscritos (con sus golpes) en lugar de
 «Golpes de ventaja»: la escena 3 baja hasta ahí. Los planos con el móvil en azul de las hojas son los
