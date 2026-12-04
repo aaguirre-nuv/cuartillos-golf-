@@ -155,6 +155,10 @@ Medido el 2026-12-04 con la inscripción real de Álvaro en la Final:
   estado, localizador y **una columna por cada campo personalizado**, con el prefijo `D - ` (`D -
   Cóctel Navidad`). De aquí sale el número del cóctel para el campo, y será la base del Excel de
   inscritos de la app (ver [`organizacion-2027.md`](organizacion-2027.md)).
+- **Con inscritos, no se renombra una pregunta.** La respuesta va ligada al nombre del campo: al
+  cambiar «Cóctel Navidad» por «Cena Navidad» en la Final, la inscripción que ya estaba hecha se quedó
+  sin respuesta en la columna nueva (medido el 2026-12-04 en el Excel de inscripciones). Si hay que
+  cambiarla, los ya inscritos tienen que volver a contestar.
 - **Una inscripción a medio hacer bloquea unos minutos.** Si alguien llega al resumen y no pulsa
   «Finalizar», al volver a intentarlo golfdirecto dice «Ya está inscrito o en proceso de inscripción…
   debes esperar unos minutos». Pasó al recorrer el formulario para probarlo, y luego se le quitó solo.
