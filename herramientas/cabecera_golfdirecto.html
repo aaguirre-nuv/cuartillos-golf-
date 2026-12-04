@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <!--
-  Cabecera del micrositio de golfdirecto (1502 x 400, la medida de la imagen de serie, medida el 2026-12-04).
+  Cabecera del micrositio de golfdirecto: 1900 x 400, la medida que pide la pantalla de edición del
+  torneo (Microsite → Imágenes, medida el 2026-12-04; la imagen de serie era de 1502 x 400).
   La renderiza herramientas/cabecera_golfdirecto.mjs. Parámetros en la URL:
-    ?titulo=...&subtitulo=...&navidad=1
+    ?titulo=...&subtitulo=...&navidad=1&ancho=1900
   Colores del logo del club (img/logo_cuartillos.jpeg): azul, rojo y amarillo de la bandera.
   golfdirecto pone encima, abajo a la izquierda, el cuadrado del logo: esa esquina se deja libre.
 -->
@@ -18,9 +19,9 @@
     --blanco: #ffffff;
   }
   html, body { margin: 0; padding: 0; }
-  body { width: 1502px; height: 400px; overflow: hidden; font-family: 'Bahnschrift', 'Segoe UI', sans-serif; }
+  body { width: var(--ancho, 1900px); height: 400px; overflow: hidden; font-family: 'Bahnschrift', 'Segoe UI', sans-serif; }
   .lienzo {
-    position: relative; width: 1502px; height: 400px; overflow: hidden;
+    position: relative; width: var(--ancho, 1900px); height: 400px; overflow: hidden;
     background:
       radial-gradient(ellipse 900px 420px at 78% 50%, rgba(255,255,255,0.10), transparent 70%),
       linear-gradient(115deg, var(--azul-osc) 0%, var(--azul) 55%, #13488c 100%);
@@ -58,6 +59,8 @@
 </div>
 <script>
   const p = new URLSearchParams(location.search);
+  const ancho = parseInt(p.get('ancho') || '1900', 10);
+  document.documentElement.style.setProperty('--ancho', ancho + 'px');
   if (p.get('titulo')) document.getElementById('titulo').textContent = p.get('titulo');
   document.getElementById('subtitulo').textContent = p.get('subtitulo') || '';
   if (p.get('navidad') === '1') {
@@ -65,9 +68,10 @@
     const svg = document.getElementById('nieve');
     let s = 7;
     const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
-    for (let i = 0; i < 70; i++) {
-      const x = rnd() * 1502, y = rnd() * 330, r = 1.5 + rnd() * 3.5;
-      if (x > 1080 && x < 1440 && y > 30 && y < 350) continue; // no encima del escudo
+    svg.setAttribute('viewBox', '0 0 ' + ancho + ' 400');
+    for (let i = 0; i < Math.round(70 * ancho / 1502); i++) {
+      const x = rnd() * ancho, y = rnd() * 330, r = 1.5 + rnd() * 3.5;
+      if (x > ancho - 420 && x < ancho - 60 && y > 30 && y < 350) continue; // no encima del escudo
       const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
       c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r);
       c.setAttribute('fill', 'rgba(255,255,255,' + (0.25 + rnd() * 0.45) + ')');

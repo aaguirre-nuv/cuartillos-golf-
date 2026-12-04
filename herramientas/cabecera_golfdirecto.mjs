@@ -1,5 +1,5 @@
-// Renderiza herramientas/cabecera_golfdirecto.html a una imagen de 1502 x 400 para la cabecera del
-// micrositio de golfdirecto. Usa un navegador Chromium/Edge ya abierto con depuración remota
+// Renderiza herramientas/cabecera_golfdirecto.html a una imagen de 1900 x 400 (lo que pide golfdirecto
+// en Microsite → Imágenes; --ancho para otra medida) para la cabecera del micrositio de golfdirecto. Usa un navegador Chromium/Edge ya abierto con depuración remota
 // (por defecto el puerto 9555) y playwright-core.
 //
 // Uso:
@@ -25,15 +25,17 @@ const url = new URL(pathToFileURL(path.join(dir, 'cabecera_golfdirecto.html')));
 if (opt('titulo')) url.searchParams.set('titulo', opt('titulo'));
 if (opt('subtitulo')) url.searchParams.set('subtitulo', opt('subtitulo'));
 if (args.includes('--navidad')) url.searchParams.set('navidad', '1');
+const ancho = parseInt(opt('ancho', '1900'), 10);
+url.searchParams.set('ancho', String(ancho));
 
 const browser = await chromium.connectOverCDP(`http://localhost:${puerto}`);
 const ctx = browser.contexts()[0];
 const page = await ctx.newPage();
-await page.setViewportSize({ width: 1502, height: 400 });
+await page.setViewportSize({ width: ancho, height: 400 });
 await page.goto(url.href);
 await page.waitForTimeout(800);
 const tipo = salida.toLowerCase().endsWith('.png') ? 'png' : 'jpeg';
-await page.screenshot({ path: salida, type: tipo, quality: tipo === 'jpeg' ? 92 : undefined, clip: { x: 0, y: 0, width: 1502, height: 400 } });
+await page.screenshot({ path: salida, type: tipo, quality: tipo === 'jpeg' ? 92 : undefined, clip: { x: 0, y: 0, width: ancho, height: 400 } });
 await page.close();
 await browser.close().catch(() => {});
 console.log('Escrita', salida);

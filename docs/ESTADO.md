@@ -33,12 +33,17 @@ dos cosas: cada ronda tiene su configuración. Proceso, medidas y riesgos sin me
   [`golfdirecto.md`](golfdirecto.md).
 - **DNI**: los contactos de golfdirecto no tienen DNI. En el T1 de Santander se pidió con un campo
   personalizado obligatorio «DNI» («Indica tu DNI»), y en febrero David pasó los DNI al campo (corrigió
-  uno el 20/02). En la Final todavía no se pide: **pendiente de preguntárselo a David** y, si el campo
-  lo pide, añadirlo como obligatorio. Álvaro ya está inscrito sin él.
-- **Cabecera nueva para el micrositio de golfdirecto** (1.502 × 400, la medida de la de serie):
-  `img/golfdirecto-cabecera.jpg` (genérica, «LIGA 2026») e `img/golfdirecto-cabecera-final.jpg` (la
-  Final, con nieve). Se generan con `herramientas/cabecera_golfdirecto.mjs` desde
-  `herramientas/cabecera_golfdirecto.html`. **Sin subir todavía**: pendiente de que Álvaro elija. El texto de
+  uno el 20/02). **Añadido a la Final el 2026-12-04 por decisión de Álvaro**: campo obligatorio «DNI»
+  (Inscripciones → Diseño), comprobado en el formulario del micrositio. **Álvaro se inscribió antes y
+  su inscripción no lo tiene**: tiene que editarla. Falta confirmar con David que Santander lo pide.
+- **Cabecera nueva del micrositio de golfdirecto**: la pantalla de edición pide **1.900 × 400** (la de
+  serie era de 1.502 × 400). `img/golfdirecto-cabecera-final.jpg` **subida a la Final el 2026-12-04**
+  y comprobada en el micrositio; `img/golfdirecto-cabecera.jpg` es la genérica («LIGA 2026»), sin
+  subir. Se generan con `herramientas/cabecera_golfdirecto.mjs` desde
+  `herramientas/cabecera_golfdirecto.html` (`--ancho`, `--titulo`, `--subtitulo`, `--navidad`).
+- Al comprobar el formulario con el DNI se abrió el paso de datos de la inscripción con la licencia de
+  Alfonso Hidalgo, sin avanzar. Si al inscribirse le saliera «ya está inscrito o en proceso», es por
+  eso y se pasa solo en unos minutos. El texto de
   información pone 63 € de green fee y el cóctel subvencionado, todavía sin precio. **Carro y buggy
   quitados del texto** (decisión de Álvaro: no se publica un precio que el campo no ha dado), guardado
   y comprobado el mismo día. La petición estándar de datos al campo queda como mejora para 2027 en
