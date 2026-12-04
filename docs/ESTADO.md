@@ -19,8 +19,34 @@ dos cosas: cada ronda tiene su configuración. Proceso, medidas y riesgos sin me
   a los 11 de antes).
 - Decidido por Álvaro: la inscripción solo en la ronda 1, y el socio verá de ella lo importado.
 - **Pendiente: crear el torneo de la Final** siguiendo el proceso, con la inscripción abierta en la
-  ronda 1. Faltan hora, precio, comida y cierre de la inscripción. `calendario.json` aún no tiene
-  `urlGolfDirecto` del T11.
+  ronda 1. `calendario.json` aún no tiene `urlGolfDirecto` del T11.
+
+### Datos de la Final (T11, Santander, sábado 19/12)
+
+Decidido por Álvaro el 2026-12-04:
+
+- Salidas **consecutivas desde el tee del 1, a partir de las 11:00, cada 10 minutos, por
+  clasificación**. Él dijo «a tiro»; en golfdirecto «a tiro» es que todas las partidas salen a la vez,
+  así que se ha entendido como consecutivas. Revisable.
+- Ronda 1 (la ficticia, donde se inscriben) **el mismo día 19 a las 11:00**; la hora se puede cambiar
+  después. Álvaro: los torneos a dos rondas en el mismo día existen.
+- Inscripción **solo en la ronda 1**, con **equipo obligatorio** y una opción obligatoria de
+  restauración en lugar de «Comida».
+- En la información: después del torneo, la **cena de Navidad del club en el mismo campo**,
+  subvencionada por el club; hay que apuntarse a las dos cosas.
+
+Leído en el correo de Álvaro (hilo de David con Santander, «CALENDARIO CUARTILLOS CLUB DE GOLF
+(PRUEBA FINAL 2026)», medido el 2026-12-04):
+
+- **Green fee: 63 € en consecutivas y 77 € a tiro**, salida a las 11:00, reservado para 32. Es una
+  cotización de **diciembre de 2025**: falta que David confirme que sigue valiendo.
+- El 2026-12-04 David ha pedido **menú** al restaurante. Le ofrecen **dos menús a 35 € + IVA** (con
+  pan, bebida y café). El menú tiene que ser el mismo para todos; el segundo puede variar, con los
+  números exactos. Con restauración contratada el IVA pasa al 10 %: **38,50 € por persona**. El número
+  se da unos **10 días antes** (hacia el 9/12).
+- **Choca con lo dicho por Álvaro**: él habló de un «Cóctel Navidad» y David está cerrando una cena
+  con menú. Sin aclarar, no se configura la opción de la inscripción. Falta también cuánto subvenciona
+  el club, si vienen acompañantes y el cierre de la inscripción. Pedido a David por WhatsApp.
 
 ---
 
