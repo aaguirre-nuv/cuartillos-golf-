@@ -29,7 +29,16 @@ dos cosas: cada ronda tiene su configuración. Proceso, medidas y riesgos sin me
   interruptor que no obliga a contestar. Producto quitado y comprobado tras guardar.
 - **Primera inscripción real: Álvaro**, el 2026-12-04 a las 19:29, con el torneo todavía oculto
   (se puede con el enlace). Confirmada, en su equipo y con «Cóctel Navidad: Sí, me quedo». La
-  respuesta sale en el Excel de Inscrip. (online). Ver [`golfdirecto.md`](golfdirecto.md). El texto de
+  respuesta sale en el Excel de Inscrip. (online), que solo se saca con sesión de organizador. Ver
+  [`golfdirecto.md`](golfdirecto.md).
+- **DNI**: los contactos de golfdirecto no tienen DNI. En el T1 de Santander se pidió con un campo
+  personalizado obligatorio «DNI» («Indica tu DNI»), y en febrero David pasó los DNI al campo (corrigió
+  uno el 20/02). En la Final todavía no se pide: **pendiente de preguntárselo a David** y, si el campo
+  lo pide, añadirlo como obligatorio. Álvaro ya está inscrito sin él.
+- **Cabecera nueva para el micrositio de golfdirecto** (1.502 × 400, la medida de la de serie):
+  `img/golfdirecto-cabecera.jpg` (genérica, «LIGA 2026») e `img/golfdirecto-cabecera-final.jpg` (la
+  Final, con nieve). Se generan con `herramientas/cabecera_golfdirecto.mjs` desde
+  `herramientas/cabecera_golfdirecto.html`. **Sin subir todavía**: pendiente de que Álvaro elija. El texto de
   información pone 63 € de green fee y el cóctel subvencionado, todavía sin precio. **Carro y buggy
   quitados del texto** (decisión de Álvaro: no se publica un precio que el campo no ha dado), guardado
   y comprobado el mismo día. La petición estándar de datos al campo queda como mejora para 2027 en

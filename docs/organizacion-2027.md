@@ -95,9 +95,11 @@ a David el correo modelo para copiar y pegar.
 **Excel de inscritos para el campo (idea de Álvaro, 2026-12-04).** Desde el área de organizadores,
 generar el fichero que pide cada campo con los inscritos del torneo: nombre, licencia, DNI si lo
 piden, y lo contratado aparte (comida, cóctel o menú, con el segundo plato si lo hay). Los datos
-salen de golfdirecto, por el Worker, porque las inscripciones están allí. Antes hay que medir dónde
-deja golfdirecto la respuesta de los campos personalizados (el de la Final es «¿Te quedas al Cóctel
-de Navidad?»), y si sale en alguna exportación o en su API.
+salen de golfdirecto, por el Worker, porque las inscripciones están allí. **Medido el 2026-12-04**:
+las respuestas de los campos personalizados salen en el Excel de Inscrip. (online) (una columna `D -
+<campo>`), pero esa exportación **solo se puede sacar con la sesión del organizador**; desde el
+micrositio público no se llega. Así que el Worker necesitaría entrar como organizador (con una cuenta
+de servicio o la de uno de los dos), o seguir sacándolo a mano y subirlo. Por decidir.
 
 ### Otras aplicaciones con la misma cuenta de JSONBin
 
