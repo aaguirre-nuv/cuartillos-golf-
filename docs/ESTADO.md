@@ -37,9 +37,11 @@ dos cosas: cada ronda tiene su configuración. Proceso, medidas y riesgos sin me
   (Inscripciones → Diseño), comprobado en el formulario del micrositio. **Álvaro se inscribió antes y
   su inscripción no lo tiene**: tiene que editarla. Falta confirmar con David que Santander lo pide.
 - **Cabecera nueva del micrositio de golfdirecto**: la pantalla de edición pide **1.900 × 400** (la de
-  serie era de 1.502 × 400). `img/golfdirecto-cabecera-final.jpg` **subida a la Final el 2026-12-04**
-  y comprobada en el micrositio; `img/golfdirecto-cabecera.jpg` es la genérica («LIGA 2026»), sin
-  subir. Se generan con `herramientas/cabecera_golfdirecto.mjs` desde
+  serie era de 1.502 × 400). Sin escudo a la derecha (golfdirecto ya lo superpone abajo a la
+  izquierda): en la Final, **bolas de golf como bolas de Navidad** colgando de cintas roja y amarilla;
+  en la genérica, una bola sobre el tee. `img/golfdirecto-cabecera-final.jpg` **subida a la Final el
+  2026-12-04** (la de las bolas, elegida por Álvaro) y comprobada en el micrositio;
+  `img/golfdirecto-cabecera.jpg` es la genérica («LIGA 2026»), sin subir. Se generan con `herramientas/cabecera_golfdirecto.mjs` desde
   `herramientas/cabecera_golfdirecto.html` (`--ancho`, `--titulo`, `--subtitulo`, `--navidad`).
 - Al comprobar el formulario con el DNI se abrió el paso de datos de la inscripción con la licencia de
   Alfonso Hidalgo, sin avanzar. Si al inscribirse le saliera «ya está inscrito o en proceso», es por

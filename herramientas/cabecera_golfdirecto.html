@@ -55,7 +55,8 @@
     <div class="titulo" id="titulo">LIGA 2026</div>
     <div class="subtitulo" id="subtitulo"></div>
   </div>
-  <div class="escudo"><img src="../img/logo_cuartillos.jpeg" alt=""></div>
+  <!-- Ilustración de la derecha. El escudo no se pone: golfdirecto ya lo superpone abajo a la izquierda. -->
+  <svg class="ilustracion" id="ilustracion" style="position:absolute; inset:0;" viewBox="0 0 1900 400"></svg>
 </div>
 <script>
   const p = new URLSearchParams(location.search);
@@ -71,12 +72,76 @@
     svg.setAttribute('viewBox', '0 0 ' + ancho + ' 400');
     for (let i = 0; i < Math.round(70 * ancho / 1502); i++) {
       const x = rnd() * ancho, y = rnd() * 330, r = 1.5 + rnd() * 3.5;
-      if (x > ancho - 420 && x < ancho - 60 && y > 30 && y < 350) continue; // no encima del escudo
+      if (x > ancho - 640 && y < 360) continue; // no encima de la ilustración
       const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
       c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r);
       c.setAttribute('fill', 'rgba(255,255,255,' + (0.25 + rnd() * 0.45) + ')');
       svg.appendChild(c);
     }
+  }
+
+  // ---- Ilustración: bolas de golf. En Navidad, colgando como adornos; si no, una sobre el tee. ----
+  const NS = 'http://www.w3.org/2000/svg';
+  const il = document.getElementById('ilustracion');
+  il.setAttribute('viewBox', '0 0 ' + ancho + ' 400');
+  const el = (tag, attrs, padre = il) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); padre.appendChild(e); return e; };
+  const defs = el('defs', {});
+  // relieve de la bola: blanco con luz arriba a la izquierda
+  const g1 = el('radialGradient', { id: 'gBola', cx: '35%', cy: '30%', r: '75%' }, defs);
+  el('stop', { offset: '0%', 'stop-color': '#ffffff' }, g1);
+  el('stop', { offset: '60%', 'stop-color': '#e9edf3' }, g1);
+  el('stop', { offset: '100%', 'stop-color': '#9aa6b8' }, g1);
+  const g2 = el('radialGradient', { id: 'gHoyuelo', cx: '40%', cy: '35%', r: '70%' }, defs);
+  el('stop', { offset: '0%', 'stop-color': 'rgba(120,135,160,0.55)' }, g2);
+  el('stop', { offset: '100%', 'stop-color': 'rgba(255,255,255,0)' }, g2);
+  const g3 = el('linearGradient', { id: 'gOro', x1: '0', y1: '0', x2: '1', y2: '0' }, defs);
+  el('stop', { offset: '0%', 'stop-color': '#a8781a' }, g3);
+  el('stop', { offset: '45%', 'stop-color': '#ffd866' }, g3);
+  el('stop', { offset: '100%', 'stop-color': '#9c6c12' }, g3);
+  const brillo = el('radialGradient', { id: 'gBrillo', cx: '50%', cy: '50%', r: '50%' }, defs);
+  el('stop', { offset: '0%', 'stop-color': 'rgba(255,230,140,0.55)' }, brillo);
+  el('stop', { offset: '100%', 'stop-color': 'rgba(255,230,140,0)' }, brillo);
+
+  let nClip = 0;
+  function bola(cx, cy, r) {
+    const id = 'clip' + (nClip++);
+    const cp = el('clipPath', { id }, defs); el('circle', { cx, cy, r }, cp);
+    el('circle', { cx: cx + r * 0.08, cy: cy + r * 0.12, r: r * 1.02, fill: 'rgba(0,0,0,0.25)' }); // sombra
+    el('circle', { cx, cy, r, fill: 'url(#gBola)' });
+    const g = el('g', { 'clip-path': `url(#${id})` });
+    const paso = r * 0.2, rh = r * 0.075;
+    for (let fy = -r; fy <= r; fy += paso * 0.87) {
+      const fila = Math.round((fy + r) / (paso * 0.87));
+      for (let fx = -r; fx <= r; fx += paso) {
+        const x = fx + (fila % 2 ? paso / 2 : 0), y = fy;
+        const d = Math.hypot(x, y) / r; if (d > 0.97) continue;
+        const k = 1 - d * d * 0.55; // los hoyuelos se achatan hacia el borde
+        el('ellipse', { cx: cx + x, cy: cy + y, rx: rh * k, ry: rh * k, fill: 'url(#gHoyuelo)' }, g);
+      }
+    }
+    el('circle', { cx: cx - r * 0.35, cy: cy - r * 0.4, r: r * 0.22, fill: 'rgba(255,255,255,0.65)' }); // reflejo
+  }
+  function adorno(cx, cy, r, colorCinta) {
+    el('line', { x1: cx, y1: -10, x2: cx, y2: cy - r - 20, stroke: colorCinta, 'stroke-width': 4 });
+    el('circle', { cx, cy: cy - r - 22, r: 7, fill: 'none', stroke: 'url(#gOro)', 'stroke-width': 3 });
+    bola(cx, cy, r);
+    el('rect', { x: cx - r * 0.28, y: cy - r - 16, width: r * 0.56, height: r * 0.24, rx: 4, fill: 'url(#gOro)' });
+    for (let i = 1; i < 5; i++) el('line', { x1: cx - r * 0.28 + i * r * 0.112, y1: cy - r - 16, x2: cx - r * 0.28 + i * r * 0.112, y2: cy - r - 16 + r * 0.24, stroke: 'rgba(110,75,10,0.6)', 'stroke-width': 1.5 });
+  }
+  function destello(x, y, t) {
+    el('path', { d: `M${x} ${y - t} L${x + t * 0.22} ${y - t * 0.22} L${x + t} ${y} L${x + t * 0.22} ${y + t * 0.22} L${x} ${y + t} L${x - t * 0.22} ${y + t * 0.22} L${x - t} ${y} L${x - t * 0.22} ${y - t * 0.22} Z`, fill: '#ffd866', opacity: 0.9 });
+  }
+  if (p.get('navidad') === '1') {
+    el('circle', { cx: ancho - 300, cy: 190, r: 260, fill: 'url(#gBrillo)' });
+    adorno(ancho - 470, 150, 62, '#f7b500');
+    adorno(ancho - 300, 215, 98, '#d41f2e');
+    adorno(ancho - 140, 125, 50, '#f7b500');
+    destello(ancho - 560, 70, 14); destello(ancho - 200, 300, 11); destello(ancho - 75, 230, 9); destello(ancho - 390, 330, 8);
+  } else {
+    el('circle', { cx: ancho - 300, cy: 200, r: 240, fill: 'url(#gBrillo)' });
+    // tee de madera
+    el('path', { d: `M${ancho - 330} 262 L${ancho - 270} 262 L${ancho - 288} 282 L${ancho - 295} 372 L${ancho - 305} 372 L${ancho - 312} 282 Z`, fill: '#e0b46a' });
+    bola(ancho - 300, 180, 88);
   }
 </script>
 </body>
