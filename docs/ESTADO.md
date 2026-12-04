@@ -52,8 +52,9 @@ dos cosas: cada ronda tiene su configuración. Proceso, medidas y riesgos sin me
   obligatoria «¿Te quedas a la Cena de Navidad?», campo «Cena Navidad»; cabecera con los colores de la
   app) y en la app: `calendario.json` del T11 con precio 63, hora 11:00, `comida` y `secciones`
   (amigo invisible), que `app.html` pinta en la ficha del torneo. Comprobado a 390 px sin errores de
-  consola. **Falta**: confirmación del green fee, y en el amigo invisible no está dicho qué hace aquel
-  a quien le quitan el regalo.
+  consola. Amigo invisible, confirmado por Álvaro: a quien le quitan el regalo elige enseguida otro,
+  nuevo o ya abierto, sin recuperar en ese momento el que le acaban de quitar (añadido en la app y en
+  golfdirecto). **Falta**: la confirmación del green fee.
 - Al comprobar el formulario con el DNI se abrió el paso de datos de la inscripción con la licencia de
   Alfonso Hidalgo, sin avanzar. Si al inscribirse le saliera «ya está inscrito o en proceso», es por
   eso y se pasa solo en unos minutos. El texto de
