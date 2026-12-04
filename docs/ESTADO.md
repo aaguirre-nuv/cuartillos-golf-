@@ -26,7 +26,10 @@ dos cosas: cada ronda tiene su configuración. Proceso, medidas y riesgos sin me
   las 16:00; revisable), **equipo obligatorio**, solo contactos de «Cuartillos 2026», sin productos y
   con un **campo obligatorio** «¿Te quedas al Cóctel de Navidad?» (Sí, me quedo / No). Decidido por
   Álvaro el 2026-12-04 después de medirlo: la pregunta y no el producto, porque el producto es un
-  interruptor que no obliga a contestar. Producto quitado y comprobado tras guardar. El texto de
+  interruptor que no obliga a contestar. Producto quitado y comprobado tras guardar.
+- **Primera inscripción real: Álvaro**, el 2026-12-04 a las 19:29, con el torneo todavía oculto
+  (se puede con el enlace). Confirmada, en su equipo y con «Cóctel Navidad: Sí, me quedo». La
+  respuesta sale en el Excel de Inscrip. (online). Ver [`golfdirecto.md`](golfdirecto.md). El texto de
   información pone 63 € de green fee y el cóctel subvencionado, todavía sin precio. **Carro y buggy
   quitados del texto** (decisión de Álvaro: no se publica un precio que el campo no ha dado), guardado
   y comprobado el mismo día. La petición estándar de datos al campo queda como mejora para 2027 en

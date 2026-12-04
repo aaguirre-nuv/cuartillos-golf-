@@ -142,6 +142,23 @@ marcarlo. Para obligar a contestar algo se usa
 por línea) con **Obligatorio** activado. Así se pregunta en la Final si se quedan al cóctel. «Equipo
 obligatorio» está en Inscripciones → Avanzado.
 
+### Dónde se ven los inscritos y sus respuestas
+
+Medido el 2026-12-04 con la inscripción real de Álvaro en la Final:
+
+- La inscripción por la web **añade al jugador a la lista de jugadores** del torneo, con su equipo.
+- **Inscrip. (online)** lista las reservas. Al abrir una se ve el localizador, el estado
+  («Confirmada»), las respuestas a los campos personalizados («Cóctel Navidad: Sí, me quedo»), el
+  equipo y los datos de contacto, con los botones de reenviar y cancelar la inscripción.
+- **Exportar a Excel**, en esa misma pantalla, da `<torneo> - Inscripciones.xlsx` (hoja `Booking`)
+  con licencia, hándicap, nombre, contacto, **DNI** (vacío si no se pide), equipo, hoyo y hora,
+  estado, localizador y **una columna por cada campo personalizado**, con el prefijo `D - ` (`D -
+  Cóctel Navidad`). De aquí sale el número del cóctel para el campo, y será la base del Excel de
+  inscritos de la app (ver [`organizacion-2027.md`](organizacion-2027.md)).
+- **Una inscripción a medio hacer bloquea unos minutos.** Si alguien llega al resumen y no pulsa
+  «Finalizar», al volver a intentarlo golfdirecto dice «Ya está inscrito o en proceso de inscripción…
+  debes esperar unos minutos». Pasó al recorrer el formulario para probarlo, y luego se le quitó solo.
+
 ### Clonar un torneo
 
 Configuración → Clonar torneo pregunta si se clona también la inscripción. Abre el formulario de
