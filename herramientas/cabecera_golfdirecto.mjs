@@ -4,7 +4,9 @@
 //
 // Uso:
 //   node herramientas/cabecera_golfdirecto.mjs --salida img/golfdirecto-cabecera.jpg
-//        [--titulo "LIGA 2026"] [--subtitulo "..."] [--navidad] [--puerto 9555] [--playwright <ruta>]
+//        [--titulo "LIGA 2026"] [--subtitulo "..."] [--navidad] [--ancho 1900] [--alto 400] [--izq 255]
+//        [--puerto 9555] [--playwright <ruta>]
+// Vista previa de WhatsApp (img/og-app.jpg): --ancho 1200 --alto 630 --izq 80
 //
 // Solo genera el fichero; subirlo a golfdirecto se hace a mano o aparte.
 import { createRequire } from 'node:module';
@@ -27,15 +29,18 @@ if (opt('subtitulo')) url.searchParams.set('subtitulo', opt('subtitulo'));
 if (args.includes('--navidad')) url.searchParams.set('navidad', '1');
 const ancho = parseInt(opt('ancho', '1900'), 10);
 url.searchParams.set('ancho', String(ancho));
+const alto = parseInt(opt('alto', '400'), 10);
+url.searchParams.set('alto', String(alto));
+if (opt('izq')) url.searchParams.set('izq', opt('izq'));
 
 const browser = await chromium.connectOverCDP(`http://localhost:${puerto}`);
 const ctx = browser.contexts()[0];
 const page = await ctx.newPage();
-await page.setViewportSize({ width: ancho, height: 400 });
+await page.setViewportSize({ width: ancho, height: alto });
 await page.goto(url.href);
 await page.waitForTimeout(800);
 const tipo = salida.toLowerCase().endsWith('.png') ? 'png' : 'jpeg';
-await page.screenshot({ path: salida, type: tipo, quality: tipo === 'jpeg' ? 92 : undefined, clip: { x: 0, y: 0, width: ancho, height: 400 } });
+await page.screenshot({ path: salida, type: tipo, quality: tipo === 'jpeg' ? 92 : undefined, clip: { x: 0, y: 0, width: ancho, height: alto } });
 await page.close();
 await browser.close().catch(() => {});
 console.log('Escrita', salida);
