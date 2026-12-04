@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!--
+  Cabecera del micrositio de golfdirecto (1502 x 400, la medida de la imagen de serie, medida el 2026-12-04).
+  La renderiza herramientas/cabecera_golfdirecto.mjs. Parámetros en la URL:
+    ?titulo=...&subtitulo=...&navidad=1
+  Colores del logo del club (img/logo_cuartillos.jpeg): azul, rojo y amarillo de la bandera.
+  golfdirecto pone encima, abajo a la izquierda, el cuadrado del logo: esa esquina se deja libre.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --azul: #0f3a72;
+    --azul-osc: #0a2a55;
+    --rojo: #d41f2e;
+    --amarillo: #f7b500;
+    --blanco: #ffffff;
+  }
+  html, body { margin: 0; padding: 0; }
+  body { width: 1502px; height: 400px; overflow: hidden; font-family: 'Bahnschrift', 'Segoe UI', sans-serif; }
+  .lienzo {
+    position: relative; width: 1502px; height: 400px; overflow: hidden;
+    background:
+      radial-gradient(ellipse 900px 420px at 78% 50%, rgba(255,255,255,0.10), transparent 70%),
+      linear-gradient(115deg, var(--azul-osc) 0%, var(--azul) 55%, #13488c 100%);
+  }
+  /* calle de golf estilizada: curvas suaves al fondo */
+  .calle { position: absolute; inset: 0; }
+  /* banda con los colores de la bandera, en diagonal */
+  .banda { position: absolute; left: -100px; right: -100px; bottom: 34px; height: 18px; transform: rotate(-3deg);
+    background: linear-gradient(var(--rojo) 0 30%, var(--amarillo) 30% 70%, var(--rojo) 70% 100%); opacity: 0.95; }
+  .texto { position: absolute; left: 255px; top: 78px; color: var(--blanco); }
+  .club { font-size: 30px; letter-spacing: 9px; color: var(--amarillo); font-weight: 600; }
+  .titulo { font-size: 96px; line-height: 1; font-weight: 700; letter-spacing: 3px; margin-top: 8px; }
+  .subtitulo { font-size: 34px; letter-spacing: 4px; margin-top: 18px; font-weight: 400; opacity: 0.95; }
+  .escudo { position: absolute; right: 90px; top: 40px; width: 300px; height: 300px; border-radius: 50%;
+    background: var(--blanco); box-shadow: 0 10px 40px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center;
+    border: 6px solid var(--amarillo); overflow: hidden; }
+  .escudo img { height: 262px; }
+  .nieve { position: absolute; inset: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="lienzo">
+  <svg class="calle" viewBox="0 0 1502 400" preserveAspectRatio="none">
+    <path d="M0 330 C 300 270, 600 300, 900 250 S 1300 210, 1502 230 L1502 400 L0 400 Z" fill="rgba(255,255,255,0.05)"/>
+    <path d="M0 360 C 350 320, 700 350, 1000 300 S 1350 280, 1502 300 L1502 400 L0 400 Z" fill="rgba(255,255,255,0.05)"/>
+  </svg>
+  <svg class="nieve" id="nieve" viewBox="0 0 1502 400"></svg>
+  <div class="banda"></div>
+  <div class="texto">
+    <div class="club">CUARTILLOS CLUB DE GOLF</div>
+    <div class="titulo" id="titulo">LIGA 2026</div>
+    <div class="subtitulo" id="subtitulo"></div>
+  </div>
+  <div class="escudo"><img src="../img/logo_cuartillos.jpeg" alt=""></div>
+</div>
+<script>
+  const p = new URLSearchParams(location.search);
+  if (p.get('titulo')) document.getElementById('titulo').textContent = p.get('titulo');
+  document.getElementById('subtitulo').textContent = p.get('subtitulo') || '';
+  if (p.get('navidad') === '1') {
+    // copos discretos, en posiciones fijas para que la imagen salga siempre igual
+    const svg = document.getElementById('nieve');
+    let s = 7;
+    const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+    for (let i = 0; i < 70; i++) {
+      const x = rnd() * 1502, y = rnd() * 330, r = 1.5 + rnd() * 3.5;
+      if (x > 1080 && x < 1440 && y > 30 && y < 350) continue; // no encima del escudo
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r);
+      c.setAttribute('fill', 'rgba(255,255,255,' + (0.25 + rnd() * 0.45) + ')');
+      svg.appendChild(c);
+    }
+  }
+</script>
+</body>
+</html>
