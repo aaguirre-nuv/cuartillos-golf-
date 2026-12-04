@@ -2,8 +2,14 @@
  "game": "6b12fb960becdadb32a85a2d",
  "nombre": "CUARTILLOS LIGA 2026 - THE FINAL",
  "estado": "scheduled",
- "actualizado": "4/12 a las 20:24",
+ "actualizado": "4/12 a las 20:55",
  "jugadores": [
+  {
+   "nombre": "Alvaro Aguirre",
+   "hj": 8,
+   "equipo": "La Orden del Swing Sagrado",
+   "partida": null
+  },
   {
    "nombre": "David Sequera",
    "hj": 15,
