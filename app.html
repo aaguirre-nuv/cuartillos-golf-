@@ -189,6 +189,7 @@ function load(f){
 }
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function miles(n){return n==null?'–':String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+function euros(n){if(n==null)return '–';var s=Number(n).toFixed(Number(n)%1?2:0).split('.');return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(s[1]?','+s[1]:'')+' €';}
 function coma(v,d){return v==null||isNaN(v)?'–':v.toFixed(d==null?1:d).replace('.',',');}
 function signo(v){return v>0?'+'+v:String(v);}
 function sum(a){return a.reduce(function(s,v){return s+(v||0);},0);}
@@ -450,6 +451,25 @@ function torneoPrevio(t){
     if(fin){
       h+='<section class="card stack" style="gap:10px"><h2>Cómo funciona la Final</h2><p style="margin:0;font-size:14px;line-height:1.55">Cada jugador sale con los <b>golpes de ventaja</b> que ha ganado en la liga: 1 golpe por cada 100 puntos de la clasificación general. <b>Gana el mejor neto menos los golpes de ventaja.</b></p></section>';
     }
+    // Comida o cena del torneo (calendario.json → comida): menú, precio y lo que pone el club.
+    var cm=t.comida;
+    if(cm){
+      var paga=cm.precio!=null?cm.precio-(cm.subvencionClub||0):null;
+      h+='<section class="card stack" style="gap:10px"><h2>'+esc(cm.nombre||'Comida')+'</h2>'+
+        (cm.cuando?'<p style="margin:0;font-size:14px;line-height:1.55">'+esc(cm.cuando)+'</p>':'')+
+        (cm.menu&&cm.menu.length?'<ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.6">'+cm.menu.map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul>':'')+
+        (cm.precio!=null?'<div class="grid2">'+
+          '<div class="box"><div class="xs muted">Precio</div><div style="font-weight:700;font-size:16px">'+euros(cm.precio)+'</div></div>'+
+          (cm.subvencionClub?'<div class="box"><div class="xs muted">Pones tú (el club pone '+euros(cm.subvencionClub)+')</div><div style="font-weight:700;font-size:16px;color:var(--navy)">'+euros(paga)+'</div></div>':'')+
+        '</div>':'')+
+        (cm.nota?'<p class="xs muted" style="margin:0">'+esc(cm.nota)+'</p>':'')+'</section>';
+    }
+    // Otras secciones del torneo (calendario.json → secciones): título y párrafos o pasos.
+    (t.secciones||[]).forEach(function(s){
+      h+='<section class="card stack" style="gap:10px"><h2>'+esc(s.titulo)+'</h2>'+
+        (s.texto||[]).map(function(p){return '<p style="margin:0;font-size:14px;line-height:1.55">'+esc(p)+'</p>';}).join('')+
+        (s.pasos&&s.pasos.length?'<ol style="margin:0;padding-left:22px;font-size:14px;line-height:1.6">'+s.pasos.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ol>':'')+'</section>';
+    });
     if(gd&&gd.jugadores&&gd.jugadores.length){
       var porP={};gd.jugadores.forEach(function(j){var k=j.partida||'—';(porP[k]=porP[k]||[]).push(j);});
       var parts=(gd.partidas||[]).slice().sort(function(a,b){return (a.hora+a.tee)<(b.hora+b.tee)?-1:1;});

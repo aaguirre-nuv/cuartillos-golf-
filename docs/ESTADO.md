@@ -43,6 +43,17 @@ dos cosas: cada ronda tiene su configuración. Proceso, medidas y riesgos sin me
   2026-12-04** (la de las bolas, elegida por Álvaro) y comprobada en el micrositio;
   `img/golfdirecto-cabecera.jpg` es la genérica («LIGA 2026»), sin subir. Se generan con `herramientas/cabecera_golfdirecto.mjs` desde
   `herramientas/cabecera_golfdirecto.html` (`--ancho`, `--titulo`, `--subtitulo`, `--navidad`).
+- **Respuesta de David (WhatsApp, 2026-12-04, 19:47-19:58)**: el club **no** subvenciona el green
+  fee, solo la comida; **menú 1 para todos** (no se pueden mezclar); IVA del 10 % porque se contrata
+  con el restaurante: **38,50 €**; el club pone **20 € por jugador**, cada uno paga **18,50 €**; es una
+  **cena sentados, con mesa presidencial**, no un cóctel. Green fee de 63 €: «creo que sí, lo
+  confirmo». Amigo invisible: regalos que **ronden los 20 €**.
+- **Aplicado el mismo día** en golfdirecto (texto con el menú, la cena y el amigo invisible; pregunta
+  obligatoria «¿Te quedas a la Cena de Navidad?», campo «Cena Navidad»; cabecera con los colores de la
+  app) y en la app: `calendario.json` del T11 con precio 63, hora 11:00, `comida` y `secciones`
+  (amigo invisible), que `app.html` pinta en la ficha del torneo. Comprobado a 390 px sin errores de
+  consola. **Falta**: confirmación del green fee, y en el amigo invisible no está dicho qué hace aquel
+  a quien le quitan el regalo.
 - Al comprobar el formulario con el DNI se abrió el paso de datos de la inscripción con la licencia de
   Alfonso Hidalgo, sin avanzar. Si al inscribirse le saliera «ya está inscrito o en proceso», es por
   eso y se pasa solo en unos minutos. El texto de

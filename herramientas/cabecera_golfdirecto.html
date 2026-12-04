@@ -4,7 +4,8 @@
   torneo (Microsite → Imágenes, medida el 2026-12-04; la imagen de serie era de 1502 x 400).
   La renderiza herramientas/cabecera_golfdirecto.mjs. Parámetros en la URL:
     ?titulo=...&subtitulo=...&navidad=1&ancho=1900
-  Colores del logo del club (img/logo_cuartillos.jpeg): azul, rojo y amarillo de la bandera.
+  Colores: los mismos que app.html (--navy, --navy2, --gold, --red), que salen del logo del club.
+  Si cambian en la app, se cambian aquí.
   golfdirecto pone encima, abajo a la izquierda, el cuadrado del logo: esa esquina se deja libre.
 -->
 <html lang="es">
@@ -12,10 +13,10 @@
 <meta charset="utf-8">
 <style>
   :root {
-    --azul: #0f3a72;
-    --azul-osc: #0a2a55;
-    --rojo: #d41f2e;
-    --amarillo: #f7b500;
+    --azul: #1B3A72;      /* app --navy */
+    --azul-osc: #12285A;  /* app --navy2 */
+    --rojo: #C8102E;      /* app --red */
+    --amarillo: #F5B900;  /* app --gold */
     --blanco: #ffffff;
   }
   html, body { margin: 0; padding: 0; }
@@ -24,7 +25,7 @@
     position: relative; width: var(--ancho, 1900px); height: 400px; overflow: hidden;
     background:
       radial-gradient(ellipse 900px 420px at 78% 50%, rgba(255,255,255,0.10), transparent 70%),
-      linear-gradient(115deg, var(--azul-osc) 0%, var(--azul) 55%, #13488c 100%);
+      linear-gradient(115deg, var(--azul-osc) 0%, var(--azul) 70%);
   }
   /* calle de golf estilizada: curvas suaves al fondo */
   .calle { position: absolute; inset: 0; }
@@ -133,9 +134,9 @@
   }
   if (p.get('navidad') === '1') {
     el('circle', { cx: ancho - 300, cy: 190, r: 260, fill: 'url(#gBrillo)' });
-    adorno(ancho - 470, 150, 62, '#f7b500');
-    adorno(ancho - 300, 215, 98, '#d41f2e');
-    adorno(ancho - 140, 125, 50, '#f7b500');
+    adorno(ancho - 470, 150, 62, '#F5B900');
+    adorno(ancho - 300, 215, 98, '#C8102E');
+    adorno(ancho - 140, 125, 50, '#F5B900');
     destello(ancho - 560, 70, 14); destello(ancho - 200, 300, 11); destello(ancho - 75, 230, 9); destello(ancho - 390, 330, 8);
   } else {
     el('circle', { cx: ancho - 300, cy: 200, r: 240, fill: 'url(#gBrillo)' });
