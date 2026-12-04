@@ -2,6 +2,10 @@
 __pycache__/
 *.pyc
 
+# Texto de los dos flujos antiguos de PAD: 6 MB y llevan el usuario de la web
+docs/Untitled-1.txt
+docs/Untitled-2.txt
+
 # Configuración local del editor y de Claude Code en cada máquina
 .claude/
 .vscode/
