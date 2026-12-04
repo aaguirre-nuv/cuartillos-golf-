@@ -55,6 +55,12 @@ dos cosas: cada ronda tiene su configuración. Proceso, medidas y riesgos sin me
   consola. Amigo invisible, confirmado por Álvaro: a quien le quitan el regalo elige enseguida otro,
   nuevo o ya abierto, sin recuperar en ese momento el que le acaban de quitar (añadido en la app y en
   golfdirecto). **Falta**: la confirmación del green fee.
+- **Inscritos al 2026-12-04, 20:13**: Álvaro y David (Excel de Inscrip. (online), leído sin copiar datos
+  personales). David entra completo: «Sí, me quedo» a la cena y DNI rellenado (va en la columna
+  `D - DNI`, no en la fija `DNI`). **Álvaro sale sin respuesta a la cena y sin DNI**: contestó a la
+  pregunta cuando se llamaba «Cóctel Navidad», y al renombrarla («Menú Navidad», luego «Cena
+  Navidad») golfdirecto la trata como otra pregunta y su respuesta queda en la vieja. **Regla: con
+  inscritos, no renombrar una pregunta.** Álvaro tiene que cancelar y volver a inscribirse.
 - Al comprobar el formulario con el DNI se abrió el paso de datos de la inscripción con la licencia de
   Alfonso Hidalgo, sin avanzar. Si al inscribirse le saliera «ya está inscrito o en proceso», es por
   eso y se pasa solo en unos minutos. El texto de
