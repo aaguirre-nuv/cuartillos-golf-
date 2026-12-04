@@ -65,6 +65,64 @@ partidas con hora de Madrid, tee y jugadores. `app.html` lo lee en la ficha de u
 si existe. **Hay que relanzarlo** para actualizar: al cerrar la inscripción y al salir las salidas.
 Probado el 2026-12-03 con el T10: los 18 inscritos casan y salen las 5 partidas.
 
+## La Final a dos rondas: la ventaja de la liga como ronda ficticia
+
+**Probado el 2026-12-04** en el área de organizador del club (cuenta de Álvaro), con dos torneos
+privados de prueba en Santander y tres jugadores (Álvaro, Alfonso Hidalgo y David Sequera).
+
+**La idea.** La Final se monta en golfdirecto a **dos rondas**. La primera es ficticia: a cada jugador
+se le importa un resultado cuyo neto es `par − golpes de ventaja`. La segunda es la que se juega.
+golfdirecto suma las rondas en la vista **«Totales»** de Resultados, así que la clasificación en directo
+del día ya sale con la ventaja aplicada. A Álvaro solo le hace falta pasar después el resultado de la
+segunda ronda para cargarlo en el repo.
+
+### Lo que se midió
+
+| | Resultado |
+|---|---|
+| El organizador escribe golpes a mano en Resultados | **No se puede**, ni con el torneo en marcha. Los golpes solo entran por la tarjeta digital o por importación |
+| Importar resultados desde fichero | **Sí**: Jugadores → Opciones → **Sólo resultados** (`/player/import/results`). Enseña una vista previa (actual/nuevo por jugador) antes de aplicar |
+| Formato del fichero | La plantilla oficial de jugadores, `import-player-template-es.xlsx` (Jugadores → Opciones → Cargar archivo → Plantilla): `Licencia`, …, `h1`…`h18`. Con otras columnas da «Plantilla incorrecta». Basta rellenar `Licencia` y `h1`…`h18` |
+| Importar sin enviar tarjetas, con Live Scoring apagado y el torneo en «Programado» | **Sí**, se guarda |
+| Que salga en la clasificación | Solo cuando el jugador tiene **salida** y su tarjeta está **Abierta o Finalizada**. Crear la salida y finalizar la tarjeta no manda nada |
+| Añadir ronda | Configuración → Añadir ronda. Recomienda tener la ronda anterior **Finalizada**. Al crearla ofrece **«importar jugadores desde una jornada anterior… acumularán su resultado»**: copia a todos (3 de 3, 0 omitidos, 0 correos) |
+| Configuración por ronda | Cada ronda tiene la suya. Medido: ronda 1 con procesable, Live Scoring, tarjeta online y jugador marcador **apagados**; ronda 2 con todo **encendido**. Solo la ronda 2 enseña «Solicitar procesado» |
+| Acumulado | Vista «Totales»: R1 61/62/62 + R2 72/66/70 → −11, −16, −12, ordenado por el total |
+
+**Lo que manda correos.** Solo **Horarios → Live Scoring → Enviar tarjetas** (pide confirmación: «se
+enviarán las tarjetas de todos los jugadores por email»). En el primer torneo de prueba se usó una vez;
+en el segundo, que es el proceso bueno, no.
+
+### Proceso para la Final
+
+1. **Crear el torneo** (ronda 1): Santander, amarillas y rojas, individual stroke play, **sin
+   procesable**; en Live Scoring, **todo apagado**; inscripción online **activada**, para que los
+   socios se apunten aquí.
+2. **Al cerrar la inscripción**, leer el hándicap de juego de cada inscrito en la ronda 1 y generar el
+   fichero con `herramientas/golfdirecto_ronda_ventaja.py`: bruto = `par + hándicap de juego −
+   ventaja`, repartido hoyo a hoyo. La ventaja sale de la general (`clas_matrix_<año>.json`).
+3. **Importarlo** en Sólo resultados y revisar la vista previa: un bruto por jugador, que cuadre.
+4. **Crear una salida** con todos (da igual cuál: es la ronda ficticia) y poner su tarjeta en
+   **Finalizada**. Pasar la ronda 1 a **Finalizado**.
+5. **Añadir la ronda 2**: misma fecha y campo, **procesable**, Live Scoring, tarjeta online y
+   **jugador marcador encendidos**. Aceptar «importar jugadores desde la jornada anterior» → Ronda 1.
+6. Salidas de la ronda 2 y, el día de antes, **Enviar tarjetas** de la ronda 2.
+7. Comprobar en Resultados → Totales que cada uno sale con su ventaja antes de jugar.
+
+### Riesgos sin medir
+
+- **El hándicap de la ronda 1 no se debe actualizar después de importar.** El neto ficticio es bruto −
+  hándicap de juego. Si alguien pulsa «actualizar hándicap» en la ronda 1, cambia su neto y con él la
+  ventaja. Si hay que actualizar, se hace **antes** de generar el fichero, o se regenera e importa otra
+  vez.
+- **La ronda 1 con inscripción y la 2 sin ella.** No se probó cómo convive la inscripción online con
+  dos rondas: los socios se apuntan en la 1 y la 2 copia la lista al crearla. Quien se apunte después
+  de crear la 2 habría que añadirlo a mano en las dos.
+- **Qué ve el socio de la ronda 1** en el micrositio o en la app (una vuelta de 60 y pocos golpes). No se
+  ha mirado con un torneo público.
+- **Fecha de la ronda 1.** En la prueba fue un día antes que la 2. Si las dos van el mismo día, no está
+  medido que golfdirecto lo acepte.
+
 ## Pendiente
 
 - La Final (T11, Santander, 19/12) aún no tiene `urlGolfDirecto` en el calendario. Cuando la tenga,

@@ -1,6 +1,24 @@
 # Estado del proyecto
 
-**Al 2026-12-03.** Los estados anteriores están en el historial de git.
+**Al 2026-12-04.** Los estados anteriores están en el historial de git.
+
+---
+
+## Qué se hizo el 2026-12-04 · cómo montar la Final en golfdirecto con la ventaja de la liga
+
+Probado con dos torneos **privados** de prueba en golfdirecto («PRUEBA FINAL - NO INSCRIBIRSE» y
+«PRUEBA 2 FINAL - NO INSCRIBIRSE»), con Álvaro, Alfonso Hidalgo y David Sequera, avisados por su chat.
+**Funciona**: una ronda 1 ficticia con la ventaja, importada desde Excel sin enviar tarjetas, y una
+ronda 2 que copia a los jugadores y acumula. La ronda 1 va sin procesar y sin marcador, y la 2 con las
+dos cosas: cada ronda tiene su configuración. Proceso, medidas y riesgos sin medir en
+[`golfdirecto.md`](golfdirecto.md). Generador del fichero: `herramientas/golfdirecto_ronda_ventaja.py`.
+
+- En el **primer** torneo de prueba se usó una vez «Enviar tarjetas» (les llegó un correo a los tres,
+  avisados antes). El segundo, que es el proceso bueno, no mandó nada.
+- **Pendiente: borrar los dos torneos de prueba** en golfdirecto (Configuración → Eliminar), cuando
+  Álvaro lo confirme.
+- **Pendiente: crear el torneo de la Final** siguiendo el proceso, con la inscripción abierta.
+  `calendario.json` aún no tiene `urlGolfDirecto` del T11.
 
 ---
 
