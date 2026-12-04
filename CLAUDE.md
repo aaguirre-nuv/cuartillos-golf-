@@ -16,7 +16,9 @@ página estática que se sirve tal cual y lee ficheros JSON de la carpeta `datos
   `microsite.html`, que sigue funcionando y enlazado desde el pie. Navega por `#/ruta`: inicio,
   calendario (con las ligas CSC), torneo, clasificación, jugador, estadísticas, csc, etiqueta y más.
   No necesita `CV`: pide los JSON con `cache: 'no-cache'`. La inscripción a las CSC sigue en
-  `microsite.html` hasta que exista el Worker.
+  `microsite.html` hasta que exista el Worker. Un torneo de `calendario.json` puede llevar `comida`
+  (nombre, cuándo, menú, precio y `subvencionClub`) y `secciones` (título, párrafos y pasos), que la
+  ficha del torneo sin jugar enseña tal cual (desde 2026-12-04, para la Final).
 - `datos/` — los datos, en JSON por temporada (2021 a 2026):
   - `jugadores.json`, `handicaps.json`, `calendario.json`, `campos.json`, `estadisticas.json`.
   - `tarjetas_<año>.json` y `clasificacion_<año>.json` — resultados hoyo a hoyo y por torneo.
