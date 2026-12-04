@@ -55,6 +55,14 @@ dos cosas: cada ronda tiene su configuración. Proceso, medidas y riesgos sin me
   consola. Amigo invisible, confirmado por Álvaro: a quien le quitan el regalo elige enseguida otro,
   nuevo o ya abierto, sin recuperar en ese momento el que le acaban de quitar (añadido en la app y en
   golfdirecto). **Falta**: la confirmación del green fee.
+- **Publicada el 2026-12-04 hacia las 20:30** (de acuerdo con David, «tal cual»): la Final **sigue
+  oculta** en golfdirecto y se difunde por el enlace. Green fee 63 € con el matiz «el precio de
+  febrero, pendiente de que lo confirme el campo; si cambia, se actualizará», en golfdirecto y en la
+  app. `calendario.json` del T11 ya tiene `urlGolfDirecto`, y la app enseña el botón de inscribirse.
+  Foto de inscritos en `datos/golfdirecto/6b12fb960becdadb32a85a2d.json`, con **1 inscrito** (David):
+  la API pública no devuelve a Álvaro. **Relanzar el guion** cuando Álvaro se reinscriba y al cerrar
+  la inscripción. El guion ahora funciona en Windows sin el paquete `tzdata` (calcula la hora de
+  Madrid con la regla europea; probado con los dos cambios de hora de 2026).
 - **Inscritos al 2026-12-04, 20:13**: Álvaro y David (Excel de Inscrip. (online), leído sin copiar datos
   personales). David entra completo: «Sí, me quedo» a la cena y DNI rellenado (va en la columna
   `D - DNI`, no en la fija `DNI`). **Álvaro sale sin respuesta a la cena y sin DNI**: contestó a la

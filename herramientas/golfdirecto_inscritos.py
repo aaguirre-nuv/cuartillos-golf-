@@ -26,7 +26,36 @@ from zoneinfo import ZoneInfo
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS = os.path.join(REPO, 'datos')
 API = 'https://www.golfdirecto.com/api/v2/public/'
-MADRID = ZoneInfo('Europe/Madrid')
+try:
+    MADRID = ZoneInfo('Europe/Madrid')
+except Exception:
+    # Windows sin el paquete tzdata (medido el 2026-12-04): hora de Madrid con la regla europea,
+    # +2 desde el último domingo de marzo a las 01:00 UTC hasta el último de octubre, +1 el resto.
+    class _Madrid(dt.tzinfo):
+        @staticmethod
+        def _ultimo_domingo(anio, mes):
+            d = dt.datetime(anio, mes + 1, 1) - dt.timedelta(days=1)
+            return d - dt.timedelta(days=(d.weekday() + 1) % 7)
+
+        def utcoffset(self, d):
+            u = d.replace(tzinfo=None) if d is not None else dt.datetime.utcnow()
+            ini = self._ultimo_domingo(u.year, 3).replace(hour=1)
+            fin = self._ultimo_domingo(u.year, 10).replace(hour=1)
+            return dt.timedelta(hours=2 if ini <= u - dt.timedelta(hours=1) < fin else 1)
+
+        def dst(self, d):
+            return self.utcoffset(d) - dt.timedelta(hours=1)
+
+        def tzname(self, d):
+            return 'Europe/Madrid'
+
+        def fromutc(self, d):
+            u = d.replace(tzinfo=None)
+            ini = self._ultimo_domingo(u.year, 3).replace(hour=1)
+            fin = self._ultimo_domingo(u.year, 10).replace(hour=1)
+            return (d + dt.timedelta(hours=2 if ini <= u < fin else 1))
+
+    MADRID = _Madrid()
 
 
 def leer(url):
