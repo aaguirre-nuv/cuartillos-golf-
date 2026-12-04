@@ -33,7 +33,10 @@ incluir en obras; **no se puede distribuir la pista suelta**, así que el MP3 vi
 
 **Versión 3, del 2026-12-04**: grabada de nuevo con los dos inscritos (Álvaro y David) y montada con
 esa pista: 78 s, 1.080 × 1.920, H.264 a 30 fps y AAC, 14 MB, pico de audio −1,8 dB. Copiada a
-Descargas como `app-cuartillos.mp4`. **Pendiente: que Álvaro la oiga y la apruebe.**
+Descargas como `app-cuartillos.mp4`. **Aprobada por Álvaro el 2026-12-04** («me gusta»; de la música,
+«muy chula»). Versionada en [`app-cuartillos.mp4`](app-cuartillos.mp4), SHA-256
+`1E6F34221D9712FA31E81F4C7937AC16611EBA2837234AEAC0EAE164520F48F5`. Se manda al grupo como vídeo de
+WhatsApp, no como enlace.
 
 **Borrador 2, del 2026-12-04**: 78 s, 878 fotogramas, 14 MB. Revisado por hoja de fotogramas cada 2 s.
 Con inscritos, la ficha de la Final enseña la lista de inscritos (con sus golpes) en lugar de
