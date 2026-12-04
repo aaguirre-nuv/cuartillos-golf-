@@ -19,6 +19,17 @@ El micrositio de cada torneo usa una API pública. Se encontró abriendo las pá
 En el T10: 18 inscritos y 5 partidas. Salida a tiro: cuatro partidas a las 9:00 por los tees 11 a 14
 y una quinta a las 9:10 por el 14. `teeTime` viene en UTC (`08:00Z` son las 9:00 en Madrid).
 
+> **Actualizado el 2026-12-04 · decisión de Álvaro: los torneos del club van en «Oculto».** Solo se
+> comparte el enlace; no se quiere que quien no lo tenga lo encuentre, pida inscribirse o vea los
+> inscritos. El T10 estaba en «Público» (medido arriba), así que salía en los listados de golfdirecto;
+> la Final ya está en «Oculto». Medido con la Final oculta: se inscribe quien tiene el enlace y está en
+> la lista de contactos «Cuartillos 2026», y la API pública **sigue respondiendo** (`active` y
+> `player`, HTTP 200), así que la foto de inscritos de la app funciona igual. Sin sesión, `player`
+> devolvió **un jugador (David) de los dos inscritos**; la inscripción que falta es la de Álvaro, a la
+> que le faltan las respuestas obligatorias. Sin explicar todavía: volver a medir cuando se reinscriba.
+> Ojo: la app es pública en internet, así que lo que se copie de golfdirecto a `datos/` lo puede ver
+> cualquiera que tenga la dirección de la app, como ya pasa con las clasificaciones.
+
 **Privacidad.** El torneo trae `privacy: {privacy: "public", publicEntries: true, publicTeeTimes: true,
 publicResults: true}`: el organizador ha hecho públicos inscritos, salidas y resultados, y el propio
 micrositio los enseña a cualquiera. Mostrarlos en el microsite no expone nada nuevo. Aun así, **se
