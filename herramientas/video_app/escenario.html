@@ -1,0 +1,93 @@
+<!doctype html>
+<!--
+  Escenario del vídeo de presentación de la app (1080 x 1920, vertical para WhatsApp).
+  Arriba, el rótulo (título y frase); en el centro, el móvil con app.html dentro de un iframe; abajo, la
+  dirección. Portada y cierre van en una capa a pantalla completa. Lo maneja herramientas/video_app/grabar.mjs
+  a través de window.esc. Colores y tipografías, los de app.html (--navy, --navy2, --gold).
+  Se sirve desde la raíz del repo (python -m http.server) para que el iframe sea del mismo origen.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#1B3A72; --navy2:#12285A; --gold:#F5B900; --red:#C8102E; }
+  html, body { margin:0; width:1080px; height:1920px; overflow:hidden; background:var(--navy2); }
+  body { font-family:'Inter', sans-serif; color:#fff; }
+  .fondo { position:absolute; inset:0;
+    background: radial-gradient(ellipse 900px 700px at 50% 55%, rgba(255,255,255,0.08), transparent 70%),
+                linear-gradient(160deg, var(--navy2) 0%, var(--navy) 60%, var(--navy2) 100%); }
+  .banda { position:absolute; left:-100px; right:-100px; bottom:150px; height:14px; transform:rotate(-3deg);
+    background:linear-gradient(var(--red) 0 30%, var(--gold) 30% 70%, var(--red) 70% 100%); opacity:.9; }
+  .rotulo { position:absolute; left:70px; right:70px; top:70px; height:230px; text-align:center; }
+  .rotulo .t { font-family:'Barlow Condensed', sans-serif; font-weight:700; font-size:84px; line-height:1;
+    color:var(--gold); letter-spacing:1px; }
+  .rotulo .f { font-size:38px; line-height:1.25; margin-top:18px; font-weight:500; }
+  .movil { position:absolute; left:50%; top:330px; transform:translateX(-50%);
+    width:665px; height:1440px; border-radius:62px; background:#0b0f1a; padding:16px;
+    box-shadow:0 30px 80px rgba(0,0,0,.45), 0 0 0 3px rgba(255,255,255,.08); }
+  .pantalla { position:relative; width:665px; height:1440px; border-radius:48px; overflow:hidden; background:#F4F5F8; }
+  .pantalla iframe { border:0; width:390px; height:844px; transform:scale(1.70513); transform-origin:0 0; }
+  .velo { position:absolute; inset:0; background:var(--navy2); opacity:0; pointer-events:none; }
+  .toque { position:absolute; width:90px; height:90px; margin:-45px 0 0 -45px; border-radius:50%;
+    border:6px solid rgba(245,185,0,.95); background:rgba(245,185,0,.25); opacity:0; pointer-events:none; }
+  .pie { position:absolute; left:0; right:0; bottom:60px; text-align:center; font-size:30px; font-weight:600;
+    letter-spacing:.5px; color:rgba(255,255,255,.85); }
+  .capa { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; opacity:0; padding:0 90px; }
+  .capa .escudo { width:300px; height:300px; border-radius:60px; background:#fff; display:flex; align-items:center;
+    justify-content:center; box-shadow:0 20px 60px rgba(0,0,0,.4); margin-bottom:70px; }
+  .capa .escudo img { height:270px; }
+  .capa .club { font-family:'Barlow Condensed', sans-serif; font-weight:600; font-size:44px; letter-spacing:10px; color:var(--gold); }
+  .capa .grande { font-family:'Barlow Condensed', sans-serif; font-weight:700; font-size:150px; line-height:1; margin-top:16px; }
+  .capa .sub { font-size:46px; font-weight:500; margin-top:34px; line-height:1.3; }
+  .capa .url { margin-top:70px; font-size:33px; font-weight:700; color:var(--gold); background:rgba(255,255,255,.08);
+    padding:22px 30px; border-radius:24px; white-space:nowrap; }
+  .capa .nota { margin-top:40px; font-size:36px; line-height:1.4; color:rgba(255,255,255,.9); }
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="banda"></div>
+<div class="rotulo" id="rotulo"><div class="t" id="rt"></div><div class="f" id="rf"></div></div>
+<div class="movil" id="movil"><div class="pantalla" id="pantalla">
+  <iframe id="app" src="../../app.html"></iframe>
+  <div class="velo" id="velo"></div>
+  <div class="toque" id="toque"></div>
+</div></div>
+<div class="pie" id="pie">aaguirre-nuv.github.io/cuartillos-golf-/app.html</div>
+
+<div class="capa" id="portada">
+  <div class="escudo"><img src="../../img/logo_cuartillos.jpeg" alt=""></div>
+  <div class="club">CUARTILLOS CLUB DE GOLF</div>
+  <div class="grande">La app del club</div>
+  <div class="sub">Todo el circuito, en el móvil</div>
+</div>
+<div class="capa" id="cierre">
+  <div class="escudo"><img src="../../img/logo_cuartillos.jpeg" alt=""></div>
+  <div class="grande" style="font-size:120px">Guárdala en tu móvil</div>
+  <div class="nota">Ábrela y, en el menú del navegador,<br>pulsa «Añadir a pantalla de inicio»</div>
+  <div class="url">aaguirre-nuv.github.io/cuartillos-golf-/app.html</div>
+</div>
+<script>
+  // Escala y posición de la pantalla del móvil dentro del escenario, para situar los toques.
+  const ESCALA = 1.70513;
+  window.esc = {
+    rotulo(t, f, op) { rt.textContent = t; rf.textContent = f; rotulo.style.opacity = op; },
+    opRotulo(op) { rotulo.style.opacity = op; },
+    velo(op) { velo.style.opacity = op; },
+    // x, y en píxeles de la app (390 x 844); p de 0 a 1 para la animación del toque.
+    toque(x, y, p) {
+      toque.style.left = (x * ESCALA) + 'px'; toque.style.top = (y * ESCALA) + 'px';
+      const s = 0.6 + 0.6 * p; toque.style.transform = 'scale(' + s + ')';
+      toque.style.opacity = p <= 0 || p >= 1 ? 0 : (p < 0.3 ? p / 0.3 : (1 - p) / 0.7);
+    },
+    capa(id, op) {
+      document.getElementById(id).style.opacity = op;
+      const resto = 1 - Math.max(+portada.style.opacity || 0, +cierre.style.opacity || 0);
+      movil.style.opacity = resto; rotulo.style.opacity = Math.min(+rotulo.style.opacity || 0, resto); pie.style.opacity = resto;
+    },
+  };
+</script>
+</body>
+</html>

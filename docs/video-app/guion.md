@@ -1,7 +1,31 @@
 # Vídeo de presentación de la app · guion
 
-**Borrador del 2026-12-04, pendiente de aprobar por Álvaro.** Se produce con el método de la skill
-`video-con-voz`, sin su parte de voz.
+**Guion aprobado por Álvaro el 2026-12-04**, con los jugadores propuestos (Álvaro en su ficha, Luis
+Fernandez en la tarjeta) y **con música** (la pidió después de aprobarlo sin ella). Se produce con el
+método de la skill `video-con-voz`, sin su parte de voz.
+
+## Cómo se genera
+
+Con la raíz del repo servida en `http://127.0.0.1:8765` y un Edge con depuración en el puerto 9555:
+
+```powershell
+$env:PLAYWRIGHT_CORE = '<ruta a playwright-core>'
+node herramientas/video_app/grabar.mjs --salida <carpeta>      # fotogramas y lista (unos 2 min)
+.\herramientas\video_app\montar.ps1 -Carpeta <carpeta> -Salida <carpeta>\app-cuartillos.mp4
+```
+
+- `escenario.html`: el plano vertical (rótulo, móvil con la app en un iframe, dirección; portada y
+  cierre).
+- `grabar.mjs`: recorre la app escena a escena y guarda un fotograma por cambio, con su duración.
+- `musica.mjs`: música generada por código, síntesis propia (sin derechos de terceros), alegre, con
+  campanillas.
+- `montar.ps1`: genera la música de la duración del vídeo y compone el MP4 con ffmpeg.
+
+**Borrador 2, del 2026-12-04**: 78 s, 878 fotogramas, 14 MB. Revisado por hoja de fotogramas cada 2 s.
+Con inscritos, la ficha de la Final enseña la lista de inscritos (con sus golpes) en lugar de
+«Golpes de ventaja»: la escena 3 baja hasta ahí. Los planos con el móvil en azul de las hojas son los
+fundidos de medio segundo entre pantallas. **Pendiente: que Álvaro lo vea y lo apruebe.**
+El vídeo no se versiona hasta que esté aprobado.
 
 ## Decisiones
 
