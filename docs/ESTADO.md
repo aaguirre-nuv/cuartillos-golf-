@@ -18,8 +18,18 @@ dos cosas: cada ronda tiene su configuración. Proceso, medidas y riesgos sin me
 - **Los dos torneos de prueba están borrados** (confirmado por Álvaro; la lista de golfdirecto vuelve
   a los 11 de antes).
 - Decidido por Álvaro: la inscripción solo en la ronda 1, y el socio verá de ella lo importado.
-- **Pendiente: crear el torneo de la Final** siguiendo el proceso, con la inscripción abierta en la
-  ronda 1. `calendario.json` aún no tiene `urlGolfDirecto` del T11.
+- **Final creada en golfdirecto, OCULTA, el 2026-12-04** (ronda 1, la de la inscripción):
+  `6b12fb960becdadb32a85a2d`, «CUARTILLOS LIGA 2026 - THE FINAL», clonada del T10 con su
+  inscripción. Comprobado reabriéndola en edición: Santander, amarillas y rojas, 19/12 a las 11:00,
+  **sin procesable**, **Live Scoring, tarjeta online y marcador apagados**, los 7 equipos más «Sin
+  equipo», inscripción del 04/12 00:00 al **18/12 16:00** (la misma pauta del T10: el día antes a
+  las 16:00; revisable), **equipo obligatorio**, solo contactos de «Cuartillos 2026», sin productos y
+  con un **campo obligatorio** «¿Te quedas al Cóctel de Navidad?» (Sí, me quedo / No). El texto de
+  información pone 63 € de green fee, carro a 15 € y buggy a 40 € (los de febrero) y el cóctel
+  subvencionado, todavía sin precio.
+- **Pendiente para publicarla**: la respuesta de David (green fee, cóctel o menú, subvención). Después
+  se ajusta el texto, se pone en «Público» y se añade `urlGolfDirecto` del T11 en `calendario.json`.
+  No antes: el enlace en el microsite llevaría a un torneo oculto.
 
 ### Datos de la Final (T11, Santander, sábado 19/12)
 
