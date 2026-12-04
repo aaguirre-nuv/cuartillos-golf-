@@ -20,9 +20,9 @@
     --blanco: #ffffff;
   }
   html, body { margin: 0; padding: 0; }
-  body { width: var(--ancho, 1900px); height: 400px; overflow: hidden; font-family: 'Bahnschrift', 'Segoe UI', sans-serif; }
+  body { width: var(--ancho, 1900px); height: var(--alto, 400px); overflow: hidden; font-family: 'Bahnschrift', 'Segoe UI', sans-serif; }
   .lienzo {
-    position: relative; width: var(--ancho, 1900px); height: 400px; overflow: hidden;
+    position: relative; width: var(--ancho, 1900px); height: var(--alto, 400px); overflow: hidden;
     background:
       radial-gradient(ellipse 900px 420px at 78% 50%, rgba(255,255,255,0.10), transparent 70%),
       linear-gradient(115deg, var(--azul-osc) 0%, var(--azul) 70%);
@@ -62,7 +62,17 @@
 <script>
   const p = new URLSearchParams(location.search);
   const ancho = parseInt(p.get('ancho') || '1900', 10);
+  const alto = parseInt(p.get('alto') || '400', 10);       // 630 para la vista previa de WhatsApp (1200 x 630)
+  const OFF = (alto - 400) / 2;                             // todo se diseña en 400 de alto y se centra
   document.documentElement.style.setProperty('--ancho', ancho + 'px');
+  document.documentElement.style.setProperty('--alto', alto + 'px');
+  const txt = document.querySelector('.texto');
+  txt.style.top = (78 + OFF) + 'px';
+  if (p.get('izq')) txt.style.left = parseInt(p.get('izq'), 10) + 'px';
+  // El svg de las curvas toma su alto del ancho (proporción del viewBox): a 1900 sobra y se recorta,
+  // pero a 1200 x 630 se queda corto y corta en recto. Solo se fuerza fuera de 400 de alto, para que la
+  // cabecera de 1900 x 400 subida a golfdirecto siga saliendo idéntica.
+  if (alto !== 400) { const c = document.querySelector('.calle'); c.style.width = '100%'; c.style.height = '100%'; }
   if (p.get('titulo')) document.getElementById('titulo').textContent = p.get('titulo');
   document.getElementById('subtitulo').textContent = p.get('subtitulo') || '';
   if (p.get('navidad') === '1') {
@@ -70,9 +80,9 @@
     const svg = document.getElementById('nieve');
     let s = 7;
     const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
-    svg.setAttribute('viewBox', '0 0 ' + ancho + ' 400');
-    for (let i = 0; i < Math.round(70 * ancho / 1502); i++) {
-      const x = rnd() * ancho, y = rnd() * 330, r = 1.5 + rnd() * 3.5;
+    svg.setAttribute('viewBox', '0 0 ' + ancho + ' ' + alto);
+    for (let i = 0; i < Math.round(70 * ancho / 1502 * alto / 400); i++) {
+      const x = rnd() * ancho, y = rnd() * (alto - 70), r = 1.5 + rnd() * 3.5;
       if (x > ancho - 640 && y < 360) continue; // no encima de la ilustración
       const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
       c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r);
@@ -83,8 +93,11 @@
 
   // ---- Ilustración: bolas de golf. En Navidad, colgando como adornos; si no, una sobre el tee. ----
   const NS = 'http://www.w3.org/2000/svg';
-  const il = document.getElementById('ilustracion');
-  il.setAttribute('viewBox', '0 0 ' + ancho + ' 400');
+  const lienzoSvg = document.getElementById('ilustracion');
+  lienzoSvg.setAttribute('viewBox', '0 0 ' + ancho + ' ' + alto);
+  const il = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  il.setAttribute('transform', 'translate(0,' + OFF + ')');
+  lienzoSvg.appendChild(il);
   const el = (tag, attrs, padre = il) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); padre.appendChild(e); return e; };
   const defs = el('defs', {});
   // relieve de la bola: blanco con luz arriba a la izquierda
@@ -123,7 +136,7 @@
     el('circle', { cx: cx - r * 0.35, cy: cy - r * 0.4, r: r * 0.22, fill: 'rgba(255,255,255,0.65)' }); // reflejo
   }
   function adorno(cx, cy, r, colorCinta) {
-    el('line', { x1: cx, y1: -10, x2: cx, y2: cy - r - 20, stroke: colorCinta, 'stroke-width': 4 });
+    el('line', { x1: cx, y1: -10 - OFF, x2: cx, y2: cy - r - 20, stroke: colorCinta, 'stroke-width': 4 });
     el('circle', { cx, cy: cy - r - 22, r: 7, fill: 'none', stroke: 'url(#gOro)', 'stroke-width': 3 });
     bola(cx, cy, r);
     el('rect', { x: cx - r * 0.28, y: cy - r - 16, width: r * 0.56, height: r * 0.24, rx: 4, fill: 'url(#gOro)' });
