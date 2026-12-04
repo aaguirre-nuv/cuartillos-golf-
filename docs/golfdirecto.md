@@ -131,6 +131,20 @@ inscripción).
   ventaja. Si hay que actualizar, se hace **antes** de generar el fichero, o se regenera e importa otra
   vez.
 
+### Preguntas obligatorias en la inscripción
+
+Los **productos** de la inscripción (Inscripciones → Productos) solo tienen nombre y cantidad; con el
+cobro desactivado no hay forma de hacerlos obligatorios. Para obligar a contestar algo se usa
+**Inscripciones → Diseño → Añadir**: un campo personalizado de tipo «Lista de opciones» (una opción
+por línea) con **Obligatorio** activado. Así se pregunta en la Final si se quedan al cóctel. «Equipo
+obligatorio» está en Inscripciones → Avanzado.
+
+### Clonar un torneo
+
+Configuración → Clonar torneo pregunta si se clona también la inscripción. Abre el formulario de
+crear ya relleno, y no guarda nada hasta «Crear torneo». Trae equipos, texto de información,
+inscripción y productos del original.
+
 ### Borrar un torneo
 
 Configuración → **Eliminar**, que **solo aparece con el torneo en «Programado»** (en marcha o
