@@ -82,6 +82,16 @@ Dentro del mismo microsite (botón como el actual «Admin») o en una página ap
 valida el Worker y habilita: gestión de inscripciones CSC y, en una segunda fase, economía. El código
 de la página sigue siendo público, y no importa: enseña *cómo* se piden los datos, no los datos.
 
+**Petición estándar a cada campo (idea de Álvaro, 2026-12-04).** Para cada torneo hace falta pedir al
+campo siempre lo mismo: precio del green fee (a tiro y en consecutivas, con o sin IVA), carro
+eléctrico, buggy, opciones de comida o cóctel con su precio, hora y tipo de salida, hoyos asignados y
+fecha límite para dar el número de jugadores. Hoy se pregunta por correo cada vez y algo se queda
+fuera: en la Final de 2026 no se pidió el precio de carro y buggy, y no se publica lo que el campo no
+ha dado. Propuesta: en el área de organizadores, un **texto de correo estándar ya relleno con el
+torneo** (campo, fecha, número aproximado), listo para copiar y pegar, y quizá un formulario para
+anotar lo que contesta el campo y pasarlo a `calendario.json`. Mientras no exista, basta con dejarle
+a David el correo modelo para copiar y pegar.
+
 ### Otras aplicaciones con la misma cuenta de JSONBin
 
 La clave maestra de JSONBin es **de toda la cuenta**, y la usan también otras aplicaciones de Álvaro
