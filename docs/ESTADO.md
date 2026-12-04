@@ -25,8 +25,10 @@ dos cosas: cada ronda tiene su configuración. Proceso, medidas y riesgos sin me
   equipo», inscripción del 04/12 00:00 al **18/12 16:00** (la misma pauta del T10: el día antes a
   las 16:00; revisable), **equipo obligatorio**, solo contactos de «Cuartillos 2026», sin productos y
   con un **campo obligatorio** «¿Te quedas al Cóctel de Navidad?» (Sí, me quedo / No). El texto de
-  información pone 63 € de green fee, carro a 15 € y buggy a 40 € (los de febrero) y el cóctel
-  subvencionado, todavía sin precio.
+  información pone 63 € de green fee y el cóctel subvencionado, todavía sin precio. **Carro y buggy
+  quitados del texto** (decisión de Álvaro: no se publica un precio que el campo no ha dado), guardado
+  y comprobado el mismo día. La petición estándar de datos al campo queda como mejora para 2027 en
+  [`organizacion-2027.md`](organizacion-2027.md).
 - **Pendiente para publicarla**: la respuesta de David (green fee, cóctel o menú, subvención). Después
   se ajusta el texto, se pone en «Público» y se añade `urlGolfDirecto` del T11 en `calendario.json`.
   No antes: el enlace en el microsite llevaría a un torneo oculto.
