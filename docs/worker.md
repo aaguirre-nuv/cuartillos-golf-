@@ -74,6 +74,14 @@ subdominio de `workers.dev` y falla si el nombre está cogido (se reserva en el 
 onboarding, o por la API); y Cloudflare **no deja desplegar hasta verificar el correo de la cuenta**
 (error 10034).
 
+**Desde una sesión de Claude en la nube** (sin el ordenador de Álvaro): el entorno «Aaguirre» tiene
+guardado como secreto de red un token de la API de Cloudflare (`cuartillos-claude`: Workers Scripts,
+D1 y lo que trae la plantilla «Edit Cloudflare Workers»; sin caducidad, se revoca en My Profile → API
+Tokens). Se lanza wrangler con `CLOUDFLARE_API_TOKEN=proxy-injected` y
+`CLOUDFLARE_ACCOUNT_ID=275930ca303ec7637dce51d113bd3085`: el proxy pone el token de verdad. Usado por
+primera vez el 2026-12-05 para los premios. Desde la nube no se llega a `workers.dev`, así que se
+comprueba bajando el script desplegado por la API.
+
 Alternativa sin wrangler: en el panel de Cloudflare, Workers & Pages → `cuartillos` → **Edit code**,
 pegar entero `worker/worker.js` y **Deploy**.
 
