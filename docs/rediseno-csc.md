@@ -3,6 +3,26 @@
 **Abierto el 2026-10-26.** Decisiones tomadas con Álvaro y el plan para ejecutarlas. Lo que está
 hecho se va anotando en [`ESTADO.md`](ESTADO.md); este documento es el destino, no la bitácora.
 
+> **2026-12-05 · la reforma va a ser completa** (Álvaro): no se desarrolla nada más de las CSC sin
+> definirla antes (freno en `CLAUDE.md`). Lo que ya existe y vale para cualquier diseño: las
+> inscripciones en D1 por el Worker ([`inscripciones-csc.md`](inscripciones-csc.md)). Lo de la app es
+> provisional. Los requisitos que hay hasta ahora están justo debajo.
+
+## Requisitos de la reforma (Álvaro, 2026-12-05)
+
+Sin construir; se definen y se construyen cuando llegue el momento.
+
+1. **Cada jugador se inscribe él mismo.** El comité no inscribe por los demás en el día a día.
+2. **El comité necesita**: **añadir o modificar a otro jugador** en una convocatoria, **hacer los
+   emparejamientos** (fourball e individuales) y **el correo de inscripción a la federación**,
+   rellenado con los datos que se decidan. Álvaro cree que la federación tiene una plantilla para
+   eso: buscarla antes de diseñar el correo (pista: los correos de David a
+   `competiciones@fedgolfmadrid.com` en el Gmail de Álvaro). La tarjeta «Inscripciones a las CSC» se
+   quitó del comité el 2026-12-05 hasta tener esto definido.
+3. **En el inicio de la app, el próximo partido de cada liga**: la Cuartilla (el circuito interno),
+   la CSC de fin de semana y la CSC entre semana, **cada uno con su botón para inscribirse**.
+4. **La lista de quién forma parte de cada liga** (los elegibles de cada una).
+
 ---
 
 ## Por qué

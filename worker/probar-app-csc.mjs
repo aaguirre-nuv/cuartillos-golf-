@@ -38,10 +38,11 @@ await pag.getByRole('link', { name: /Comité de dirección/ }).click();
 respuestaDialogo = 'clave-equivocada-123';
 await caso('con una clave mala no entra', async () => { await pag.getByRole('button', { name: 'Entrar con mi clave' }).click(); await pag.waitForTimeout(1500); await pag.getByRole('button', { name: 'Entrar con mi clave' }).waitFor({ timeout: 4000 }); });
 respuestaDialogo = clave;
-await caso('entra en el comité con su clave y ve las cuatro herramientas', async () => {
+await caso('entra en el comité con su clave y ve sus herramientas (sin las CSC, retiradas hasta la reforma)', async () => {
   await pag.getByRole('button', { name: 'Entrar con mi clave' }).click();
   await pag.getByText('Has entrado como', { exact: false }).waitFor({ timeout: 8000 });
-  for (const t of ['Inscripciones a las CSC', 'Inscritos para el campo', 'Petición de datos al campo', 'Saldos y cuotas']) await pag.getByText(t).first().waitFor({ timeout: 4000 });
+  for (const t of ['Petición de datos al campo', 'Fichas de los campos', 'Inscritos para el campo', 'Saldos y cuotas']) await pag.getByText(t).first().waitFor({ timeout: 4000 });
+  if (await pag.getByText('Inscripciones a las CSC').count()) throw new Error('sigue la tarjeta de las CSC');
 });
 respuestaDialogo = null;
 await pag.screenshot({ path: capturas + '/comite.png', fullPage: false });
@@ -65,10 +66,8 @@ await caso('petición: con Layos, el destinatario sale de la ficha y el texto ll
   if (!t.includes('en Layos el') || !t.includes('Álvaro Aguirre') || !t.includes('Competiciones')) throw new Error('texto: ' + t.slice(0, 160));
 });
 await pag.screenshot({ path: capturas + '/peticion.png', fullPage: true });
-await pag.goto(APP + '#/comite');
-await pag.getByRole('link', { name: /Inscripciones a las CSC/ }).waitFor({ timeout: 8000 });
-await pag.getByRole('link', { name: /Inscripciones a las CSC/ }).click();
-await caso('desde el comité, la convocatoria sale en modo organizador', () => espera('ORGANIZADOR · ALVARO'));
+await pag.goto(APP + '#/csc/ES');
+await caso('con la sesión del comité, la convocatoria sale en modo organizador', () => espera('ORGANIZADOR · ALVARO'));
 await caso(`el organizador apunta a ${jugB}`, async () => { await hero().locator('select[data-act="cscOrgApuntar"]').selectOption(jugB); await espera('INSCRITOS 2'); });
 await caso('asigna un fourball y se ve en la convocatoria', async () => {
   await hero().getByRole('button', { name: 'Asignar partidos' }).click();
