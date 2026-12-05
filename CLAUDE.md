@@ -91,7 +91,8 @@ para que se vean: [`docs/incorporacion-de-socios.md`](docs/incorporacion-de-soci
   hándicap de juego más bajo, y match of cards sobre los últimos **9, 12, 15, 16 y 17** hoyos. Los
   «últimos hoyos» son los del campo, no los que jugó cada uno. **No deducir esta regla del dato**: se
   intentó dos veces y salió mal las dos, y una de esas veces llevó a dar por erróneo un torneo que
-  estaba bien.
+  estaba bien. **Scratch** (Álvaro, 2026-12-05): bruto, **hándicap de juego más alto**, y mejores
+  últimos 9 hoyos en bruto (luego 12, 15, 16, 17); el premio sigue el orden de golfdirecto, que coincide.
 - **Clasificación por equipos**: [`docs/clasificacion-por-equipos.md`](docs/clasificacion-por-equipos.md).
   El `teamScore` son los 2 mejores `difNeto` de **cada ronda**, los puntos de asistencia son 10 por
   jugador presentado, y el desempate entre equipos usa el hándicap de juego sumado.

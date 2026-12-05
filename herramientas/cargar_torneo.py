@@ -314,6 +314,16 @@ def main():
     # ---- 2b. orden scratch: el de golfdirecto (columna Pos del Excel SCRATCH, ya desempatado), no el
     # nuestro. Decisión de Álvaro del 2026-12-05 para el premio scratch (docs/premios.md).
     asignar_scratch(clas)
+    # contraste con la regla de desempate scratch (docs/desempates.md): bruto, HJ más alto, últimos hoyos
+    def clave_scr(f):
+        b = {int(k): v['b'] for k, v in f['hoyos'].items()}
+        return (f['d']['total'], -(f['h']['HCPG'] or 0)) + tuple(sum(b[i] for i in range(d, 19)) for d in (10, 7, 4, 3, 2))
+    orden_gd = [f['m']['nombre'] for f in sorted(clas, key=lambda f: f['posS'])]
+    orden_regla = [f['m']['nombre'] for f in sorted(clas, key=clave_scr)]
+    print('  Orden scratch de golfdirecto ' + ('IGUAL' if orden_gd == orden_regla else 'DISTINTO') + ' al de la regla scratch')
+    for i, (x, y) in enumerate(zip(orden_gd, orden_regla), 1):
+        if x != y:
+            print(f'    {i}: golfdirecto {x} / regla {y}')
 
     # ---- 3. tarjetas
     nuevas_t = []
