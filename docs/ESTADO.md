@@ -17,7 +17,12 @@ Hecho el 2026-12-05 en la app (todo en `main`): partidas provisionales sin horas
 clasificación o hándicap, sucesivas o a tiro, invitados con su anfitrión), inscritos en la portada,
 green fee a 64 €, escudo del equipo junto a cada jugador en toda la app, ficha de equipo
 (`#/equipo/<id>`) con clasificación por equipos en cada torneo y tabla torneo a torneo en ordenador, y
-en la ficha del torneo sin jugar los jugadores primero y lo demás en botones «En este torneo».
+en la ficha del torneo sin jugar los jugadores primero y lo demás en botones «En este torneo». Y en
+Estadísticas, la tabla de hoyos pasa a golpes sobre el par (bruto y neto), con metros y hándicap
+oficial de cada hoyo (barras del último torneo allí, si no amarillas) y el puesto de dificultad para
+nosotros, en tercios de color (rojo, marino, gris), más una línea con el hoyo que más se aparta de su
+hándicap oficial (solo si son 4 puestos o más). Elegida por Álvaro entre dos maquetas. Probada en local
+con Santander y El Encín.
 
 ## Lo de antes (al cerrar el 2026-12-04)
 
