@@ -918,8 +918,8 @@ VISTAS.jugador=function(nom){
 
 /* ---------- ESTADÍSTICAS ---------- */
 VISTAS.estadisticas=function(campo){
-  return Promise.all([base(),load('estadisticas.json')]).then(function(x){
-    var cal=x[0], est=x[1]||{};
+  return Promise.all([base(),load('estadisticas.json'),load('campos.json')]).then(function(x){
+    var cal=x[0], est=x[1]||{}, fichas=(x[2]&&x[2].hoyos)||[];
     var ph=est.hoyosPorCampo||[];
     var campos=[];ph.forEach(function(h){if(campos.indexOf(h.campo)<0)campos.push(h.campo);});
     var prox=cal.filter(function(t){return !t.jugado&&dias(t.fecha)>=0;}).sort(function(a,b){return a.fecha<b.fecha?-1:1;})[0];
@@ -935,8 +935,36 @@ VISTAS.estadisticas=function(campo){
       h+='<section class="card stack" style="gap:12px"><div class="head" style="margin:0"><h2>Hoyos más difíciles</h2><span class="xs muted">'+hs[0].partidas+' vueltas nuestras</span></div>'+
         dif.slice(0,3).map(function(x){return '<div style="display:flex;align-items:center;gap:12px"><span style="flex:0 0 44px;height:44px;border-radius:12px;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center"><b class="disp" style="font-size:20px;line-height:1">'+x.hoyo+'</b><span style="font-size:10px">par '+x.par+'</span></span><span style="flex:1;display:flex;flex-direction:column;gap:4px"><span class="sm muted">Media '+coma(x.mediaBruto,2)+' golpes</span><span style="height:8px;border-radius:4px;background:var(--line2);display:block"><span style="display:block;height:8px;border-radius:4px;background:var(--red);width:'+Math.round(x.mediaDifBruto/maxD*100)+'%"></span></span></span><span class="disp" style="font-size:22px;color:var(--red)">+'+coma(x.mediaDifBruto,2)+'</span></div>';}).join('')+
         '<div class="sm muted" style="border-top:1px solid var(--line2);padding-top:10px">Los más asequibles: '+dif.slice(-2).reverse().map(function(x){return '<b style="color:var(--ink)">el '+x.hoyo+'</b> (par '+x.par+', +'+coma(x.mediaDifBruto,2)+')';}).join(' y ')+'.</div></section>';
-      h+='<section class="card flush"><div class="lbl" style="padding:12px 14px 8px;display:grid;grid-template-columns:40px 40px 1fr 70px 70px"><span>HOYO</span><span>PAR</span><span></span><span class="right">BRUTO</span><span class="right">NETO</span></div>'+
-        hs.map(function(x){return '<div style="display:grid;grid-template-columns:40px 40px 1fr 70px 70px;align-items:center;padding:8px 14px;border-top:1px solid var(--line2);font-size:14px"><b>'+x.hoyo+'</b><span class="muted">'+x.par+'</span><span style="height:6px;border-radius:3px;background:var(--line2)"><span style="display:block;height:6px;border-radius:3px;background:#C9D3E8;width:'+Math.max(4,Math.round(x.mediaDifBruto/maxD*100))+'%"></span></span><span class="right">'+coma(x.mediaBruto,2)+'</span><span class="right muted">'+coma(x.mediaNeto,2)+'</span></div>';}).join('')+'</section>';
+      /* Ficha oficial de cada hoyo (metros y hándicap) con las barras del último torneo jugado allí,
+         o amarillas, o las que haya. Dificultad nuestra: puesto por sobrepar bruto medio (1º, el que
+         más cuesta), en tercios de color dentro del campo. */
+      var deCampo=fichas.filter(function(f){return norm(f.campo)===norm(sel);});
+      var hayB=function(b){return b&&deCampo.some(function(f){return f.barras===b;});};
+      var tc=cal.filter(function(t){return norm(t.campo)===norm(sel)&&t.barras;}).sort(function(a,b){return a.fecha<b.fecha?1:-1;})[0];
+      var barras=tc&&hayB(tc.barras)?tc.barras:(hayB('Amarillas')?'Amarillas':(deCampo[0]&&deCampo[0].barras));
+      var ofi={};deCampo.filter(function(f){return f.barras===barras;}).forEach(function(f){ofi[f.hoyo]=f;});
+      var pos={};dif.forEach(function(x,i){pos[x.hoyo]=i+1;});
+      var sobrePar=function(v){return (v>0.005?'+':v<-0.005?'−':'±')+coma(Math.abs(v),2);};
+      var tono=function(p){return p<=6?['var(--red)','var(--red)']:p<=12?['var(--navy)','var(--navy)']:['#C9D3E8','var(--muted)'];};
+      var rejilla='display:grid;grid-template-columns:30px 1fr 54px 50px 58px;gap:0 8px;align-items:center;padding-left:14px;padding-right:14px';
+      var contraste=hs.filter(function(x){return ofi[x.hoyo];}).map(function(x){return {x:x,d:ofi[x.hoyo].handicap-pos[x.hoyo]};});
+      var masDuro=contraste.slice().sort(function(a,b){return b.d-a.d;})[0], masFacil=contraste.slice().sort(function(a,b){return a.d-b.d;})[0];
+      var frase=[];
+      if(masDuro&&masDuro.d>=4) frase.push('más duro de lo que dice el campo: <b style="color:var(--ink)">el '+masDuro.x.hoyo+'</b> (hándicap '+ofi[masDuro.x.hoyo].handicap+', para nosotros el '+pos[masDuro.x.hoyo]+'º)');
+      if(masFacil&&masFacil.d<=-4) frase.push('más fácil de lo que dice: <b style="color:var(--ink)">el '+masFacil.x.hoyo+'</b> (hándicap '+ofi[masFacil.x.hoyo].handicap+', para nosotros el '+pos[masFacil.x.hoyo]+'º)');
+      h+='<section class="card flush">'+
+        '<div class="xs muted" style="padding:12px 14px 6px;line-height:1.45">Golpes sobre el par, de media. Dificultad: el puesto del hoyo para nosotros (1º, el que más cuesta) y su hándicap oficial'+(barras&&deCampo.length?' (barras '+esc(barras.toLowerCase())+')':'')+'.</div>'+
+        '<div class="lbl" style="'+rejilla+';padding-top:6px;padding-bottom:8px"><span>HOYO</span><span></span><span class="right">BRUTO</span><span class="right">NETO</span><span class="right">DIFIC.</span></div>'+
+        hs.map(function(x){var p=pos[x.hoyo],o=ofi[x.hoyo],c=tono(p);
+          return '<div style="'+rejilla+';padding-top:9px;padding-bottom:9px;border-top:1px solid var(--line2);font-size:14px">'+
+            '<b class="disp" style="font-size:18px">'+x.hoyo+'</b>'+
+            '<span style="display:flex;flex-direction:column;gap:5px;min-width:0"><span class="xs muted">par '+x.par+(o&&o.metros?' · '+miles(o.metros)+' m':'')+'</span>'+
+              '<span style="height:6px;border-radius:3px;background:var(--line2);display:block"><span style="display:block;height:6px;border-radius:3px;background:'+c[0]+';width:'+Math.max(4,Math.round(Math.max(0,x.mediaDifBruto)/maxD*100))+'%"></span></span></span>'+
+            '<span class="right" style="font-weight:700;color:'+c[1]+'">'+sobrePar(x.mediaDifBruto)+'</span>'+
+            '<span class="right muted">'+sobrePar(x.mediaNeto-x.par)+'</span>'+
+            '<span class="right" style="line-height:1.2"><b>'+p+'º</b>'+(o?'<br><span class="xs muted">hcp '+o.handicap+'</span>':'')+'</span></div>';}).join('')+
+        (frase.length?'<div class="sm muted" style="border-top:1px solid var(--line2);padding:10px 14px;line-height:1.5">'+frase.join('; ').replace(/^m/,'M')+'.</div>':'')+
+        '</section>';
     }
     h+='</div><div class="stack">';
     var as=est.asistencia||[];
