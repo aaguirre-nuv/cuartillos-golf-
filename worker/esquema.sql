@@ -41,3 +41,26 @@ CREATE TABLE IF NOT EXISTS convocatorias (
   por         TEXT    NOT NULL,
   PRIMARY KEY (temporada, liga, encuentro)
 );
+
+-- Premios de cada torneo (docs/premios.md): una caja de 3 bolas al campeón hándicap y otra al scratch.
+-- Quién gana sale de los resultados del repo; aquí se apunta solo la entrega y las cajas.
+CREATE TABLE IF NOT EXISTS premios_entregas (
+  temporada INTEGER NOT NULL,
+  torneo    TEXT    NOT NULL,          -- id de calendario.json, p. ej. 2026:10
+  tipo      TEXT    NOT NULL,          -- handicap | scratch
+  jugador   TEXT    NOT NULL,          -- nombre tal cual en jugadores.json
+  entregado TEXT    NOT NULL,          -- ISO 8601 UTC
+  por       TEXT    NOT NULL,          -- miembro del comité que lo apuntó
+  nota      TEXT,
+  PRIMARY KEY (temporada, torneo, tipo, jugador)
+);
+
+-- Movimientos de cajas: compras (positivo) y ajustes (negativo). Quedan = suma − entregas.
+CREATE TABLE IF NOT EXISTS premios_stock (
+  id       INTEGER PRIMARY KEY AUTOINCREMENT,
+  fecha    TEXT    NOT NULL,
+  cajas    INTEGER NOT NULL,
+  custodio TEXT,                       -- quién las guarda desde este movimiento
+  nota     TEXT,
+  por      TEXT    NOT NULL
+);

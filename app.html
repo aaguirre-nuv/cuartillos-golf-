@@ -1245,8 +1245,90 @@ function comiteInscritos(){
     return h+'</div></main>';
   });
 }
+/* Premios de cada torneo (docs/premios.md): una caja de 3 bolas al campeón hándicap y otra al scratch.
+   Decisiones de Álvaro (2026-12-05): solo socios; si el mismo gana los dos, se lleva las dos cajas.
+   Hándicap: el 1º entre socios (rankingSocios 1, que ya trae el desempate del guion de carga).
+   Scratch: el mejor bruto entre socios clasificados; si empatan, se aplica el desempate del documento
+   pasado a bruto (últimos 9, 12, 15, 16 y 17 hoyos del campo) — PENDIENTE DE CONFIRMAR por Álvaro:
+   docs/desempates.md solo define el de hándicap. Si sigue el empate, salen los dos para que el comité
+   decida. La entrega y las cajas viven en D1 (/comite/premios). */
+function premiosFetch(cuerpo){
+  var org=cscOrg(), h={Authorization:'Bearer '+(org&&org.clave)};
+  if(cuerpo)h['Content-Type']='application/json';
+  return fetch(WORKER.replace(/\/$/,'')+'/comite/premios',{method:cuerpo?'POST':'GET',headers:h,body:cuerpo?JSON.stringify(cuerpo):undefined,cache:'no-store'})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok)throw new Error(j.error||('error '+r.status));return j;});});
+}
+function campeones(t,cl,tj){
+  var rs=cl.filter(function(r){return r.idTorneo===t.id&&r.tipoParticipacion!=='Inv'&&!r.noClasificado;});
+  var hcp=rs.filter(function(r){return r.rankingSocios===1;}).map(function(r){return {jugador:nombreDe(r.idTempJugador),res:r.neto};});
+  var conB=rs.filter(function(r){return r.bruto>0;});
+  var min=conB.length?Math.min.apply(null,conB.map(function(r){return r.bruto;})):null;
+  var emp=conB.filter(function(r){return r.bruto===min;}), nota='';
+  if(emp.length>1){
+    // Últimos 9, 12, 15, 16 y 17 hoyos en bruto, de la última vuelta de cada uno.
+    var ultima=function(r){var cs=tj.filter(function(c){return c.ntorn===t.nTorneo&&((r.licencia&&c.licencia===r.licencia)||norm(c.nombre)===norm(nombreDe(r.idTempJugador)));});return cs[cs.length-1];};
+    var tramo=function(c,desde){var s=0;for(var h=desde;h<=18;h++){var x=c&&c.hoyos&&(c.hoyos[h]||c.hoyos[String(h)]);if(!x)return null;s+=x.b;}return s;};
+    var vivos=emp.slice();
+    [10,7,4,3,2].forEach(function(d){
+      if(vivos.length<2)return;
+      var v=vivos.map(function(r){return {r:r,s:tramo(ultima(r),d)};});
+      if(v.some(function(x){return x.s==null;}))return;
+      var m=Math.min.apply(null,v.map(function(x){return x.s;}));
+      vivos=v.filter(function(x){return x.s===m;}).map(function(x){return x.r;});
+    });
+    nota=vivos.length===1?'Empate a '+min+' con '+emp.filter(function(r){return r!==vivos[0];}).map(function(r){return nombreDe(r.idTempJugador);}).join(', ')+': desempatado por los últimos hoyos en bruto (criterio pendiente de confirmar).':'Empate a '+min+' sin resolver: decidid entre los empatados.';
+    emp=vivos;
+  }
+  return {handicap:hcp,scratch:emp.map(function(r){return {jugador:nombreDe(r.idTempJugador),res:r.bruto};}),notaScratch:nota};
+}
+function comitePremios(){
+  var T;
+  return base().then(function(cal0){
+    T=S.temp;
+    return Promise.all([cal0,premiosFetch(),load('clasificacion_'+T+'.json'),load('tarjetas_'+T+'.json')]);
+  }).then(function(x){
+    var cal=x[0], p=x[1]||{}, cl=x[2]||[], tj=x[3]||[];
+    var hecho={};(p.entregas||[]).forEach(function(e){hecho[e.torneo+'|'+e.tipo+'|'+norm(e.jugador)]=e;});
+    var jug=torneosDe(cal,T).filter(function(t){return t.jugado;}).reverse();
+    var pend=[], filas=jug.map(function(t){
+      var c=campeones(t,cl,tj), lin='';
+      [['handicap','Hándicap','netos'],['scratch','Scratch','golpes']].forEach(function(tp){
+        (c[tp[0]]||[]).forEach(function(w){
+          var e=hecho[t.id+'|'+tp[0]+'|'+norm(w.jugador)];
+          if(!e)pend.push({t:t,tipo:tp[0],jugador:w.jugador});
+          lin+='<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line2)">'+escudoMini(eqDeJugador(w.jugador,T))+
+            '<span style="flex:1;min-width:0"><span class="xs muted" style="display:block">'+tp[1]+'</span><b style="font-size:15px">'+esc(w.jugador)+'</b> <span class="xs muted">'+w.res+' '+tp[2]+'</span>'+
+            (e?'<span class="xs" style="display:block;color:var(--navy)">Entregado el '+fCorta(e.entregado.slice(0,10))+' · '+esc(e.por)+(e.nota?' · '+esc(e.nota):'')+'</span>':'')+'</span>'+
+            (e?'<button class="chip" data-act="premioDeshacer" data-t="'+esc(t.id)+'" data-tipo="'+tp[0]+'" data-n="'+esc(w.jugador)+'" aria-label="Deshacer la entrega">Deshacer</button>'
+              :'<button class="chip on" data-act="premioEntregar" data-t="'+esc(t.id)+'" data-tipo="'+tp[0]+'" data-n="'+esc(w.jugador)+'">Entregado</button>')+'</div>';
+        });
+      });
+      if(c.notaScratch) lin+='<div class="xs" style="color:var(--brown);background:var(--cream);border-radius:8px;padding:6px 8px;margin-top:4px;line-height:1.4">'+esc(c.notaScratch)+'</div>';
+      return '<section class="card" style="padding:12px 14px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b>'+esc(nombreTorneo(t))+'</b><span class="xs muted">'+fCorta(t.fecha)+'</span></div>'+lin+'</section>';
+    });
+    var st=p.stock||{quedan:0}, falta=st.quedan<2;
+    var h=cabComite('Premios','Una caja de 3 bolas por campeón · temporada '+T);
+    h+='<div>'+selTemp().replace('color:var(--on-navy)','color:var(--muted)')+'</div>';
+    h+='<section class="card stack" style="gap:10px"><div class="head" style="margin:0"><h2>Cajas de bolas</h2><span class="xs muted">'+(st.custodio?'las guarda '+esc(st.custodio):'sin custodio apuntado')+'</span></div>'+
+      '<div class="grid3" style="text-align:center"><div class="box" style="'+(falta?'background:var(--bad-bg)':'')+'"><div class="num" style="'+(falta?'color:var(--bad)':'')+'">'+st.quedan+'</div><div class="xs muted">Quedan</div></div><div class="box"><div class="num">'+(st.comprado||0)+'</div><div class="xs muted">Compradas</div></div><div class="box"><div class="num">'+(st.entregadas||0)+'</div><div class="xs muted">Entregadas</div></div></div>'+
+      (falta?'<div class="xs" style="color:var(--bad)">Para cada torneo hacen falta 2 cajas: toca comprar.</div>':'')+
+      '<details><summary class="sm" style="font-weight:600;color:var(--navy);min-height:40px;display:flex;align-items:center">Apuntar cajas compradas o un ajuste</summary><div class="stack" style="gap:8px;margin-top:6px">'+
+        '<label class="xs" style="font-weight:600">Cajas (en negativo para un ajuste)<input id="pr-cajas" type="number" step="1" value="10" style="width:100%;min-height:44px;border:1px solid #C9D3E8;border-radius:10px;padding:0 10px;font:inherit;margin-top:4px"></label>'+
+        '<label class="xs" style="font-weight:600">Quién las guarda<input id="pr-cust" type="text" value="'+esc(st.custodio||'')+'" style="width:100%;min-height:44px;border:1px solid #C9D3E8;border-radius:10px;padding:0 10px;font:inherit;margin-top:4px"></label>'+
+        '<label class="xs" style="font-weight:600">Nota<input id="pr-nota" type="text" placeholder="Opcional: tienda, precio…" style="width:100%;min-height:44px;border:1px solid #C9D3E8;border-radius:10px;padding:0 10px;font:inherit;margin-top:4px"></label>'+
+        '<button class="btn gold" data-act="premioStock">Guardar</button></div></details></section>';
+    if(pend.length){
+      h+='<div class="warn"><b>'+pend.length+' premio'+(pend.length===1?'':'s')+' sin entregar:</b> '+pend.map(function(q){return esc(q.jugador)+' ('+(q.tipo==='handicap'?'hándicap':'scratch')+', T'+q.t.nTorneo+')';}).join(', ')+'.'+
+        '<div style="margin-top:8px"><button class="chip" data-act="premioTodos">Marcar todos como entregados</button></div></div>';
+    } else if(jug.length) h+='<div class="note">Todos los premios de '+T+' están entregados.</div>';
+    S.premiosPend=pend;
+    h+=filas.join('')+(jug.length?'':'<div class="card">No hay torneos jugados en '+T+'.</div>')+'</div></main>';
+    return h;
+  });
+}
 VISTAS.comite=function(arg){
   var org=cscOrg();
+  if(org&&WORKER&&arg==='premios') return comitePremios();
   if(org&&WORKER&&arg==='campos') return comiteCampos();
   if(org&&WORKER&&arg==='inscritos') return comiteInscritos();
   if(org&&WORKER&&arg==='peticion') return comitePeticion();
@@ -1258,6 +1340,7 @@ VISTAS.comite=function(arg){
     ['mail','Petición de datos al campo','El correo estándar al campo con lo que hay que preguntar siempre, ya relleno con el torneo.','#/comite/peticion',null],
     ['doc','Fichas de los campos','Correos, teléfono y notas de cada campo.','#/comite/campos',null],
     ['mail','Inscritos para el campo','La lista de golfdirecto al momento: licencia, nombre federativo, hándicap, DNI si hace falta y quién se queda a comer; Excel para adjuntar y correo preparado.','#/comite/inscritos',null],
+    ['cup','Premios','Campeones hándicap y scratch de cada torneo, quién tiene la caja de bolas pendiente y cuántas quedan.','#/comite/premios',null],
     ['euro','Saldos y cuotas','Saldo del banco y quién tiene pagadas las cuotas y las CSC.',null,'Por definir: los movimientos los subirá David desde su Claude Code a la base privada, nunca al repo; falta ver el formato del extracto del banco.']
   ];
   h+='<section class="card flush">'+herr.map(function(x){
@@ -1322,6 +1405,23 @@ document.addEventListener('click',function(e){
     var clave=prompt('Tu clave del comité:'); if(!clave)return;
     fetch(WORKER.replace(/\/$/,'')+'/comite/quien',{headers:{Authorization:'Bearer '+clave.trim()}}).then(function(r){return r.ok?r.json():Promise.reject(new Error('clave no válida'));})
       .then(function(j){try{localStorage.setItem('cuartillos_comite',JSON.stringify({clave:clave.trim(),quien:j.organizador}));}catch(e){}rerender();},cscError);
+  }
+  else if(a==='premioEntregar'||a==='premioDeshacer'){
+    var t0=b.getAttribute('data-t');b.disabled=true;
+    premiosFetch({accion:a==='premioEntregar'?'entregar':'deshacer',temporada:+t0.split(':')[0],torneo:t0,tipo:b.getAttribute('data-tipo'),jugador:b.getAttribute('data-n')}).then(rerender,function(er){b.disabled=false;cscError(er);});
+  }
+  else if(a==='premioTodos'){
+    var pp=S.premiosPend||[];
+    if(pp.length&&confirm('¿Marcar como entregados los '+pp.length+' premios pendientes de '+S.temp+'?')){
+      b.disabled=true;
+      pp.reduce(function(pr,q){return pr.then(function(){return premiosFetch({accion:'entregar',temporada:q.t.temporada,torneo:q.t.id,tipo:q.tipo,jugador:q.jugador,nota:'apuntado en bloque'});});},Promise.resolve()).then(rerender,function(er){b.disabled=false;cscError(er);rerender();});
+    }
+  }
+  else if(a==='premioStock'){
+    var cj=parseInt((document.getElementById('pr-cajas')||{}).value,10);
+    if(!cj){alert('Pon cuántas cajas (en negativo para un ajuste).');return;}
+    b.disabled=true;
+    premiosFetch({accion:'stock',cajas:cj,custodio:(document.getElementById('pr-cust')||{}).value,nota:(document.getElementById('pr-nota')||{}).value}).then(rerender,function(er){b.disabled=false;cscError(er);});
   }
   else if(a==='cscSalir'){try{localStorage.removeItem('cuartillos_comite');}catch(e){}rerender();}
   else if(a==='cscAsignar'&&S.cscCtx){S.sheet={asignar:true};pintarSheet();}

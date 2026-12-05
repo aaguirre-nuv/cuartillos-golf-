@@ -6,6 +6,12 @@
 
 ## Lo siguiente (al cerrar el 2026-12-05)
 
+- **Premios de cada torneo, hecho el 2026-12-05** ([`premios.md`](premios.md)): campeones hándicap y
+  scratch calculados por la app, entregas y cajas de bolas en D1, en el área del comité. Probado en la
+  nube (API y pantalla). **Falta**: que Álvaro cree las tablas y despliegue (`npx wrangler d1 execute
+  cuartillos --remote --file esquema.sql` y `npx wrangler deploy` desde `worker/`), y **confirmar el
+  desempate scratch** (hoy, provisional: últimos hoyos en bruto).
+
 0. **Worker desplegado el 2026-12-05** en <https://cuartillos.cuartillos-golf.workers.dev> (cuenta de
    Cloudflare de Álvaro, con wrangler desde `worker/`; ver [`worker.md`](worker.md)). Comprobado: la
    Final devuelve los 9 inscritos y lo jugado da 404. `app.html` ya lo usa, y en la web publicada
