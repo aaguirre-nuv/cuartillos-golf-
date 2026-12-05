@@ -207,8 +207,17 @@ Medido el 2026-12-04 con la inscripción real de Álvaro en la Final:
 > **En uso desde el 2026-12-05** en `GET /comite/inscritos/<id>` del Worker (con clave del comité):
 > jugadores de `consumer/player` cruzados por licencia con el Excel de inscripciones, que el Worker
 > abre él mismo (`leerXlsx`). De ahí salen el DNI (la columna que tenga valor de las que llevan «DNI»)
-> y las respuestas `D - …`. Con la Final: 9 de 9 cruzados, 6 con DNI, «Cena Navidad» con 8 «Sí, me
-> quedo» y 1 vacía.
+> y las respuestas `D - …`. Con la Final: 9 de 9 cruzados, **7 con DNI** y «Cena Navidad» con 9 «Sí, me
+> quedo». **El Excel trae también las inscripciones canceladas, con la misma licencia**: hay que
+> descartarlas por la columna `Estado` («Cancelada (organización)»). La primera versión no lo hacía y
+> daba 6 con DNI y 1 sin cena (la cancelada de Álvaro pisaba a la buena).
+>
+> Columnas del Excel (medidas): `Licencia | Hándicap | Nombre | Apellidos | Email | Teléfono | DNI |
+> Equipo | Hoyo | Hora | Semana (1-7) | Turno (1-2) | Estado | Pago | TPV | Fecha | Total | Localizador
+> | Origen | Inscripción | D - Cena Navidad | D - DNI | Publicidad | Comentarios`. La columna fija `DNI`
+> va vacía en todas: el DNI está en `D - DNI`, la pregunta personalizada. **Dos inscripciones
+> confirmadas tienen `D - DNI` vacío** aunque la pregunta se añadió como obligatoria: sin comprobar si
+> lo es de verdad (Inscripciones → Diseño) o si se inscribieron antes de que lo fuera.
 >
 > **Ojo con el límite del plan gratuito de Workers: 50 llamadas salientes por petición.** Leer el
 > detalle de cada inscripción son 4 + N llamadas; con más de unos 45 inscritos no cabe. El Excel son 4
