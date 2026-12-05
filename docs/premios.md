@@ -44,7 +44,15 @@ en Chromium a 390 px contra ese Worker: los 20 premios de 2026, el doble premio 
 scratch del T3 con su aviso, entregar uno (descuenta una caja y queda firmado) y marcar todos. Sin
 errores de consola.
 
-## Para ponerlo en marcha (Álvaro, desde `worker/`)
+## Puesto en marcha el 2026-12-05
+
+Tablas creadas y Worker desplegado desde la sesión en la nube, con un token de la API de Cloudflare
+(`cuartillos-claude`, sin caducidad, guardado como secreto de red del entorno «Aaguirre», nunca en el
+repo; se revoca en My Profile → API Tokens). D1 queda con 5 tablas y las 86 inscripciones CSC intactas;
+el código desplegado lleva `/comite/premios` (comprobado bajando el script por la API). Falta en la app:
+apuntar las cajas que haya y, si lo de 2026 está entregado, «Marcar todos como entregados».
+
+## Para repetirlo a mano (desde `worker/`)
 
 ```powershell
 npx wrangler d1 execute cuartillos --remote --file esquema.sql
