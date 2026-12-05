@@ -18,7 +18,12 @@ página estática que se sirve tal cual y lee ficheros JSON de la carpeta `datos
   No necesita `CV`: pide los JSON con `cache: 'no-cache'`. La inscripción a las CSC sigue en
   `microsite.html` hasta que exista el Worker. Un torneo de `calendario.json` puede llevar `comida`
   (nombre, cuándo, menú, precio y `subvencionClub`) y `secciones` (título, párrafos y pasos), que la
-  ficha del torneo sin jugar enseña tal cual (desde 2026-12-04, para la Final).
+  ficha del torneo sin jugar enseña tal cual (desde 2026-12-04, para la Final). Con inscritos de
+  golfdirecto, la ficha enseña las **partidas previstas** según `ordenSalidas` (`clasificacion`: los
+  últimos de la general primero y los líderes al final; `handicap`: los más bajos primero),
+  `intervaloSalidas` (minutos) e `invitados` (`{"invitado": "anfitrión"}`: el invitado juega con quien
+  le invita; un inscrito que no es socio de la temporada cuenta como invitado). Partidas de 3 primero.
+  Los invitados los dice Álvaro: golfdirecto no sabe quién invita a quién.
 - `datos/` — los datos, en JSON por temporada (2021 a 2026):
   - `jugadores.json`, `handicaps.json`, `calendario.json`, `campos.json`, `estadisticas.json`.
   - `tarjetas_<año>.json` y `clasificacion_<año>.json` — resultados hoyo a hoyo y por torneo.

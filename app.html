@@ -446,10 +446,47 @@ function torneoJugado(t){
     return h;
   });
 }
+/* Orden de salidas y partidas previstas de un torneo sin jugar.
+   Criterio: calendario.json → ordenSalidas ('clasificacion' | 'handicap'); si falta, se deduce de las
+   observaciones. Por clasificación salen primero los últimos de la general (y los que no tienen puesto)
+   y los líderes al final; por hándicap, los más bajos primero (decisiones de Álvaro, 2026-12-05).
+   Un invitado juega con quien le invita: calendario.json → invitados {"invitado": "anfitrión"}; un
+   inscrito que no es socio de la temporada cuenta como invitado aunque no esté en esa lista.
+   Partidas: las de 3 primero y luego las de 4; un anfitrión y sus invitados no se separan. */
+function ordenSalidas(t,inscritos,mx,socios){
+  var obs=String(t.observaciones||'');
+  var criterio=t.ordenSalidas||(/h[aá]ndicap/i.test(obs)?'handicap':/clasificaci[oó]n/i.test(obs)?'clasificacion':null);
+  var rk={};mx.forEach(function(r){if(!r.sinEquipo)rk[norm(r.jugador)]=r.rk;});
+  var esSocio={};socios.forEach(function(j){if(j.temporada===t.temporada&&j.tipoParticipacion!=='Inv')esSocio[norm(j.nombre)]=1;});
+  var inv={};Object.keys(t.invitados||{}).forEach(function(k){inv[norm(k)]=t.invitados[k];});
+  var items=inscritos.map(function(j){var k=norm(j.nombre);return {j:j,k:k,rk:rk[k]||null,invitado:!!inv[k]||!esSocio[k],invitadoDe:inv[k]||null};});
+  var porK={};items.forEach(function(it){porK[it.k]=it;});
+  var huesped={};
+  items.forEach(function(it){if(it.invitadoDe){if(porK[norm(it.invitadoDe)])(huesped[norm(it.invitadoDe)]=huesped[norm(it.invitadoDe)]||[]).push(it);else it.sinAnfitrion=true;}});
+  var cmp=criterio==='handicap'?function(a,b){return ((a.j.hj==null?99:a.j.hj)-(b.j.hj==null?99:b.j.hj))||a.j.nombre.localeCompare(b.j.nombre);}
+    :criterio==='clasificacion'?function(a,b){if(!a.rk!==!b.rk)return a.rk?1:-1;return ((b.rk||0)-(a.rk||0))||a.j.nombre.localeCompare(b.j.nombre);}
+    :function(a,b){return a.j.nombre.localeCompare(b.j.nombre);};
+  var unidades=items.filter(function(it){return !(it.invitadoDe&&!it.sinAnfitrion);}).sort(cmp).map(function(it){return [it].concat(huesped[it.k]||[]);});
+  var lista=[].concat.apply([],unidades);
+  var n=lista.length, g=Math.max(1,Math.ceil(n/4)), trios=n<3?0:4*g-n, tam=[];
+  for(var i=0;i<g;i++)tam.push(i<trios?3:4);
+  var grupos=[],cur=[],gi=0;
+  unidades.forEach(function(u){
+    var cap=tam[gi]||4;
+    if(cur.length&&cur.length+u.length>cap){grupos.push(cur);cur=[];gi++;cap=tam[gi]||4;}
+    cur=cur.concat(u);
+    if(cur.length>=cap){grupos.push(cur);cur=[];gi++;}
+  });
+  if(cur.length)grupos.push(cur);
+  var m=String(t.hora||'').match(/(\d{1,2}):(\d{2})/), paso=t.intervaloSalidas||+((obs.match(/cada (\d+) minutos/)||[])[1])||10;
+  return {criterio:criterio,lista:lista,grupos:grupos.map(function(gr,i){
+    var hora=null;if(m){var min=(+m[1])*60+(+m[2])+i*paso;hora=Math.floor(min/60)+':'+String(min%60).padStart(2,'0');}
+    return {n:i+1,hora:hora,items:gr};})};
+}
 function torneoPrevio(t){
   var gid=(String(t.urlGolfDirecto||'').match(/game\/([0-9a-f]{24})/)||[])[1];
-  return Promise.all([load('clas_matrix_'+t.temporada+'.json'),gid?load('golfdirecto/'+gid+'.json'):null,load('estadisticas.json'),load('calendario.json')]).then(function(x){
-    var mx=x[0]||[], gd=x[1], est=x[2], cal=x[3]||[];
+  return Promise.all([load('clas_matrix_'+t.temporada+'.json'),gid?load('golfdirecto/'+gid+'.json'):null,load('estadisticas.json'),load('calendario.json'),load('jugadores.json')]).then(function(x){
+    var mx=x[0]||[], gd=x[1], est=x[2], cal=x[3]||[], socios=x[4]||[];
     var fin=t.tipoTorneo===1;
     var golpes={};mx.forEach(function(r){golpes[norm(r.jugador)]=golpesDe(r);});
     var h=cabTorneo(t,TIPOS[t.tipoTorneo]==='The Final'?'medal play neto':'');
@@ -490,11 +527,25 @@ function torneoPrevio(t){
         h+='<section class="card stack" style="gap:10px"><div class="head" style="margin:0"><h2>Partidas y salidas</h2><span class="xs muted">golfdirecto · '+esc(gd.actualizado||'')+'</span></div>'+
           parts.map(function(p,i){return '<div style="display:flex;gap:14px;align-items:center;border-top:1px solid var(--line2);padding-top:10px"><div style="flex:0 0 64px;text-align:center"><div class="disp" style="font-size:24px;color:var(--navy)">'+esc(p.hora)+'</div><div class="xs muted">tee '+esc(p.tee)+'</div></div><div style="flex:1;font-size:14px;line-height:1.5">'+(p.jugadores||[]).map(esc).join(' · ')+'</div></div>';}).join('')+'</section>';
       }
-      h+='<section class="card flush"><div style="display:flex;justify-content:space-between;padding:12px 14px 8px" class="lbl"><span>'+gd.jugadores.length+' INSCRITOS</span><span>'+(fin?'HJ · GOLPES':'HJ')+'</span></div>'+
-        gd.jugadores.slice().sort(function(a,b){return (golpes[norm(b.nombre)]||0)-(golpes[norm(a.nombre)]||0)||a.nombre.localeCompare(b.nombre);}).map(function(j){
-          var g=golpes[norm(j.nombre)];
-          return '<div class="row" style="min-height:48px"><span class="grow"><span class="name" style="font-weight:500">'+esc(j.nombre)+'</span>'+(j.equipo?'<span class="sub">'+esc(titulo(j.equipo))+'</span>':'')+'</span><span class="xs muted">HJ '+esc(j.hj!=null?j.hj:'–')+'</span>'+(fin?'<span class="gpill">'+(g?'+'+g:'0')+'</span>':'')+'</div>';
-        }).join('')+'</section><div class="xs muted" style="text-align:center">Inscritos según golfdirecto, '+esc(gd.actualizado||'')+'.</div>';
+      var os=ordenSalidas(t,gd.jugadores,mx,socios);
+      var reales=parts.some(function(p){return p.hora;});
+      var fila=function(it){
+        var j=it.j, g=golpes[norm(j.nombre)];
+        var marca=os.criterio==='handicap'?'<span class="pos" style="width:auto;min-width:44px;border-radius:10px;padding:0 6px;font-size:15px">'+esc(j.hj!=null?j.hj:'–')+'</span>'
+          :os.criterio==='clasificacion'?'<span class="pos'+(it.rk&&it.rk<=3?' top':'')+(it.rk?'':' none')+'" title="Puesto en la general">'+(it.rk||'–')+'</span>':'';
+        var sub=it.invitadoDe?'Invitado de '+esc(it.invitadoDe)+(it.sinAnfitrion?' (no inscrito)':''):it.invitado?'Invitado':(j.equipo?esc(titulo(j.equipo)):'');
+        var dch=os.criterio==='handicap'?'':'<span class="xs muted">HJ '+esc(j.hj!=null?j.hj:'–')+'</span>';
+        return '<div class="row" style="min-height:52px">'+marca+'<span class="grow"><span class="name" style="font-weight:500">'+esc(j.nombre)+'</span>'+(sub?'<span class="sub">'+sub+'</span>':'')+'</span>'+dch+(fin?'<span class="gpill">'+(g?'+'+g:'0')+'</span>':'')+'</div>';
+      };
+      var cab='<div style="display:flex;justify-content:space-between;padding:12px 14px 8px" class="lbl"><span>'+gd.jugadores.length+' INSCRITOS</span><span>'+(os.criterio==='handicap'?'':'HJ')+(fin?(os.criterio==='handicap'?'':' · ')+'GOLPES':'')+'</span></div>';
+      if(os.criterio&&!reales){
+        h+='<section class="card flush">'+cab+
+          '<div class="sm muted" style="padding:0 14px 10px;line-height:1.45">'+(os.criterio==='clasificacion'?'Salidas por <b style="color:var(--ink)">clasificación</b>: el número es el puesto en la general y los primeros salen al final.':'Salidas por <b style="color:var(--ink)">hándicap</b>: los más bajos salen primero.')+' Los invitados juegan con quien les invita.</div>'+
+          os.grupos.map(function(gr){return '<div style="display:flex;justify-content:space-between;align-items:baseline;padding:10px 14px 4px;background:var(--bg);border-top:1px solid var(--line2)"><span class="lbl" style="color:var(--navy)">PARTIDA '+gr.n+'</span><span class="disp" style="font-size:18px;color:var(--navy)">'+esc(gr.hora||'')+'</span></div>'+gr.items.map(fila).join('');}).join('')+
+          '</section><div class="xs muted" style="text-align:center;line-height:1.5">Partidas previstas con los inscritos de golfdirecto ('+esc(gd.actualizado||'')+'). Las definitivas las publica el organizador al cerrar la inscripción.</div>';
+      } else {
+        h+='<section class="card flush">'+cab+os.lista.map(fila).join('')+'</section><div class="xs muted" style="text-align:center">Inscritos según golfdirecto, '+esc(gd.actualizado||'')+'.</div>';
+      }
     } else if(fin&&mx.length){
       h+='<section class="card flush"><div style="display:flex;justify-content:space-between;padding:12px 14px 8px" class="lbl"><span>GOLPES DE VENTAJA</span><span>GOLPES</span></div>'+
         mx.filter(function(r){return golpesDe(r)>0;}).sort(function(a,b){return b.total-a.total;}).map(function(r){return '<a class="row" style="min-height:48px" href="#/jugador/'+encodeURIComponent(r.jugador)+'"><span class="grow"><span class="name" style="font-weight:500">'+esc(r.jugador)+'</span><span class="sub">'+miles(r.total)+' puntos</span></span><span class="gpill">+'+golpesDe(r)+'</span></a>';}).join('')+'</section>';
