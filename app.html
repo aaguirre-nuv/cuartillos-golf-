@@ -292,7 +292,9 @@ VISTAS.inicio=function(){
     var tor=torneosDe(cal,T);
     var prox=cal.filter(function(t){return !t.jugado&&dias(t.fecha)>=0;}).sort(function(a,b){return a.fecha<b.fecha?-1:1;})[0];
     var ult=tor.filter(function(t){return t.jugado;}).pop();
-    return Promise.all([load('clas_matrix_'+T+'.json'),load('clasificacion_'+T+'.json'),load('equipos_clasificacion_'+T+'.json')]).then(function(x){
+    var gidP=prox&&(String(prox.urlGolfDirecto||'').match(/game\/([0-9a-f]{24})/)||[])[1];
+    return Promise.all([load('clas_matrix_'+T+'.json'),load('clasificacion_'+T+'.json'),load('equipos_clasificacion_'+T+'.json'),gidP?load('golfdirecto/'+gidP+'.json'):null]).then(function(x){
+      var gdP=x[3], nIns=gdP&&gdP.jugadores?gdP.jugadores.length:null;
       var mx=(x[0]||[]).slice().sort(function(a,b){return (a.sinEquipo-b.sinEquipo)||(a.rk-b.rk);});
       var cl=x[1]||[], eq=x[2]&&x[2].equipos?x[2].equipos.slice().sort(function(a,b){return b.total-a.total;}):[];
       var h='<main><div class="wrap stack">';
@@ -306,8 +308,9 @@ VISTAS.inicio=function(){
           '<div style="color:var(--on-navy);margin-top:6px">'+esc(prox.campo)+' · '+fLarga(prox.fecha)+'</div></div></div>'+
           '<div class="heroR stack" style="gap:10px"><div class="grid3">'+
           '<div class="box"><div class="k">Salidas</div><div class="v">'+esc(prox.hora||'Pendiente')+'</div></div>'+
-          '<div class="box"><div class="k">Barras</div><div class="v">'+esc(prox.barras||'–')+'</div></div>'+
-          '<div class="box"><div class="k">Precio</div><div class="v">'+(prox.precio?esc(prox.precio)+' €':'Pendiente')+'</div></div></div>'+
+          '<div class="box"><div class="k">Precio</div><div class="v">'+(prox.precio?esc(prox.precio)+' €':'Pendiente')+'</div></div>'+
+          (nIns!=null?'<a class="box" href="#/torneo/'+encodeURIComponent(prox.id)+'" style="color:#fff;display:block"><div class="k">Inscritos</div><div class="v">'+nIns+' <span style="color:var(--gold)">›</span></div></a>'
+            :'<div class="box"><div class="k">Barras</div><div class="v">'+esc(prox.barras||'–')+'</div></div>')+'</div>'+
           '<div style="display:flex;gap:8px">'+(prox.urlGolfDirecto?'<a class="btn gold" style="flex:1" href="'+esc(prox.urlGolfDirecto)+'" target="_blank" rel="noopener">Inscribirme</a>':'<span class="btn off" style="flex:1">Inscripción aún sin abrir</span>')+
           '<a class="btn ghost" style="flex:1" href="#/torneo/'+encodeURIComponent(prox.id)+'">Ver torneo</a></div></div></section>';
       } else {
@@ -452,10 +455,16 @@ function torneoJugado(t){
    y los líderes al final; por hándicap, los más bajos primero (decisiones de Álvaro, 2026-12-05).
    Un invitado juega con quien le invita: calendario.json → invitados {"invitado": "anfitrión"}; un
    inscrito que no es socio de la temporada cuenta como invitado aunque no esté en esa lista.
-   Partidas: las de 3 primero y luego las de 4; un anfitrión y sus invitados no se separan. */
+   Partidas: las de 3 primero y luego las de 4; un anfitrión y sus invitados no se separan.
+   Salida a tiro (calendario.json → tipoSalida 'tiro', o «a tiro» en las observaciones): va delante,
+   por el hoyo más bajo, la partida de los líderes o de los hándicaps más bajos, así que el orden se
+   invierte. Con partidas de 3, la primera sigue siendo de 4 para que los de arriba jueguen juntos y
+   las de 3 van justo detrás (criterio provisional, Álvaro lo revisará).
+   No se enseñan horas ni números de partida: hasta cerrar la inscripción es provisional (2026-12-05). */
 function ordenSalidas(t,inscritos,mx,socios){
   var obs=String(t.observaciones||'');
   var criterio=t.ordenSalidas||(/h[aá]ndicap/i.test(obs)?'handicap':/clasificaci[oó]n/i.test(obs)?'clasificacion':null);
+  var tiro=(t.tipoSalida||(/a tiro/i.test(obs)?'tiro':'sucesivas'))==='tiro';
   var rk={};mx.forEach(function(r){if(!r.sinEquipo)rk[norm(r.jugador)]=r.rk;});
   var esSocio={};socios.forEach(function(j){if(j.temporada===t.temporada&&j.tipoParticipacion!=='Inv')esSocio[norm(j.nombre)]=1;});
   var inv={};Object.keys(t.invitados||{}).forEach(function(k){inv[norm(k)]=t.invitados[k];});
@@ -463,13 +472,17 @@ function ordenSalidas(t,inscritos,mx,socios){
   var porK={};items.forEach(function(it){porK[it.k]=it;});
   var huesped={};
   items.forEach(function(it){if(it.invitadoDe){if(porK[norm(it.invitadoDe)])(huesped[norm(it.invitadoDe)]=huesped[norm(it.invitadoDe)]||[]).push(it);else it.sinAnfitrion=true;}});
+  // Sucesivas: hándicap bajo primero; por clasificación, sin puesto y últimos primero, líderes al final.
   var cmp=criterio==='handicap'?function(a,b){return ((a.j.hj==null?99:a.j.hj)-(b.j.hj==null?99:b.j.hj))||a.j.nombre.localeCompare(b.j.nombre);}
     :criterio==='clasificacion'?function(a,b){if(!a.rk!==!b.rk)return a.rk?1:-1;return ((b.rk||0)-(a.rk||0))||a.j.nombre.localeCompare(b.j.nombre);}
     :function(a,b){return a.j.nombre.localeCompare(b.j.nombre);};
   var unidades=items.filter(function(it){return !(it.invitadoDe&&!it.sinAnfitrion);}).sort(cmp).map(function(it){return [it].concat(huesped[it.k]||[]);});
+  // A tiro, por clasificación los líderes van delante; por hándicap ya lo están (el más bajo primero).
+  if(tiro&&criterio==='clasificacion') unidades.reverse();
   var lista=[].concat.apply([],unidades);
   var n=lista.length, g=Math.max(1,Math.ceil(n/4)), trios=n<3?0:4*g-n, tam=[];
   for(var i=0;i<g;i++)tam.push(i<trios?3:4);
+  if(tiro&&trios&&g>trios){tam=[4];for(i=0;i<trios;i++)tam.push(3);while(tam.length<g)tam.push(4);}
   var grupos=[],cur=[],gi=0;
   unidades.forEach(function(u){
     var cap=tam[gi]||4;
@@ -479,7 +492,7 @@ function ordenSalidas(t,inscritos,mx,socios){
   });
   if(cur.length)grupos.push(cur);
   var m=String(t.hora||'').match(/(\d{1,2}):(\d{2})/), paso=t.intervaloSalidas||+((obs.match(/cada (\d+) minutos/)||[])[1])||10;
-  return {criterio:criterio,lista:lista,grupos:grupos.map(function(gr,i){
+  return {criterio:criterio,tiro:tiro,lista:lista,grupos:grupos.map(function(gr,i){
     var hora=null;if(m){var min=(+m[1])*60+(+m[2])+i*paso;hora=Math.floor(min/60)+':'+String(min%60).padStart(2,'0');}
     return {n:i+1,hora:hora,items:gr};})};
 }
@@ -540,9 +553,12 @@ function torneoPrevio(t){
       var cab='<div style="display:flex;justify-content:space-between;padding:12px 14px 8px" class="lbl"><span>'+gd.jugadores.length+' INSCRITOS</span><span>'+(os.criterio==='handicap'?'':'HJ')+(fin?(os.criterio==='handicap'?'':' · ')+'GOLPES':'')+'</span></div>';
       if(os.criterio&&!reales){
         h+='<section class="card flush">'+cab+
-          '<div class="sm muted" style="padding:0 14px 10px;line-height:1.45">'+(os.criterio==='clasificacion'?'Salidas por <b style="color:var(--ink)">clasificación</b>: el número es el puesto en la general y los primeros salen al final.':'Salidas por <b style="color:var(--ink)">hándicap</b>: los más bajos salen primero.')+' Los invitados juegan con quien les invita.</div>'+
-          os.grupos.map(function(gr){return '<div style="display:flex;justify-content:space-between;align-items:baseline;padding:10px 14px 4px;background:var(--bg);border-top:1px solid var(--line2)"><span class="lbl" style="color:var(--navy)">PARTIDA '+gr.n+'</span><span class="disp" style="font-size:18px;color:var(--navy)">'+esc(gr.hora||'')+'</span></div>'+gr.items.map(fila).join('');}).join('')+
-          '</section><div class="xs muted" style="text-align:center;line-height:1.5">Partidas previstas con los inscritos de golfdirecto ('+esc(gd.actualizado||'')+'). Las definitivas las publica el organizador al cerrar la inscripción.</div>';
+          '<div class="sm muted" style="padding:0 14px 10px;line-height:1.45">'+
+            (os.criterio==='clasificacion'?'Por <b style="color:var(--ink)">clasificación</b>: el número es el puesto en la general. '+(os.tiro?'Salida a tiro: los primeros van en la partida de delante.':'Los primeros salen al final.')
+              :'Por <b style="color:var(--ink)">hándicap</b>: '+(os.tiro?'salida a tiro, los más bajos van en la partida de delante.':'los más bajos salen primero.'))+
+            ' Los invitados juegan con quien les invita.</div>'+
+          os.grupos.map(function(gr){return '<div style="padding:8px 14px 4px;background:var(--bg);border-top:1px solid var(--line2)"><span class="lbl">PARTIDA PROVISIONAL</span></div>'+gr.items.map(fila).join('');}).join('')+
+          '</section><div class="note" style="line-height:1.5"><b>Es provisional.</b> Cambia con cada nueva inscripción: las partidas y las horas las publica el organizador al cerrar la inscripción. Inscritos según golfdirecto, '+esc(gd.actualizado||'')+'.</div>';
       } else {
         h+='<section class="card flush">'+cab+os.lista.map(fila).join('')+'</section><div class="xs muted" style="text-align:center">Inscritos según golfdirecto, '+esc(gd.actualizado||'')+'.</div>';
       }
