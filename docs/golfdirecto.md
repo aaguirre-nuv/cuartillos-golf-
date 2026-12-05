@@ -181,6 +181,25 @@ Medido el 2026-12-04 con la inscripción real de Álvaro en la Final:
   «Finalizar», al volver a intentarlo golfdirecto dice «Ya está inscrito o en proceso de inscripción…
   debes esperar unos minutos». Pasó al recorrer el formulario para probarlo, y luego se le quitó solo.
 
+### Leer las inscripciones como organizador desde el Worker (estudiado el 2026-12-05, sin probar)
+
+Álvaro quiere que el Worker lea las inscripciones con DNI y respuestas cuando lo pida el comité, en
+lugar de subir el Excel a mano. **Leído en el JavaScript público de la web de golfdirecto** (su
+aplicación, bajada sin sesión y sin ejecutarla), no probado con una cuenta:
+
+- **Inicio de sesión**: `POST https://www.golfdirecto.com/public/user/login` con
+  `{email, password, rememberMe}`. No hay token en cabecera: la sesión queda en una **cookie**, que el
+  navegador manda en las llamadas siguientes (cierre: `GET /user/logout`).
+- **Lista de inscripciones de un torneo**: `GET /api/v2/booking?game=<id>` (con `waitingList=1`, la
+  lista de espera). Es la que pinta «Inscrip. (online)»; devuelve JSON.
+- **El Excel**: `GET /api/v2/export/booking/xlsx?game=<id>`, el mismo `<torneo> - Inscripciones.xlsx`
+  de arriba. Detalle de una: `GET /api/v2/booking/detail?booking=<id>`.
+
+Sin medir: si el inicio de sesión desde un servidor funciona igual que desde el navegador (captcha,
+segundo factor, bloqueo por muchas entradas), qué campos trae el JSON de `booking` y si incluye las
+respuestas `D - …` y el DNI, y cuánto dura la cookie. Se mide con la cuenta y la contraseña puestas
+como secretos del Worker (`GD_USUARIO`, `GD_CLAVE`), nunca en el repo.
+
 ### Clonar un torneo
 
 Configuración → Clonar torneo pregunta si se clona también la inscripción. Abre el formulario de
