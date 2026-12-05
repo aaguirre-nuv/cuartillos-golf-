@@ -31,9 +31,9 @@ Regla dada por **Álvaro el 2026-12-05**, no deducida del dato:
 1. **Resultado bruto.**
 2. **Hándicap de juego más ALTO** (al revés que en hándicap: a igual bruto, tiene más mérito quien
    tiene más hándicap).
-3. **Mejores últimos 9 hoyos en bruto**, y si sigue, últimos 12, 15, 16 y 17, con los mismos hoyos del
-   campo que en el hándicap. *(Álvaro dijo «los mejores últimos 9»; seguir con 12-15-16-17 es la
-   continuación del criterio de arriba, por si hiciera falta.)*
+3. **Mejores últimos 9 hoyos en bruto**, y si sigue, últimos **12, 15, 16 y 17**, con los mismos hoyos
+   del campo que en el hándicap (confirmado por Álvaro el 2026-12-05).
+4. Si el empate persiste, **sorteo**, como en el hándicap.
 
 Cuadra con golfdirecto: en el T10 de 2026, Alfonso Hidalgo (HJ 10) y Ángel Santana (HJ 5) empataron a
 80 y el Excel `Resultados SCRATCH` pone 2º a Alfonso. **Lo que manda para el premio es el orden de
