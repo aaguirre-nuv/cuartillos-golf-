@@ -200,6 +200,10 @@ segundo factor, bloqueo por muchas entradas), qué campos trae el JSON de `booki
 respuestas `D - …` y el DNI, y cuánto dura la cookie. Se mide con la cuenta y la contraseña puestas
 como secretos del Worker (`GD_USUARIO`, `GD_CLAVE`), nunca en el repo.
 
+**Decidido por Álvaro el 2026-12-05: se usa su cuenta de golfdirecto**, porque el club no tiene una
+cuenta genérica. Revisable si se crea una del club: entonces se cambian los dos secretos y se le
+quita al Worker el acceso con la cuenta personal. El Worker solo hace lecturas (`GET`) con ella.
+
 ### Clonar un torneo
 
 Configuración → Clonar torneo pregunta si se clona también la inscripción. Abre el formulario de
