@@ -19,11 +19,15 @@ página estática que se sirve tal cual y lee ficheros JSON de la carpeta `datos
   `microsite.html` hasta que exista el Worker. Un torneo de `calendario.json` puede llevar `comida`
   (nombre, cuándo, menú, precio y `subvencionClub`) y `secciones` (título, párrafos y pasos), que la
   ficha del torneo sin jugar enseña tal cual (desde 2026-12-04, para la Final). Con inscritos de
-  golfdirecto, la ficha enseña las **partidas previstas** según `ordenSalidas` (`clasificacion`: los
-  últimos de la general primero y los líderes al final; `handicap`: los más bajos primero),
-  `intervaloSalidas` (minutos) e `invitados` (`{"invitado": "anfitrión"}`: el invitado juega con quien
-  le invita; un inscrito que no es socio de la temporada cuenta como invitado). Partidas de 3 primero.
-  Los invitados los dice Álvaro: golfdirecto no sabe quién invita a quién.
+  golfdirecto, la ficha enseña **partidas provisionales, sin horas ni números de partida** (decisión
+  de Álvaro: hasta cerrar la inscripción nadie debe hacerse a la idea de una hora) según `ordenSalidas`
+  (`clasificacion` o `handicap`), `tipoSalida` (`sucesivas` o `tiro`; si falta, se deduce de las
+  observaciones) e `invitados` (`{"invitado": "anfitrión"}`: el invitado juega con quien le invita; un
+  inscrito que no es socio de la temporada cuenta como invitado). **Sucesivas**: partidas de 3 primero;
+  por clasificación los líderes salen al final, por hándicap los bajos primero. **A tiro**: delante
+  (hoyo más bajo) van los líderes o los hándicaps bajos, en una partida de 4, y las de 3 justo detrás
+  (criterio provisional). Los invitados los dice Álvaro: golfdirecto no sabe quién invita a quién.
+  La portada enseña cuántos inscritos hay.
 - `datos/` — los datos, en JSON por temporada (2021 a 2026):
   - `jugadores.json`, `handicaps.json`, `calendario.json`, `campos.json`, `estadisticas.json`.
   - `tarjetas_<año>.json` y `clasificacion_<año>.json` — resultados hoyo a hoyo y por torneo.
