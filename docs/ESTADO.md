@@ -9,9 +9,10 @@
 **La Final y la app están anunciadas**: Álvaro mandó al grupo de socios el mensaje con el enlace a la
 app y el vídeo de presentación (`docs/video-app/app-cuartillos.mp4`) el 2026-12-04 por la noche.
 
-1. **Green fee**: cuando David confirme el precio con Santander, cambiar el texto de la Final en
-   golfdirecto (quitar «el precio de febrero, pendiente…») y `precio`/`observaciones` del T11 en
-   `calendario.json`.
+1. **Green fee: confirmado en 64 €** (correo del campo a David del 2026-12-05, 08:10: «el precio son
+   64€ con salidas consecutivas desde las 11h»; el de febrero también fue 64, no 63). **Hecho en la
+   app**: `precio` 64 y quitada la coletilla de «pendiente» de las `observaciones` del T11. **Falta en
+   golfdirecto**: cambiar 63 por 64 en el texto de la Final y quitar «el precio de febrero, pendiente…».
 2. **Inscritos en la app**: relanzar `python herramientas/golfdirecto_inscritos.py --id 2026:11` de vez
    en cuando y al cerrar la inscripción (viernes 18/12, 16:00), y subir el JSON.
 3. **Número para la cena**: del Excel de Inscrip. (online), solo las «Confirmada» con «Sí, me quedo».
