@@ -9,3 +9,6 @@ docs/Untitled-2.txt
 # Configuración local del editor y de Claude Code en cada máquina
 .claude/
 .vscode/
+
+# Caché local de wrangler (despliegue del Worker)
+.wrangler/

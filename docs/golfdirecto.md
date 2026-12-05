@@ -69,13 +69,18 @@ pública más:
 Como la API no es un servicio documentado ni pensado para terceros, **puede cambiar sin aviso**. Por
 eso el Worker es el único sitio que la conoce: si cambia, se arregla ahí sin tocar el microsite.
 
-## Mientras no hay Worker: la foto
+**Desplegado el 2026-12-05** en <https://cuartillos.cuartillos-golf.workers.dev>: ver
+[`worker.md`](worker.md). Los puntos 4 y 5 quedan así: el Worker solo mira `jugado` en el calendario
+(no el `status` de golfdirecto), y si falla, la app usa la foto de abajo sin aviso.
 
-`herramientas/golfdirecto_inscritos.py` hace lo mismo que hará el Worker, pero una vez: lee
+## La foto: el respaldo del Worker
+
+`herramientas/golfdirecto_inscritos.py` hace lo mismo que el Worker, pero una vez: lee
 `active`, `player` y `card` y escribe `datos/golfdirecto/<id de golfdirecto>.json` con nombre (el del
 club, casado por `nombreCompleto` de `jugadores.json`), hándicap de juego, equipo y partida, y las
 partidas con hora de Madrid, tee y jugadores. `app.html` lo lee en la ficha de un torneo sin jugar
-si existe. **Hay que relanzarlo** para actualizar: al cerrar la inscripción y al salir las salidas.
+si existe y el Worker no responde. Con el Worker en marcha ya no hace falta para el día a día, pero
+conviene relanzarlo al cerrar la inscripción y al salir las salidas, para que el respaldo esté al día.
 Probado el 2026-12-03 con el T10: los 18 inscritos casan y salen las 5 partidas.
 
 ## La Final a dos rondas: la ventaja de la liga como ronda ficticia

@@ -198,7 +198,7 @@ var D = 'datos/';
 /* Worker de Cloudflare (worker/worker.js, docs/worker.md). Con la dirección puesta, los inscritos y
    las partidas de golfdirecto se piden al momento; si falla o tarda, se usa la foto del repo
    (datos/golfdirecto/<id>.json). Vacío = solo la foto. */
-var WORKER = '';
+var WORKER = 'https://cuartillos.cuartillos-golf.workers.dev';
 var gdCache = {};
 function golfdirecto(gid){
   if(!gid) return Promise.resolve(null);

@@ -1,7 +1,11 @@
 # El Worker del microsite (Cloudflare)
 
-Código: [`worker/worker.js`](../worker/worker.js). Por qué existe y qué hará en el futuro (inscripciones
-CSC, área de organizadores): [`organizacion-2027.md`](organizacion-2027.md).
+Código: [`worker/worker.js`](../worker/worker.js), configuración: [`worker/wrangler.toml`](../worker/wrangler.toml).
+Por qué existe y qué hará en el futuro (inscripciones CSC, área de organizadores):
+[`organizacion-2027.md`](organizacion-2027.md).
+
+**En producción desde el 2026-12-05: <https://cuartillos.cuartillos-golf.workers.dev>**, y `app.html`
+ya lo usa (`var WORKER`).
 
 ## Qué hace hoy
 
@@ -14,26 +18,50 @@ Detalles de golfdirecto: [`golfdirecto.md`](golfdirecto.md).
 - Devuelve solo nombre (el del club), hándicap de juego, equipo y partida.
 - Guarda cada respuesta **5 minutos**; la app, 2 minutos por pantalla abierta.
 - Lee `calendario.json` y `jugadores.json` de la web publicada (GitHub Pages), con caché de 1 hora.
-- Responde solo a `https://aaguirre-nuv.github.io` (CORS).
+- Responde solo a `https://aaguirre-nuv.github.io` (CORS). Desde otro origen, incluido un servidor
+  local, el navegador bloquea la respuesta y la app cae a la foto: para probar el Worker de verdad hay
+  que hacerlo en la web publicada.
 
-Probado el 2026-12-05 en local: con la Final devuelve los 9 inscritos casados con los socios; con el
-T10 (jugado) devuelve 404; con otra ruta, 404. La app probada con el Worker respondiendo, fallando y
-sin configurar.
+### Comprobado al desplegarlo (2026-12-05, 11:28)
 
-## Cómo se despliega (una vez, unos 10 minutos)
+- La Final (`/golfdirecto/6b12fb960becdadb32a85a2d`): **200**, cabecera CORS de GitHub Pages, «CUARTILLOS
+  LIGA 2026 - THE FINAL», estado `scheduled`, **9 inscritos** (los mismos 9 que la foto de las 10:56) y
+  0 partidas. Los 9 casan con su nombre del club (Juan José González sale como «GLEZ JUAN JOSÉ», que es
+  su `nombre` en `jugadores.json`).
+- El T10 de Layos, ya jugado: **404** «torneo no publicado en el calendario del club».
+- Otra ruta: **404** «no encontrado».
 
-1. Crear una cuenta gratuita en **cloudflare.com** (Sign up). No pide tarjeta para Workers.
-2. En el panel: **Workers & Pages → Create → Create Worker** (plantilla «Hello World»). Nombre:
-   `cuartillos`. **Deploy**.
-3. **Edit code**: borrar el ejemplo, pegar entero `worker/worker.js` y pulsar **Deploy**.
-4. Copiar la dirección que da Cloudflare, del estilo `https://cuartillos.<algo>.workers.dev`.
-5. Comprobarla en el navegador: `https://cuartillos.<algo>.workers.dev/golfdirecto/6b12fb960becdadb32a85a2d`
-   debe enseñar el JSON de los inscritos de la Final.
-6. Poner esa dirección en `var WORKER = '...'` de `app.html` y publicar.
+## Dónde vive
 
-Para cambiar el Worker más adelante: pegar la versión nueva en **Edit code** y **Deploy**. Si se quiere
-que Claude lo despliegue solo, hace falta un token de la API de Cloudflare con permiso de editar Workers
-(se guarda como secreto del entorno, nunca en el repo).
+- **Cuenta de Cloudflare de Álvaro** (personal, no de Nuvirta), plan gratuito. Creada el 2026-12-05.
+- Worker `cuartillos`, subdominio de la cuenta **`cuartillos-golf`** (de ahí
+  `cuartillos.cuartillos-golf.workers.dev`). *(El subdominio lo eligió Claude, por el nombre del repo,
+  porque wrangler no pudo reservar el suyo; revisable. Cambiarlo cambia la dirección de todos los
+  Workers de la cuenta y obliga a tocar `WORKER` en `app.html`.)*
+- **Sin secretos** por ahora: solo lee datos públicos. Cuando los tenga (claves de JSONBin, claves de
+  organizador) irán como secretos de Cloudflare (`npx wrangler secret put <NOMBRE>`), nunca al repo.
+- **Para 2027**: invitar a David como miembro de la cuenta (Manage Account → Members), para que pueda
+  desplegar sin depender de Álvaro.
+
+## Cómo se despliega un cambio
+
+Desde la carpeta `worker/`, con Node instalado:
+
+```powershell
+npx wrangler deploy
+```
+
+La primera vez en una máquina hace falta `npx wrangler login`, que abre el navegador para entrar en la
+cuenta de Cloudflare y autorizar a wrangler (aplicación de la propia Cloudflare; se revoca en My Profile
+→ Access Management → Connected Applications). Después, comprobar con la URL de la Final de arriba.
+
+**Lo que costó la primera vez**, por si se repite con otra cuenta: wrangler intenta reservar un
+subdominio de `workers.dev` y falla si el nombre está cogido (se reserva en el panel, en Workers →
+onboarding, o por la API); y Cloudflare **no deja desplegar hasta verificar el correo de la cuenta**
+(error 10034).
+
+Alternativa sin wrangler: en el panel de Cloudflare, Workers & Pages → `cuartillos` → **Edit code**,
+pegar entero `worker/worker.js` y **Deploy**.
 
 ## Límites
 
@@ -42,6 +70,7 @@ una llamada cada 5 minutos por torneo, aunque entren todos los socios a la vez.
 
 ## Pendiente
 
-- Desplegarlo (pasos de arriba) y poner la dirección en `app.html`.
-- Cuando exista, `herramientas/golfdirecto_inscritos.py` deja de ser necesario para el día a día; la foto
-  sigue valiendo como respaldo si el Worker falla.
+- `herramientas/golfdirecto_inscritos.py` deja de ser necesario para el día a día; la foto sigue valiendo
+  como respaldo si el Worker falla, así que conviene relanzarlo al cerrar la inscripción de cada torneo.
+- Siguientes operaciones: inscripciones CSC y área de organizadores
+  ([`organizacion-2027.md`](organizacion-2027.md)).
