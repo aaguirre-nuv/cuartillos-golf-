@@ -34,6 +34,12 @@ Detalles de golfdirecto: [`golfdirecto.md`](golfdirecto.md).
   según golfdirecto, 5/12 a las 11:41». Es la hora del Worker; la foto habría dado las 10:56. Así se
   comprueba en adelante si la app tira del Worker o de la foto.
 
+### Inscripciones CSC (desde el 2026-12-05)
+
+Rutas `/csc/...` sobre la base D1 `cuartillos`: diseño, API, claves de organizador y estado en
+[`inscripciones-csc.md`](inscripciones-csc.md). Pruebas en local: `worker/probar-csc.ps1` (API) y
+`worker/probar-app-csc.ps1` (pantalla de la app). Esquema: `worker/esquema.sql`.
+
 ## Dónde vive
 
 - **Cuenta de Cloudflare de Álvaro** (personal, no de Nuvirta), plan gratuito. Creada el 2026-12-05.
@@ -41,8 +47,8 @@ Detalles de golfdirecto: [`golfdirecto.md`](golfdirecto.md).
   `cuartillos.cuartillos-golf.workers.dev`). *(El subdominio lo eligió Claude, por el nombre del repo,
   porque wrangler no pudo reservar el suyo; revisable. Cambiarlo cambia la dirección de todos los
   Workers de la cuenta y obliga a tocar `WORKER` en `app.html`.)*
-- **Sin secretos** por ahora: solo lee datos públicos. Cuando los tenga (claves de JSONBin, claves de
-  organizador) irán como secretos de Cloudflare (`npx wrangler secret put <NOMBRE>`), nunca al repo.
+- **Secretos**: `CLAVE_ALVARO` y `CLAVE_DAVID` (claves de organizador), como secretos de Cloudflare
+  (`npx wrangler secret put <NOMBRE>`), nunca al repo. Ya no hace falta la clave de JSONBin.
 - **Para 2027**: invitar a David como miembro de la cuenta (Manage Account → Members), para que pueda
   desplegar sin depender de Álvaro.
 

@@ -18,8 +18,9 @@ página estática que se sirve tal cual y lee ficheros JSON de la carpeta `datos
   Los equipos (desde 2026-12-05): ficha `#/equipo/<idTempEquipo>` con jugadores, torneo a torneo y
   quién cuenta; clasificación por equipos en cada torneo, tabla torneo a torneo en ordenador, equipos
   inscritos en un torneo sin jugar y escudo junto a cada jugador en toda la app.
-  No necesita `CV`: pide los JSON con `cache: 'no-cache'`. La inscripción a las CSC sigue en
-  `microsite.html` hasta que el Worker la lleve. Un torneo de `calendario.json` puede llevar `comida`
+  No necesita `CV`: pide los JSON con `cache: 'no-cache'`. La inscripción a las CSC está en la app,
+  por el Worker y su base D1: [`docs/inscripciones-csc.md`](docs/inscripciones-csc.md).
+  **`microsite.html` se abandona** (2026-12-05): no se le hacen más cambios. Un torneo de `calendario.json` puede llevar `comida`
   (nombre, cuándo, menú, precio y `subvencionClub`) y `secciones` (título, párrafos y pasos), que la
   ficha del torneo sin jugar enseña tal cual (desde 2026-12-04, para la Final). **En esa ficha lo primero
   son los jugadores**: comida, secciones, observaciones, «cómo funciona la Final» y el campo van en

@@ -1,8 +1,15 @@
 # Configuración del Worker para desplegarlo con wrangler (docs/worker.md).
 # Desde la carpeta worker/:  npx wrangler deploy
-# Sin secretos: el Worker solo lee datos públicos (GitHub Pages y la API pública de golfdirecto).
+# Sin secretos aquí. Los que hay (CLAVE_ALVARO, CLAVE_DAVID) se ponen con
+# `npx wrangler secret put <NOMBRE>` y viven solo en Cloudflare.
 
 name = "cuartillos"
 main = "worker.js"
 compatibility_date = "2026-11-01"
 workers_dev = true
+
+# Inscripciones CSC (docs/inscripciones-csc.md). El id no es secreto: solo sirve con la cuenta.
+[[d1_databases]]
+binding = "DB"
+database_name = "cuartillos"
+database_id = "a9a045a3-15c0-47ac-8f64-381594a0db26"

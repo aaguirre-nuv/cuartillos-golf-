@@ -752,6 +752,7 @@ function pintarSheet(){
   if(!st){el.innerHTML='';document.body.style.overflow='';return;}
   document.body.style.overflow='hidden';
   if(st.info){el.innerHTML=pintarInfo(st.info);return;}
+  if(st.asignar){el.innerHTML=pintarAsignar();return;}
   var r=st.r, nc=r.noClasificado, inv=r.tipoParticipacion==='Inv';
   var h='<div class="sheet"><button class="back-drop" data-act="cerrar" aria-label="Cerrar la tarjeta"></button><div class="panel" role="dialog" aria-modal="true" aria-label="Tarjeta de '+esc(st.nom)+'">'+
     '<div class="ph"><span class="grab"></span><div style="display:flex;align-items:center;gap:12px"><span class="pos'+(!nc&&r.posicionTorneo<=3?' top':'')+'">'+(nc?'–':r.posicionTorneo)+'</span>'+escudoMini(!inv&&r.idTempEquipo?nombreDe(r.idTempEquipo):null)+
@@ -991,9 +992,104 @@ VISTAS.estadisticas=function(campo){
 };
 
 /* ---------- LIGAS CSC ---------- */
+/* Inscripciones por el Worker (docs/inscripciones-csc.md). El encuentro abierto sale de csc2.json con la
+   misma regla que aplica el Worker: el primer encuentro de Cuartillos sin partidos de la liga. */
+var CSC={ins:null,t:0};
+function cscIns(forzar){
+  if(!WORKER) return Promise.resolve(null);
+  if(!forzar&&CSC.ins&&Date.now()-CSC.t<30000) return Promise.resolve(CSC.ins);
+  return fetch(WORKER.replace(/\/$/,'')+'/csc/inscripciones',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;})
+    .then(function(d){if(d){CSC.ins=d;CSC.t=Date.now();}return d;}).catch(function(){return null;});
+}
+function cscYo(){try{return localStorage.getItem('csc_jugador')||'';}catch(e){return '';}}
+function cscOrg(){try{return JSON.parse(localStorage.getItem('csc_org')||'null');}catch(e){return null;}}
+function cscPost(ruta,cuerpo,org){
+  var h={'Content-Type':'application/json'};if(org)h.Authorization='Bearer '+org.clave;
+  return fetch(WORKER.replace(/\/$/,'')+ruta,{method:'POST',headers:h,body:JSON.stringify(cuerpo)}).then(function(r){
+    return r.json().catch(function(){return {};}).then(function(j){if(!r.ok)throw new Error(j.error||('error '+r.status));CSC.ins=j;CSC.t=Date.now();return j;});
+  });
+}
+function cscAbierto(L){return (L.encuentros||[]).filter(function(e){return (e.equipos||[]).some(function(q){return q.nombre==='Cuartillos';});}).filter(function(e){return !(e.partidos||[]).length;})[0]||null;}
+function cscFormato(e){
+  if((e.partidos||[]).length){var fb=0,ind=0;e.partidos.forEach(function(p){if(p.tipo==='fourball')fb++;else ind++;});return {fourball:fb,individual:ind};}
+  return e.formatoPrevisto||{fourball:0,individual:0};
+}
+function cscTxtFormato(f){var t=[];if(f.fourball)t.push(f.fourball+' fourball');if(f.individual)t.push(f.individual+(f.individual>1?' individuales':' individual'));return t.join(' + ');}
+/* Ranking de selección del club (no de la RFGM): 2 mejores resultados netos sobre el par de los 3 últimos
+   torneos del circuito; un torneo a doble vuelta cuenta una vez, con la media (reglamento-csc-2026.md §15).
+   Mismo cálculo que buildCSCRanking de microsite.html. */
+function cscRanking(L,tarjetas,T){
+  var t=(tarjetas||[]).filter(function(x){return x.temp===T;}), nts=[];
+  t.forEach(function(x){if(nts.indexOf(x.ntorn)<0)nts.push(x.ntorn);});nts.sort(function(a,b){return a-b;});var u3=nts.slice(-3);
+  var r1=function(v){return Math.round(v*10)/10;};
+  var rk=(L.elegibles||[]).map(function(j){
+    var difs=u3.map(function(nt){var rs=t.filter(function(x){return x.nombre===j.nombre&&x.ntorn===nt;});if(!rs.length)return null;
+      return r1(rs.reduce(function(s,x){return s+(x.netoTotal||x.total||0)-(x.parTotal||72);},0)/rs.length);}).filter(function(v){return v!=null;});
+    var b2=difs.slice().sort(function(a,b){return a-b;}).slice(0,2);
+    return {nombre:j.nombre,n:difs.length,total:b2.length?r1(b2.reduce(function(s,v){return s+v;},0)):null};
+  });
+  rk.sort(function(a,b){var ga=a.n>=2?0:a.n===1?1:2,gb=b.n>=2?0:b.n===1?1:2;if(ga!==gb)return ga-gb;if(a.total==null&&b.total==null)return 0;if(a.total==null)return 1;if(b.total==null)return -1;return a.total-b.total;});
+  return rk.map(function(x){return x.nombre;});
+}
+function convocatoriaCsc(L,ins,tarjetas,T){
+  var ab=cscAbierto(L);
+  if(!ab) return '<section class="hero" style="gap:10px"><span class="eyebrow">CONVOCATORIA</span><div style="font-size:15px;line-height:1.45">Temporada terminada. La primera convocatoria de la próxima saldrá aquí, con las plazas por ranking y el botón para apuntarse.</div></section>';
+  var clave=ab.insId||ab.id, rival=(ab.equipos.filter(function(q){return q.nombre!=='Cuartillos';})[0]||{}).nombre||'';
+  var f=cscFormato(ab), nNec=f.fourball*2+f.individual, d=dias(ab.fecha);
+  var dat=(ins&&ins.ligas&&ins.ligas[L.id]&&ins.ligas[L.id][clave])||{inscritos:[],parejas:[]};
+  var apunt=dat.inscritos.map(function(x){return x.nombre;});
+  var orden=cscRanking(L,tarjetas,T);
+  var conPlaza=apunt.slice().sort(function(a,b){var ia=orden.indexOf(a),ib=orden.indexOf(b);return (ia<0?999:ia)-(ib<0?999:ib);}).slice(0,nNec);
+  var yo=cscYo(), org=cscOrg(), eleg=(L.elegibles||[]).filter(function(x){return x.nombre===yo;})[0];
+  var cerrada=ab.inscripcionCerrada||d<0;
+  S.cscCtx={liga:L.id,encuentro:clave,inscritos:apunt,formato:f,parejas:dat.parejas||[],elegibles:(L.elegibles||[]).map(function(x){return x.nombre;})};
+  var h='<section class="hero" style="gap:12px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="eyebrow">CONVOCATORIA</span><span class="pill" style="background:var(--gold);color:var(--navy2)">'+(d<0?'ya jugado':d===0?'¡hoy!':d===1?'mañana':'en '+d+' días')+'</span>'+(ab.fase&&ab.fase!=='liga'?'<span class="pill" style="background:rgba(255,255,255,.14)">'+esc(ab.fase)+'</span>':'')+'</div>'+
+    '<div><div class="disp" style="font-size:30px;line-height:1.05">vs '+esc(rival)+'</div><div style="color:var(--on-navy);margin-top:4px">'+fLarga(ab.fecha)+' · '+esc(ab.campo||'')+(nNec?' · '+cscTxtFormato(f):'')+'</div></div>';
+  h+='<div><div class="xs" style="font-weight:700;letter-spacing:1px;color:var(--on-navy);margin-bottom:6px">INSCRITOS '+apunt.length+(nNec?' DE '+nNec:'')+'</div>';
+  if(!ins) h+='<div class="sm" style="color:var(--on-navy)">No se pueden cargar las inscripciones ahora mismo. Prueba en un rato.</div>';
+  else if(!apunt.length) h+='<div class="sm" style="color:var(--on-navy)">Nadie se ha apuntado aún.</div>';
+  else h+='<div style="display:flex;flex-wrap:wrap;gap:6px">'+apunt.map(function(n){var p=conPlaza.indexOf(n)>=0, puede=org||n===yo;
+    return '<span style="display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 '+(puede?'4px':'12px')+' 0 12px;border-radius:999px;font-size:13px;'+(p?'background:var(--gold);color:var(--navy2);font-weight:700':'background:rgba(255,255,255,.12);color:#fff')+'">'+esc(n)+(p?' ✓':'')+
+      (puede&&!(cerrada&&!org)?'<button data-act="cscQuitar" data-v="'+esc(n)+'" aria-label="Quitar a '+esc(n)+'" style="border:0;background:transparent;color:inherit;min-width:30px;min-height:30px;font-size:16px;opacity:.75">×</button>':'')+'</span>';}).join('')+'</div>'+
+    (conPlaza.length&&apunt.length>conPlaza.length?'<div class="xs" style="color:var(--on-navy);margin-top:6px">✓ plaza por ranking del club; el resto, lista de espera.</div>':conPlaza.length?'<div class="xs" style="color:var(--on-navy);margin-top:6px">✓ plaza por ranking del club.</div>':'');
+  h+='</div>';
+  if(ins){
+    h+='<label class="xs" style="display:flex;flex-direction:column;gap:6px;font-weight:700;letter-spacing:1px;color:var(--on-navy)">SOY<select class="sel full" data-act="cscYo"><option value="">Elige tu nombre…</option>'+
+      S.cscCtx.elegibles.slice().sort(function(a,b){return a.localeCompare(b,'es');}).map(function(n){return '<option'+(n===yo?' selected':'')+'>'+esc(n)+'</option>';}).join('')+'</select></label>';
+    if(cerrada) h+='<div class="btn off">La convocatoria está cerrada</div>';
+    else if(!yo) h+='<div class="sm" style="color:var(--on-navy)">Elige tu nombre para apuntarte.</div>';
+    else if(!eleg) h+='<div class="sm" style="color:var(--on-navy)">No estás en la lista de elegibles de '+esc(L.nombre||'esta liga')+'.</div>';
+    else if(!eleg.altaRFGM) h+='<div class="warn" style="color:var(--ink)">Falta confirmar que la federación te tiene en su lista de elegibles. En cuanto conste, podrás apuntarte.</div>';
+    else if(apunt.indexOf(yo)>=0) h+='<button class="btn ghost" data-act="cscQuitar" data-v="'+esc(yo)+'">Quitar mi inscripción</button>';
+    else h+='<button class="btn gold" data-act="cscApuntar">Apuntarme</button>';
+  }
+  if((dat.parejas||[]).length) h+='<div style="border-top:1px solid rgba(255,255,255,.15);padding-top:12px"><div class="xs" style="font-weight:700;letter-spacing:1px;color:var(--on-navy);margin-bottom:6px">PARTIDOS</div>'+
+    dat.parejas.map(function(p,i){return '<div class="box" style="margin-bottom:6px;font-size:14px"><span class="xs" style="color:var(--on-navy)">'+(p.tipo==='fourball'?'Fourball':'Individual')+'</span><br><b>'+p.jugadores.map(function(n){return apunt.indexOf(n)<0?'<s style="opacity:.6">'+esc(n)+'</s> <span class="xs" style="color:var(--gold)">(ya no está inscrito)</span>':esc(n);}).join(' &amp; ')+'</b></div>';}).join('')+'</div>';
+  if(org&&ins){
+    var resto=S.cscCtx.elegibles.filter(function(n){return apunt.indexOf(n)<0;}).sort(function(a,b){return a.localeCompare(b,'es');});
+    h+='<div style="border-top:1px solid rgba(255,255,255,.15);padding-top:12px;display:flex;flex-direction:column;gap:8px"><div class="xs" style="font-weight:700;letter-spacing:1px;color:var(--gold)">ORGANIZADOR · '+esc(org.quien.toUpperCase())+'</div>'+
+      '<select class="sel full" data-act="cscOrgApuntar"><option value="">Apuntar a otro jugador…</option>'+resto.map(function(n){return '<option>'+esc(n)+'</option>';}).join('')+'</select>'+
+      '<div class="grid2"><button class="btn gold" data-act="cscAsignar"'+(apunt.length<2?' disabled style="opacity:.5"':'')+'>Asignar partidos</button><button class="btn ghost" data-act="cscSalir">Salir</button></div></div>';
+  }
+  return h+'</section>';
+}
+function pintarAsignar(){
+  var c=S.cscCtx, opts=function(sel){return '<option value="">—</option>'+c.inscritos.map(function(n){return '<option'+(n===sel?' selected':'')+'>'+esc(n)+'</option>';}).join('');};
+  var prev=function(tipo,i,k){var xs=c.parejas.filter(function(p){return p.tipo===tipo;});return xs[i]&&xs[i].jugadores[k]||'';};
+  var h='<div class="sheet"><button class="back-drop" data-act="cerrar" aria-label="Cerrar"></button><div class="panel" role="dialog" aria-modal="true" aria-label="Asignar partidos">'+
+    '<div class="ph"><span class="grab"></span><div style="display:flex;align-items:center;justify-content:space-between"><b style="font-size:16px">Asignar partidos</b><button class="x" data-act="cerrar" aria-label="Cerrar">'+ico('x',20)+'</button></div><span class="xs muted">'+c.inscritos.length+' inscritos · '+cscTxtFormato(c.formato)+'</span></div><div style="padding:14px;display:flex;flex-direction:column;gap:12px">';
+  for(var i=0;i<c.formato.fourball;i++) h+='<div><div class="xs muted" style="font-weight:700;margin-bottom:4px">FOURBALL '+(i+1)+'</div><div class="grid2"><select class="sel full" id="asig-fb'+i+'a">'+opts(prev('fourball',i,0))+'</select><select class="sel full" id="asig-fb'+i+'b">'+opts(prev('fourball',i,1))+'</select></div></div>';
+  for(var j=0;j<c.formato.individual;j++) h+='<div><div class="xs muted" style="font-weight:700;margin-bottom:4px">INDIVIDUAL '+(j+1)+'</div><select class="sel full" id="asig-in'+j+'">'+opts(prev('individual',j,0))+'</select></div>';
+  return h+'<button class="btn gold" data-act="cscGuardarAsig">Guardar</button></div></div></div>';
+}
+function cscError(e){alert('No se ha podido: '+((e&&e.message)||e));}
 VISTAS.csc=function(liga){
   if(liga==='ES'||liga==='FS') S.cscL=liga;
-  return load('csc.json').then(function(c){
+  return Promise.all([load('csc.json'),load('csc2.json'),cscIns()]).then(function(xx){
+    var c=xx[0], c2=xx[1]||{}, ins=xx[2], L2=(c2.ligas||[]).filter(function(x){return x.id===S.cscL;})[0];
+    return (L2?load('tarjetas_'+c2.temporada+'.json'):Promise.resolve(null)).then(function(tj){return [c,L2,ins,tj,c2.temporada];});
+  }).then(function(xx){
+    var c=xx[0], L2=xx[1];
     var mods=(c&&c.modalidades)||[], m=mods.filter(function(x){return x.id===S.cscL;})[0]||mods[0];
     if(!m) return '<main><div class="wrap card">No hay datos de las ligas.</div></main>';
     var ps=(m.partidos||[]).slice().sort(function(a,b){return a.fecha<b.fecha?-1:1;});
@@ -1003,13 +1099,15 @@ VISTAS.csc=function(liga){
     var h='<div class="pagehead"><div class="wrap">'+back('#/','Inicio')+'<div><h1>Ligas de Clubes sin Campo</h1><div class="sm" style="color:var(--on-navy);margin-top:4px">Federación de Golf de Madrid · '+(ps[0]?ps[0].fecha.slice(0,4):'')+'</div></div>'+
       '<div class="seg" role="tablist" style="background:rgba(255,255,255,.12)">'+mods.map(function(x){var on=x.id===m.id;return '<button role="tab" aria-selected="'+on+'" class="'+(on?'on':'')+'" style="'+(on?'background:var(--gold);color:var(--navy2)':'color:#fff')+'" data-act="cscL" data-v="'+x.id+'">'+(x.id==='ES'?'Entre semana':'Fin de semana')+'</button>';}).join('')+'</div></div></div>';
     h+='<main><div class="wrap stack" style="max-width:720px">';
-    h+='<section class="hero" style="gap:10px"><span class="eyebrow">CONVOCATORIA</span>'+(prox?'<div style="font-size:16px;font-weight:700">'+esc(prox.rival)+' · '+fLarga(prox.fecha)+'</div><div style="color:var(--on-navy)">'+esc(prox.campo||'')+'</div><a class="btn gold" href="microsite.html">Apuntarme (microsite actual)</a>':'<div style="font-size:15px;line-height:1.45">Temporada terminada. La primera convocatoria de la próxima saldrá aquí, con las plazas por ranking y el botón para apuntarse.</div>')+'</section>';
+    h+=L2?convocatoriaCsc(L2,xx[2],xx[3],xx[4]):'<section class="hero"><span class="eyebrow">CONVOCATORIA</span><div>No hay datos de la convocatoria.</div></section>';
     h+='<div class="grid3" style="text-align:center"><div class="card" style="padding:10px"><div class="num" style="font-size:28px;color:var(--navy)">'+cnt('G')+'</div><div class="xs muted">Ganados</div></div><div class="card" style="padding:10px"><div class="num" style="font-size:28px;color:var(--muted)">'+cnt('E')+'</div><div class="xs muted">Empatados</div></div><div class="card" style="padding:10px"><div class="num" style="font-size:28px;color:var(--red)">'+cnt('P')+'</div><div class="xs muted">Perdidos</div></div></div>';
     if(elim) h+='<div style="background:var(--bad-bg);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45;color:var(--bad)"><b>'+faseCsc(elim.id)+':</b> '+esc(elim.rival)+(elim.detalle?' ('+esc(elim.detalle)+')':'')+' en '+esc(elim.campo)+', '+fCorta(elim.fecha)+'. Eliminados.</div>';
     h+='<section class="card flush">'+ps.slice().reverse().map(function(p){
       return '<details style="border-top:1px solid var(--line2)"><summary style="list-style:none;display:flex;align-items:center;gap:12px;min-height:60px;padding:0 14px"><span style="width:56px;font-size:12px;font-weight:700;color:var(--muted)">'+faseCsc(p.id).replace('Jornada ','J')+'</span><span style="flex:1;min-width:0"><span class="name" style="display:block;font-weight:600;font-size:15px">'+esc(p.rival||'')+'</span><span class="sub" style="display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(p.fecha?fCorta(p.fecha):'')+' · '+esc(p.campo||'')+'</span></span>'+(p.resultado?'<span class="res '+p.resultado+'">'+p.resultado+'</span>':'<span class="xs muted">pendiente</span>')+'</summary>'+
         '<div style="padding:0 14px 14px 82px;font-size:13px;line-height:1.5" class="muted">'+(p.formato?esc(p.formato)+'<br>':'')+(p.detalle?'Resultado: '+esc(p.detalle)+'<br>':'')+(p.ups_favor!=null?'Ups: '+p.ups_favor+' a '+p.ups_contra+'<br>':'')+(p.jugadores&&p.jugadores.length?'Jugaron: '+p.jugadores.map(esc).join(', '):'')+'</div></details>';
-    }).join('')+'</section></div></main>';
+    }).join('')+'</section>'+
+      (WORKER&&!cscOrg()?'<div style="text-align:center"><button data-act="cscEntrar" style="border:0;background:transparent;color:var(--muted);font-size:13px;min-height:44px;text-decoration:underline">Organizadores</button></div>':'')+
+      '</div></main>';
     return h;
   });
 };
@@ -1058,12 +1156,35 @@ document.addEventListener('click',function(e){
   else if(a==='modo'){S.sheet.modo=v;pintarSheet();}
   else if(a==='vuelta'){S.sheet.k=+v;S.sheet.hoyo=null;pintarSheet();}
   else if(a==='hoyo'){S.sheet.hoyo=S.sheet.hoyo===+v?null:+v;var y=document.querySelector('.sheet .panel');var st=y?y.scrollTop:0;pintarSheet();var p=document.querySelector('.sheet .panel');if(p)p.scrollTop=st;}
+  else if(a==='cscApuntar'&&S.cscCtx){b.disabled=true;cscPost('/csc/apuntar',{liga:S.cscCtx.liga,encuentro:S.cscCtx.encuentro,jugador:cscYo()}).then(rerender,function(er){b.disabled=false;cscError(er);});}
+  else if(a==='cscQuitar'&&S.cscCtx){
+    var org=cscOrg(), yo=cscYo(), comoOrg=org&&v!==yo;
+    if(!confirm(v===yo?'¿Quitar tu inscripción?':'¿Quitar a '+v+'?'))return;
+    (comoOrg?cscPost('/csc/org/quitar',{liga:S.cscCtx.liga,encuentro:S.cscCtx.encuentro,jugador:v},org):cscPost('/csc/quitar',{liga:S.cscCtx.liga,encuentro:S.cscCtx.encuentro,jugador:v},null)).then(rerender,cscError);
+  }
+  else if(a==='cscEntrar'){
+    var clave=prompt('Clave de organizador:'); if(!clave)return;
+    fetch(WORKER.replace(/\/$/,'')+'/csc/org/quien',{headers:{Authorization:'Bearer '+clave.trim()}}).then(function(r){return r.ok?r.json():Promise.reject(new Error('clave no válida'));})
+      .then(function(j){try{localStorage.setItem('csc_org',JSON.stringify({clave:clave.trim(),quien:j.organizador}));}catch(e){}rerender();},cscError);
+  }
+  else if(a==='cscSalir'){try{localStorage.removeItem('csc_org');}catch(e){}rerender();}
+  else if(a==='cscAsignar'&&S.cscCtx){S.sheet={asignar:true};pintarSheet();}
+  else if(a==='cscGuardarAsig'&&S.cscCtx){
+    var c=S.cscCtx, par=[], val=function(id){var x=document.getElementById(id);return x?x.value:'';};
+    for(var i=0;i<c.formato.fourball;i++){var pa=val('asig-fb'+i+'a'),pb=val('asig-fb'+i+'b');if(pa&&pb)par.push({tipo:'fourball',jugadores:[pa,pb]});}
+    for(var j=0;j<c.formato.individual;j++){var pi=val('asig-in'+j);if(pi)par.push({tipo:'individual',jugadores:[pi]});}
+    var usados=[];par.forEach(function(p){usados=usados.concat(p.jugadores);});
+    if(usados.some(function(n,k){return usados.indexOf(n)!==k;})){alert('Hay un jugador en dos partidos.');return;}
+    cscPost('/csc/org/parejas',{liga:c.liga,encuentro:c.encuentro,parejas:par},cscOrg()).then(function(){cerrarSheet();rerender();},cscError);
+  }
 });
 document.addEventListener('change',function(e){
   var s=e.target.closest('select[data-act]'); if(!s) return;
   var a=s.getAttribute('data-act');
   if(a==='temp'){S.temp=+s.value;rerender();}
   else if(a==='campoE'){S.campoE=s.value;location.hash='#/estadisticas/'+encodeURIComponent(s.value);}
+  else if(a==='cscYo'){try{localStorage.setItem('csc_jugador',s.value);}catch(e){}rerender();}
+  else if(a==='cscOrgApuntar'&&s.value&&S.cscCtx){cscPost('/csc/org/apuntar',{liga:S.cscCtx.liga,encuentro:S.cscCtx.encuentro,jugador:s.value},cscOrg()).then(rerender,cscError);}
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&S.sheet)cerrarSheet();});
 window.addEventListener('hashchange',render);

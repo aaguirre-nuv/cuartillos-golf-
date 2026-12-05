@@ -1,73 +1,91 @@
 /**
  * Worker del microsite de Cuartillos (Cloudflare Workers, plan gratuito).
  *
- * Hoy hace una sola cosa: GET /golfdirecto/<id> devuelve los inscritos y las partidas de un torneo
- * de golfdirecto, con el mismo formato que datos/golfdirecto/<id>.json (la foto que hace
- * herramientas/golfdirecto_inscritos.py), para que app.html los enseñe al momento.
+ * 1. GET /golfdirecto/<id>: inscritos y partidas de un torneo de golfdirecto, con el mismo formato
+ *    que datos/golfdirecto/<id>.json (la foto de herramientas/golfdirecto_inscritos.py), para que
+ *    app.html los enseñe al momento. La API pública de golfdirecto solo admite llamadas desde su
+ *    propia web, así que el navegador de un socio no puede leerla (docs/golfdirecto.md).
+ *    - Solo torneos sin jugar que estén en el calendario del club (no es un proxy abierto).
+ *    - Solo nombre (el del club si casa con jugadores.json), hándicap de juego, equipo y partida.
+ *    - Guarda la respuesta 5 minutos.
  *
- * Por qué hace falta: la API pública de golfdirecto solo admite llamadas desde su propia web, así que
- * el navegador de un socio no puede leerla desde el microsite (docs/golfdirecto.md).
+ * 2. Inscripciones a las Ligas de Clubes sin Campo (CSC), guardadas en D1 (docs/inscripciones-csc.md):
+ *    GET  /csc/inscripciones                 inscritos activos y asignaciones de la temporada
+ *    POST /csc/apuntar | /csc/quitar         el propio socio, solo en el encuentro abierto
+ *    GET  /csc/org/quien                     con clave de organizador
+ *    POST /csc/org/apuntar | /csc/org/quitar | /csc/org/parejas
+ *    El encuentro abierto y los elegibles salen de datos/csc2.json publicado, con la misma regla
+ *    que la app: el primer encuentro de Cuartillos sin partidos de cada liga.
  *
- * Reglas:
- *  - Solo sirve torneos sin jugar que estén en el calendario del club (no es un proxy abierto).
- *  - Devuelve solo lo que enseña la app: nombre (el del club si casa con jugadores.json), hándicap
- *    de juego, equipo y partida; nada de licencias, fotos ni claves de golfdirecto.
- *  - Guarda la respuesta 5 minutos: si veinte socios abren la ficha a la vez, golfdirecto recibe una
- *    sola llamada.
- *  - Solo responde a las páginas del club (cabecera CORS).
- *
- * Más adelante crecerá con las inscripciones a las ligas CSC y el área de organizadores
- * (docs/organizacion-2027.md). Cómo se despliega: docs/worker.md.
+ * Solo responde a las páginas del club (cabecera CORS). Cómo se despliega: docs/worker.md.
  */
 
 const DATOS = 'https://aaguirre-nuv.github.io/cuartillos-golf-/datos/';
 const ORIGENES = ['https://aaguirre-nuv.github.io'];
 const API = 'https://www.golfdirecto.com/api/v2/public/';
 const CACHE_SEG = 300;
+const LIGAS = ['ES', 'FS'];
 
 export default {
   async fetch(request, env, ctx) {
+    env = env || {};
+    const origenes = ORIGENES.concat(env.ORIGEN_EXTRA ? [env.ORIGEN_EXTRA] : []);
     const origen = request.headers.get('Origin') || '';
     const cors = {
-      'Access-Control-Allow-Origin': ORIGENES.includes(origen) ? origen : ORIGENES[0],
-      'Access-Control-Allow-Methods': 'GET, OPTIONS',
+      'Access-Control-Allow-Origin': origenes.includes(origen) ? origen : ORIGENES[0],
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+      'Access-Control-Max-Age': '86400',
       Vary: 'Origin',
     };
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    if (request.method !== 'GET') return json({ error: 'método no permitido' }, 405, cors);
 
     const url = new URL(request.url);
-    const m = url.pathname.match(/^\/golfdirecto\/([0-9a-f]{24})$/);
-    if (!m) return json({ error: 'no encontrado' }, 404, cors);
-    const game = m[1];
-
-    const datos = (env && env.DATOS_URL) || DATOS;
-    const cache = typeof caches !== 'undefined' ? caches.default : null;
-    const clave = new Request('https://cache.cuartillos/golfdirecto/' + game);
-    if (cache) {
-      const guardada = await cache.match(clave);
-      if (guardada) return conCors(guardada, cors);
-    }
-
+    const datos = env.DATOS_URL || DATOS;
     try {
-      const [cal, jugadores] = await Promise.all([leerDatos(datos + 'calendario.json'), leerDatos(datos + 'jugadores.json')]);
-      const torneo = cal.find(t => !t.jugado && String(t.urlGolfDirecto || '').includes('/game/' + game));
-      if (!torneo) return json({ error: 'torneo no publicado en el calendario del club' }, 404, cors);
-      const socios = jugadores.filter(j => j.temporada === torneo.temporada);
-      const cuerpo = await foto(game, socios);
-      const resp = json(cuerpo, 200, { ...cors, 'Cache-Control': 'public, max-age=' + CACHE_SEG });
-      if (cache && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(clave, resp.clone()));
-      return resp;
+      const gd = url.pathname.match(/^\/golfdirecto\/([0-9a-f]{24})$/);
+      if (gd && request.method === 'GET') return await golfdirecto(gd[1], datos, cors, ctx);
+      if (url.pathname.startsWith('/csc/')) return await csc(request, url.pathname, env, datos, cors);
+      return json({ error: 'no encontrado' }, 404, cors);
     } catch (e) {
-      return json({ error: 'golfdirecto no responde', detalle: String(e && e.message || e) }, 502, cors);
+      if (e instanceof Fallo) return json({ error: e.message }, e.status, cors);
+      return json({ error: 'error interno', detalle: String((e && e.message) || e) }, 500, cors);
     }
   },
 };
 
-async function leerDatos(url) {
-  const r = await fetch(url, { cf: { cacheTtl: 3600 } });
-  if (!r.ok) throw new Error('datos del club: ' + r.status);
+class Fallo extends Error {
+  constructor(status, mensaje) { super(mensaje); this.status = status; }
+}
+
+async function leerDatos(url, ttl) {
+  const r = await fetch(url, { cf: { cacheTtl: ttl || 3600 } });
+  if (!r.ok) throw new Fallo(502, 'datos del club: ' + r.status);
   return r.json();
+}
+
+/* ============================== golfdirecto ============================== */
+
+async function golfdirecto(game, datos, cors, ctx) {
+  const cache = typeof caches !== 'undefined' ? caches.default : null;
+  const clave = new Request('https://cache.cuartillos/golfdirecto/' + game);
+  if (cache) {
+    const guardada = await cache.match(clave);
+    if (guardada) return conCors(guardada, cors);
+  }
+  const [cal, jugadores] = await Promise.all([leerDatos(datos + 'calendario.json'), leerDatos(datos + 'jugadores.json')]);
+  const torneo = cal.find(t => !t.jugado && String(t.urlGolfDirecto || '').includes('/game/' + game));
+  if (!torneo) return json({ error: 'torneo no publicado en el calendario del club' }, 404, cors);
+  const socios = jugadores.filter(j => j.temporada === torneo.temporada);
+  let cuerpo;
+  try {
+    cuerpo = await foto(game, socios);
+  } catch (e) {
+    return json({ error: 'golfdirecto no responde', detalle: String((e && e.message) || e) }, 502, cors);
+  }
+  const resp = json(cuerpo, 200, { ...cors, 'Cache-Control': 'public, max-age=' + CACHE_SEG });
+  if (cache && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(clave, resp.clone()));
+  return resp;
 }
 
 async function leerGd(ruta) {
@@ -124,6 +142,152 @@ function ahoraMadrid() {
     .formatToParts(new Date()).map(x => [x.type, x.value]));
   return `${+p.day}/${+p.month} a las ${+p.hour}:${p.minute}`;
 }
+function hoyMadrid() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+}
+
+/* ============================== CSC ============================== */
+
+async function csc(request, ruta, env, datos, cors) {
+  if (!env.DB) throw new Fallo(503, 'inscripciones no configuradas');
+  const c2 = await leerDatos(datos + 'csc2.json', 300);
+  const temporada = c2.temporada;
+
+  if (ruta === '/csc/inscripciones' && request.method === 'GET') {
+    return json(await listado(env.DB, temporada), 200, { ...cors, 'Cache-Control': 'no-store' });
+  }
+
+  if (ruta.startsWith('/csc/org/')) {
+    const quien = organizador(request, env);
+    if (!quien) throw new Fallo(401, 'clave de organizador no válida');
+    if (ruta === '/csc/org/quien' && request.method === 'GET') return json({ organizador: quien }, 200, cors);
+    if (request.method !== 'POST') throw new Fallo(405, 'método no permitido');
+    const b = await cuerpo(request);
+    const L = liga(c2, b.liga);
+    const e = encuentroNuestro(L, b.encuentro);
+    if (ruta === '/csc/org/apuntar') {
+      elegible(L, b.jugador, false);
+      await alta(env.DB, temporada, L.id, claveDe(e), b.jugador, quien);
+    } else if (ruta === '/csc/org/quitar') {
+      await baja(env.DB, temporada, L.id, claveDe(e), b.jugador, quien);
+    } else if (ruta === '/csc/org/parejas') {
+      await guardarParejas(env.DB, temporada, L.id, claveDe(e), b.parejas, quien);
+    } else throw new Fallo(404, 'no encontrado');
+    return json(await listado(env.DB, temporada), 200, { ...cors, 'Cache-Control': 'no-store' });
+  }
+
+  if ((ruta === '/csc/apuntar' || ruta === '/csc/quitar') && request.method === 'POST') {
+    const b = await cuerpo(request);
+    const L = liga(c2, b.liga);
+    const ab = abierto(L);
+    if (!ab || claveDe(ab) !== b.encuentro) throw new Fallo(409, 'ese encuentro no admite inscripciones');
+    if (ab.inscripcionCerrada) throw new Fallo(409, 'la convocatoria está cerrada');
+    if (ab.fecha && ab.fecha < hoyMadrid()) throw new Fallo(409, 'el encuentro ya ha pasado');
+    if (ruta === '/csc/apuntar') {
+      elegible(L, b.jugador, true);
+      await alta(env.DB, temporada, L.id, b.encuentro, b.jugador, 'socio');
+    } else {
+      await baja(env.DB, temporada, L.id, b.encuentro, b.jugador, 'socio');
+    }
+    return json(await listado(env.DB, temporada), 200, { ...cors, 'Cache-Control': 'no-store' });
+  }
+
+  throw new Fallo(404, 'no encontrado');
+}
+
+async function cuerpo(request) {
+  const largo = +(request.headers.get('Content-Length') || 0);
+  if (largo > 20000) throw new Fallo(413, 'petición demasiado grande');
+  let b;
+  try { b = await request.json(); } catch (e) { throw new Fallo(400, 'el cuerpo no es JSON'); }
+  if (!b || typeof b !== 'object') throw new Fallo(400, 'el cuerpo no es un objeto');
+  return b;
+}
+
+function liga(c2, id) {
+  if (!LIGAS.includes(id)) throw new Fallo(400, 'liga desconocida');
+  const L = (c2.ligas || []).find(x => x.id === id);
+  if (!L) throw new Fallo(404, 'liga sin datos');
+  return L;
+}
+const esNuestro = e => (e.equipos || []).some(q => q.nombre === 'Cuartillos');
+const claveDe = e => e.insId || e.id;
+function abierto(L) {
+  return (L.encuentros || []).filter(esNuestro).find(e => !(e.partidos || []).length) || null;
+}
+function encuentroNuestro(L, clave) {
+  const e = (L.encuentros || []).filter(esNuestro).find(x => claveDe(x) === clave);
+  if (!e) throw new Fallo(404, 'encuentro desconocido');
+  return e;
+}
+function elegible(L, jugador, exigeAlta) {
+  if (typeof jugador !== 'string' || !jugador) throw new Fallo(400, 'falta el jugador');
+  const j = (L.elegibles || []).find(x => x.nombre === jugador);
+  if (!j) throw new Fallo(403, 'no está en la lista de elegibles de ' + (L.nombre || L.id));
+  if (exigeAlta && !j.altaRFGM) throw new Fallo(403, 'falta confirmar que la federación lo tiene en la lista de elegibles');
+}
+
+async function alta(db, temporada, ligaId, encuentro, jugador, por) {
+  try {
+    await db.prepare('INSERT INTO inscripciones (temporada, liga, encuentro, jugador, alta, alta_por) VALUES (?, ?, ?, ?, ?, ?)')
+      .bind(temporada, ligaId, encuentro, jugador, new Date().toISOString(), por).run();
+  } catch (e) {
+    if (/UNIQUE/i.test(String(e && e.message))) throw new Fallo(409, 'ya estaba inscrito');
+    throw e;
+  }
+}
+async function baja(db, temporada, ligaId, encuentro, jugador, por) {
+  if (typeof jugador !== 'string' || !jugador) throw new Fallo(400, 'falta el jugador');
+  const r = await db.prepare('UPDATE inscripciones SET baja = ?, baja_por = ? WHERE temporada = ? AND liga = ? AND encuentro = ? AND jugador = ? AND baja IS NULL')
+    .bind(new Date().toISOString(), por, temporada, ligaId, encuentro, jugador).run();
+  if (!r.meta || !r.meta.changes) throw new Fallo(404, 'no estaba inscrito');
+}
+async function guardarParejas(db, temporada, ligaId, encuentro, parejas, por) {
+  if (!Array.isArray(parejas) || parejas.length > 20) throw new Fallo(400, 'asignación no válida');
+  const limpias = parejas.map(p => {
+    if (!p || !['fourball', 'individual'].includes(p.tipo) || !Array.isArray(p.jugadores)) throw new Fallo(400, 'asignación no válida');
+    const n = p.tipo === 'fourball' ? 2 : 1;
+    if (p.jugadores.length !== n || p.jugadores.some(x => typeof x !== 'string' || !x || x.length > 80)) throw new Fallo(400, 'asignación no válida');
+    return { tipo: p.tipo, jugadores: p.jugadores };
+  });
+  await db.prepare('INSERT INTO convocatorias (temporada, liga, encuentro, parejas, actualizado, por) VALUES (?, ?, ?, ?, ?, ?) ' +
+    'ON CONFLICT (temporada, liga, encuentro) DO UPDATE SET parejas = excluded.parejas, actualizado = excluded.actualizado, por = excluded.por')
+    .bind(temporada, ligaId, encuentro, JSON.stringify(limpias), new Date().toISOString(), por).run();
+}
+
+async function listado(db, temporada) {
+  const [ins, conv] = await Promise.all([
+    db.prepare('SELECT liga, encuentro, jugador, alta FROM inscripciones WHERE temporada = ? AND baja IS NULL ORDER BY COALESCE(alta, \'\'), id').bind(temporada).all(),
+    db.prepare('SELECT liga, encuentro, parejas, actualizado, por FROM convocatorias WHERE temporada = ?').bind(temporada).all(),
+  ]);
+  const out = { temporada, ligas: {} };
+  const hueco = (l, e) => {
+    out.ligas[l] = out.ligas[l] || {};
+    return (out.ligas[l][e] = out.ligas[l][e] || { inscritos: [], parejas: [] });
+  };
+  (ins.results || []).forEach(r => hueco(r.liga, r.encuentro).inscritos.push({ nombre: r.jugador, alta: r.alta }));
+  (conv.results || []).forEach(r => { const h = hueco(r.liga, r.encuentro); h.parejas = JSON.parse(r.parejas); h.parejasPor = r.por; h.parejasFecha = r.actualizado; });
+  return out;
+}
+
+function organizador(request, env) {
+  const m = (request.headers.get('Authorization') || '').match(/^Bearer\s+(.+)$/);
+  if (!m) return null;
+  const dada = m[1].trim();
+  for (const [nombre, clave] of [['alvaro', env.CLAVE_ALVARO], ['david', env.CLAVE_DAVID]]) {
+    if (clave && clave.length >= 12 && iguales(dada, clave)) return nombre;
+  }
+  return null;
+}
+// Comparación sin atajos, para no dar pistas por el tiempo de respuesta.
+function iguales(a, b) {
+  const x = new TextEncoder().encode(a), y = new TextEncoder().encode(b);
+  let d = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) d |= (x[i] || 0) ^ (y[i] || 0);
+  return d === 0;
+}
+
+/* ============================== utilidades ============================== */
 
 function json(obj, status, headers) {
   return new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', ...headers } });

@@ -10,8 +10,16 @@
    Cloudflare de Álvaro, con wrangler desde `worker/`; ver [`worker.md`](worker.md)). Comprobado: la
    Final devuelve los 9 inscritos y lo jugado da 404. `app.html` ya lo usa, y en la web publicada
    (Edge sin ventana, 11:41) la ficha de la Final pone «Inscritos según golfdirecto, 5/12 a las 11:41»,
-   la hora del momento, no la de la foto (10:56). **Falta**: verlo en un móvil; invitar a David a la cuenta
-   para 2027. La foto de golfdirecto queda de respaldo: relanzarla al cerrar la inscripción.
+   la hora del momento, no la de la foto (10:56); visto también en el móvil de Álvaro (11:51). **Falta**:
+   invitar a David a la cuenta para 2027. La foto de golfdirecto queda de respaldo: relanzarla al
+   cerrar la inscripción.
+1. **Inscripciones CSC por el Worker, hechas el 2026-12-05** ([`inscripciones-csc.md`](inscripciones-csc.md)):
+   base D1 con el histórico de 2026 migrado de JSONBin (86 inscripciones, 4 asignaciones), convocatoria
+   con «Soy…», apuntarse y área de organizadores en la app, probado en local de punta a punta. El
+   microsite viejo ya no escribe ni lleva la clave de JSONBin ni el PIN, y **se abandona** (Álvaro).
+   **Falta**: que Álvaro ponga las claves de organizador desde `worker/` con
+   `npx wrangler secret put CLAVE_ALVARO` y `CLAVE_DAVID`; regenerar la clave maestra de JSONBin cuando
+   estén migradas las otras aplicaciones.
 
 Hecho el 2026-12-05 en la app (todo en `main`): partidas provisionales sin horas ni números (por
 clasificación o hándicap, sucesivas o a tiro, invitados con su anfitrión), inscritos en la portada,

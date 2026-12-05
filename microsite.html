@@ -457,7 +457,6 @@ var csc2Data = null;  // csc2.json, el modelo nuevo: lo usa la seccion CSC
 var cscMode = 'ES';
 var cscJugador = '';
 var cscAdmin = false;
-var ADMIN_PIN = 'CUART2026';
 var insData = {ES:{}, FS:{}};
 var _pairCtx = null;
 
@@ -473,23 +472,36 @@ function renderCSC() {
   });
 }
 
-var JBIN_ID = '69d3c0aaaaba882197ccddef';
-var INS_YEAR = 2026; // Change each season
-var JBIN_KEY = '$2a$10$2Y9gS7sOIARKbtHusrv.B.gSVjDbAB.ggWQ4GqafsJc24MRrjodrG';
-var JBIN_URL = 'https://api.jsonbin.io/v3/b/' + JBIN_ID;
+// Inscripciones CSC: desde el 2026-12-05 viven en el Worker (D1) y este microsite solo las lee.
+// Apuntarse, quitarse y lo de organizadores se hace en app.html (docs/inscripciones-csc.md).
+// Aquí se convierten al formato de siempre: insData[liga][<encuentro>_<temporada>] = [nombres],
+// y [..._parejas] = asignación.
+var INS_YEAR = 2026; // se actualiza con la temporada que devuelve el Worker
+var WORKER_CSC = 'https://cuartillos.cuartillos-golf.workers.dev/csc/inscripciones';
+function leerInsWorker() {
+  return fetch(WORKER_CSC, {cache: 'no-store'})
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(d) {
+      if (!d || !d.ligas) return;
+      INS_YEAR = d.temporada || INS_YEAR;
+      var out = {};
+      Object.keys(d.ligas).forEach(function(l) {
+        out[l] = {};
+        Object.keys(d.ligas[l]).forEach(function(e) {
+          var x = d.ligas[l][e], k = e + '_' + INS_YEAR;
+          out[l][k] = (x.inscritos || []).map(function(i) { return i.nombre; });
+          if (x.parejas && x.parejas.length) out[l][k + '_parejas'] = x.parejas;
+        });
+      });
+      insData = out;
+      try { localStorage.setItem('csc_ins', JSON.stringify(insData)); } catch(e) {}
+    });
+}
+function irAppCsc(modId) { location.href = 'app.html#/csc/' + (modId || cscMode || 'ES'); }
 
-// Load inscriptions immediately at startup from localStorage (instant)
-// then refresh from JSONBin in background
 (function initIns() {
   try { var s = localStorage.getItem('csc_ins'); if (s) insData = JSON.parse(s); } catch(e) {}
-  fetch(JBIN_URL + '/latest', {headers:{'X-Master-Key':JBIN_KEY,'X-Bin-Meta':'false'}})
-    .then(function(r){return r.ok?r.json():null;})
-    .then(function(d){
-      if(d && typeof d==='object'){
-        insData = d;
-        try{localStorage.setItem('csc_ins',JSON.stringify(insData));}catch(e){}
-      }
-    }).catch(function(){});
+  leerInsWorker().catch(function(){});
   // Also preload tarjetas for ranking in portada
   if(!window._cscTarjetas){
     fetch(BASE+'tarjetas_2026.json'+CV)
@@ -520,26 +532,9 @@ function purgePastIns(data) {
 }
 
 function loadIns() {
-  return fetch(JBIN_URL + '/latest', {
-    headers: {'X-Master-Key': JBIN_KEY, 'X-Bin-Meta': 'false'}
-  })
-  .then(function(r) { return r.ok ? r.json() : null; })
-  .then(function(d) {
-    if (d && typeof d === 'object') insData = d;
-    try { localStorage.setItem('csc_ins', JSON.stringify(insData)); } catch(e) {}
-  })
-  .catch(function() {
+  return leerInsWorker().catch(function() {
     try { var s = localStorage.getItem('csc_ins'); if (s) insData = JSON.parse(s); } catch(e) {}
   });
-}
-
-function saveIns() {
-  try { localStorage.setItem('csc_ins', JSON.stringify(insData)); } catch(e) {}
-  return fetch(JBIN_URL, {
-    method: 'PUT',
-    headers: {'Content-Type': 'application/json', 'X-Master-Key': JBIN_KEY},
-    body: JSON.stringify(insData)
-  }).catch(function() {});
 }
 
 function populateJugSel() {
@@ -564,142 +559,18 @@ function onJugadorChange() {
   showCSC(cscMode, null);
 }
 
-function showAdminPin() {
-  var pin = prompt('PIN de organizador:');
-  if (pin === ADMIN_PIN) {
-    cscAdmin = true;
-    el('csc-admin-bar').style.display = 'flex';
-    showCSC(cscMode, null);
-  } else if (pin !== null) {
-    alert('PIN incorrecto');
-  }
-}
-
-function exitAdmin() {
-  cscAdmin = false;
-  el('csc-admin-bar').style.display = 'none';
-  showCSC(cscMode, null);
-}
+// Lo que antes escribia en JSONBin lleva ahora a la app, que inscribe por el Worker.
+function showAdminPin() { irAppCsc(cscMode); }
+function exitAdmin() { cscAdmin = false; }
 
 function pkey(partidoId) {
   return partidoId + '_' + INS_YEAR;
 }
 
-function cscApuntarse(modId, partidoId) {
-  if (!cscJugador) { alert('Selecciona tu nombre arriba (Soy...)'); return; }
-  if (!insData[modId]) insData[modId] = {};
-  if (!insData[modId][pkey(partidoId)]) insData[modId][pkey(partidoId)] = [];
-  if (insData[modId][pkey(partidoId)].indexOf(cscJugador) >= 0) { alert('Ya estas apuntado'); return; }
-  insData[modId][pkey(partidoId)].push(cscJugador);
-  saveIns();
-  showCSC(modId, null);
-}
-
-function cscDesapuntar(modId, partidoId) {
-  if (!confirm('Quitar tu inscripcion?')) return;
-  if (insData[modId] && insData[modId][pkey(partidoId)]) {
-    insData[modId][pkey(partidoId)] = insData[modId][pkey(partidoId)].filter(function(n) { return n !== cscJugador; });
-    saveIns();
-    showCSC(modId, null);
-  }
-}
-
-function cscBorrar(modId, partidoId, nombre) {
-  if (!confirm('Eliminar a ' + nombre + '?')) return;
-  if (insData[modId] && insData[modId][pkey(partidoId)]) {
-    insData[modId][pkey(partidoId)] = insData[modId][pkey(partidoId)].filter(function(n) { return n !== nombre; });
-    saveIns();
-    showCSC(modId, null);
-  }
-}
-
-function cscResultado(modId, partidoId) {
-  var res = prompt('Resultado (G=Ganado, P=Perdido, E=Empate):');
-  if (!res) return;
-  res = res.toUpperCase();
-  if (['G','P','E'].indexOf(res) < 0) { alert('Introduce G, P o E'); return; }
-  if (!insData[modId]) insData[modId] = {};
-  insData[modId][pkey(partidoId) + '_res'] = res;
-  saveIns();
-  showCSC(modId, null);
-}
-
-function parseFormato(fmt) {
-  var fb = 0, ind = 0;
-  var segs = fmt.split('+');
-  for (var si = 0; si < segs.length; si++) {
-    var seg = segs[si].trim();
-    var n = parseInt(seg);
-    if (isNaN(n)) continue;
-    if (seg.indexOf('fourball') >= 0) fb += n;
-    else ind += n;
-  }
-  return {fourballs:fb, individuales:ind};
-}
-
-function cscParejas(modId, partidoId, formato, nF) {
-  _pairCtx = {modId:modId, partidoId:partidoId, formato:formato};
-  var apuntados = (insData[modId] && insData[modId][pkey(partidoId)]) || [];
-  if (apuntados.length < 2) { alert('Necesitas al menos 2 inscritos'); return; }
-  var fmt = parseFormato(formato);
-  var opts = '<option value="">--</option>';
-  apuntados.forEach(function(n) { opts += '<option value="' + n + '">' + n + '</option>'; });
-  var rows = '';
-  for (var i = 0; i < fmt.fourballs; i++) {
-    rows += '<div style="margin-bottom:12px">' +
-      '<div style="font-size:11px;font-weight:700;color:#6b7a9a;margin-bottom:4px;text-transform:uppercase">Fourball ' + (i+1) + '</div>' +
-      '<div style="display:flex;gap:8px">' +
-      '<select class="bsel" id="fb' + i + 'a" style="flex:1">' + opts + '</select>' +
-      '<select class="bsel" id="fb' + i + 'b" style="flex:1">' + opts + '</select>' +
-      '</div></div>';
-  }
-  for (var j = 0; j < fmt.individuales; j++) {
-    rows += '<div style="margin-bottom:12px">' +
-      '<div style="font-size:11px;font-weight:700;color:#6b7a9a;margin-bottom:4px;text-transform:uppercase">Individual ' + (j+1) + '</div>' +
-      '<select class="bsel" id="ind' + j + '" style="width:100%">' + opts + '</select>' +
-      '</div>';
-  }
-  var modal = document.createElement('div');
-  modal.id = 'csc-modal';
-  modal.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:1000;display:flex;align-items:center;justify-content:center';
-  modal.innerHTML = '<div style="background:#fff;border-radius:12px;padding:24px;max-width:480px;width:90%;max-height:80vh;overflow-y:auto">' +
-    '<div style="font-family:Bebas Neue,sans-serif;font-size:22px;color:#1B3A72;margin-bottom:8px">Asignar participantes</div>' +
-    '<div style="font-size:12px;color:#6b7a9a;margin-bottom:16px">' + apuntados.length + ' inscritos · ' + formato + '</div>' +
-    rows +
-    '<div style="display:flex;gap:8px;margin-top:16px">' +
-    '<button class="ins-btn green" onclick="cscGuardar()">Guardar</button>' +
-    '<button class="ins-btn gray" onclick="cscModalClose()">Cancelar</button>' +
-    '</div></div>';
-  document.body.appendChild(modal);
-}
-
-function cscModalClose() {
-  var m = document.getElementById('csc-modal');
-  if (m) m.remove();
-}
-
-function cscGuardar() {
-  if (!_pairCtx) return;
-  var fmt = parseFormato(_pairCtx.formato);
-  var parejas = [];
-  for (var i = 0; i < fmt.fourballs; i++) {
-    var a = document.getElementById('fb' + i + 'a');
-    var b = document.getElementById('fb' + i + 'b');
-    if (a && b && a.value && b.value) parejas.push({tipo:'fourball', jugadores:[a.value, b.value]});
-  }
-  for (var j = 0; j < fmt.individuales; j++) {
-    var el2 = document.getElementById('ind' + j);
-    if (el2 && el2.value) parejas.push({tipo:'individual', jugadores:[el2.value]});
-  }
-  var modId = _pairCtx.modId, pid = _pairCtx.partidoId;
-  if (!insData[modId]) insData[modId] = {};
-  insData[modId][pkey(pid) + '_parejas'] = parejas;
-  saveIns();
-  var modal = document.getElementById('csc-modal');
-  if (modal) modal.remove();
-  showCSC(modId, null);
-}
-
+function cscApuntarse(modId) { irAppCsc(modId); }
+function cscDesapuntar(modId) { irAppCsc(modId); }
+function cscBorrar(modId) { irAppCsc(modId); }
+function cscParejas(modId) { irAppCsc(modId); }
 // Partidos de una modalidad que siguen pendientes de jugarse, en orden de calendario:
 // los que ya tienen la convocatoria cerrada y, detras, el unico que admite inscripciones.
 // Lo usan la portada y la seccion CSC, para que no puedan decir cosas distintas.
