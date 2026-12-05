@@ -22,9 +22,11 @@ Decisiones de Álvaro (2026-12-05):
   campos con el Excel SCRATCH del torneo (comprueba antes que el bruto cuadra). **Hecho con el T10 de
   2026** (golfdirecto deja a Alfonso Hidalgo 2º y a Ángel Santana 3º, empatados a 80).
   **Torneos sin ese campo** (T1 a T9 de 2026 y anteriores, hasta pasarles el guion): la app usa el mejor
-  bruto entre socios y, si empatan, los últimos 9, 12, 15, 16 y 17 hoyos en bruto **como solución
-  provisional, avisándolo en pantalla**; si sigue el empate, enseña a los empatados. Caso real: el T3
-  de 2026, Álvaro y Carlos Maestro con 80, provisionalmente para Carlos Maestro hasta tener su Excel.
+  bruto entre socios y, si empatan, la **regla de desempate scratch** de Álvaro (2026-12-05,
+  [`desempates.md`](desempates.md)): hándicap de juego más alto y, si coincide, los mejores últimos 9
+  hoyos en bruto (después 12, 15, 16 y 17). Contrastada con el T10: el orden de golfdirecto de los 18
+  coincide entero con ella. Caso real: el T3 de 2026, Álvaro (HJ 8) y Carlos Maestro (HJ 1) con 80:
+  **gana Álvaro**.
 
 ## Qué se apunta (D1, privado de verdad no es, pero solo lo escribe el comité)
 
@@ -65,7 +67,7 @@ ya está entregado.
 
 ## Pendiente
 
-- Pasar `orden_scratch.py` a los torneos de 2026 anteriores al T10 en cuanto estén sus Excel SCRATCH
-  (sobre todo el T3, con el empate a 80).
+- Pasar `orden_scratch.py` a los torneos de 2026 anteriores al T10 si aparecen sus Excel SCRATCH (ya no
+  es urgente: la regla da lo mismo que golfdirecto).
 - Avisar en el torneo de que hay premios pendientes de entregar (por ejemplo, en «Inscritos para el
   campo», para llevar la caja ese día).

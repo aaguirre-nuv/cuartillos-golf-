@@ -10,7 +10,8 @@
   scratch calculados por la app, entregas y cajas de bolas en D1, en el área del comité. Probado en la
   nube (API y pantalla). **Tablas creadas y Worker desplegado el mismo día** desde la nube con un token de
   Cloudflare guardado en el entorno (ver `premios.md`). **Falta**: apuntar las cajas en la app, y pasar
-  `herramientas/orden_scratch.py` a los torneos anteriores al T10 cuando estén sus Excel SCRATCH. **El
+  `herramientas/orden_scratch.py` a los torneos anteriores al T10 cuando estén sus Excel SCRATCH. **Desempate scratch dado por Álvaro**: bruto, HJ más alto,
+  últimos 9 en bruto ([`desempates.md`](desempates.md)); coincide entero con golfdirecto en el T10. **El
   scratch es el orden de golfdirecto** (Álvaro, 2026-12-05): `cargar_torneo.py` ya lo guarda al cargar
   (`rankingScratch`) y el T10 lo tiene.
 
