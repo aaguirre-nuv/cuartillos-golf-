@@ -42,10 +42,10 @@
    extracto del banco para el guion de David. Carta de petición revisada por Álvaro (seis puntos).
 5. **Inscritos para el campo, hecho el 2026-12-05**: el Worker entra en golfdirecto con la cuenta de
    Álvaro (`GD_USUARIO`, `GD_CLAVE`), cruza jugadores y Excel de inscripciones, y la app saca el Excel
-   para el campo y el correo con la comida. Medido con la Final (tras corregir que el cruce cogía la
-   inscripción cancelada de Álvaro): los 9 con la cena contestada y **2 de los 9 sin DNI**: **pedírselo
-   antes de mandar la lista a Santander** (la app dice quiénes) y mirar en golfdirecto si la pregunta
-   del DNI está de verdad como obligatoria. Probado
+   para el campo y el correo con la comida. Medido con la Final: **los 9 con DNI y con la cena
+   contestada**, tras dos correcciones del mismo día (el cruce cogía la inscripción cancelada de Álvaro,
+   y el Excel de golfdirecto deja vacías las respuestas con espacios alrededor: se completan con la API).
+   Probado
    en local (pantalla y Excel abierto con openpyxl) y en producción solo hasta el 401 sin clave: falta
    que Álvaro lo abra con su clave.
 

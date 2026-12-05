@@ -264,13 +264,29 @@ async function gdInscritos(env, game) {
     if (iLic < 0 || !f[iLic] || (iEst >= 0 && /cancel/i.test(f[iEst]))) continue;
     porLic[f[iLic].toUpperCase()] = f;
   }
+  const preguntas = iResp.map(i => cab[i].replace(/^D - /, ''));
   const jugadores = (pl.json.data || []).map(p => {
     const f = porLic[String(p.license || '').toUpperCase()] || [];
     const dni = iDni.map(i => f[i]).find(v => v) || null;
     const respuestas = {}; iResp.forEach(i => { respuestas[cab[i].replace(/^D - /, '')] = f[i] || ''; });
-    return { licencia: p.license || null, apellidos: p.surname || '', nombre: p.firstName || '', hcp: p.hcpExact ?? null, hcpJuego: p.hcpGame ?? null, equipo: (p.team && p.team.name) || null, dni, respuestas, enExcel: !!f.length };
+    return { licencia: p.license || null, apellidos: p.surname || '', nombre: p.firstName || '', hcp: p.hcpExact ?? null, hcpJuego: p.hcpGame ?? null, equipo: (p.team && p.team.name) || null, dni, respuestas, enExcel: !!f.length, _booking: p.booking && p.booking._id };
   }).sort((a, b) => a.apellidos.localeCompare(b.apellidos, 'es'));
-  return { game, actualizado: ahoraMadrid(), preguntas: iResp.map(i => cab[i].replace(/^D - /, '')), excel: x.ok, jugadores };
+  // El Excel de golfdirecto deja vacía la respuesta cuando lleva espacios al principio o al final
+  // (medido el 2026-12-05: dos DNI de la Final, presentes en la API con un espacio de más). A quien le
+  // falte algo se le completa con el detalle de su inscripción, sin espacios. Tope de 30 llamadas para
+  // no pasar del límite de 50 por petición del plan gratuito.
+  const incompletos = jugadores.filter(j => j._booking && (!j.dni || preguntas.some(q => !j.respuestas[q]))).slice(0, 30);
+  await Promise.all(incompletos.map(async j => {
+    const d = await gdLeer(s.cookie, '/consumer/booking/' + j._booking + '/detail', cliente);
+    const it = (d.json && d.json.data && d.json.data.items && d.json.data.items[0]) || {};
+    for (const v of it.formInputValues || []) {
+      const valor = String(v.value || '').trim(); if (!valor) continue;
+      if (/dni/i.test(v.name)) { if (!j.dni) j.dni = valor; } else if (preguntas.includes(v.name) && !j.respuestas[v.name]) j.respuestas[v.name] = valor;
+    }
+    j.completadoConApi = true;
+  }));
+  jugadores.forEach(j => { delete j._booking; });
+  return { game, actualizado: ahoraMadrid(), preguntas, excel: x.ok, jugadores };
 }
 
 function inscritosDePrueba(game) {
@@ -300,12 +316,23 @@ async function diagGolfdirecto(env, game) {
   const cab = filas[0] || [];
   const iLic = cab.findIndex(h => /licen/i.test(h)), iEst = cab.findIndex(h => /estado|status/i.test(h));
   const vistas = {};
+  // Segunda fuente: el detalle de cada inscripción en la API (solo longitudes de las respuestas).
+  const bk = await gdLeer(s.cookie, '/consumer/booking?game=' + game, cliente);
+  const detalle = [];
+  for (const b of (bk.json && bk.json.data) || []) {
+    const d = await gdLeer(s.cookie, '/consumer/booking/' + b._id + '/detail', cliente);
+    const it = (d.json && d.json.data && d.json.data.items && d.json.data.items[0]) || {};
+    detalle.push({ estado: b.status, creada: b.createdAt, respuestas: (it.formInputValues || []).map(v => ({ nombre: v.name, tipo: v.type, largo: String(v.value || '').length, largoSinEspacios: String(v.value || '').trim().length })) });
+  }
   return {
+    detalle,
     cruce: await diagGolfdirectoCruce(env, game),
     cabeceras: cab,
     filas: filas.slice(1).map(f => {
       const lic = f[iLic] || ''; vistas[lic] = (vistas[lic] || 0) + 1;
-      return { estado: f[iEst], licenciaRepetida: vistas[lic] > 1, rellenas: cab.map((h, i) => (/dni|^D - /i.test(h) ? h + ':' + (f[i] ? 'sí' : 'no') : null)).filter(Boolean) };
+      // Fecha, Origen e Inscripción no son datos personales: dicen cuándo y por dónde entró cada inscripción.
+      const col = re => f[cab.findIndex(h => re.test(h))];
+      return { estado: f[iEst], licenciaRepetida: vistas[lic] > 1, fecha: col(/^Fecha$/i), origen: col(/^Origen$/i), inscripcion: col(/^Inscripci/i), comentario: col(/^Comentarios$/i) ? 'sí' : 'no', rellenas: cab.map((h, i) => (/dni|^D - /i.test(h) ? h + ':' + (f[i] ? 'sí' : 'no') : null)).filter(Boolean) };
     }),
   };
 }
@@ -313,7 +340,7 @@ async function diagGolfdirectoCruce(env, game) {
   // Comprobación del cruce real, sin valores: recuentos y nombres de las preguntas.
   const ins = await gdInscritos(env, game);
   return {
-    jugadores: ins.jugadores.length, enExcel: ins.jugadores.filter(j => j.enExcel).length,
+    jugadores: ins.jugadores.length, enExcel: ins.jugadores.filter(j => j.enExcel).length, completadosConApi: ins.jugadores.filter(j => j.completadoConApi).length,
     conDni: ins.jugadores.filter(j => j.dni).length, conLicencia: ins.jugadores.filter(j => j.licencia).length,
     preguntas: ins.preguntas, // Las preguntas que no son el DNI son de opciones («Sí, me quedo» / «No»): se ven las opciones y cuántas.
     opciones: ins.preguntas.map(q => { const c = {}; ins.jugadores.forEach(j => { const v = j.respuestas[q] || '(vacía)'; c[v] = (c[v] || 0) + 1; }); return { pregunta: q, opciones: c }; }),
