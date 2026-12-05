@@ -36,7 +36,8 @@
    Excel de golfdirecto con DNI y comida). **Protección de datos privados**: `privado/` ignorado y gancho
    `herramientas/git-hooks/pre-commit`, activado en este clon y probado (frena IBAN, DNI, extractos y
    `privado/`). `CLAVE_ALVARO` puesta por Álvaro en el panel de Cloudflare el 2026-12-05 (comprobado con
-   `wrangler secret list`). **Falta**: `CLAVE_DAVID` y `CLAVE_ALFONSO`, que Álvaro creará cuando el resto
+   `wrangler secret list`). `CLAVE_DAVID` puesta el mismo día (comprobada igual). **Falta**:
+   `CLAVE_ALFONSO`, que Álvaro creará cuando el resto
    del área esté hecho; revisar las fichas sin
    correo (Barberán, Norba, Palomarejos; Valdeluz es Montealvar y ya tiene los suyos); el formato del
    extracto del banco para el guion de David. Carta de petición revisada por Álvaro (seis puntos).
@@ -69,6 +70,7 @@ app y el vídeo de presentación (`docs/video-app/app-cuartillos.mp4`) el 2026-1
    app**: `precio` 64 y quitada la coletilla de «pendiente» de las `observaciones` del T11. **Falta en
    golfdirecto**: cambiar 63 por 64 en el texto de la Final y quitar «el precio de febrero, pendiente…»
    (medido de nuevo el 2026-12-05 por la tarde en la API pública: sigue diciendo 63 y «pendiente»).
+   Lo cambia Álvaro en el micrositio.
 2. ~~Inscritos en la app: relanzar `golfdirecto_inscritos.py`~~ **Superado el 2026-12-05**: la app los
    lee en vivo del Worker; la foto solo queda de respaldo (relanzarla al cerrar la inscripción).
 3. ~~Número para la cena: del Excel de Inscrip. (online)~~ **Superado el 2026-12-05**: sale en «Comité →
