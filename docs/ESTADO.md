@@ -20,6 +20,13 @@
    **Falta**: que Álvaro ponga las claves de organizador desde `worker/` con
    `npx wrangler secret put CLAVE_ALVARO` y `CLAVE_DAVID`; regenerar la clave maestra de JSONBin cuando
    estén migradas las otras aplicaciones.
+2. **Freno sobre las CSC** (Álvaro, 2026-12-05): hay que reformarlas por completo y no se desarrolla
+   nada más de esa sección sin definirlo antes. Lo de hoy es provisional.
+3. **Área del comité de dirección** en la app («Más → Comité de dirección»), con una clave por miembro
+   (`CLAVE_<NOMBRE>`). Hoy solo lleva a las inscripciones CSC; las otras tres herramientas que pidió
+   Álvaro (correo de inscritos al campo, petición de datos al campo, saldos y cuotas) están descritas
+   con sus preguntas abiertas en [`organizacion-2027.md`](organizacion-2027.md), «Área del comité», y
+   **no se construyen hasta contestarlas**. Probado en local (16 pasos de pantalla, 26 casos de API).
 
 Hecho el 2026-12-05 en la app (todo en `main`): partidas provisionales sin horas ni números (por
 clasificación o hándicap, sucesivas o a tiro, invitados con su anfitrión), inscritos en la portada,

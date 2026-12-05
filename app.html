@@ -274,7 +274,10 @@ var ICON={
   more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
   back:'<path d="M15 6l-6 6 6 6"/>', chev:'<path d="M9 6l6 6-6 6"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>',
   flag:'<path d="M5 21V4"/><path d="M5 4l12 4-12 4"/>', doc:'<path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h6"/>',
-  team:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M17 8h4M19 6v4"/>'
+  team:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M17 8h4M19 6v4"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  euro:'<path d="M17 6a7 7 0 100 12"/><path d="M4 10h9M4 14h9"/>'
 };
 function ico(n,sz,extra){return '<svg width="'+(sz||22)+'" height="'+(sz||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" '+(extra||'')+'>'+ICON[n]+'</svg>';}
 function back(href,txt){return '<a class="back" href="'+href+'">'+ico('back',18)+esc(txt)+'</a>';}
@@ -288,7 +291,7 @@ function guardar(){try{localStorage.setItem('cuartillos-app',JSON.stringify({cal
 var NAV=[['#/','Inicio','home','inicio'],['#/calendario','Calendario','cal','calendario'],['#/clasificacion','Ranking','cup','clasificacion'],['#/estadisticas','Estadísticas','chart','estadisticas'],['#/mas','Más','more','mas']];
 var NAVTOP=[['#/','Inicio','inicio'],['#/calendario','Calendario','calendario'],['#/clasificacion','Clasificación','clasificacion'],['#/estadisticas','Estadísticas','estadisticas'],['#/csc','Ligas CSC','csc'],['#/etiqueta','Etiqueta','etiqueta']];
 function pintarNav(sec){
-  document.getElementById('bnav').innerHTML=NAV.map(function(n){var on=n[3]===sec||(n[3]==='mas'&&(sec==='csc'||sec==='etiqueta'));return '<a href="'+n[0]+'"'+(on?' class="on" aria-current="page"':'')+'>'+ico(n[2])+n[1]+'</a>';}).join('');
+  document.getElementById('bnav').innerHTML=NAV.map(function(n){var on=n[3]===sec||(n[3]==='mas'&&(sec==='csc'||sec==='etiqueta'||sec==='comite'));return '<a href="'+n[0]+'"'+(on?' class="on" aria-current="page"':'')+'>'+ico(n[2])+n[1]+'</a>';}).join('');
   document.getElementById('topnav').innerHTML=NAVTOP.map(function(n){var on=n[2]===sec;return '<a href="'+n[0]+'"'+(on?' class="on" aria-current="page"':'')+'>'+n[1]+'</a>';}).join('');
 }
 function ruta(){
@@ -1002,7 +1005,9 @@ function cscIns(forzar){
     .then(function(d){if(d){CSC.ins=d;CSC.t=Date.now();}return d;}).catch(function(){return null;});
 }
 function cscYo(){try{return localStorage.getItem('csc_jugador')||'';}catch(e){return '';}}
-function cscOrg(){try{return JSON.parse(localStorage.getItem('csc_org')||'null');}catch(e){return null;}}
+/* Sesión del comité (organizadores y comité de dirección): la clave personal, guardada en este
+   dispositivo hasta «Salir». La comprueba siempre el Worker; aquí solo se recuerda. */
+function cscOrg(){try{return JSON.parse(localStorage.getItem('cuartillos_comite')||'null');}catch(e){return null;}}
 function cscPost(ruta,cuerpo,org){
   var h={'Content-Type':'application/json'};if(org)h.Authorization='Bearer '+org.clave;
   return fetch(WORKER.replace(/\/$/,'')+ruta,{method:'POST',headers:h,body:JSON.stringify(cuerpo)}).then(function(r){
@@ -1105,11 +1110,34 @@ VISTAS.csc=function(liga){
     h+='<section class="card flush">'+ps.slice().reverse().map(function(p){
       return '<details style="border-top:1px solid var(--line2)"><summary style="list-style:none;display:flex;align-items:center;gap:12px;min-height:60px;padding:0 14px"><span style="width:56px;font-size:12px;font-weight:700;color:var(--muted)">'+faseCsc(p.id).replace('Jornada ','J')+'</span><span style="flex:1;min-width:0"><span class="name" style="display:block;font-weight:600;font-size:15px">'+esc(p.rival||'')+'</span><span class="sub" style="display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(p.fecha?fCorta(p.fecha):'')+' · '+esc(p.campo||'')+'</span></span>'+(p.resultado?'<span class="res '+p.resultado+'">'+p.resultado+'</span>':'<span class="xs muted">pendiente</span>')+'</summary>'+
         '<div style="padding:0 14px 14px 82px;font-size:13px;line-height:1.5" class="muted">'+(p.formato?esc(p.formato)+'<br>':'')+(p.detalle?'Resultado: '+esc(p.detalle)+'<br>':'')+(p.ups_favor!=null?'Ups: '+p.ups_favor+' a '+p.ups_contra+'<br>':'')+(p.jugadores&&p.jugadores.length?'Jugaron: '+p.jugadores.map(esc).join(', '):'')+'</div></details>';
-    }).join('')+'</section>'+
-      (WORKER&&!cscOrg()?'<div style="text-align:center"><button data-act="cscEntrar" style="border:0;background:transparent;color:var(--muted);font-size:13px;min-height:44px;text-decoration:underline">Organizadores</button></div>':'')+
-      '</div></main>';
+    }).join('')+'</section></div></main>';
     return h;
   });
+};
+
+/* ---------- COMITÉ DE DIRECCIÓN ---------- */
+/* Área con clave para organizadores y comité (organizacion-2027.md, «Área del comité»). Hoy solo tiene
+   las inscripciones CSC; las demás herramientas están descritas pero sin construir hasta definir de
+   dónde salen sus datos. Nada privado viaja si no lo da el Worker con la clave. */
+VISTAS.comite=function(){
+  var org=cscOrg();
+  var h='<div class="pagehead"><div class="wrap">'+back('#/mas','Más')+'<h1>Comité de dirección</h1>'+
+    '<div class="sm" style="color:var(--on-navy)">'+(org?'Has entrado como <b style="color:#fff">'+esc(org.quien.charAt(0).toUpperCase()+org.quien.slice(1))+'</b>':'Organizadores y miembros del comité')+'</div></div></div><main><div class="wrap stack" style="max-width:720px">';
+  if(!WORKER) return h+'<div class="card">El área del comité no está disponible ahora mismo.</div></div></main>';
+  if(!org) return h+'<section class="card stack" style="gap:12px"><div class="sm" style="line-height:1.5">Cada miembro del comité tiene su propia clave. Se queda guardada en este dispositivo hasta que pulses «Salir».</div><button class="btn gold" data-act="cscEntrar">Entrar con mi clave</button></section></div></main>';
+  var herr=[
+    ['team','Inscripciones a las CSC','Apuntar o quitar jugadores y asignar los partidos de la convocatoria abierta.','#/csc',null],
+    ['mail','Inscritos para el campo','El correo al campo con los asistentes: nombre, licencia, DNI si lo piden y comida.',null,'Por definir: licencia, DNI y respuestas de comida solo salen del Excel de organizador de golfdirecto.'],
+    ['mail','Petición de datos al campo','El correo estándar al campo con lo que hay que preguntar siempre, ya relleno con el torneo.',null,'Por definir: el texto modelo y qué se hace con lo que contesta el campo.'],
+    ['euro','Saldos y cuotas','Saldo del banco y quién tiene pagadas las cuotas y las CSC.',null,'Por definir: de dónde salen los movimientos y dónde se guardan, fuera del repo.']
+  ];
+  h+='<section class="card flush">'+herr.map(function(x){
+    var cuerpo='<span style="color:var(--navy)">'+ico(x[0],24)+'</span><span class="grow" style="padding:12px 0"><span class="name" style="white-space:normal">'+x[1]+'</span><span class="sub" style="line-height:1.4">'+x[2]+'</span>'+(x[4]?'<span class="xs" style="display:block;margin-top:6px;color:var(--brown);background:var(--cream);border-radius:8px;padding:6px 8px;line-height:1.4">'+x[4]+'</span>':'')+'</span>';
+    return x[3]?'<a class="row" href="'+x[3]+'">'+cuerpo+'<span class="chev">'+ico('chev',16)+'</span></a>':'<div class="row" style="opacity:.85">'+cuerpo+'</div>';
+  }).join('')+'</section>'+
+    '<div class="note">La sección de las CSC se va a rehacer entera: lo de ahora es provisional.</div>'+
+    '<button class="btn line" data-act="cscSalir">Salir</button></div></main>';
+  return h;
 };
 
 /* ---------- ETIQUETA ---------- */
@@ -1135,7 +1163,7 @@ VISTAS.etiqueta=function(){
 
 /* ---------- MÁS ---------- */
 VISTAS.mas=function(){
-  var it=[['#/csc','team','Ligas CSC','Las dos ligas de la Federación de Madrid'],['#/etiqueta','flag','Guía de etiqueta','Cómo jugar entre todos'],['#/estadisticas','chart','Estadísticas','Hoyos por campo, asistencia y birdies'],['microsite.html','doc','Versión anterior','El microsite de siempre']];
+  var it=[['#/csc','team','Ligas CSC','Las dos ligas de la Federación de Madrid'],['#/etiqueta','flag','Guía de etiqueta','Cómo jugar entre todos'],['#/estadisticas','chart','Estadísticas','Hoyos por campo, asistencia y birdies'],['microsite.html','doc','Versión anterior','El microsite de siempre'],['#/comite','lock','Comité de dirección','Organizadores y comité, con clave']];
   return '<div class="pagehead"><div class="wrap"><h1>Más</h1></div></div><main><div class="wrap stack" style="max-width:720px"><section class="card flush">'+it.map(function(x){return '<a class="row" style="min-height:64px" href="'+x[0]+'"><span style="color:var(--navy)">'+ico(x[1],24)+'</span><span class="grow"><span class="name">'+x[2]+'</span><span class="sub">'+x[3]+'</span></span><span class="chev">'+ico('chev',16)+'</span></a>';}).join('')+'</section></div></main>';
 };
 
@@ -1163,11 +1191,11 @@ document.addEventListener('click',function(e){
     (comoOrg?cscPost('/csc/org/quitar',{liga:S.cscCtx.liga,encuentro:S.cscCtx.encuentro,jugador:v},org):cscPost('/csc/quitar',{liga:S.cscCtx.liga,encuentro:S.cscCtx.encuentro,jugador:v},null)).then(rerender,cscError);
   }
   else if(a==='cscEntrar'){
-    var clave=prompt('Clave de organizador:'); if(!clave)return;
-    fetch(WORKER.replace(/\/$/,'')+'/csc/org/quien',{headers:{Authorization:'Bearer '+clave.trim()}}).then(function(r){return r.ok?r.json():Promise.reject(new Error('clave no válida'));})
-      .then(function(j){try{localStorage.setItem('csc_org',JSON.stringify({clave:clave.trim(),quien:j.organizador}));}catch(e){}rerender();},cscError);
+    var clave=prompt('Tu clave del comité:'); if(!clave)return;
+    fetch(WORKER.replace(/\/$/,'')+'/comite/quien',{headers:{Authorization:'Bearer '+clave.trim()}}).then(function(r){return r.ok?r.json():Promise.reject(new Error('clave no válida'));})
+      .then(function(j){try{localStorage.setItem('cuartillos_comite',JSON.stringify({clave:clave.trim(),quien:j.organizador}));}catch(e){}rerender();},cscError);
   }
-  else if(a==='cscSalir'){try{localStorage.removeItem('csc_org');}catch(e){}rerender();}
+  else if(a==='cscSalir'){try{localStorage.removeItem('cuartillos_comite');}catch(e){}rerender();}
   else if(a==='cscAsignar'&&S.cscCtx){S.sheet={asignar:true};pintarSheet();}
   else if(a==='cscGuardarAsig'&&S.cscCtx){
     var c=S.cscCtx, par=[], val=function(id){var x=document.getElementById(id);return x?x.value:'';};

@@ -78,11 +78,26 @@ secretos de Cloudflare, nunca en el repo.
 Límites del plan gratuito, según Cloudflare a finales de 2026 (comprobar en su página de precios antes
 de montarlo): unas 100.000 peticiones al día por cuenta y del orden de 100 Workers. Sobra de lejos.
 
-### Área de organizadores
+### Área del comité (antes «área de organizadores»)
 
-Dentro del mismo microsite (botón como el actual «Admin») o en una página aparte. Pide la clave, la
-valida el Worker y habilita: gestión de inscripciones CSC y, en una segunda fase, economía. El código
-de la página sigue siendo público, y no importa: enseña *cómo* se piden los datos, no los datos.
+**Hecho el 2026-12-05**: en la app, «Más → Comité de dirección». Cada miembro entra con su clave, que
+valida el Worker (secretos `CLAVE_<NOMBRE>`; alta de alguien nuevo con
+`npx wrangler secret put CLAVE_<NOMBRE>` desde `worker/`, sin tocar código). La clave se recuerda en el
+dispositivo hasta «Salir». El código de la página es público, y no importa: enseña *cómo* se piden los
+datos, no los datos.
+
+Lo que necesita el comité (Álvaro, 2026-12-05). Solo la 4 está construida; las demás aparecen en la
+pantalla como «por definir» y **no se construyen hasta contestar sus preguntas**:
+
+| # | Herramienta | Qué hace | Por definir |
+|---|---|---|---|
+| 1 | **Inscritos para el campo** | El correo al campo con los asistentes de un torneo: nombre, licencia, DNI si lo pide y lo contratado aparte (comida, menú). | Licencia, DNI y respuestas de comida **solo salen del Excel de organizador de golfdirecto** (medido el 2026-12-04; la API pública no los da). O el Worker entra como organizador (¿con qué cuenta?, ¿dónde se guarda su contraseña?), o alguien sube ese Excel al área. Qué pide cada campo. |
+| 2 | **Petición de datos al campo** | El correo estándar con lo que hay que preguntar siempre (green fee a tiro y en consecutivas, con o sin IVA, carro, buggy, comida y precio, hora y tipo de salida, hoyos, fecha límite del número), ya relleno con campo, fecha y número aproximado. Ver «Petición estándar a cada campo» más arriba. | El texto modelo; a quién va (¿hay correo de cada campo en algún sitio?); si lo que contesta el campo se apunta en el área y pasa a `calendario.json`. |
+| 3 | **Saldos y cuotas** | Saldo de la cuenta del club y quién tiene pagadas las cuotas y las CSC. | **De dónde salen los movimientos** (¿extracto del banco subido a mano?, ¿anotaciones de David?); **dónde se guardan** (D1 de Cloudflare o bin privado; nunca el repo); qué cuotas hay y de cuánto; quién del comité puede verlo. |
+| 4 | **Inscripciones CSC** | Apuntar o quitar jugadores y asignar partidos. | Hecho, pero **provisional**: las CSC se van a reformar por completo (ver `CLAUDE.md`, freno del 2026-12-05). El correo de inscripción a la federación, sin definir, entra en esa reforma. |
+
+**Correos**: ninguno sale solo. Las herramientas 1 y 2 preparan el texto (para copiar o abrir en el
+programa de correo de quien lo usa), y lo envía la persona.
 
 **Petición estándar a cada campo (idea de Álvaro, 2026-12-04).** Para cada torneo hace falta pedir al
 campo siempre lo mismo: precio del green fee (a tiro y en consecutivas, con o sin IVA), carro
