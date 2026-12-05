@@ -1,0 +1,8 @@
+# Configuración del Worker para desplegarlo con wrangler (docs/worker.md).
+# Desde la carpeta worker/:  npx wrangler deploy
+# Sin secretos: el Worker solo lee datos públicos (GitHub Pages y la API pública de golfdirecto).
+
+name = "cuartillos"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true

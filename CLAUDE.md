@@ -19,7 +19,7 @@ página estática que se sirve tal cual y lee ficheros JSON de la carpeta `datos
   quién cuenta; clasificación por equipos en cada torneo, tabla torneo a torneo en ordenador, equipos
   inscritos en un torneo sin jugar y escudo junto a cada jugador en toda la app.
   No necesita `CV`: pide los JSON con `cache: 'no-cache'`. La inscripción a las CSC sigue en
-  `microsite.html` hasta que exista el Worker. Un torneo de `calendario.json` puede llevar `comida`
+  `microsite.html` hasta que el Worker la lleve. Un torneo de `calendario.json` puede llevar `comida`
   (nombre, cuándo, menú, precio y `subvencionClub`) y `secciones` (título, párrafos y pasos), que la
   ficha del torneo sin jugar enseña tal cual (desde 2026-12-04, para la Final). **En esa ficha lo primero
   son los jugadores**: comida, secciones, observaciones, «cómo funciona la Final» y el campo van en
@@ -72,8 +72,9 @@ Los socios se inscriben a cada torneo en golfdirecto (`urlGolfDirecto` en el cal
 pública da sin sesión inscritos, hándicap de juego, partidas y horas de salida, pero **no admite
 llamadas desde el navegador del microsite**: hay que pasar por un servidor. Llamadas, campos y diseño
 previsto en [`docs/golfdirecto.md`](docs/golfdirecto.md). Ese servidor es el **Worker de Cloudflare**
-(`worker/worker.js`, desde 2026-12-05): despliegue y comportamiento en [`docs/worker.md`](docs/worker.md).
-`app.html` lo usa si `WORKER` tiene dirección; si no, o si falla, tira de la foto del repo.
+(`worker/worker.js`), en producción desde 2026-12-05 en `https://cuartillos.cuartillos-golf.workers.dev`
+y desplegado con `npx wrangler deploy` desde `worker/`: detalle en [`docs/worker.md`](docs/worker.md).
+`app.html` lo usa (`WORKER`); si falla, tira de la foto del repo.
 
 ## Incorporación de socios y puntos del circuito interno
 

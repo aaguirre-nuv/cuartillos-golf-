@@ -6,11 +6,12 @@
 
 ## Lo siguiente (al cerrar el 2026-12-05)
 
-0. **Desplegar el Worker** (`worker/worker.js`, pasos en [`worker.md`](worker.md)): Álvaro crea la
-   cuenta de Cloudflare y pega el código, o da un token de la API para desplegarlo desde aquí. Con la
-   dirección, ponerla en `var WORKER` de `app.html`, comprobar con la Final y publicar. Hasta entonces
-   la app tira de la foto: relanzar `golfdirecto_inscritos.py --id 2026:11` y subir el JSON (la última,
-   del 5/12 a las 9:41, tiene 9 inscritos).
+0. **Worker desplegado el 2026-12-05** en <https://cuartillos.cuartillos-golf.workers.dev> (cuenta de
+   Cloudflare de Álvaro, con wrangler desde `worker/`; ver [`worker.md`](worker.md)). Comprobado: la
+   Final devuelve los 9 inscritos y lo jugado da 404. `app.html` ya lo usa. **Falta**: comprobar en el
+   móvil, en la web publicada, que la ficha de la Final pone «Inscritos según golfdirecto» con la hora
+   de ese momento (con la foto pondría la de la foto); invitar a David a la cuenta
+   para 2027. La foto de golfdirecto queda de respaldo: relanzarla al cerrar la inscripción.
 
 Hecho el 2026-12-05 en la app (todo en `main`): partidas provisionales sin horas ni números (por
 clasificación o hándicap, sucesivas o a tiro, invitados con su anfitrión), inscritos en la portada,

@@ -6,7 +6,8 @@ Uso:  python herramientas/golfdirecto_inscritos.py            (torneos sin jugar
 
 Escribe datos/golfdirecto/<id de golfdirecto>.json, que app.html lee si existe. Es una foto:
 hay que volver a lanzarlo para actualizarla (al cerrar la inscripción, al salir las salidas).
-Cuando exista el Worker de docs/organizacion-2027.md, la ficha lo leerá en vivo y esto sobra.
+Desde el 2026-12-05 la app lee en vivo del Worker (docs/worker.md); esta foto queda como su
+respaldo si el Worker falla, así que conviene relanzarla al cerrar la inscripción.
 
 Llamadas y campos: docs/golfdirecto.md. Solo se guardan los campos que se enseñan (nombre,
 hándicap de juego, equipo, partida y hora); nada de licencias, fotos ni claves de golfdirecto.
