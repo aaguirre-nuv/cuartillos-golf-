@@ -37,8 +37,10 @@ Por tanto:
 - **Nunca van al repo**: datos económicos por persona, teléfonos, correos, claves, PINs, tokens,
   justificantes ni facturas.
 - **Ninguna clave escrita en el HTML protege nada.** Cualquiera puede leer el código de la página.
-  Hoy hay dos así, heredadas: la clave maestra de JSONBin y el PIN de organizador de la sección CSC.
-  Las dos dejan de usarse con el Worker (§3) y la de JSONBin se regenera al final.
+  Había dos así, heredadas: la clave maestra de JSONBin y el PIN de organizador de la sección CSC.
+  **Quitadas de la página el 2026-12-05**, al pasar las inscripciones al Worker
+  ([`inscripciones-csc.md`](inscripciones-csc.md)). Siguen en el historial de git: la de JSONBin hay que
+  darla por comprometida y regenerarla cuando las otras aplicaciones estén migradas (§3).
 - Si algo privado llega a subirse por error, no basta con borrarlo: hay que dar por comprometido el
   dato y, si es una clave, regenerarla.
 
@@ -162,7 +164,8 @@ que escribe la carga) a un fichero propio, para que el calendario solo lo toque 
 ## 5. Orden de trabajo para 2027
 
 1. **Worker del microsite**, con claves por persona. Sustituye a la clave de JSONBin en el HTML y al
-   PIN de adorno. Es la base de todo lo demás.
+   PIN de adorno. Es la base de todo lo demás. **Hecho el 2026-12-05** (inscripciones CSC en D1, en la
+   app); faltan las claves de organizador, que pone Álvaro.
 2. **Alta de David**: cuenta de GitHub, colaborador del repo y este reparto enlazado desde `CLAUDE.md`.
 3. **Área de organizadores**: primero lo que ya existe (gestionar inscripciones CSC), después la
    economía.
