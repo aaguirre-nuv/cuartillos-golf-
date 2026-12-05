@@ -51,6 +51,11 @@ export default {
         return json({ organizador: quien }, 200, cors);
       }
       if (url.pathname === '/comite/campos') return await camposFicha(request, env, cors);
+      // Diagnóstico del acceso de organizador a golfdirecto: solo existe con la variable DIAGNOSTICO=1,
+      // que se pasa a mano en `wrangler dev --remote`; nunca en el Worker publicado. Devuelve la forma
+      // de las respuestas (campos y tipos), sin ningún valor.
+      const diag = url.pathname.match(/^\/diag\/golfdirecto\/([0-9a-f]{24})$/);
+      if (diag && env.DIAGNOSTICO === '1') return json(await diagGolfdirecto(env, diag[1]), 200, cors);
       if (url.pathname.startsWith('/csc/')) return await csc(request, url.pathname, env, datos, cors);
       return json({ error: 'no encontrado' }, 404, cors);
     } catch (e) {
@@ -150,6 +155,70 @@ function ahoraMadrid() {
 }
 function hoyMadrid() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+}
+
+/* ============================== golfdirecto como organizador ============================== */
+// Entra con la cuenta de GD_USUARIO / GD_CLAVE (secretos) y lee con la cookie de sesión. Solo lecturas.
+// Rutas leídas en el JavaScript público de golfdirecto (docs/golfdirecto.md, 2026-12-05).
+const GD = 'https://www.golfdirecto.com';
+const GD_CAB = { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json, text/plain, */*', Origin: GD, Referer: GD + '/login' };
+async function gdSesion(env) {
+  if (!env.GD_USUARIO || !env.GD_CLAVE) throw new Fallo(503, 'faltan GD_USUARIO y GD_CLAVE');
+  const cuerpo = JSON.stringify({ email: env.GD_USUARIO, password: env.GD_CLAVE, rememberMe: true });
+  let ultimo = null;
+  for (const ruta of ['/public/user/login', '/api/v2/public/user/login']) {
+    const r = await fetch(GD + ruta, { method: 'POST', headers: { ...GD_CAB, 'Content-Type': 'application/json' }, body: cuerpo, redirect: 'manual' });
+    const cookies = (typeof r.headers.getSetCookie === 'function' ? r.headers.getSetCookie() : (r.headers.get('Set-Cookie') || '').split(/,(?=[^;]+=)/))
+      .map(c => c.split(';')[0].trim()).filter(Boolean);
+    ultimo = { ruta, status: r.status, cookies: cookies.map(c => c.split('=')[0]), tipo: r.headers.get('Content-Type') };
+    if (r.ok && cookies.length) return { cookie: cookies.join('; '), info: ultimo };
+  }
+  return { cookie: null, info: ultimo };
+}
+// El área de organizador manda el club en la cabecera `client` (setClientHeader en su JavaScript);
+// el id del club sale de /user/client.
+async function gdLeer(cookie, ruta, cliente) {
+  const r = await fetch(GD + '/api/v2' + ruta, { headers: { ...GD_CAB, Cookie: cookie, ...(cliente ? { client: cliente } : {}) } });
+  let j = null; try { j = await r.json(); } catch (e) { /* no es JSON */ }
+  return { status: r.status, json: j };
+}
+async function gdCliente(cookie) {
+  const c = await gdLeer(cookie, '/user/client?limit=5');
+  const docs = (c.json && c.json.data && c.json.data.docs) || [];
+  return { status: c.status, total: c.json && c.json.data ? c.json.data.totalDocs : null, clubes: docs.map(d => ({ id: d._id, nombre: d.name })) };
+}
+// Forma de un valor: tipos y nombres de campo, nunca los valores.
+function forma(v, prof) {
+  if (v === null) return 'null';
+  if (Array.isArray(v)) return v.length ? ['array(' + v.length + ')', forma(v[0], prof + 1)] : 'array(0)';
+  if (typeof v === 'object') {
+    if (prof > 4) return 'object';
+    const o = {}; for (const k of Object.keys(v).slice(0, 60)) o[k] = forma(v[k], prof + 1); return o;
+  }
+  return typeof v;
+}
+async function diagGolfdirecto(env, game) {
+  const s = await gdSesion(env);
+  if (!s.cookie) return { login: s.info, nota: 'sin sesión' };
+  const cl = await gdCliente(s.cookie);
+  const cliente = cl.clubes.length === 1 ? cl.clubes[0].id : null;
+  const pruebas = {};
+  const pl = await gdLeer(s.cookie, '/consumer/player?game=' + game, cliente);
+  const j0 = pl.json && pl.json.data && pl.json.data[0];
+  pruebas['player[0].booking.items[0]'] = forma(j0 && j0.booking && j0.booking.items && j0.booking.items[0], -3);
+  const bk = await gdLeer(s.cookie, '/consumer/booking?game=' + game, cliente);
+  const b0 = bk.json && bk.json.data && bk.json.data[0];
+  pruebas['booking[0].items[0].federated'] = forma(b0 && b0.items && b0.items[0] && b0.items[0].federated, -3);
+  pruebas['booking: estados'] = (bk.json && bk.json.data || []).map(b => b.status);
+  if (b0) {
+    for (const ruta of ['/consumer/booking/' + b0._id + '/detail', '/consumer/booking/detail?booking=' + b0._id + '&game=' + game]) {
+      const d = await gdLeer(s.cookie, ruta, cliente);
+      pruebas[ruta.replace(b0._id, '<id>')] = { status: d.status, forma: forma(d.json && d.json.data, -3) };
+    }
+    const x = await fetch(GD + '/api/v2/consumer/export/booking/xlsx?game=' + game, { headers: { ...GD_CAB, Cookie: s.cookie, client: cliente } });
+    pruebas['export/booking/xlsx'] = { status: x.status, tipo: x.headers.get('Content-Type'), bytes: (await x.arrayBuffer()).byteLength };
+  }
+  return { login: s.info, clubes: cl, pruebas };
 }
 
 /* ============================== fichas de campos (comité) ============================== */
