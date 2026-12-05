@@ -14,14 +14,17 @@ Decisiones de Álvaro (2026-12-05):
   (José Pablo Guil).
 - **Hándicap**: el 1º entre socios (`rankingSocios` 1 de `clasificacion_<año>.json`), que ya trae el
   desempate de [`desempates.md`](desempates.md) aplicado por el guion de carga.
-- **Scratch**: el mejor bruto entre socios clasificados. **Si hay empate, criterio PENDIENTE DE
-  CONFIRMAR**: Álvaro pidió «el criterio de desempate que debe estar definido», pero `desempates.md`
-  solo define el de hándicap. Mientras tanto la app aplica ese mismo criterio pasado a bruto (golpes
-  brutos de los últimos 9, 12, 15, 16 y 17 hoyos del campo, de la última vuelta), lo dice en pantalla
-  junto al torneo, y si el empate sigue enseña a los empatados para que decida el comité. Caso real:
-  el T3 de 2026, Álvaro y Carlos Maestro con 80; con ese criterio sale Carlos Maestro.
-  **No es una regla deducida del dato**: es una propuesta a confirmar. Lo mejor sería guardar el orden
-  scratch que da golfdirecto (el Excel `Resultados SCRATCH`) al cargar cada torneo.
+- **Scratch: el orden de golfdirecto** (decisión de Álvaro, 2026-12-05). Es la columna `Pos` del Excel
+  `Resultados SCRATCH`, que ya viene desempatada. `cargar_torneo.py` la guarda al cargar cada torneo en
+  `posicionScratch` (entre los clasificados) y `rankingScratch` (entre los socios; 0 los invitados), y
+  el campeón es el socio con `rankingScratch` 1. Para torneos cargados antes,
+  `herramientas/orden_scratch.py --temp <año> --torneo <n> --carpeta <carpeta> [--aplicar]` añade esos
+  campos con el Excel SCRATCH del torneo (comprueba antes que el bruto cuadra). **Hecho con el T10 de
+  2026** (golfdirecto deja a Alfonso Hidalgo 2º y a Ángel Santana 3º, empatados a 80).
+  **Torneos sin ese campo** (T1 a T9 de 2026 y anteriores, hasta pasarles el guion): la app usa el mejor
+  bruto entre socios y, si empatan, los últimos 9, 12, 15, 16 y 17 hoyos en bruto **como solución
+  provisional, avisándolo en pantalla**; si sigue el empate, enseña a los empatados. Caso real: el T3
+  de 2026, Álvaro y Carlos Maestro con 80, provisionalmente para Carlos Maestro hasta tener su Excel.
 
 ## Qué se apunta (D1, privado de verdad no es, pero solo lo escribe el comité)
 
@@ -54,6 +57,7 @@ ya está entregado.
 
 ## Pendiente
 
-- Confirmar el desempate scratch.
+- Pasar `orden_scratch.py` a los torneos de 2026 anteriores al T10 en cuanto estén sus Excel SCRATCH
+  (sobre todo el T3, con el empate a 80).
 - Avisar en el torneo de que hay premios pendientes de entregar (por ejemplo, en «Inscritos para el
   campo», para llevar la caja ese día).

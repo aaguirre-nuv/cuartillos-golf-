@@ -64,7 +64,9 @@ organizadores previstos, y cómo trabajar con git entre dos están en
 Con los tres Excel del torneo (`Jugadores`, `Resultados HANDICAP`, `Resultados SCRATCH`) en una
 carpeta: `python herramientas/cargar_torneo.py --temp <año> --torneo <n> --carpeta <carpeta>`, que
 simula; con `--aplicar` escribe los cuatro JSON, marca el torneo jugado y sube `CV`. Las reglas que
-aplica y cómo trata invitados, bajas y no clasificados están en la cabecera del propio guion. Los
+aplica y cómo trata invitados, bajas y no clasificados están en la cabecera del propio guion. Guarda
+también el **orden scratch de golfdirecto** (`posicionScratch`, `rankingScratch`), que decide el premio
+scratch ([`docs/premios.md`](docs/premios.md)); para torneos ya cargados, `herramientas/orden_scratch.py`. Los
 guiones del repo van en `herramientas/`.
 
 ## golfdirecto: inscritos y salidas
