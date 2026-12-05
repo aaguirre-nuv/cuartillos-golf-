@@ -1,0 +1,52 @@
+#!/bin/sh
+# Gancho de git del microsite: frena un commit que pueda publicar datos privados.
+# El repo es PÚBLICO (docs/organizacion-2027.md §2): lo que entra en un commit se puede leer en
+# internet para siempre, aunque se borre después.
+#
+# Se activa una vez en cada clon:   git config core.hooksPath herramientas/git-hooks
+#
+# Frena el commit si lo que se va a commitear:
+#   1. está en privado/ (ahí van extractos del banco, cuotas, listas con DNI);
+#   2. es un fichero de hoja de cálculo o de extracto bancario (csv, xls, xlsx, ofx, qif, n43…),
+#      salvo los de la lista PERMITIDOS;
+#   3. tiene un nombre que suena a datos económicos o personales (extracto, movimientos, saldo…);
+#   4. añade alguna línea con un IBAN, un DNI/NIE o una clave (JSONBin, claves privadas, tokens).
+# Si salta y de verdad es correcto, se habla con Álvaro antes; no se usa --no-verify.
+
+PERMITIDOS="datos/TodasDimensiones.xlsx"
+
+fallo=0
+avisa() { echo "  ✗ $1"; fallo=1; }
+
+ficheros=$(git diff --cached --name-only --diff-filter=ACMR)
+for f in $ficheros; do
+  case "$f" in
+    privado/*) avisa "$f: está en privado/, que nunca va al repo"; continue ;;
+  esac
+  permitido=0
+  for p in $PERMITIDOS; do [ "$f" = "$p" ] && permitido=1; done
+  [ $permitido = 1 ] && continue
+  base=$(basename "$f" | tr 'A-Z' 'a-z')
+  case "$base" in
+    *.csv|*.xls|*.xlsx|*.xlsm|*.ods|*.ofx|*.qif|*.n43|*.aeb|*.c43|*.q43)
+      avisa "$f: hoja de cálculo o extracto; si lleva datos privados, a privado/" ;;
+  esac
+  case "$base" in
+    *extracto*|*movimiento*|*saldo*|*banco*|*bancari*|*cuota*|*tesorer*|*iban*|*dni*)
+      avisa "$f: el nombre suena a datos económicos o personales" ;;
+  esac
+done
+
+# Líneas añadidas (sin binarios): IBAN español, DNI/NIE, claves.
+anadido=$(git diff --cached -U0 --no-color --diff-filter=ACMR -- . ':(exclude)herramientas/git-hooks/*' | grep -E '^\+[^+]' )
+if echo "$anadido" | grep -qE 'ES[0-9]{2}[ ]?([0-9]{4}[ ]?){5}'; then avisa "una línea añadida parece un IBAN"; fi
+if echo "$anadido" | grep -qE '(^|[^A-Za-z0-9])[0-9XYZ][0-9]{7}[A-HJ-NP-TV-Z]([^A-Za-z0-9]|$)'; then avisa "una línea añadida parece un DNI o NIE"; fi
+if echo "$anadido" | grep -qE '\$2[aby]\$[0-9]{2}\$|-----BEGIN [A-Z ]*PRIVATE KEY|X-Master-Key|(api|secret|token)[_-]?key["'"'"' ]*[:=]'; then avisa "una línea añadida parece una clave o un token"; fi
+
+if [ $fallo = 1 ]; then
+  echo ""
+  echo "Commit frenado por herramientas/git-hooks/pre-commit: el repo es público."
+  echo "Los datos privados van a privado/ (ignorado por git) y de ahí a la base del Worker."
+  exit 1
+fi
+exit 0

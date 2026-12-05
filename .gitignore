@@ -12,3 +12,7 @@ docs/Untitled-2.txt
 
 # Caché local de wrangler (despliegue del Worker)
 .wrangler/
+
+# Datos privados (banco, cuotas, listas con DNI): nunca al repo, que es público.
+# Se dejan aquí y se suben a la base del Worker por guion (docs/organizacion-2027.md).
+privado/

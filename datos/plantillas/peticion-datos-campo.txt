@@ -1,0 +1,19 @@
+Asunto: Club de Golf Cuartillos · Torneo del {{fecha}} en {{campo}} · Petición de información
+
+Buenos días:
+
+Somos el Club de Golf Cuartillos, un club sin campo de Madrid. Nos gustaría celebrar un torneo en {{campo}} el {{fecha}}, para unos {{jugadores}} jugadores{{hora}}. Para poder cerrarlo y anunciarlo a nuestros socios, ¿nos podríais indicar lo siguiente?
+
+1. Green fee por jugador, con salidas a tiro y con salidas consecutivas, e indicando si incluye el IVA.
+2. Hora de salida disponible y, si es a tiro, los hoyos de salida que nos asignaríais.
+3. Barras de salida: amarillas para caballeros y rojas para damas, si es posible.
+4. Carro eléctrico y buggy: precio y cuántos hay disponibles.
+5. Comida o cóctel después del torneo: menús posibles, precio por persona con IVA y si tiene que ser el mismo menú para todos.
+6. Fecha límite para confirmaros el número de jugadores y el de comidas, y qué datos necesitáis de cada jugador (licencia, nombre completo, DNI…).
+7. Forma de pago (cada jugador en el campo o el club en conjunto) y si hace falta algún anticipo.
+8. Condiciones si cambia el número de jugadores o hay que suspender por el tiempo.
+
+Muchas gracias. Un saludo,
+
+{{firma}}
+Club de Golf Cuartillos

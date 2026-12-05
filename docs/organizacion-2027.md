@@ -86,15 +86,19 @@ valida el Worker (secretos `CLAVE_<NOMBRE>`; alta de alguien nuevo con
 dispositivo hasta «Salir». El código de la página es público, y no importa: enseña *cómo* se piden los
 datos, no los datos.
 
-Lo que necesita el comité (Álvaro, 2026-12-05). Solo la 4 está construida; las demás aparecen en la
-pantalla como «por definir» y **no se construyen hasta contestar sus preguntas**:
+**El comité** (Álvaro, 2026-12-05): **David Sequera, Presidente; Alfonso Hidalgo, Tesorero; Álvaro
+Aguirre, Competiciones.** Claves: `CLAVE_DAVID`, `CLAVE_ALFONSO`, `CLAVE_ALVARO`. La firma de los
+correos que prepara la app sale de ahí (`FIRMAS` en `app.html`).
 
-| # | Herramienta | Qué hace | Por definir |
+Lo que necesita el comité (Álvaro, 2026-12-05):
+
+| # | Herramienta | Qué hace | Estado |
 |---|---|---|---|
-| 1 | **Inscritos para el campo** | El correo al campo con los asistentes de un torneo: nombre, licencia, DNI si lo pide y lo contratado aparte (comida, menú). | Licencia, DNI y respuestas de comida **solo salen del Excel de organizador de golfdirecto** (medido el 2026-12-04; la API pública no los da). O el Worker entra como organizador (¿con qué cuenta?, ¿dónde se guarda su contraseña?), o alguien sube ese Excel al área. Qué pide cada campo. |
-| 2 | **Petición de datos al campo** | El correo estándar con lo que hay que preguntar siempre (green fee a tiro y en consecutivas, con o sin IVA, carro, buggy, comida y precio, hora y tipo de salida, hoyos, fecha límite del número), ya relleno con campo, fecha y número aproximado. Ver «Petición estándar a cada campo» más arriba. | El texto modelo; a quién va (¿hay correo de cada campo en algún sitio?); si lo que contesta el campo se apunta en el área y pasa a `calendario.json`. |
-| 3 | **Saldos y cuotas** | Saldo de la cuenta del club y quién tiene pagadas las cuotas y las CSC. | **De dónde salen los movimientos** (¿extracto del banco subido a mano?, ¿anotaciones de David?); **dónde se guardan** (D1 de Cloudflare o bin privado; nunca el repo); qué cuotas hay y de cuánto; quién del comité puede verlo. |
-| 4 | **Inscripciones CSC** | Apuntar o quitar jugadores y asignar partidos. | Hecho, pero **provisional**: las CSC se van a reformar por completo (ver `CLAUDE.md`, freno del 2026-12-05). El correo de inscripción a la federación, sin definir, entra en esa reforma. |
+| 1 | **Petición de datos al campo** | El correo estándar con lo que hay que preguntar siempre, relleno con campo, fecha, hora y jugadores, firmado por quien entra. Destinatarios de la ficha del campo. Se copia o se abre como borrador en el correo de quien lo usa. | **Hecho el 2026-12-05.** Texto en `datos/plantillas/peticion-datos-campo.txt` (se edita ahí, sin tocar código). *Decidido por Claude, revisable*: además de lo de la «petición estándar» de arriba, pregunta barras, forma de pago, qué datos de jugador necesita el campo y condiciones si cambia el número o se suspende. |
+| 2 | **Fichas de los campos** | Correos (el habitual primero, con nota), teléfono, web y notas de cada campo. | **Hecho el 2026-12-05**, en D1 (privado: lleva correos de personas). Cargadas 15 fichas desde el Gmail de Álvaro, de más reciente a más antiguo (orden por el identificador de los hilos, sin abrir los correos). Sin correos: Barberán, Norba y Valdeluz; Palomarejos solo con el de la tienda. |
+| 3 | **Inscritos para el campo** | El correo al campo con los asistentes de un torneo: **licencia y nombre completo de la federación** (los da golfdirecto), **hándicap real** (mejora prevista para 2027, de la RFEG: `fuentes-rfeg.md`), **DNI en Santander**, y si hay comida, **cuántos y quiénes**. | Por definir: **el DNI y las respuestas de comida solo salen del Excel de organizador de golfdirecto** (medido el 2026-12-04). O el Worker entra como organizador (¿con qué cuenta?, ¿dónde se guarda la contraseña?) o alguien sube ese Excel al área. Recomendado: subir el Excel. |
+| 4 | **Saldos y cuotas** | Saldo de la cuenta del club y quién tiene pagadas las cuotas y las CSC. | Por definir. **Los movimientos los subirá David desde su Claude Code**, cuando esté conectado al repo: el extracto a `privado/` (ignorado) y de ahí, por un guion, a D1; nunca al repo (ver «Datos privados» en `CLAUDE.md` y el gancho de `herramientas/git-hooks/`). Falta ver el formato del extracto del banco, qué cuotas hay y de cuánto. |
+| 5 | **Inscripciones CSC** | Apuntar o quitar jugadores y asignar partidos. | Hecho, pero **provisional**: las CSC se van a reformar por completo (freno del 2026-12-05 en `CLAUDE.md`). El correo de inscripción a la federación entra en esa reforma. |
 
 **Correos**: ninguno sale solo. Las herramientas 1 y 2 preparan el texto (para copiar o abrir en el
 programa de correo de quien lo usa), y lo envía la persona.
@@ -144,6 +148,9 @@ va primero y sirve de modelo.
 3. David conecta su GitHub a su Claude (claude.ai/connect-github). La app de Claude para GitHub ya
    está instalada en el repo; si no le aparece al abrir una sesión, revisar la instalación ahí mismo.
 4. David abre Claude Code con este repo. Su Claude lee el mismo `CLAUDE.md` y los mismos `docs/`.
+5. **Activa el gancho que frena los datos privados**, una vez en su clon:
+   `git config core.hooksPath herramientas/git-hooks`. Comprobarlo con un commit de prueba que lleve
+   un DNI inventado (tiene que frenarse) antes de subir ningún extracto.
 
 En un repo personal **no hay permisos intermedios**: un colaborador puede escribir en `main`, que es lo
 que está en producción. Se controla con las normas de abajo y, si se quiere, con una regla de GitHub

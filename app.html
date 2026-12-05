@@ -1119,17 +1119,79 @@ VISTAS.csc=function(liga){
 /* Área con clave para organizadores y comité (organizacion-2027.md, «Área del comité»). Hoy solo tiene
    las inscripciones CSC; las demás herramientas están descritas pero sin construir hasta definir de
    dónde salen sus datos. Nada privado viaja si no lo da el Worker con la clave. */
-VISTAS.comite=function(){
+var FIRMAS={alvaro:'Álvaro Aguirre\nCompeticiones',david:'David Sequera\nPresidente',alfonso:'Alfonso Hidalgo\nTesorero'};
+function comiteFetch(metodo,cuerpo){
+  var org=cscOrg(), h={Authorization:'Bearer '+(org&&org.clave)};
+  if(cuerpo)h['Content-Type']='application/json';
+  return fetch(WORKER.replace(/\/$/,'')+'/comite/campos',{method:metodo||'GET',headers:h,body:cuerpo?JSON.stringify(cuerpo):undefined,cache:'no-store'})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok)throw new Error(j.error||('error '+r.status));return j;});});
+}
+function campoNorm(s){return norm(s).replace(/[^A-Z0-9]/g,'');}
+function fichaDe(fichas,campo){return (fichas||[]).filter(function(f){return campoNorm(f.campo)===campoNorm(campo);})[0]||null;}
+function cabComite(titulo,sub){return '<div class="pagehead"><div class="wrap">'+back('#/comite','Comité')+'<h1>'+titulo+'</h1>'+(sub?'<div class="sm" style="color:var(--on-navy)">'+sub+'</div>':'')+'</div></div><main><div class="wrap stack" style="max-width:720px">';}
+/* Fichas de los campos: correos, teléfono, web y notas. Viven en D1 (privadas), no en el repo. */
+function comiteCampos(){
+  return Promise.all([base(),comiteFetch()]).then(function(x){
+    var cal=x[0], fichas=x[1].campos||[], nombres=[];
+    cal.forEach(function(t){if(t.campo&&!nombres.some(function(n){return campoNorm(n)===campoNorm(t.campo);}))nombres.push(t.campo);});
+    fichas.forEach(function(f){if(!nombres.some(function(n){return campoNorm(n)===campoNorm(f.campo);}))nombres.push(f.campo);});
+    nombres.sort(function(a,b){return a.localeCompare(b,'es');});
+    S.fichas=nombres.map(function(n){return fichaDe(fichas,n)||{campo:n,correos:[]};});
+    var h=cabComite('Fichas de los campos','Correos y datos de contacto. Solo los ve el comité.');
+    h+='<section class="card flush">'+S.fichas.map(function(f,i){
+      return '<details style="border-top:1px solid var(--line2)"><summary style="list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 14px;cursor:pointer"><span class="grow" style="flex:1;min-width:0"><span style="display:block;font-weight:600">'+esc(f.campo)+'</span><span class="xs muted">'+(f.correos.length?esc(f.correos[0].correo)+(f.correos.length>1?' y '+(f.correos.length-1)+' más':''):'sin correos')+'</span></span><span class="chev">'+ico('chev',16)+'</span></summary>'+
+        '<div style="padding:4px 14px 16px;display:flex;flex-direction:column;gap:10px">'+
+        '<label class="xs muted" style="font-weight:700">CORREOS · uno por línea, el habitual primero; tras « · », una nota<textarea id="ficha-c-'+i+'" rows="4" style="width:100%;margin-top:4px;border:1px solid #C9D3E8;border-radius:10px;padding:8px;font:inherit;font-size:14px;color:var(--ink)">'+esc(f.correos.map(function(c){return c.correo+(c.nota?' · '+c.nota:'');}).join('\n'))+'</textarea></label>'+
+        '<div class="grid2"><label class="xs muted" style="font-weight:700">TELÉFONO<input id="ficha-t-'+i+'" class="sel full" style="margin-top:4px;font-weight:400" value="'+esc(f.telefono||'')+'"></label><label class="xs muted" style="font-weight:700">WEB<input id="ficha-w-'+i+'" class="sel full" style="margin-top:4px;font-weight:400" value="'+esc(f.web||'')+'"></label></div>'+
+        '<label class="xs muted" style="font-weight:700">NOTAS<textarea id="ficha-n-'+i+'" rows="2" style="width:100%;margin-top:4px;border:1px solid #C9D3E8;border-radius:10px;padding:8px;font:inherit;font-size:14px;color:var(--ink)">'+esc(f.notas||'')+'</textarea></label>'+
+        (f.actualizado?'<span class="xs muted">Última modificación: '+esc(f.por||'')+', '+fCorta(f.actualizado.slice(0,10))+'</span>':'')+
+        '<button class="btn gold" data-act="fichaGuardar" data-v="'+i+'">Guardar</button></div></details>';
+    }).join('')+'</section></div></main>';
+    return h;
+  });
+}
+/* Petición de datos al campo: la plantilla datos/plantillas/peticion-datos-campo.txt rellena con el torneo.
+   No envía nada: se copia o se abre como borrador en el correo de quien la usa. */
+function comitePeticion(){
+  return Promise.all([base(),comiteFetch(),fetch(D+'plantillas/peticion-datos-campo.txt',{cache:'no-cache'}).then(function(r){return r.ok?r.text():'';})]).then(function(x){
+    var cal=x[0], fichas=x[1].campos||[], plantilla=x[2], org=cscOrg();
+    var prox=S.petCal=cal.filter(function(t){return !t.jugado&&!t.aplazado&&t.fecha&&dias(t.fecha)>=0;}).sort(function(a,b){return a.fecha<b.fecha?-1:1;});
+    var P=S.pet=S.pet||(prox[0]?{t:prox[0].id,campo:prox[0].campo,fecha:prox[0].fecha,hora:prox[0].hora||'',jug:30}:{t:'',campo:'',fecha:'',hora:'',jug:30});
+    var campos=[];cal.forEach(function(t){if(t.campo&&campos.indexOf(t.campo)<0)campos.push(t.campo);});campos.sort(function(a,b){return a.localeCompare(b,'es');});
+    var fecha=P.fecha?fLarga(P.fecha)+' de '+P.fecha.slice(0,4):'[fecha]';
+    var txt=plantilla.replace(/\{\{campo\}\}/g,P.campo||'[campo]').replace(/\{\{fecha\}\}/g,fecha).replace(/\{\{jugadores\}\}/g,P.jug||'[número]')
+      .replace(/\{\{hora\}\}/g,P.hora?', con salida hacia las '+P.hora:'').replace(/\{\{firma\}\}/g,FIRMAS[org.quien]||org.quien);
+    var lineas=txt.split('\n'), asunto=(lineas[0]||'').replace(/^Asunto:\s*/,''), cuerpoTxt=lineas.slice(1).join('\n').replace(/^\n+/,'');
+    var f=fichaDe(fichas,P.campo), para=f?f.correos.map(function(c){return c.correo;}):[];
+    S.petMail={para:para,asunto:asunto};
+    var campoIn='display:flex;flex-direction:column;gap:4px;font-weight:700';
+    var h=cabComite('Petición de datos al campo','Se prepara aquí y lo envías tú desde tu correo.');
+    h+='<section class="card stack" style="gap:10px">'+
+      '<label class="xs muted" style="'+campoIn+'">TORNEO<select class="sel full" data-act="petTorneo"><option value="">Otro (campo y fecha a mano)</option>'+prox.map(function(t){return '<option value="'+esc(t.id)+'"'+(t.id===P.t?' selected':'')+'>'+esc(t.campo)+' · '+fCorta(t.fecha)+'</option>';}).join('')+'</select></label>'+
+      '<label class="xs muted" style="'+campoIn+'">CAMPO<select class="sel full" data-act="petCampo"><option value="">Elige…</option>'+campos.map(function(c){return '<option'+(c===P.campo?' selected':'')+'>'+esc(c)+'</option>';}).join('')+'</select></label>'+
+      '<label class="xs muted" style="'+campoIn+'">FECHA<input type="date" class="sel full" data-act="petFecha" value="'+esc(P.fecha)+'"></label><div class="grid2"><label class="xs muted" style="'+campoIn+'">HORA<input class="sel full" data-act="petHora" placeholder="11:00" value="'+esc(P.hora)+'"></label><label class="xs muted" style="'+campoIn+'">JUGADORES<input type="number" min="1" class="sel full" data-act="petJug" value="'+esc(P.jug)+'"></label></div></section>';
+    h+='<section class="card stack" style="gap:10px"><div class="sm"><b>Para:</b> '+(para.length?para.map(esc).join(', '):'<span style="color:var(--bad)">este campo no tiene correos en su ficha</span> · <a href="#/comite/campos">añadirlos</a>')+'</div>'+
+      '<div class="sm"><b>Asunto:</b> '+esc(asunto)+'</div>'+
+      '<textarea id="pet-cuerpo" rows="18" style="width:100%;border:1px solid #C9D3E8;border-radius:10px;padding:10px;font:inherit;font-size:14px;line-height:1.45;color:var(--ink)">'+esc(cuerpoTxt)+'</textarea>'+
+      '<div class="grid2"><button class="btn line" data-act="petCopiar">Copiar el texto</button><button class="btn gold" data-act="petCorreo">Abrir en mi correo</button></div>'+
+      '<div class="xs muted">El texto sale de datos/plantillas/peticion-datos-campo.txt; puedes retocarlo aquí antes de abrirlo en el correo.</div></section></div></main>';
+    return h;
+  });
+}
+VISTAS.comite=function(arg){
   var org=cscOrg();
+  if(org&&WORKER&&arg==='campos') return comiteCampos();
+  if(org&&WORKER&&arg==='peticion') return comitePeticion();
   var h='<div class="pagehead"><div class="wrap">'+back('#/mas','Más')+'<h1>Comité de dirección</h1>'+
     '<div class="sm" style="color:var(--on-navy)">'+(org?'Has entrado como <b style="color:#fff">'+esc(org.quien.charAt(0).toUpperCase()+org.quien.slice(1))+'</b>':'Organizadores y miembros del comité')+'</div></div></div><main><div class="wrap stack" style="max-width:720px">';
   if(!WORKER) return h+'<div class="card">El área del comité no está disponible ahora mismo.</div></div></main>';
   if(!org) return h+'<section class="card stack" style="gap:12px"><div class="sm" style="line-height:1.5">Cada miembro del comité tiene su propia clave. Se queda guardada en este dispositivo hasta que pulses «Salir».</div><button class="btn gold" data-act="cscEntrar">Entrar con mi clave</button></section></div></main>';
   var herr=[
     ['team','Inscripciones a las CSC','Apuntar o quitar jugadores y asignar los partidos de la convocatoria abierta.','#/csc',null],
-    ['mail','Inscritos para el campo','El correo al campo con los asistentes: nombre, licencia, DNI si lo piden y comida.',null,'Por definir: licencia, DNI y respuestas de comida solo salen del Excel de organizador de golfdirecto.'],
-    ['mail','Petición de datos al campo','El correo estándar al campo con lo que hay que preguntar siempre, ya relleno con el torneo.',null,'Por definir: el texto modelo y qué se hace con lo que contesta el campo.'],
-    ['euro','Saldos y cuotas','Saldo del banco y quién tiene pagadas las cuotas y las CSC.',null,'Por definir: de dónde salen los movimientos y dónde se guardan, fuera del repo.']
+    ['mail','Petición de datos al campo','El correo estándar al campo con lo que hay que preguntar siempre, ya relleno con el torneo.','#/comite/peticion',null],
+    ['doc','Fichas de los campos','Correos, teléfono y notas de cada campo.','#/comite/campos',null],
+    ['mail','Inscritos para el campo','El correo al campo con los asistentes: licencia, nombre completo de la federación, hándicap y, si hay comida, cuántos y quiénes (y DNI en Santander).',null,'Por definir: el DNI y la comida solo salen del Excel de organizador de golfdirecto; falta decidir cómo llega aquí.'],
+    ['euro','Saldos y cuotas','Saldo del banco y quién tiene pagadas las cuotas y las CSC.',null,'Por definir: los movimientos los subirá David desde su Claude Code a la base privada, nunca al repo; falta ver el formato del extracto del banco.']
   ];
   h+='<section class="card flush">'+herr.map(function(x){
     var cuerpo='<span style="color:var(--navy)">'+ico(x[0],24)+'</span><span class="grow" style="padding:12px 0"><span class="name" style="white-space:normal">'+x[1]+'</span><span class="sub" style="line-height:1.4">'+x[2]+'</span>'+(x[4]?'<span class="xs" style="display:block;margin-top:6px;color:var(--brown);background:var(--cream);border-radius:8px;padding:6px 8px;line-height:1.4">'+x[4]+'</span>':'')+'</span>';
@@ -1197,6 +1259,13 @@ document.addEventListener('click',function(e){
   }
   else if(a==='cscSalir'){try{localStorage.removeItem('cuartillos_comite');}catch(e){}rerender();}
   else if(a==='cscAsignar'&&S.cscCtx){S.sheet={asignar:true};pintarSheet();}
+  else if(a==='petCopiar'){var tx=document.getElementById('pet-cuerpo');if(tx&&navigator.clipboard)navigator.clipboard.writeText('Asunto: '+S.petMail.asunto+'\n\n'+tx.value).then(function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar el texto';},1500);},cscError);}
+  else if(a==='petCorreo'){var tc=document.getElementById('pet-cuerpo');location.href='mailto:'+S.petMail.para.map(encodeURIComponent).join(',')+'?subject='+encodeURIComponent(S.petMail.asunto)+'&body='+encodeURIComponent(tc?tc.value:'');}
+  else if(a==='fichaGuardar'&&S.fichas){
+    var k=+v, fi=S.fichas[k], g=function(p){var el=document.getElementById('ficha-'+p+'-'+k);return el?el.value:'';};
+    var correos=g('c').split('\n').map(function(l){return l.trim();}).filter(Boolean).map(function(l){var p=l.split(/\s+·\s+/);return {correo:p[0].trim(),nota:p.slice(1).join(' · ').trim()||null};});
+    b.disabled=true;comiteFetch('POST',{campo:fi.campo,correos:correos,telefono:g('t'),web:g('w'),notas:g('n')}).then(rerender,function(er){b.disabled=false;cscError(er);});
+  }
   else if(a==='cscGuardarAsig'&&S.cscCtx){
     var c=S.cscCtx, par=[], val=function(id){var x=document.getElementById(id);return x?x.value:'';};
     for(var i=0;i<c.formato.fourball;i++){var pa=val('asig-fb'+i+'a'),pb=val('asig-fb'+i+'b');if(pa&&pb)par.push({tipo:'fourball',jugadores:[pa,pb]});}
@@ -1207,8 +1276,16 @@ document.addEventListener('click',function(e){
   }
 });
 document.addEventListener('change',function(e){
-  var s=e.target.closest('select[data-act]'); if(!s) return;
+  var s=e.target.closest('select[data-act],input[data-act]'); if(!s) return;
   var a=s.getAttribute('data-act');
+  if(/^pet/.test(a)&&S.pet){
+    if(a==='petTorneo'){var t=(S.petCal||[]).filter(function(x){return x.id===s.value;})[0];S.pet.t=s.value;if(t){S.pet.campo=t.campo;S.pet.fecha=t.fecha;S.pet.hora=t.hora||'';}}
+    else if(a==='petCampo'){S.pet.campo=s.value;S.pet.t='';}
+    else if(a==='petFecha'){S.pet.fecha=s.value;S.pet.t='';}
+    else if(a==='petHora'){S.pet.hora=s.value.trim();}
+    else if(a==='petJug'){S.pet.jug=+s.value||'';}
+    rerender();return;
+  }
   if(a==='temp'){S.temp=+s.value;rerender();}
   else if(a==='campoE'){S.campoE=s.value;location.hash='#/estadisticas/'+encodeURIComponent(s.value);}
   else if(a==='cscYo'){try{localStorage.setItem('csc_jugador',s.value);}catch(e){}rerender();}
