@@ -195,6 +195,29 @@ details summary{cursor:pointer}
 'use strict';
 /* ---------- utilidades ---------- */
 var D = 'datos/';
+/* Worker de Cloudflare (worker/worker.js, docs/worker.md). Con la dirección puesta, los inscritos y
+   las partidas de golfdirecto se piden al momento; si falla o tarda, se usa la foto del repo
+   (datos/golfdirecto/<id>.json). Vacío = solo la foto. */
+var WORKER = '';
+var gdCache = {};
+function golfdirecto(gid){
+  if(!gid) return Promise.resolve(null);
+  var ya=gdCache[gid];
+  if(ya&&Date.now()-ya.t<120000) return ya.p;
+  var foto=function(){return load('golfdirecto/'+gid+'.json');};
+  if(!WORKER) return foto();
+  var p=pedirWorker(gid,foto);
+  gdCache[gid]={t:Date.now(),p:p};
+  return p;
+}
+function pedirWorker(gid,foto){
+  var ctl=typeof AbortController!=='undefined'?new AbortController():null;
+  var reloj=setTimeout(function(){if(ctl)ctl.abort();},5000);
+  return fetch(WORKER.replace(/\/$/,'')+'/golfdirecto/'+gid,{signal:ctl?ctl.signal:undefined})
+    .then(function(r){clearTimeout(reloj);return r.ok?r.json():Promise.reject(r.status);})
+    .then(function(d){return d&&d.jugadores?d:foto();})
+    .catch(function(){clearTimeout(reloj);return foto();});
+}
 var cache = {};
 function load(f){
   if(!(f in cache)) cache[f] = fetch(D+f,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});
@@ -293,7 +316,7 @@ VISTAS.inicio=function(){
     var prox=cal.filter(function(t){return !t.jugado&&dias(t.fecha)>=0;}).sort(function(a,b){return a.fecha<b.fecha?-1:1;})[0];
     var ult=tor.filter(function(t){return t.jugado;}).pop();
     var gidP=prox&&(String(prox.urlGolfDirecto||'').match(/game\/([0-9a-f]{24})/)||[])[1];
-    return Promise.all([load('clas_matrix_'+T+'.json'),load('clasificacion_'+T+'.json'),load('equipos_clasificacion_'+T+'.json'),gidP?load('golfdirecto/'+gidP+'.json'):null]).then(function(x){
+    return Promise.all([load('clas_matrix_'+T+'.json'),load('clasificacion_'+T+'.json'),load('equipos_clasificacion_'+T+'.json'),golfdirecto(gidP)]).then(function(x){
       var gdP=x[3], nIns=gdP&&gdP.jugadores?gdP.jugadores.length:null;
       var mx=(x[0]||[]).slice().sort(function(a,b){return (a.sinEquipo-b.sinEquipo)||(a.rk-b.rk);});
       var cl=x[1]||[], eq=x[2]&&x[2].equipos?x[2].equipos.slice().sort(function(a,b){return b.total-a.total;}):[];
@@ -498,7 +521,7 @@ function ordenSalidas(t,inscritos,mx,socios){
 }
 function torneoPrevio(t){
   var gid=(String(t.urlGolfDirecto||'').match(/game\/([0-9a-f]{24})/)||[])[1];
-  return Promise.all([load('clas_matrix_'+t.temporada+'.json'),gid?load('golfdirecto/'+gid+'.json'):null,load('estadisticas.json'),load('calendario.json'),load('jugadores.json')]).then(function(x){
+  return Promise.all([load('clas_matrix_'+t.temporada+'.json'),golfdirecto(gid),load('estadisticas.json'),load('calendario.json'),load('jugadores.json')]).then(function(x){
     var mx=x[0]||[], gd=x[1], est=x[2], cal=x[3]||[], socios=x[4]||[];
     var fin=t.tipoTorneo===1;
     var golpes={};mx.forEach(function(r){golpes[norm(r.jugador)]=golpesDe(r);});

@@ -66,7 +66,9 @@ guiones del repo van en `herramientas/`.
 Los socios se inscriben a cada torneo en golfdirecto (`urlGolfDirecto` en el calendario). Su API
 pública da sin sesión inscritos, hándicap de juego, partidas y horas de salida, pero **no admite
 llamadas desde el navegador del microsite**: hay que pasar por un servidor. Llamadas, campos y diseño
-previsto en [`docs/golfdirecto.md`](docs/golfdirecto.md).
+previsto en [`docs/golfdirecto.md`](docs/golfdirecto.md). Ese servidor es el **Worker de Cloudflare**
+(`worker/worker.js`, desde 2026-12-05): despliegue y comportamiento en [`docs/worker.md`](docs/worker.md).
+`app.html` lo usa si `WORKER` tiene dirección; si no, o si falla, tira de la foto del repo.
 
 ## Incorporación de socios y puntos del circuito interno
 
