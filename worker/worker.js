@@ -256,8 +256,14 @@ async function gdInscritos(env, game) {
   const iLic = idx(/licen/i);
   const iDni = cab.map((h, i) => (/dni/i.test(h) ? i : -1)).filter(i => i >= 0);
   const iResp = cab.map((h, i) => (/^D - /.test(h) && !/dni/i.test(h) ? i : -1)).filter(i => i >= 0);
+  // El Excel trae también las canceladas, con la misma licencia que la inscripción buena (medido el
+  // 2026-12-05: la vieja de Álvaro, sin respuestas, pisaba a la confirmada). Nunca se usa una cancelada.
+  const iEst = idx(/estado|status/i);
   const porLic = {};
-  for (const f of filas.slice(1)) if (iLic >= 0 && f[iLic]) porLic[f[iLic].toUpperCase()] = f;
+  for (const f of filas.slice(1)) {
+    if (iLic < 0 || !f[iLic] || (iEst >= 0 && /cancel/i.test(f[iEst]))) continue;
+    porLic[f[iLic].toUpperCase()] = f;
+  }
   const jugadores = (pl.json.data || []).map(p => {
     const f = porLic[String(p.license || '').toUpperCase()] || [];
     const dni = iDni.map(i => f[i]).find(v => v) || null;
@@ -287,6 +293,23 @@ function forma(v, prof) {
   return typeof v;
 }
 async function diagGolfdirecto(env, game) {
+  // Excel fila a fila, sin valores: cabeceras, estado de la inscripción y qué casillas están rellenas.
+  const s = await gdSesion(env); const cl = await gdCliente(s.cookie); const cliente = cl.clubes[0].id;
+  const x = await fetch(GD + '/api/v2/consumer/export/booking/xlsx?game=' + game, { headers: { ...GD_CAB, Cookie: s.cookie, client: cliente } });
+  const filas = await leerXlsx(await x.arrayBuffer());
+  const cab = filas[0] || [];
+  const iLic = cab.findIndex(h => /licen/i.test(h)), iEst = cab.findIndex(h => /estado|status/i.test(h));
+  const vistas = {};
+  return {
+    cruce: await diagGolfdirectoCruce(env, game),
+    cabeceras: cab,
+    filas: filas.slice(1).map(f => {
+      const lic = f[iLic] || ''; vistas[lic] = (vistas[lic] || 0) + 1;
+      return { estado: f[iEst], licenciaRepetida: vistas[lic] > 1, rellenas: cab.map((h, i) => (/dni|^D - /i.test(h) ? h + ':' + (f[i] ? 'sí' : 'no') : null)).filter(Boolean) };
+    }),
+  };
+}
+async function diagGolfdirectoCruce(env, game) {
   // Comprobación del cruce real, sin valores: recuentos y nombres de las preguntas.
   const ins = await gdInscritos(env, game);
   return {
