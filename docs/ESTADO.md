@@ -33,7 +33,8 @@
    Excel de golfdirecto con DNI y comida). **Protección de datos privados**: `privado/` ignorado y gancho
    `herramientas/git-hooks/pre-commit`, activado en este clon y probado (frena IBAN, DNI, extractos y
    `privado/`). **Falta**: claves `CLAVE_ALVARO`, `CLAVE_DAVID`, `CLAVE_ALFONSO`; revisar las fichas sin
-   correo (Barberán, Norba, Valdeluz, Palomarejos); el formato del extracto del banco para el guion de David.
+   correo (Barberán, Norba, Palomarejos; Valdeluz es Montealvar y ya tiene los suyos); el formato del
+   extracto del banco para el guion de David. Carta de petición revisada por Álvaro (seis puntos).
 
 Hecho el 2026-12-05 en la app (todo en `main`): partidas provisionales sin horas ni números (por
 clasificación o hándicap, sucesivas o a tiro, invitados con su anfitrión), inscritos en la portada,
