@@ -34,6 +34,11 @@ Detalles de golfdirecto: [`golfdirecto.md`](golfdirecto.md).
   según golfdirecto, 5/12 a las 11:41». Es la hora del Worker; la foto habría dado las 10:56. Así se
   comprueba en adelante si la app tira del Worker o de la foto.
 
+### Comité (desde el 2026-12-05)
+
+`GET /comite/quien` (a quién pertenece una clave) y `GET|POST /comite/campos` (fichas de los campos,
+tabla `campos_ficha` de D1). Todo con clave del comité (`CLAVE_<NOMBRE>`) y sin caché.
+
 ### Inscripciones CSC (desde el 2026-12-05)
 
 Rutas `/csc/...` sobre la base D1 `cuartillos`: diseño, API, claves de organizador y estado en

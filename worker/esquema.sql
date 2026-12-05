@@ -20,6 +20,18 @@ CREATE UNIQUE INDEX IF NOT EXISTS ux_inscripcion_activa
 
 CREATE INDEX IF NOT EXISTS ix_inscripciones_temporada ON inscripciones (temporada, liga, encuentro);
 
+-- Ficha de contacto de cada campo, para el área del comité (organizacion-2027.md, «Área del comité»).
+-- Privada: lleva correos de personas del campo. `campo` es el nombre tal cual en calendario.json.
+CREATE TABLE IF NOT EXISTS campos_ficha (
+  campo       TEXT PRIMARY KEY,
+  correos     TEXT NOT NULL DEFAULT '[]',  -- JSON: [{correo, nota}], el primero es el habitual
+  telefono    TEXT,
+  web         TEXT,
+  notas       TEXT,
+  actualizado TEXT,
+  por         TEXT
+);
+
 CREATE TABLE IF NOT EXISTS convocatorias (
   temporada   INTEGER NOT NULL,
   liga        TEXT    NOT NULL,

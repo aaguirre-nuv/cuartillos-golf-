@@ -50,6 +50,7 @@ export default {
         if (!quien) throw new Fallo(401, 'clave no válida');
         return json({ organizador: quien }, 200, cors);
       }
+      if (url.pathname === '/comite/campos') return await camposFicha(request, env, cors);
       if (url.pathname.startsWith('/csc/')) return await csc(request, url.pathname, env, datos, cors);
       return json({ error: 'no encontrado' }, 404, cors);
     } catch (e) {
@@ -149,6 +150,33 @@ function ahoraMadrid() {
 }
 function hoyMadrid() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+}
+
+/* ============================== fichas de campos (comité) ============================== */
+// GET  /comite/campos            todas las fichas
+// POST /comite/campos {campo, correos:[{correo, nota}], telefono, web, notas}   crea o sustituye una
+// Privadas: llevan correos de personas del campo, así que solo con clave del comité y sin caché.
+async function camposFicha(request, env, cors) {
+  if (!env.DB) throw new Fallo(503, 'base de datos no configurada');
+  const quien = organizador(request, env);
+  if (!quien) throw new Fallo(401, 'clave no válida');
+  const sinCache = { ...cors, 'Cache-Control': 'no-store' };
+  if (request.method === 'POST') {
+    const b = await cuerpo(request);
+    const txt = (v, max) => (v == null || v === '' ? null : String(v).slice(0, max));
+    if (typeof b.campo !== 'string' || !b.campo.trim() || b.campo.length > 80) throw new Fallo(400, 'falta el campo');
+    if (!Array.isArray(b.correos) || b.correos.length > 20) throw new Fallo(400, 'correos no válidos');
+    const correos = b.correos.map(c => {
+      const correo = String((c && c.correo) || '').trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo) || correo.length > 120) throw new Fallo(400, 'correo no válido: ' + correo);
+      return { correo, nota: txt(c.nota, 120) };
+    });
+    await env.DB.prepare('INSERT INTO campos_ficha (campo, correos, telefono, web, notas, actualizado, por) VALUES (?, ?, ?, ?, ?, ?, ?) ' +
+      'ON CONFLICT (campo) DO UPDATE SET correos = excluded.correos, telefono = excluded.telefono, web = excluded.web, notas = excluded.notas, actualizado = excluded.actualizado, por = excluded.por')
+      .bind(b.campo.trim(), JSON.stringify(correos), txt(b.telefono, 40), txt(b.web, 200), txt(b.notas, 2000), new Date().toISOString(), quien).run();
+  } else if (request.method !== 'GET') throw new Fallo(405, 'método no permitido');
+  const r = await env.DB.prepare('SELECT campo, correos, telefono, web, notas, actualizado, por FROM campos_ficha ORDER BY campo').all();
+  return json({ campos: (r.results || []).map(x => ({ ...x, correos: JSON.parse(x.correos || '[]') })) }, 200, sinCache);
 }
 
 /* ============================== CSC ============================== */

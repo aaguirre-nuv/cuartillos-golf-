@@ -107,10 +107,20 @@ la app y de las inscripciones es provisional; el Worker y su base D1 valen para 
 
 ## Área del comité de dirección
 
+Comité: **David Sequera (Presidente), Alfonso Hidalgo (Tesorero) y Álvaro Aguirre (Competiciones)**.
 En la app, «Más → Comité de dirección», con una clave por miembro (secretos `CLAVE_<NOMBRE>` del
-Worker). Las herramientas que pide el comité y lo que falta definir de cada una están en
+Worker). Las herramientas, lo hecho y lo que falta definir de cada una están en
 [`docs/organizacion-2027.md`](docs/organizacion-2027.md), «Área del comité». **No construir una sin
-haber definido de dónde salen sus datos**, y nada privado (saldos, cuotas, DNI) al repo.
+haber definido de dónde salen sus datos.**
+
+## Datos privados: nunca al repo, que es público
+
+Movimientos del banco, cuotas, DNI, correos de personas, claves: **nunca en un commit** (el historial
+de un repo público no se borra). Van a `privado/` (ignorado por git) y de ahí a la base D1 del Worker,
+que solo los sirve con clave del comité. **Al empezar cada sesión, comprobar que
+`git config core.hooksPath` dice `herramientas/git-hooks`** y, si no, ponerlo: ese gancho frena el
+commit que lleve `privado/`, hojas de cálculo o extractos, o líneas con IBAN, DNI o claves. Si salta,
+no se usa `--no-verify`: se para y se pregunta a Álvaro.
 
 ## Reglamento CSC 2026
 

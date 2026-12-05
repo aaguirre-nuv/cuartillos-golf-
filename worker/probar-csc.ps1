@@ -89,6 +89,10 @@ try {
   Caso 'org con clave buena' (Llamar GET '/csc/org/quien' $null $org) 200 { param($j) $j.organizador -eq 'alvaro' }
   Caso 'acceso del comité con clave buena' (Llamar GET '/comite/quien' $null $org) 200 { param($j) $j.organizador -eq 'alvaro' }
   Caso 'acceso del comité sin clave' (Llamar GET '/comite/quien') 401
+  Caso 'fichas de campos sin clave' (Llamar GET '/comite/campos') 401
+  Caso 'fichas de campos con clave (vacías)' (Llamar GET '/comite/campos' $null $org) 200 { param($j) @($j.campos).Count -eq 0 }
+  Caso 'guardar una ficha' (Llamar POST '/comite/campos' @{ campo = 'Layos'; correos = @(@{ correo = 'Reservas@Prueba.es'; nota = 'reservas' }); telefono = '600000000' } $org) 200 { param($j) $j.campos[0].correos[0].correo -eq 'reservas@prueba.es' -and $j.campos[0].por -eq 'alvaro' }
+  Caso 'ficha con un correo mal escrito' (Llamar POST '/comite/campos' @{ campo = 'Layos'; correos = @(@{ correo = 'esto no es un correo' }) } $org) 400
   Caso "org apunta a $sinAlta (sin altaRFGM)" (Llamar POST '/csc/org/apuntar' @{ liga = 'ES'; encuentro = 'PRUEBA-ES'; jugador = $sinAlta } $org) 200 { param($j) (& $insES $j) -contains $sinAlta }
   Caso 'org apunta en un encuentro ya jugado (ESQF)' (Llamar POST '/csc/org/apuntar' @{ liga = 'ES'; encuentro = 'ESQF'; jugador = $jugA } $org) 200 { param($j) @($j.ligas.ES.ESQF.inscritos).Count -eq 1 }
   Caso 'org quita en ESQF' (Llamar POST '/csc/org/quitar' @{ liga = 'ES'; encuentro = 'ESQF'; jugador = $jugA } $org) 200 { param($j) -not $j.ligas.ES.ESQF -or @($j.ligas.ES.ESQF.inscritos).Count -eq 0 }

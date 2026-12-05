@@ -45,6 +45,28 @@ await caso('entra en el comité con su clave y ve las cuatro herramientas', asyn
 });
 respuestaDialogo = null;
 await pag.screenshot({ path: capturas + '/comite.png', fullPage: false });
+await pag.goto(APP + '#/comite/campos');
+await caso('fichas: guarda un correo en la ficha de Layos', async () => {
+  const d = pag.locator('details', { hasText: 'Layos' }).first();
+  await d.locator('summary').click();
+  await d.locator('textarea').first().fill('grupos@campo-de-prueba.es · grupos');
+  await d.getByRole('button', { name: 'Guardar' }).click();
+  await pag.getByText('grupos@campo-de-prueba.es').first().waitFor({ timeout: 8000 });
+});
+await pag.goto(APP + '#/comite/peticion');
+await caso('petición: sale con el próximo torneo y avisa si el campo no tiene correos', async () => {
+  await pag.getByText('Asunto:').waitFor({ timeout: 8000 });
+  await pag.getByText('no tiene correos en su ficha').waitFor({ timeout: 4000 });
+});
+await caso('petición: con Layos, el destinatario sale de la ficha y el texto lleva el campo y la firma', async () => {
+  await pag.locator('select[data-act="petCampo"]').selectOption('Layos');
+  await pag.getByText('grupos@campo-de-prueba.es').first().waitFor({ timeout: 8000 });
+  const t = await pag.locator('#pet-cuerpo').inputValue();
+  if (!t.includes('en Layos el') || !t.includes('Álvaro Aguirre') || !t.includes('Competiciones')) throw new Error('texto: ' + t.slice(0, 160));
+});
+await pag.screenshot({ path: capturas + '/peticion.png', fullPage: true });
+await pag.goto(APP + '#/comite');
+await pag.getByRole('link', { name: /Inscripciones a las CSC/ }).waitFor({ timeout: 8000 });
 await pag.getByRole('link', { name: /Inscripciones a las CSC/ }).click();
 await caso('desde el comité, la convocatoria sale en modo organizador', () => espera('ORGANIZADOR · ALVARO'));
 await caso(`el organizador apunta a ${jugB}`, async () => { await hero().locator('select[data-act="cscOrgApuntar"]').selectOption(jugB); await espera('INSCRITOS 2'); });
