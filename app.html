@@ -309,9 +309,13 @@ function pie(){return '<div class="foot">¿Echas algo de menos? <a href="microsi
 function rerender(){var y=window.scrollY;render();setTimeout(function(){window.scrollTo(0,y);},60);}
 
 /* ---------- datos comunes ---------- */
+// Equipo de cada jugador por temporada (jugadores.json), para poner su escudo en cualquier lista.
+var EQ={};
+function eqDeJugador(nombre,temp){var m=EQ[temp||S.temp];return m?m[norm(nombre)]||null:null;}
 function base(){
-  return load('calendario.json').then(function(cal){
-    cal=cal||[];
+  return Promise.all([load('calendario.json'),load('jugadores.json')]).then(function(x){
+    var cal=x[0]||[];
+    if(!Object.keys(EQ).length)(x[1]||[]).forEach(function(j){if(j.nombreEquipo&&j.tipoParticipacion!=='Inv'){(EQ[j.temporada]=EQ[j.temporada]||{})[norm(j.nombre)]=j.nombreEquipo;}});
     var ts={};cal.forEach(function(t){if(t.jugado)ts[t.temporada]=1;});
     S.temps=Object.keys(ts).map(Number).sort();
     var actual=Math.max.apply(null,cal.map(function(t){return t.temporada;}));
@@ -359,12 +363,12 @@ VISTAS.inicio=function(){
       if(finalPend&&mx.length){
         var gl=mx.filter(function(r){return golpesDe(r)>0;}).sort(function(a,b){return b.total-a.total;}).slice(0,10);
         h+='<section class="card"><div class="head"><h2>Golpes para la Final</h2><span class="xs muted">1 golpe / 100 pts</span></div><div class="strip">'+
-          gl.map(function(r){return '<a class="g" href="#/jugador/'+encodeURIComponent(r.jugador)+'" style="color:var(--ink)"><b>+'+golpesDe(r)+'</b><span>'+esc(r.jugador)+'</span></a>';}).join('')+'</div></section>';
+          gl.map(function(r){return '<a class="g" href="#/jugador/'+encodeURIComponent(r.jugador)+'" style="color:var(--ink)"><span style="display:flex;justify-content:space-between;align-items:center"><b>+'+golpesDe(r)+'</b>'+escudoMini(eqDeJugador(r.jugador,T))+'</span><span>'+esc(r.jugador)+'</span></a>';}).join('')+'</div></section>';
       }
       if(ult){
         var rs=cl.filter(function(r){return r.idTorneo===ult.id&&r.rankingSocios>=1&&r.rankingSocios<=3;}).sort(function(a,b){return a.rankingSocios-b.rankingSocios;});
         var nj=cl.filter(function(r){return r.idTorneo===ult.id;}).length;
-        var cel=function(r,w){return r?'<div'+(w?' class="w"':'')+'><div class="xs" style="font-weight:700;color:'+(w?'var(--brown)':'var(--muted)')+'">'+r.rankingSocios+'º · '+r.puntos+' pts</div><div class="n">'+esc(nombreDe(r.idTempJugador))+'</div><div class="xs muted">'+r.neto+' netos</div></div>':'<div></div>';};
+        var cel=function(r,w){return r?'<div'+(w?' class="w"':'')+'><div class="xs" style="font-weight:700;color:'+(w?'var(--brown)':'var(--muted)')+'">'+r.rankingSocios+'º · '+r.puntos+' pts</div><div style="display:flex;justify-content:center;margin:6px 0 4px">'+escudoMini(r.idTempEquipo?nombreDe(r.idTempEquipo):eqDeJugador(nombreDe(r.idTempJugador),T))+'</div><div class="n">'+esc(nombreDe(r.idTempJugador))+'</div><div class="xs muted">'+r.neto+' netos</div></div>':'<div></div>';};
         h+='<section class="card"><div class="head"><h2>Último resultado</h2>'+tagTorneo(ult)+'</div><div class="sm muted" style="margin:-4px 0 12px">T'+ult.nTorneo+' · '+esc(ult.campo)+' · '+fCorta(ult.fecha)+' · '+nj+' jugadores</div>'+
           '<div class="podio">'+cel(rs[1])+cel(rs[0],1)+cel(rs[2])+'</div>'+
           '<a href="#/torneo/'+encodeURIComponent(ult.id)+'" style="font-size:14px;font-weight:600;min-height:44px;display:flex;align-items:center;margin-top:6px">Clasificación y tarjetas del torneo →</a></section>';
@@ -372,7 +376,7 @@ VISTAS.inicio=function(){
       h+='</div><div class="stack">';
       if(mx.length){
         h+='<section class="card"><div class="head"><h2>Clasificación general</h2><a href="#/clasificacion">Ver todo</a></div>'+
-          mx.slice(0,5).map(function(r){return '<a class="row" href="#/jugador/'+encodeURIComponent(r.jugador)+'"><span class="disp" style="width:24px;font-size:20px;color:var(--navy)">'+r.rk+'</span><span class="grow"><span class="name" style="font-weight:500">'+esc(r.jugador)+'</span></span><b>'+miles(r.total)+'</b></a>';}).join('')+'</section>';
+          mx.slice(0,5).map(function(r){return '<a class="row" href="#/jugador/'+encodeURIComponent(r.jugador)+'"><span class="disp" style="width:24px;font-size:20px;color:var(--navy)">'+r.rk+'</span>'+escudoMini(eqDeJugador(r.jugador,T))+'<span class="grow"><span class="name" style="font-weight:500">'+esc(r.jugador)+'</span></span><b>'+miles(r.total)+'</b></a>';}).join('')+'</section>';
       }
       if(eq.length){
         h+='<section class="card"><div class="head"><h2>Equipos</h2><a href="#/clasificacion" data-act="vistaEq">Ver todo</a></div><div class="stack" style="gap:10px">'+
@@ -605,7 +609,7 @@ function torneoPrevio(t){
       }
     } else if(fin&&mx.length){
       h+='<section class="card flush"><div style="display:flex;justify-content:space-between;padding:12px 14px 8px" class="lbl"><span>GOLPES DE VENTAJA</span><span>GOLPES</span></div>'+
-        mx.filter(function(r){return golpesDe(r)>0;}).sort(function(a,b){return b.total-a.total;}).map(function(r){return '<a class="row" style="min-height:48px" href="#/jugador/'+encodeURIComponent(r.jugador)+'"><span class="grow"><span class="name" style="font-weight:500">'+esc(r.jugador)+'</span><span class="sub">'+miles(r.total)+' puntos</span></span><span class="gpill">+'+golpesDe(r)+'</span></a>';}).join('')+'</section>';
+        mx.filter(function(r){return golpesDe(r)>0;}).sort(function(a,b){return b.total-a.total;}).map(function(r){return '<a class="row" style="min-height:48px" href="#/jugador/'+encodeURIComponent(r.jugador)+'">'+escudoMini(eqDeJugador(r.jugador,t.temporada))+'<span class="grow"><span class="name" style="font-weight:500">'+esc(r.jugador)+'</span><span class="sub">'+miles(r.total)+' puntos</span></span><span class="gpill">+'+golpesDe(r)+'</span></a>';}).join('')+'</section>';
     }
     var ph=((est&&est.hoyosPorCampo)||[]).filter(function(h){return norm(h.campo)===norm(t.campo);});
     if(ph.length){
@@ -650,7 +654,7 @@ function pintarSheet(){
   document.body.style.overflow='hidden';
   var r=st.r, nc=r.noClasificado, inv=r.tipoParticipacion==='Inv';
   var h='<div class="sheet"><button class="back-drop" data-act="cerrar" aria-label="Cerrar la tarjeta"></button><div class="panel" role="dialog" aria-modal="true" aria-label="Tarjeta de '+esc(st.nom)+'">'+
-    '<div class="ph"><span class="grab"></span><div style="display:flex;align-items:center;gap:12px"><span class="pos'+(!nc&&r.posicionTorneo<=3?' top':'')+'">'+(nc?'–':r.posicionTorneo)+'</span>'+
+    '<div class="ph"><span class="grab"></span><div style="display:flex;align-items:center;gap:12px"><span class="pos'+(!nc&&r.posicionTorneo<=3?' top':'')+'">'+(nc?'–':r.posicionTorneo)+'</span>'+escudoMini(!inv&&r.idTempEquipo?nombreDe(r.idTempEquipo):null)+
     '<span style="flex:1;min-width:0"><a href="#/jugador/'+encodeURIComponent(st.nom)+'" style="display:block;font-weight:700;font-size:16px;color:var(--ink)">'+esc(st.nom)+'</a><span class="xs muted">HJ '+(r.handicapJuego!=null?r.handicapJuego:'–')+' · bruto '+(r.bruto||'–')+' · neto '+(nc?'–':r.neto)+' · '+(nc?'no clasificado':inv?'invitado':(r.puntos||0)+' pts')+'</span></span>'+
     '<button class="x" data-act="cerrar" aria-label="Cerrar">'+ico('x',20)+'</button></div>'+
     (st.desdeJugador&&st.t?'<a href="#/torneo/'+encodeURIComponent(st.t.id)+'" style="display:flex;justify-content:space-between;align-items:center;min-height:40px;border-top:1px solid #EAD9A0;margin-top:2px;font-size:14px;font-weight:600"><span>'+esc(nombreTorneo(st.t))+' · '+fCorta(st.t.fecha)+'</span><span>Ver el torneo completo →</span></a>':'')+
@@ -842,7 +846,7 @@ VISTAS.estadisticas=function(campo){
       tj.forEach(function(c){if(c.invitado)return;var k=c.nombre;tot[k]=tot[k]||{b:0,v:0};tot[k].b+=(c.birdie||0)+(c.eagle||0);tot[k].v++;});
       var top=Object.keys(tot).map(function(k){return {n:k,b:tot[k].b,v:tot[k].v};}).sort(function(a,b){return b.b-a.b||a.v-b.v;}).slice(0,5);
       if(top.length&&top[0].b>0){
-        var extra='<section class="card"><div class="head"><h2>Más birdies · '+S.temp+'</h2><span class="xs muted">incluye eagles</span></div>'+top.map(function(t,i){return '<a class="row" style="min-height:46px" href="#/jugador/'+encodeURIComponent(t.n)+'"><span class="disp" style="width:22px;font-size:19px;color:var(--navy)">'+(i+1)+'</span><span class="grow"><span class="name" style="font-weight:500">'+esc(t.n)+'</span><span class="sub">'+t.v+' vueltas</span></span><b>'+t.b+'</b></a>';}).join('')+'</section>';
+        var extra='<section class="card"><div class="head"><h2>Más birdies · '+S.temp+'</h2><span class="xs muted">incluye eagles</span></div>'+top.map(function(t,i){return '<a class="row" style="min-height:46px" href="#/jugador/'+encodeURIComponent(t.n)+'"><span class="disp" style="width:22px;font-size:19px;color:var(--navy)">'+(i+1)+'</span>'+escudoMini(eqDeJugador(t.n,S.temp))+'<span class="grow"><span class="name" style="font-weight:500">'+esc(t.n)+'</span><span class="sub">'+t.v+' vueltas</span></span><b>'+t.b+'</b></a>';}).join('')+'</section>';
         h=h.replace('</div></div></div></main>',extra+'</div></div></div></main>');
       }
       return h;
