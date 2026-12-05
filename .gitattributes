@@ -1,0 +1,2 @@
+# El gancho de git es un guion de sh: con finales de línea de Windows deja de funcionar.
+herramientas/git-hooks/* text eol=lf
