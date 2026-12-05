@@ -21,7 +21,10 @@
    `npx wrangler secret put CLAVE_ALVARO` y `CLAVE_DAVID`; regenerar la clave maestra de JSONBin cuando
    estén migradas las otras aplicaciones.
 2. **Freno sobre las CSC** (Álvaro, 2026-12-05): hay que reformarlas por completo y no se desarrolla
-   nada más de esa sección sin definirlo antes. Lo de hoy es provisional.
+   nada más de esa sección sin definirlo antes. Lo de hoy es provisional. Requisitos que dio Álvaro
+   (comité: añadir o modificar a otro, emparejamientos y correo a la federación con su plantilla;
+   inicio con el próximo partido de la Cuartilla y de cada CSC con su botón; lista de cada liga) en
+   [`rediseno-csc.md`](rediseno-csc.md). La tarjeta de las CSC, quitada del comité hasta entonces.
 3. **Área del comité de dirección** en la app («Más → Comité de dirección»), con una clave por miembro
    (`CLAVE_<NOMBRE>`). Hoy solo lleva a las inscripciones CSC; las otras tres herramientas que pidió
    Álvaro (correo de inscritos al campo, petición de datos al campo, saldos y cuotas) están descritas

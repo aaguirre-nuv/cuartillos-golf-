@@ -1187,7 +1187,6 @@ VISTAS.comite=function(arg){
   if(!WORKER) return h+'<div class="card">El área del comité no está disponible ahora mismo.</div></div></main>';
   if(!org) return h+'<section class="card stack" style="gap:12px"><div class="sm" style="line-height:1.5">Cada miembro del comité tiene su propia clave. Se queda guardada en este dispositivo hasta que pulses «Salir».</div><button class="btn gold" data-act="cscEntrar">Entrar con mi clave</button></section></div></main>';
   var herr=[
-    ['team','Inscripciones a las CSC','Apuntar o quitar jugadores y asignar los partidos de la convocatoria abierta.','#/csc',null],
     ['mail','Petición de datos al campo','El correo estándar al campo con lo que hay que preguntar siempre, ya relleno con el torneo.','#/comite/peticion',null],
     ['doc','Fichas de los campos','Correos, teléfono y notas de cada campo.','#/comite/campos',null],
     ['mail','Inscritos para el campo','El correo al campo con los asistentes: licencia, nombre completo de la federación, hándicap y, si hay comida, cuántos y quiénes (y DNI en Santander).',null,'Por definir: el DNI y la comida solo salen del Excel de organizador de golfdirecto; falta decidir cómo llega aquí.'],
@@ -1197,7 +1196,6 @@ VISTAS.comite=function(arg){
     var cuerpo='<span style="color:var(--navy)">'+ico(x[0],24)+'</span><span class="grow" style="padding:12px 0"><span class="name" style="white-space:normal">'+x[1]+'</span><span class="sub" style="line-height:1.4">'+x[2]+'</span>'+(x[4]?'<span class="xs" style="display:block;margin-top:6px;color:var(--brown);background:var(--cream);border-radius:8px;padding:6px 8px;line-height:1.4">'+x[4]+'</span>':'')+'</span>';
     return x[3]?'<a class="row" href="'+x[3]+'">'+cuerpo+'<span class="chev">'+ico('chev',16)+'</span></a>':'<div class="row" style="opacity:.85">'+cuerpo+'</div>';
   }).join('')+'</section>'+
-    '<div class="note">La sección de las CSC se va a rehacer entera: lo de ahora es provisional.</div>'+
     '<button class="btn line" data-act="cscSalir">Salir</button></div></main>';
   return h;
 };
