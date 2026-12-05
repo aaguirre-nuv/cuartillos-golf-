@@ -48,6 +48,7 @@ $sinAlta = $conAlta[2].nombre; $conAlta[2].altaRFGM = $null
 [System.IO.File]::WriteAllText("$tmp\sitio\datos\csc2.json", ($c2 | ConvertTo-Json -Depth 50 -Compress))
 
 # ---------- servidores y recorrido
+foreach ($pt in $puertoWorker, $(if ($puertoSitio) { $puertoSitio } else { $puertoDatos })) { if (Get-NetTCPConnection -LocalPort $pt -State Listen -ErrorAction SilentlyContinue) { throw "El puerto $pt ya está ocupado por otro proceso: ciérralo antes de probar" } }
 $py = Start-Process python -ArgumentList '-m', 'http.server', $puertoSitio, '--bind', '127.0.0.1' -WorkingDirectory "$tmp\sitio" -PassThru -WindowStyle Hidden
 Push-Location (Join-Path $repo 'worker')
 try {

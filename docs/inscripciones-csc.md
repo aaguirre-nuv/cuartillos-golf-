@@ -68,9 +68,14 @@ De organizador, con cabecera `Authorization: Bearer <clave>`:
   pasado o cerrado.
 - `POST /csc/org/parejas` `{liga, encuentro, parejas}`.
 
-**Claves de organizador**: una por persona, como secretos de Cloudflare `CLAVE_ALVARO` y `CLAVE_DAVID`.
-Las pone Álvaro en su terminal con `npx wrangler secret put CLAVE_ALVARO`, para que no pasen por Claude
-ni por el repo. La de David se la da Álvaro en privado. Revocar una es volver a ponerla con otro valor.
+**Claves de organizador**: una por persona del comité, como secretos de Cloudflare `CLAVE_<NOMBRE>`
+(cualquiera que empiece por `CLAVE_`; el nombre es lo que se registra en `alta_por`/`baja_por`). Las pone
+Álvaro en su terminal con `npx wrangler secret put CLAVE_ALVARO`, para que no pasen por Claude ni por el
+repo, y se las da a cada uno en privado. Revocar una es volver a ponerla con otro valor o borrarla
+(`npx wrangler secret delete`). Se entra por «Más → Comité de dirección» (`GET /comite/quien`).
+
+> **Provisional.** Las CSC se van a reformar por completo (freno de Álvaro del 2026-12-05 en
+> `CLAUDE.md`): no se amplía esta pantalla ni este flujo hasta definir la reforma.
 
 ## Migración de lo de 2026
 

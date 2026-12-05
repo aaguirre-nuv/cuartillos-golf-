@@ -12,7 +12,7 @@
  * 2. Inscripciones a las Ligas de Clubes sin Campo (CSC), guardadas en D1 (docs/inscripciones-csc.md):
  *    GET  /csc/inscripciones                 inscritos activos y asignaciones de la temporada
  *    POST /csc/apuntar | /csc/quitar         el propio socio, solo en el encuentro abierto
- *    GET  /csc/org/quien                     con clave de organizador
+ *    GET  /csc/org/quien, /comite/quien      con clave del comité (secretos CLAVE_<NOMBRE>)
  *    POST /csc/org/apuntar | /csc/org/quitar | /csc/org/parejas
  *    El encuentro abierto y los elegibles salen de datos/csc2.json publicado, con la misma regla
  *    que la app: el primer encuentro de Cuartillos sin partidos de cada liga.
@@ -45,6 +45,11 @@ export default {
     try {
       const gd = url.pathname.match(/^\/golfdirecto\/([0-9a-f]{24})$/);
       if (gd && request.method === 'GET') return await golfdirecto(gd[1], datos, cors, ctx);
+      if (url.pathname === '/comite/quien' && request.method === 'GET') {
+        const quien = organizador(request, env);
+        if (!quien) throw new Fallo(401, 'clave no válida');
+        return json({ organizador: quien }, 200, cors);
+      }
       if (url.pathname.startsWith('/csc/')) return await csc(request, url.pathname, env, datos, cors);
       return json({ error: 'no encontrado' }, 404, cors);
     } catch (e) {
@@ -270,12 +275,14 @@ async function listado(db, temporada) {
   return out;
 }
 
+// Una clave por miembro del comité: cada secreto CLAVE_<NOMBRE> de Cloudflare es la clave de <nombre>.
+// Alta de alguien nuevo: `npx wrangler secret put CLAVE_<NOMBRE>`; baja: `npx wrangler secret delete`.
 function organizador(request, env) {
   const m = (request.headers.get('Authorization') || '').match(/^Bearer\s+(.+)$/);
   if (!m) return null;
   const dada = m[1].trim();
-  for (const [nombre, clave] of [['alvaro', env.CLAVE_ALVARO], ['david', env.CLAVE_DAVID]]) {
-    if (clave && clave.length >= 12 && iguales(dada, clave)) return nombre;
+  for (const [k, clave] of Object.entries(env)) {
+    if (/^CLAVE_[A-Z0-9_]+$/.test(k) && typeof clave === 'string' && clave.length >= 12 && iguales(dada, clave)) return k.slice(6).toLowerCase();
   }
   return null;
 }

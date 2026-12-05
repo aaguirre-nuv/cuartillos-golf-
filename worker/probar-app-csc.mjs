@@ -32,9 +32,21 @@ await pag.reload();
 await caso('tras recargar sigue apuntado (viene del Worker) y puede quitarse', () => hero().getByRole('button', { name: 'Quitar mi inscripción' }).waitFor({ timeout: 8000 }));
 await elegirSoy(sinAlta);
 await caso(`${sinAlta}, sin alta en la federación, no puede apuntarse`, () => espera('Falta confirmar que la federación'));
+await pag.goto(APP + '#/mas');
+await caso('en Más está el acceso al comité', () => pag.getByRole('link', { name: /Comité de dirección/ }).waitFor({ timeout: 8000 }));
+await pag.getByRole('link', { name: /Comité de dirección/ }).click();
+respuestaDialogo = 'clave-equivocada-123';
+await caso('con una clave mala no entra', async () => { await pag.getByRole('button', { name: 'Entrar con mi clave' }).click(); await pag.waitForTimeout(1500); await pag.getByRole('button', { name: 'Entrar con mi clave' }).waitFor({ timeout: 4000 }); });
 respuestaDialogo = clave;
-await caso('entra como organizador con la clave', async () => { await pag.getByRole('button', { name: 'Organizadores' }).click(); await espera('ORGANIZADOR · ALVARO'); });
+await caso('entra en el comité con su clave y ve las cuatro herramientas', async () => {
+  await pag.getByRole('button', { name: 'Entrar con mi clave' }).click();
+  await pag.getByText('Has entrado como', { exact: false }).waitFor({ timeout: 8000 });
+  for (const t of ['Inscripciones a las CSC', 'Inscritos para el campo', 'Petición de datos al campo', 'Saldos y cuotas']) await pag.getByText(t).first().waitFor({ timeout: 4000 });
+});
 respuestaDialogo = null;
+await pag.screenshot({ path: capturas + '/comite.png', fullPage: false });
+await pag.getByRole('link', { name: /Inscripciones a las CSC/ }).click();
+await caso('desde el comité, la convocatoria sale en modo organizador', () => espera('ORGANIZADOR · ALVARO'));
 await caso(`el organizador apunta a ${jugB}`, async () => { await hero().locator('select[data-act="cscOrgApuntar"]').selectOption(jugB); await espera('INSCRITOS 2'); });
 await caso('asigna un fourball y se ve en la convocatoria', async () => {
   await hero().getByRole('button', { name: 'Asignar partidos' }).click();
@@ -44,12 +56,14 @@ await caso('asigna un fourball y se ve en la convocatoria', async () => {
 });
 await pag.screenshot({ path: capturas + '/csc-organizador.png', fullPage: false });
 await caso(`el organizador quita a ${jugB}`, async () => { await hero().getByRole('button', { name: 'Quitar a ' + jugB }).click(); await espera('INSCRITOS 1'); });
-await caso('sale del modo organizador', async () => { await hero().getByRole('button', { name: 'Salir' }).click(); await pag.getByRole('button', { name: 'Organizadores' }).waitFor({ timeout: 8000 }); });
+await caso('sale del modo organizador', async () => { await hero().getByRole('button', { name: 'Salir' }).click(); await espera('INSCRITOS 1'); if (await hero().getByText('ORGANIZADOR').count()) throw new Error('sigue en modo organizador'); });
 await elegirSoy(jugA);
 await pag.screenshot({ path: capturas + '/csc-socio.png', fullPage: false });
 await pag.goto(APP + '#/csc/FS');
 await caso('fin de semana: el encuentro de ayer sale cerrado', () => espera('La convocatoria está cerrada'));
-await caso('sin errores de consola', async () => { if (errores.length) throw new Error(errores.join(' | ')); });
+// El 401 del intento con la clave mala es esperado: el navegador lo apunta como recurso fallido.
+const reales = errores.filter(e => !/status of 401/.test(e));
+await caso('sin errores de consola (salvo el 401 esperado de la clave mala)', async () => { if (reales.length) throw new Error(reales.join(' | ')); });
 
 await navegador.close();
 console.log(fallos ? `\n${fallos} caso(s) fallidos` : '\nTodos los casos OK');

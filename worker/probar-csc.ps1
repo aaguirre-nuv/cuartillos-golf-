@@ -40,6 +40,7 @@ New-Item -ItemType Directory -Path "$tmp\datos" | Out-Null
 [System.IO.File]::WriteAllText("$tmp\datos\csc2.json", ($c2 | ConvertTo-Json -Depth 50 -Compress))
 
 # ---------- servidores
+foreach ($pt in $puertoWorker, $(if ($puertoSitio) { $puertoSitio } else { $puertoDatos })) { if (Get-NetTCPConnection -LocalPort $pt -State Listen -ErrorAction SilentlyContinue) { throw "El puerto $pt ya está ocupado por otro proceso: ciérralo antes de probar" } }
 $py = Start-Process python -ArgumentList '-m', 'http.server', $puertoDatos, '--bind', '127.0.0.1' -WorkingDirectory "$tmp\datos" -PassThru -WindowStyle Hidden
 Push-Location (Join-Path $repo 'worker')
 try {
@@ -86,6 +87,8 @@ try {
   Caso 'org sin clave' (Llamar GET '/csc/org/quien') 401
   Caso 'org con clave mala' (Llamar GET '/csc/org/quien' $null @{ Authorization = 'Bearer otra-clave-cualquiera' }) 401
   Caso 'org con clave buena' (Llamar GET '/csc/org/quien' $null $org) 200 { param($j) $j.organizador -eq 'alvaro' }
+  Caso 'acceso del comité con clave buena' (Llamar GET '/comite/quien' $null $org) 200 { param($j) $j.organizador -eq 'alvaro' }
+  Caso 'acceso del comité sin clave' (Llamar GET '/comite/quien') 401
   Caso "org apunta a $sinAlta (sin altaRFGM)" (Llamar POST '/csc/org/apuntar' @{ liga = 'ES'; encuentro = 'PRUEBA-ES'; jugador = $sinAlta } $org) 200 { param($j) (& $insES $j) -contains $sinAlta }
   Caso 'org apunta en un encuentro ya jugado (ESQF)' (Llamar POST '/csc/org/apuntar' @{ liga = 'ES'; encuentro = 'ESQF'; jugador = $jugA } $org) 200 { param($j) @($j.ligas.ES.ESQF.inscritos).Count -eq 1 }
   Caso 'org quita en ESQF' (Llamar POST '/csc/org/quitar' @{ liga = 'ES'; encuentro = 'ESQF'; jugador = $jugA } $org) 200 { param($j) -not $j.ligas.ES.ESQF -or @($j.ligas.ES.ESQF.inscritos).Count -eq 0 }

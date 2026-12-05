@@ -101,6 +101,17 @@ por partido y la convocatoria arriba. **Antes de tocar nada de ahí, leer
 [`docs/rediseno-csc.md`](docs/rediseno-csc.md)**, que trae el modelo nuevo, los siete fallos que lo
 motivan y cómo se migra sin romper la temporada en curso.
 
+**Freno (Álvaro, 2026-12-05): las CSC hay que reformarlas por completo, y no se desarrolla nada más de
+la sección CSC (pantallas, datos, flujo de convocatoria) sin definir antes esa reforma.** Lo que hay de
+la app y de las inscripciones es provisional; el Worker y su base D1 valen para cualquier diseño.
+
+## Área del comité de dirección
+
+En la app, «Más → Comité de dirección», con una clave por miembro (secretos `CLAVE_<NOMBRE>` del
+Worker). Las herramientas que pide el comité y lo que falta definir de cada una están en
+[`docs/organizacion-2027.md`](docs/organizacion-2027.md), «Área del comité». **No construir una sin
+haber definido de dónde salen sus datos**, y nada privado (saldos, cuotas, DNI) al repo.
+
 ## Reglamento CSC 2026
 
 Las reglas de la competición federativa —formatos, golpes de ventaja, límites de hándicap, listas de
