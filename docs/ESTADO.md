@@ -1,10 +1,24 @@
 # Estado del proyecto
 
-**Al 2026-12-04.** Los estados anteriores están en el historial de git.
+**Al 2026-12-05.** Los estados anteriores están en el historial de git.
 
 ---
 
-## Lo siguiente (al cerrar el 2026-12-04)
+## Lo siguiente (al cerrar el 2026-12-05)
+
+0. **Desplegar el Worker** (`worker/worker.js`, pasos en [`worker.md`](worker.md)): Álvaro crea la
+   cuenta de Cloudflare y pega el código, o da un token de la API para desplegarlo desde aquí. Con la
+   dirección, ponerla en `var WORKER` de `app.html`, comprobar con la Final y publicar. Hasta entonces
+   la app tira de la foto: relanzar `golfdirecto_inscritos.py --id 2026:11` y subir el JSON (la última,
+   del 5/12 a las 9:41, tiene 9 inscritos).
+
+Hecho el 2026-12-05 en la app (todo en `main`): partidas provisionales sin horas ni números (por
+clasificación o hándicap, sucesivas o a tiro, invitados con su anfitrión), inscritos en la portada,
+green fee a 64 €, escudo del equipo junto a cada jugador en toda la app, ficha de equipo
+(`#/equipo/<id>`) con clasificación por equipos en cada torneo y tabla torneo a torneo en ordenador, y
+en la ficha del torneo sin jugar los jugadores primero y lo demás en botones «En este torneo».
+
+## Lo de antes (al cerrar el 2026-12-04)
 
 **La Final y la app están anunciadas**: Álvaro mandó al grupo de socios el mensaje con el enlace a la
 app y el vídeo de presentación (`docs/video-app/app-cuartillos.mp4`) el 2026-12-04 por la noche.
