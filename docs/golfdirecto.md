@@ -181,7 +181,34 @@ Medido el 2026-12-04 con la inscripción real de Álvaro en la Final:
   «Finalizar», al volver a intentarlo golfdirecto dice «Ya está inscrito o en proceso de inscripción…
   debes esperar unos minutos». Pasó al recorrer el formulario para probarlo, y luego se le quitó solo.
 
-### Leer las inscripciones como organizador desde el Worker (estudiado el 2026-12-05, sin probar)
+### Leer las inscripciones como organizador desde el Worker · **medido el 2026-12-05**
+
+> **Corrección del mismo día.** Las rutas de abajo, sacadas solo del JavaScript, **estaban mal**: con
+> sesión, `/api/v2/booking`, `/api/v2/client/...` y `/api/v2/organizer/...` dan 404 (una página HTML).
+> Lo bueno se midió registrando las llamadas de un Edge en el que Álvaro entró en el área de
+> organizador, y comprobándolo después desde el Worker (`wrangler dev --remote` con la ruta de
+> diagnóstico `/diag/golfdirecto/<id>`, que solo existe con `DIAGNOSTICO=1` y devuelve la forma de las
+> respuestas, sin valores). Con la Final (`6b12fb960becdadb32a85a2d`):
+>
+> 1. **Entrar**: `POST /api/v2/public/user/login` con `{email, password, rememberMe}` → 200 y cookie
+>    `connect.sid` (la de `/public/user/login`, sin `/api/v2`, no vale).
+> 2. **El club**: `GET /api/v2/user/client?limit=5` → uno, «Cuartillos Club de Golf»,
+>    `695f774869f4f8374d4fd605`. Las llamadas de organizador llevan ese id en la cabecera **`client`**.
+> 3. **Base de organizador: `/api/v2/consumer/`** (no `client` ni `organizer`):
+>    - `GET consumer/player?game=<id>` → los 9 jugadores: `license`, `firstName`, `surname` (nombre
+>      federativo), `hcpExact`, `hcpGame`, `team.name`, `booking` (estado de su inscripción).
+>    - `GET consumer/booking?game=<id>` → 10 inscripciones (9 `confirmed` y 1 `cancelledByOrganizer`).
+>    - `GET consumer/booking/<id>/detail` → contacto, equipo, nombre federativo y
+>      **`formInputValues`** `[{type, name, value}]`: **las respuestas a las preguntas** (2 en la Final:
+>      cena y DNI). `consumer/booking/detail?booking=` da 404.
+>    - `GET consumer/export/booking/xlsx?game=<id>` → **el Excel de inscripciones** (200, 22.335 bytes).
+>    - El Excel de jugadores que exportó Álvaro: `consumer/export/player/xlsx?game=&day=`.
+>
+> **Ojo con el límite del plan gratuito de Workers: 50 llamadas salientes por petición.** Leer el
+> detalle de cada inscripción son 4 + N llamadas; con más de unos 45 inscritos no cabe. El Excel son 4
+> en total: es la vía buena para torneos grandes.
+
+Lo que sigue es lo que se leyó primero en el JavaScript, antes de medir; se conserva por la corrección.
 
 Álvaro quiere que el Worker lea las inscripciones con DNI y respuestas cuando lo pida el comité, en
 lugar de subir el Excel a mano. **Leído en el JavaScript público de la web de golfdirecto** (su
