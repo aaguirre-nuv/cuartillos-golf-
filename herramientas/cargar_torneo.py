@@ -17,6 +17,9 @@ Salidas: ``tarjetas_<t>.json``, ``clasificacion_<t>.json``, ``clas_matrix_<t>.js
 
 Reglas que aplica, cada una con su documento:
   * Desempate RFEG: neto, hcp de juego, netos ultimos 9-12-15-16-17 (docs/desempates.md).
+  * Orden scratch: el de golfdirecto (columna ``Pos`` del Excel SCRATCH, ya desempatado), guardado en
+    ``posicionScratch`` (clasificados) y ``rankingScratch`` (socios; 0 los invitados). Es el que usa
+    el premio scratch (docs/premios.md). Para torneos ya cargados: herramientas/orden_scratch.py.
   * Escala de puntos por tipo de torneo (docs/incorporacion-de-socios.md).
   * Equipos: 2 mejores difNeto, 10 de asistencia por presentado, desempate por hcp de juego
     sumado (docs/clasificacion-por-equipos.md).
@@ -125,6 +128,19 @@ def derivar(hoyos, par_total):
     return dict(ida=ida, vta=vta, total=ida + vta, netoIda=ni, netoVta=nv, netoTotal=ni + nv,
                 parIda=pi, parVta=pv, difPar=ida + vta - par_total, difIda=ida - pi, difVta=vta - pv,
                 **cnt, p3=pp[3], p4=pp[4], p5=pp[5], difNetoIda=ni - pi, difNetoVta=nv - pv)
+
+
+def asignar_scratch(clas):
+    """Orden scratch de golfdirecto entre los clasificados: posS (todos) y rkScr (solo socios, 0 los
+    invitados). Cada f lleva 's' (fila del Excel SCRATCH, con 'Pos') e 'inv'."""
+    rs = 0
+    for pos, f in enumerate(sorted(clas, key=lambda f: (f['s']['Pos'] is None, f['s']['Pos'] or 0)), 1):
+        f['posS'] = pos
+        if f['inv']:
+            f['rkScr'] = 0
+        else:
+            rs += 1
+            f['rkScr'] = rs
 
 
 def clave_desempate(neto, hcpj, netos_hoyo):
@@ -295,6 +311,10 @@ def main():
             rs += 1
             f['rkS'], f['pts'] = rs, escala[rs - 1]
 
+    # ---- 2b. orden scratch: el de golfdirecto (columna Pos del Excel SCRATCH, ya desempatado), no el
+    # nuestro. Decisión de Álvaro del 2026-12-05 para el premio scratch (docs/premios.md).
+    asignar_scratch(clas)
+
     # ---- 3. tarjetas
     nuevas_t = []
     for f in clas:
@@ -322,6 +342,7 @@ def main():
              'bruto': d['total'] if d else None, 'neto': d['netoTotal'] if d else None,
              'difBruto': d['difPar'] if d else None, 'difNeto': d['netoTotal'] - par_total if d else None,
              'posicionTorneo': f.get('pos'), 'rankingSocios': f.get('rkS', 0), 'puntos': f.get('pts', 0),
+             'posicionScratch': f.get('posS'), 'rankingScratch': f.get('rkScr', 0),
              'idTempEquipo': m.get('idTempEquipo') if not f['inv'] else None,
              'tipoParticipacion': m['tipoParticipacion']}
         if f['nc']:

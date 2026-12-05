@@ -1248,10 +1248,10 @@ function comiteInscritos(){
 /* Premios de cada torneo (docs/premios.md): una caja de 3 bolas al campeón hándicap y otra al scratch.
    Decisiones de Álvaro (2026-12-05): solo socios; si el mismo gana los dos, se lleva las dos cajas.
    Hándicap: el 1º entre socios (rankingSocios 1, que ya trae el desempate del guion de carga).
-   Scratch: el mejor bruto entre socios clasificados; si empatan, se aplica el desempate del documento
-   pasado a bruto (últimos 9, 12, 15, 16 y 17 hoyos del campo) — PENDIENTE DE CONFIRMAR por Álvaro:
-   docs/desempates.md solo define el de hándicap. Si sigue el empate, salen los dos para que el comité
-   decida. La entrega y las cajas viven en D1 (/comite/premios). */
+   Scratch: el 1º socio en el orden scratch de golfdirecto (rankingScratch, guardado al cargar cada
+   torneo; decisión de Álvaro del 2026-12-05). En torneos cargados antes, sin ese campo: el mejor bruto
+   entre socios y, si empatan, los últimos 9, 12, 15, 16 y 17 hoyos en bruto como solución provisional,
+   avisándolo; si sigue el empate, salen los dos para que el comité decida. La entrega y las cajas viven en D1 (/comite/premios). */
 function premiosFetch(cuerpo){
   var org=cscOrg(), h={Authorization:'Bearer '+(org&&org.clave)};
   if(cuerpo)h['Content-Type']='application/json';
@@ -1261,6 +1261,9 @@ function premiosFetch(cuerpo){
 function campeones(t,cl,tj){
   var rs=cl.filter(function(r){return r.idTorneo===t.id&&r.tipoParticipacion!=='Inv'&&!r.noClasificado;});
   var hcp=rs.filter(function(r){return r.rankingSocios===1;}).map(function(r){return {jugador:nombreDe(r.idTempJugador),res:r.neto};});
+  // Orden scratch de golfdirecto, guardado al cargar el torneo (cargar_torneo.py / orden_scratch.py).
+  var gdS=rs.filter(function(r){return r.rankingScratch===1;});
+  if(gdS.length) return {handicap:hcp,scratch:gdS.map(function(r){return {jugador:nombreDe(r.idTempJugador),res:r.bruto};}),notaScratch:''};
   var conB=rs.filter(function(r){return r.bruto>0;});
   var min=conB.length?Math.min.apply(null,conB.map(function(r){return r.bruto;})):null;
   var emp=conB.filter(function(r){return r.bruto===min;}), nota='';
@@ -1276,7 +1279,7 @@ function campeones(t,cl,tj){
       var m=Math.min.apply(null,v.map(function(x){return x.s;}));
       vivos=v.filter(function(x){return x.s===m;}).map(function(x){return x.r;});
     });
-    nota=vivos.length===1?'Empate a '+min+' con '+emp.filter(function(r){return r!==vivos[0];}).map(function(r){return nombreDe(r.idTempJugador);}).join(', ')+': desempatado por los últimos hoyos en bruto (criterio pendiente de confirmar).':'Empate a '+min+' sin resolver: decidid entre los empatados.';
+    nota=vivos.length===1?'Empate a '+min+' con '+emp.filter(function(r){return r!==vivos[0];}).map(function(r){return nombreDe(r.idTempJugador);}).join(', ')+': desempatado provisionalmente por los últimos hoyos en bruto: este torneo no tiene el orden scratch de golfdirecto (orden_scratch.py).':'Empate a '+min+' sin resolver y sin el orden scratch de golfdirecto: decidid entre los empatados.';
     emp=vivos;
   }
   return {handicap:hcp,scratch:emp.map(function(r){return {jugador:nombreDe(r.idTempJugador),res:r.bruto};}),notaScratch:nota};

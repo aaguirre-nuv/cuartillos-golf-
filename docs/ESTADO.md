@@ -9,8 +9,10 @@
 - **Premios de cada torneo, hecho el 2026-12-05** ([`premios.md`](premios.md)): campeones hándicap y
   scratch calculados por la app, entregas y cajas de bolas en D1, en el área del comité. Probado en la
   nube (API y pantalla). **Falta**: que Álvaro cree las tablas y despliegue (`npx wrangler d1 execute
-  cuartillos --remote --file esquema.sql` y `npx wrangler deploy` desde `worker/`), y **confirmar el
-  desempate scratch** (hoy, provisional: últimos hoyos en bruto).
+  cuartillos --remote --file esquema.sql` y `npx wrangler deploy` desde `worker/`), y pasar
+  `herramientas/orden_scratch.py` a los torneos anteriores al T10 cuando estén sus Excel SCRATCH. **El
+  scratch es el orden de golfdirecto** (Álvaro, 2026-12-05): `cargar_torneo.py` ya lo guarda al cargar
+  (`rankingScratch`) y el T10 lo tiene.
 
 0. **Worker desplegado el 2026-12-05** en <https://cuartillos.cuartillos-golf.workers.dev> (cuenta de
    Cloudflare de Álvaro, con wrangler desde `worker/`; ver [`worker.md`](worker.md)). Comprobado: la
