@@ -14,7 +14,10 @@ página estática que se sirve tal cual y lee ficheros JSON de la carpeta `datos
 - `app.html` — **el microsite nuevo, pensado para el móvil** (desde 2026-12-03, en prueba; se
   publica en <https://aaguirre-nuv.github.io/cuartillos-golf-/app.html>). Lee los mismos `datos/` que
   `microsite.html`, que sigue funcionando y enlazado desde el pie. Navega por `#/ruta`: inicio,
-  calendario (con las ligas CSC), torneo, clasificación, jugador, estadísticas, csc, etiqueta y más.
+  calendario (con las ligas CSC), torneo, clasificación, jugador, equipo, estadísticas, csc, etiqueta y más.
+  Los equipos (desde 2026-12-05): ficha `#/equipo/<idTempEquipo>` con jugadores, torneo a torneo y
+  quién cuenta; clasificación por equipos en cada torneo, tabla torneo a torneo en ordenador, equipos
+  inscritos en un torneo sin jugar y escudo junto a cada jugador en toda la app.
   No necesita `CV`: pide los JSON con `cache: 'no-cache'`. La inscripción a las CSC sigue en
   `microsite.html` hasta que exista el Worker. Un torneo de `calendario.json` puede llevar `comida`
   (nombre, cuándo, menú, precio y `subvencionClub`) y `secciones` (título, párrafos y pasos), que la

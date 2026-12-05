@@ -371,6 +371,8 @@ VISTAS.inicio=function(){
         var cel=function(r,w){return r?'<div'+(w?' class="w"':'')+'><div class="xs" style="font-weight:700;color:'+(w?'var(--brown)':'var(--muted)')+'">'+r.rankingSocios+'º · '+r.puntos+' pts</div><div style="display:flex;justify-content:center;margin:6px 0 4px">'+escudoMini(r.idTempEquipo?nombreDe(r.idTempEquipo):eqDeJugador(nombreDe(r.idTempJugador),T))+'</div><div class="n">'+esc(nombreDe(r.idTempJugador))+'</div><div class="xs muted">'+r.neto+' netos</div></div>':'<div></div>';};
         h+='<section class="card"><div class="head"><h2>Último resultado</h2>'+tagTorneo(ult)+'</div><div class="sm muted" style="margin:-4px 0 12px">T'+ult.nTorneo+' · '+esc(ult.campo)+' · '+fCorta(ult.fecha)+' · '+nj+' jugadores</div>'+
           '<div class="podio">'+cel(rs[1])+cel(rs[0],1)+cel(rs[2])+'</div>'+
+          (function(){var g=((x[2]&&x[2].clasificacion)||[]).filter(function(r){return r.idTorneo===ult.id&&r.ranking===1&&r.valid!==false;})[0];
+            return g?'<a href="#/equipo/'+encodeURIComponent(g.idTempEquipo)+'" style="display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--bg);color:var(--ink)">'+escudoMini(nombreDe(g.idTempEquipo))+'<span style="flex:1;font-size:14px"><span class="xs muted" style="display:block">Por equipos gana</span><b>'+esc(titulo(nombreDe(g.idTempEquipo)))+'</b></span><b>'+(g.puntosTotales||0)+' pts</b></a>':'';})()+
           '<a href="#/torneo/'+encodeURIComponent(ult.id)+'" style="font-size:14px;font-weight:600;min-height:44px;display:flex;align-items:center;margin-top:6px">Clasificación y tarjetas del torneo →</a></section>';
       }
       h+='</div><div class="stack">';
@@ -380,7 +382,7 @@ VISTAS.inicio=function(){
       }
       if(eq.length){
         h+='<section class="card"><div class="head"><h2>Equipos</h2><a href="#/clasificacion" data-act="vistaEq">Ver todo</a></div><div class="stack" style="gap:10px">'+
-          eq.slice(0,3).map(function(e){return '<div style="display:flex;align-items:center;gap:12px">'+escudo(e.nombre)+'<span style="flex:1;font-size:14px;font-weight:600">'+esc(titulo(e.nombre))+'</span><b>'+miles(e.total)+'</b></div>';}).join('')+'</div></section>';
+          eq.slice(0,3).map(function(e){return '<a href="#/equipo/'+encodeURIComponent(e.idTempEquipo)+'" style="display:flex;align-items:center;gap:12px;color:var(--ink);min-height:44px">'+escudo(e.nombre)+'<span style="flex:1;font-size:14px;font-weight:600">'+esc(titulo(e.nombre))+'</span><b>'+miles(e.total)+'</b></a>';}).join('')+'</div></section>';
       }
       h+='<section class="tiles">'+
         '<a class="tile" href="#/csc">'+ico('team',24,'style="color:var(--navy)"')+'<b>Ligas CSC</b><span>Federación de Madrid</span></a>'+
@@ -465,9 +467,85 @@ function cabTorneo(t,extra){
     '<h1>'+esc(t.tipoTorneo===1?'The Final · '+t.campo:'T'+t.nTorneo+' · '+t.campo)+'</h1></div></div>';
 }
 var TJ={}; // contexto del torneo para la ventana
+/* ---------- EQUIPOS ---------- */
+// Clasificación por equipos de un torneo (equipos_clasificacion_<año>.json → clasificacion). Reglas en
+// docs/clasificacion-por-equipos.md: los 2 mejores difNeto, 10 de asistencia por jugador presentado.
+function ordenEqT(a,b){return (b.valid!==false)-(a.valid!==false)||(a.ranking||99)-(b.ranking||99);}
+// Hasta 2025 cada jugador trae total y difPar y el equipo una media (promedioDifPar), sin marcar
+// quién cuenta; desde 2026, neto, difNeto y computa, y el equipo su teamScore.
+function filaJugEq(j){
+  var res=j.neto!=null?j.neto:j.total, dif=j.difNeto!=null?j.difNeto:j.difPar;
+  return '<div style="display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14px;border-top:1px solid var(--line2)"><a href="#/jugador/'+encodeURIComponent(j.nombre)+'" style="flex:1;color:var(--ink)">'+esc(j.nombre)+'</a><span class="xs muted">'+(j.neto!=null?'neto ':'')+(res!=null?res:'–')+'</span><b style="min-width:36px;text-align:right">'+(dif!=null?signo(dif):'–')+'</b>'+
+    (j.computa!==undefined?'<span style="width:20px;text-align:center;color:'+(j.computa?'var(--navy)':'transparent')+'" title="'+(j.computa?'Cuenta para el equipo':'')+'">'+(j.computa?'✓':'·')+'</span>':'')+'</div>';
+}
+function resultadoEq(r){
+  if(r.valid===false) return 'un solo resultado, no puntúa como equipo';
+  if(r.teamScore!=null) return (r.teamScoreStr||signo(r.teamScore))+' entre los 2 mejores';
+  if(r.promedioDifPar!=null) return 'media '+signo(Math.round(r.promedioDifPar*10)/10).replace('.',',')+' sobre el par';
+  return '';
+}
+function equiposDelTorneo(eqT){
+  return '<section class="card flush"><div style="display:flex;justify-content:space-between;padding:12px 14px 8px" class="lbl"><span>POR EQUIPOS</span><span>PUNTOS</span></div>'+
+    eqT.slice().sort(ordenEqT).map(function(r,i){
+      var n=nombreDe(r.idTempEquipo);
+      return '<details style="border-top:1px solid var(--line2)"><summary style="list-style:none;display:flex;align-items:center;gap:12px;min-height:58px;padding:0 14px">'+
+        '<span class="pos'+(r.valid!==false&&r.ranking===1?' top':'')+'">'+(r.valid===false?'–':r.ranking)+'</span>'+escudoMini(n)+
+        '<span class="grow" style="flex:1;min-width:0"><span class="name" style="display:block;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(titulo(n))+'</span><span class="sub" style="display:block;font-size:12px;color:var(--muted)">'+resultadoEq(r)+' · '+r.nJugadores+' jugador'+(r.nJugadores===1?'':'es')+'</span></span>'+
+        '<span class="right"><b style="display:block;font-size:16px">'+(r.puntosTotales||0)+'</b><span class="xs muted">'+(r.puntosEquipos||0)+' + '+(r.puntosAsistencia||0)+'</span></span></summary>'+
+        '<div style="padding:0 14px 12px 58px">'+(r.jugadores||[]).map(filaJugEq).join('')+'<a href="#/equipo/'+encodeURIComponent(r.idTempEquipo)+'" style="display:block;margin-top:8px;font-size:14px;font-weight:600">Ficha del equipo →</a></div></details>';
+    }).join('')+'<div class="xs muted" style="padding:10px 14px">Puntos por puesto más 10 por jugador presentado. ✓ = cuenta para el equipo (los 2 mejores netos).</div></section>';
+}
+VISTAS.equipo=function(id){
+  var T=+String(id||'').split(':')[0]||S.temp;
+  return Promise.all([base(),load('equipos_clasificacion_'+T+'.json'),load('clas_matrix_'+T+'.json'),load('jugadores.json')]).then(function(x){
+    var cal=x[0], ec=x[1]||{}, mx=x[2]||[], J=x[3]||[];
+    var eqs=(ec.equipos||[]).slice().sort(function(a,b){return b.total-a.total;});
+    var e=eqs.filter(function(q){return q.idTempEquipo===id;})[0];
+    if(!e) return '<main><div class="wrap card">No encuentro ese equipo. <a href="#/clasificacion">Volver a la clasificación</a></div></main>';
+    S.temp=T;
+    var pos=eqs.indexOf(e)+1, nom=e.nombre;
+    var jug=torneosDe(cal,T).filter(function(t){return t.jugado;});
+    var porT={};(ec.clasificacion||[]).forEach(function(r){if(r.idTempEquipo===id)porT[r.idTorneo]=r;});
+    var rk={};mx.forEach(function(r){rk[norm(r.jugador)]=r;});
+    // Plantilla: los de jugadores.json con el equipo, y cuánto ha aportado cada uno.
+    var plant={};J.forEach(function(j){if(j.temporada===T&&j.idTempEquipo===id&&j.tipoParticipacion!=='Inv')plant[j.nombre]={n:j.nombre,jug:0,cuenta:0,difs:[]};});
+    var conCuenta=false;
+    Object.keys(porT).forEach(function(tid){(porT[tid].jugadores||[]).forEach(function(j){var p=plant[j.nombre]||(plant[j.nombre]={n:j.nombre,jug:0,cuenta:0,difs:[]});p.jug++;if(j.computa!==undefined)conCuenta=true;if(j.computa)p.cuenta++;var d=j.difNeto!=null?j.difNeto:j.difPar;if(d!=null)p.difs.push(d);});});
+    var gente=Object.keys(plant).map(function(k){return plant[k];}).sort(function(a,b){return b.cuenta-a.cuenta||b.jug-a.jug||a.n.localeCompare(b.n);});
+    var ganados=Object.keys(porT).filter(function(k){return porT[k].ranking===1&&porT[k].valid!==false;}).length;
+    var asis=sum(Object.keys(porT).map(function(k){return porT[k].puntosAsistencia||0;}));
+    var h='<div class="pagehead dark"><div class="wrap">'+back('#/clasificacion','Clasificación')+
+      '<div style="display:flex;gap:14px;align-items:center">'+escudo(nom).replace('class="escudo"','class="escudo" style="width:64px;height:64px;flex-basis:64px;border-radius:16px;background:#fff"')+
+      '<div><h1>'+esc(titulo(nom))+'</h1><div class="sm" style="color:var(--on-navy);margin-top:4px">Equipo · temporada '+T+'</div></div></div>'+
+      '<div class="grid3" style="grid-template-columns:repeat(4,minmax(0,1fr));text-align:center">'+
+      '<div class="box" style="background:'+(pos===1?'var(--gold);color:var(--navy2)':'rgba(255,255,255,.08)')+'"><div class="num">'+pos+'º</div><div class="xs">Puesto</div></div>'+
+      '<div class="box" style="background:rgba(255,255,255,.08)"><div class="num">'+miles(e.total)+'</div><div class="xs" style="color:var(--on-navy)">Puntos</div></div>'+
+      '<div class="box" style="background:rgba(255,255,255,.08)"><div class="num">'+ganados+'</div><div class="xs" style="color:var(--on-navy)">Torneos ganados</div></div>'+
+      '<div class="box" style="background:rgba(255,255,255,.08)"><div class="num">'+miles(asis)+'</div><div class="xs" style="color:var(--on-navy)">Por asistencia</div></div></div></div></div>';
+    h+='<main><div class="wrap stack" style="max-width:720px">';
+    if(pos>1) h+='<div class="note">A <b>'+miles(eqs[pos-2].total-e.total)+' puntos</b> de '+esc(titulo(eqs[pos-2].nombre))+(pos===2?', que va primero':', el '+(pos-1)+'º')+'.</div>';
+    else if(eqs[1]) h+='<div class="note">Líder, con <b>'+miles(e.total-eqs[1].total)+' puntos</b> sobre '+esc(titulo(eqs[1].nombre))+'.</div>';
+    h+='<section class="card flush"><div style="display:flex;justify-content:space-between;padding:12px 14px 8px" class="lbl"><span>JUGADORES</span><span>'+(conCuenta?'CUENTA · JUGADOS':'JUGADOS')+'</span></div>'+
+      gente.map(function(p){var r=rk[norm(p.n)];var media=p.difs.length?sum(p.difs)/p.difs.length:null;
+        return '<a class="row" style="min-height:56px" href="#/jugador/'+encodeURIComponent(p.n)+'">'+escudoMini(nom)+'<span class="grow"><span class="name">'+esc(p.n)+'</span><span class="sub">'+(r&&!r.sinEquipo?r.rk+'º en la general · '+miles(r.total)+' pts':'sin puntos en la general')+(media!=null?' · media '+signo(Math.round(media*10)/10).replace('.',',')+' sobre el par':'')+'</span></span><span class="right">'+(conCuenta?'<b style="font-size:16px">'+p.cuenta+'</b><span class="xs muted"> / '+p.jug+'</span>':'<b style="font-size:16px">'+p.jug+'</b>')+'</span></a>';}).join('')+
+      '<div class="xs muted" style="padding:10px 14px">'+(conCuenta?'Cuenta: veces que su neto ha sido de los 2 mejores del equipo. ':'')+'Jugados: torneos con el equipo.</div></section>';
+    h+='<section class="card flush"><div style="display:flex;justify-content:space-between;padding:12px 14px 8px" class="lbl"><span>TORNEO A TORNEO</span><span>PUNTOS</span></div>'+
+      jug.slice().reverse().map(function(t){
+        var r=porT[t.id], c=(e.computan||[]).indexOf(t.id)>=0;
+        if(!r) return '<div class="row" style="min-height:48px;opacity:.6"><span style="width:34px;font-size:13px;font-weight:700;color:var(--navy)">T'+t.nTorneo+'</span><span class="grow"><span class="name" style="font-weight:500;font-size:14px">'+esc(t.campo)+'</span><span class="sub">sin jugadores del equipo</span></span><b>–</b></div>';
+        return '<details style="border-top:1px solid var(--line2)"><summary style="list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 14px"><span style="width:34px;font-size:13px;font-weight:700;color:var(--navy)">T'+t.nTorneo+'</span>'+
+          '<span style="flex:1;min-width:0"><span style="display:block;font-weight:500;font-size:14px">'+esc(t.campo)+'</span><span style="display:block;font-size:12px;color:var(--muted)">'+(r.valid===false?'no puntúa como equipo':r.ranking+'º del día'+(resultadoEq(r)?' · '+resultadoEq(r):''))+' · '+r.nJugadores+' jug.</span></span>'+
+          '<span class="right"><span style="display:block;font-size:15px;'+(c?'font-weight:700;color:var(--navy)':'color:var(--soft);text-decoration:line-through')+'">'+(r.puntosTotales||0)+'</span><span class="xs muted">'+(r.puntosEquipos||0)+' + '+(r.puntosAsistencia||0)+'</span></span></summary>'+
+          '<div style="padding:0 14px 12px 60px">'+(r.jugadores||[]).map(filaJugEq).join('')+'<a href="#/torneo/'+encodeURIComponent(t.id)+'" style="display:block;margin-top:8px;font-size:14px;font-weight:600">Ver el torneo →</a></div></details>';
+      }).join('')+'<div class="xs muted" style="padding:10px 14px">Cuentan los '+(e.nPunt||'')+' mejores torneos; tachado, lo que no cuenta. Puntos = puesto del día + asistencia.</div></section>';
+    h+='</div></main>';
+    return h;
+  });
+};
 function torneoJugado(t){
   var T=t.temporada;
-  return Promise.all([load('clasificacion_'+T+'.json'),load('tarjetas_'+T+'.json'),hoyosCampo(t.campo,t.barras)]).then(function(x){
+  return Promise.all([load('clasificacion_'+T+'.json'),load('tarjetas_'+T+'.json'),hoyosCampo(t.campo,t.barras),load('equipos_clasificacion_'+T+'.json')]).then(function(x){
+    var eqT=((x[3]&&x[3].clasificacion)||[]).filter(function(r){return r.idTorneo===t.id;});
     var cl=(x[0]||[]).filter(function(r){return r.idTorneo===t.id;});
     var tj=(x[1]||[]).filter(function(c){return c.ntorn===t.nTorneo;});
     cl.sort(function(a,b){return (!!a.noClasificado-!!b.noClasificado)||((a.posicionTorneo||999)-(b.posicionTorneo||999));});
@@ -488,6 +566,7 @@ function torneoJugado(t){
         var sub='HJ '+(r.handicapJuego!=null?r.handicapJuego:'–')+(r.bruto?' · bruto '+r.bruto:'')+' · '+(nc?'no clasificado':inv?'invitado':(r.puntos||0)+' pts');
         return '<button class="row" data-act="tarjeta" data-i="'+i+'" aria-label="Ver la tarjeta de '+esc(nombreDe(r.idTempJugador))+'"><span class="pos'+(!nc&&r.posicionTorneo<=3?' top':'')+(nc?' none':'')+'">'+pos+'</span>'+escudoMini(!inv&&r.idTempEquipo?nombreDe(r.idTempEquipo):null)+'<span class="grow"><span class="name">'+esc(nombreDe(r.idTempJugador))+'</span><span class="sub">'+sub+'</span></span><b style="font-size:17px">'+(nc?'–':r.neto)+'</b><span class="chev">'+ico('chev',16)+'</span></button>';
       }).join('')+'</section><div class="sm muted" style="text-align:center">Toca un jugador para ver su tarjeta</div>';
+    if(eqT.length) h+=equiposDelTorneo(eqT);
     if(t.urlGolfDirecto) h+='<a class="btn line" href="'+esc(t.urlGolfDirecto)+'" target="_blank" rel="noopener">Ver el torneo en golfdirecto</a>';
     h+='</div></main>';
     return h;
@@ -606,6 +685,15 @@ function torneoPrevio(t){
           '</section><div class="note" style="line-height:1.5"><b>Es provisional.</b> Cambia con cada nueva inscripción: las partidas y las horas las publica el organizador al cerrar la inscripción. Inscritos según golfdirecto, '+esc(gd.actualizado||'')+'.</div>';
       } else {
         h+='<section class="card flush">'+cab+os.lista.map(fila).join('')+'</section><div class="xs muted" style="text-align:center">Inscritos según golfdirecto, '+esc(gd.actualizado||'')+'.</div>';
+      }
+      // Cuántos lleva cada equipo: cada presentado suma 10 de asistencia (docs/clasificacion-por-equipos.md).
+      var cuenta={};os.lista.forEach(function(it){if(it.invitado)return;var e=eqDe[it.k]||it.j.equipo;if(e){var k=norm(e);(cuenta[k]=cuenta[k]||{n:eqDe[it.k]||e,c:0}).c++;}});
+      var filasEq=Object.keys(cuenta).map(function(k){return cuenta[k];}).sort(function(a,b){return b.c-a.c||a.n.localeCompare(b.n);});
+      if(filasEq.length){
+        var maxC=filasEq[0].c;
+        h+='<section class="card stack" style="gap:10px"><div class="head" style="margin:0"><h2>Equipos en el torneo</h2><span class="xs muted">10 pts por presentado</span></div>'+
+          filasEq.map(function(f){return '<div style="display:flex;align-items:center;gap:10px">'+escudoMini(f.n)+'<span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(titulo(f.n))+'</span><span style="display:block;height:6px;border-radius:3px;background:var(--line2);margin-top:4px"><span style="display:block;height:6px;border-radius:3px;background:var(--navy);width:'+Math.round(f.c/maxC*100)+'%"></span></span></span><b style="width:24px;text-align:right">'+f.c+'</b><span class="xs muted" style="width:52px;text-align:right">+'+f.c*10+' pts</span></div>';}).join('')+
+          '<div class="xs muted">Inscritos por equipo. Para puntuar como equipo hacen falta al menos 2.</div></section>';
       }
     } else if(fin&&mx.length){
       h+='<section class="card flush"><div style="display:flex;justify-content:space-between;padding:12px 14px 8px" class="lbl"><span>GOLPES DE VENTAJA</span><span>GOLPES</span></div>'+
@@ -731,7 +819,15 @@ VISTAS.clasificacion=function(){
             '<td style="font-weight:700">'+(r.sinEquipo?'':miles(r.total))+'</td>'+(finalT?'<td style="font-weight:700;color:var(--brown)">'+(golpesDe(r)?'+'+golpesDe(r):'')+'</td>':'')+'</tr>';}).join('')+'</tbody></table><div class="xs muted" style="margin-top:8px">Tachado, lo que no cuenta. En rojo, los Majors.</div></section>';
       } else {
         h+='<div class="sm muted">Por torneo: los 2 mejores netos de cada equipo, más 10 puntos por jugador presentado.</div>';
-        h+=eq.map(function(e,i){return '<div class="card" style="padding:12px 14px;display:flex;align-items:center;gap:12px"><span class="disp" style="width:22px;font-size:22px;color:var(--navy)">'+(i+1)+'</span>'+escudo(e.nombre).replace('class="escudo"','class="escudo" style="width:48px;height:48px;flex-basis:48px;border-radius:12px"')+'<span style="flex:1;font-size:14px;font-weight:600;line-height:1.3">'+esc(titulo(e.nombre))+'</span><b style="font-size:16px">'+miles(e.total)+'</b></div>';}).join('');
+        var porET={};((x[1]&&x[1].clasificacion)||[]).forEach(function(r){(porET[r.idTempEquipo]=porET[r.idTempEquipo]||{})[r.idTorneo]=r;});
+        h+='<div class="stack mob" style="gap:10px">'+eq.map(function(e,i){
+          var ult=jug.length?(porET[e.idTempEquipo]||{})[jug[jug.length-1].id]:null;
+          return '<a class="card" href="#/equipo/'+encodeURIComponent(e.idTempEquipo)+'" style="padding:12px 14px;display:flex;align-items:center;gap:12px;color:var(--ink)"><span class="disp" style="width:22px;font-size:22px;color:var(--navy)">'+(i+1)+'</span>'+escudo(e.nombre).replace('class="escudo"','class="escudo" style="width:48px;height:48px;flex-basis:48px;border-radius:12px"')+
+            '<span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:600;line-height:1.3">'+esc(titulo(e.nombre))+'</span><span class="xs muted">'+(i>0?'a '+miles(eq[i-1].total-e.total)+' del '+i+'º':'líder')+(ult?' · último torneo: '+(ult.puntosTotales||0)+' pts':'')+'</span></span><b style="font-size:16px">'+miles(e.total)+'</b><span class="chev">'+ico('chev',16)+'</span></a>';}).join('')+'</div>';
+        h+='<section class="card desk" style="overflow-x:auto;padding:8px 16px 16px"><table class="mx"><thead><tr><th class="l">#</th><th class="l">EQUIPO</th>'+jug.map(function(t){return '<th'+(t.tipoTorneo===3?' style="color:var(--red)"':'')+' title="'+esc(t.campo)+'">T'+t.nTorneo+'</th>';}).join('')+'<th>TOTAL</th></tr></thead><tbody>'+
+          eq.map(function(e,i){return '<tr><td class="l disp" style="font-size:19px;color:var(--navy)">'+(i+1)+'</td><td class="l" style="white-space:nowrap;font-weight:600"><a href="#/equipo/'+encodeURIComponent(e.idTempEquipo)+'" style="color:var(--ink);display:flex;align-items:center;gap:10px">'+escudoMini(e.nombre)+esc(titulo(e.nombre))+'</a></td>'+
+            jug.map(function(t){var r=(porET[e.idTempEquipo]||{})[t.id];if(!r)return '<td style="color:#C9D3E8">–</td>';var c=(e.computan||[]).indexOf(t.id)>=0;return '<td style="line-height:1.2;'+(c?((r.puntosTotales||0)>=400?'font-weight:700;color:var(--navy)':''):'color:var(--soft);text-decoration:line-through')+'">'+(r.puntosTotales||0)+'<br><span style="font-size:10px;font-weight:400;color:var(--muted);text-decoration:none">'+(r.puntosEquipos||0)+'+'+(r.puntosAsistencia||0)+'</span></td>';}).join('')+
+            '<td style="font-weight:700">'+miles(e.total)+'</td></tr>';}).join('')+'</tbody></table><div class="xs muted" style="margin-top:8px">Debajo de cada cifra, puntos por puesto + asistencia. Tachado, lo que no cuenta.</div></section>';
       }
       if(!mx.length) h+='<div class="card">No hay clasificación para '+T+'.</div>';
       h+='</div></main>';
@@ -758,7 +854,7 @@ VISTAS.jugador=function(nom){
       var hcpU=hc[hc.length-1];
       var h='<div class="pagehead dark"><div class="wrap">'+back('#/clasificacion','Clasificación')+
         '<div style="display:flex;gap:14px;align-items:center">'+(ficha.nombreEquipo?escudo(ficha.nombreEquipo).replace('class="escudo"','class="escudo" style="width:60px;height:60px;flex-basis:60px;border-radius:16px;background:#fff"'):'')+
-        '<div><h1>'+esc(nom)+'</h1><div class="sm" style="color:var(--on-navy);margin-top:4px">'+(ficha.nombreEquipo?esc(titulo(ficha.nombreEquipo))+' · ':'')+(desde?'en el club desde '+desde:'')+'</div></div></div>'+
+        '<div><h1>'+esc(nom)+'</h1><div class="sm" style="color:var(--on-navy);margin-top:4px">'+(ficha.nombreEquipo?(ficha.idTempEquipo?'<a href="#/equipo/'+encodeURIComponent(ficha.idTempEquipo)+'" style="color:#fff;text-decoration:underline;text-underline-offset:3px">'+esc(titulo(ficha.nombreEquipo))+'</a>':esc(titulo(ficha.nombreEquipo)))+' · ':'')+(desde?'en el club desde '+desde:'')+'</div></div></div>'+
         '<div class="grid'+(finalT&&r?'2':'3')+'" style="grid-template-columns:repeat(4,minmax(0,1fr));text-align:center">'+
         '<div class="box" style="background:rgba(255,255,255,.08)"><div class="num">'+(r&&!r.sinEquipo?r.rk+'º':'–')+'</div><div class="xs" style="color:var(--on-navy)">General</div></div>'+
         '<div class="box" style="background:rgba(255,255,255,.08)"><div class="num">'+(r?miles(r.total):'–')+'</div><div class="xs" style="color:var(--on-navy)">Puntos</div></div>'+
