@@ -8,9 +8,9 @@
 
 0. **Worker desplegado el 2026-12-05** en <https://cuartillos.cuartillos-golf.workers.dev> (cuenta de
    Cloudflare de Álvaro, con wrangler desde `worker/`; ver [`worker.md`](worker.md)). Comprobado: la
-   Final devuelve los 9 inscritos y lo jugado da 404. `app.html` ya lo usa. **Falta**: comprobar en el
-   móvil, en la web publicada, que la ficha de la Final pone «Inscritos según golfdirecto» con la hora
-   de ese momento (con la foto pondría la de la foto); invitar a David a la cuenta
+   Final devuelve los 9 inscritos y lo jugado da 404. `app.html` ya lo usa, y en la web publicada
+   (Edge sin ventana, 11:41) la ficha de la Final pone «Inscritos según golfdirecto, 5/12 a las 11:41»,
+   la hora del momento, no la de la foto (10:56). **Falta**: verlo en un móvil; invitar a David a la cuenta
    para 2027. La foto de golfdirecto queda de respaldo: relanzarla al cerrar la inscripción.
 
 Hecho el 2026-12-05 en la app (todo en `main`): partidas provisionales sin horas ni números (por

@@ -30,6 +30,9 @@ Detalles de golfdirecto: [`golfdirecto.md`](golfdirecto.md).
   su `nombre` en `jugadores.json`).
 - El T10 de Layos, ya jugado: **404** «torneo no publicado en el calendario del club».
 - Otra ruta: **404** «no encontrado».
+- La app publicada (`app.html#/torneo/2026%3A11`, cargada en Edge sin ventana a las 11:41): «Inscritos
+  según golfdirecto, 5/12 a las 11:41». Es la hora del Worker; la foto habría dado las 10:56. Así se
+  comprueba en adelante si la app tira del Worker o de la foto.
 
 ## Dónde vive
 
