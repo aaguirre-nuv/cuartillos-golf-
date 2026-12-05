@@ -66,6 +66,22 @@ await caso('petición: con Layos, el destinatario sale de la ficha y el texto ll
   if (!t.includes('en Layos el') || !t.includes('Álvaro Aguirre') || !t.includes('Competiciones')) throw new Error('texto: ' + t.slice(0, 160));
 });
 await pag.screenshot({ path: capturas + '/peticion.png', fullPage: true });
+await pag.goto(APP + '#/comite/inscritos');
+await caso('inscritos: trae la lista (datos de prueba), cuenta la comida y avisa del DNI que falta', async () => {
+  await pag.getByRole('button', { name: /Traer los inscritos/ }).click();
+  await pag.getByText('3 inscritos').waitFor({ timeout: 10000 });
+  await pag.getByText('2 se quedan', { exact: false }).waitFor({ timeout: 4000 });
+  await pag.getByText('Sin DNI en golfdirecto: Luis Prueba Dos', { exact: false }).waitFor({ timeout: 4000 });
+});
+await caso('inscritos: el correo lleva las columnas y quién come', async () => {
+  const t = await pag.locator('#ins-cuerpo').inputValue();
+  if (!t.includes('licencia, nombre completo, hándicap, DNI y si se queda a comer') || !t.includes('Para la comida seremos 2: Ana Prueba Uno, Eva Prueba Tres.')) throw new Error('texto: ' + t.slice(0, 300));
+});
+await caso('inscritos: descarga el Excel', async () => {
+  const [descarga] = await Promise.all([pag.waitForEvent('download', { timeout: 8000 }), pag.getByRole('button', { name: /Descargar el Excel/ }).click()]);
+  await descarga.saveAs(capturas + '/inscritos.xlsx');
+});
+await pag.screenshot({ path: capturas + '/inscritos.png', fullPage: true });
 await pag.goto(APP + '#/csc/ES');
 await caso('con la sesión del comité, la convocatoria sale en modo organizador', () => espera('ORGANIZADOR · ALVARO'));
 await caso(`el organizador apunta a ${jugB}`, async () => { await hero().locator('select[data-act="cscOrgApuntar"]').selectOption(jugB); await espera('INSCRITOS 2'); });

@@ -204,6 +204,12 @@ Medido el 2026-12-04 con la inscripción real de Álvaro en la Final:
 >    - `GET consumer/export/booking/xlsx?game=<id>` → **el Excel de inscripciones** (200, 22.335 bytes).
 >    - El Excel de jugadores que exportó Álvaro: `consumer/export/player/xlsx?game=&day=`.
 >
+> **En uso desde el 2026-12-05** en `GET /comite/inscritos/<id>` del Worker (con clave del comité):
+> jugadores de `consumer/player` cruzados por licencia con el Excel de inscripciones, que el Worker
+> abre él mismo (`leerXlsx`). De ahí salen el DNI (la columna que tenga valor de las que llevan «DNI»)
+> y las respuestas `D - …`. Con la Final: 9 de 9 cruzados, 6 con DNI, «Cena Navidad» con 8 «Sí, me
+> quedo» y 1 vacía.
+>
 > **Ojo con el límite del plan gratuito de Workers: 50 llamadas salientes por petición.** Leer el
 > detalle de cada inscripción son 4 + N llamadas; con más de unos 45 inscritos no cabe. El Excel son 4
 > en total: es la vía buena para torneos grandes.

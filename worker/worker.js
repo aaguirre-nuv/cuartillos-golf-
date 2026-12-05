@@ -51,6 +51,13 @@ export default {
         return json({ organizador: quien }, 200, cors);
       }
       if (url.pathname === '/comite/campos') return await camposFicha(request, env, cors);
+      const insc = url.pathname.match(/^\/comite\/inscritos\/([0-9a-f]{24})$/);
+      if (insc && request.method === 'GET') {
+        if (!organizador(request, env)) throw new Fallo(401, 'clave no válida');
+        // GD_PRUEBA=1 solo en las pruebas locales: datos inventados, sin tocar golfdirecto.
+        const datos = env.GD_PRUEBA === '1' ? inscritosDePrueba(insc[1]) : await gdInscritos(env, insc[1]);
+        return json(datos, 200, { ...cors, 'Cache-Control': 'no-store' });
+      }
       // Diagnóstico del acceso de organizador a golfdirecto: solo existe con la variable DIAGNOSTICO=1,
       // que se pasa a mano en `wrangler dev --remote`; nunca en el Worker publicado. Devuelve la forma
       // de las respuestas (campos y tipos), sin ningún valor.
@@ -187,6 +194,88 @@ async function gdCliente(cookie) {
   const docs = (c.json && c.json.data && c.json.data.docs) || [];
   return { status: c.status, total: c.json && c.json.data ? c.json.data.totalDocs : null, clubes: docs.map(d => ({ id: d._id, nombre: d.name })) };
 }
+// Lee un .xlsx (un zip con XML) y devuelve las filas de la primera hoja como matrices de texto.
+// Sin librerías: el zip se recorre a mano y se descomprime con DecompressionStream('deflate-raw').
+async function leerXlsx(buf) {
+  const u8 = new Uint8Array(buf), dv = new DataView(buf);
+  let eocd = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error('el Excel no es un zip válido');
+  const n = dv.getUint16(eocd + 10, true); let p = dv.getUint32(eocd + 16, true);
+  const ficheros = {};
+  for (let k = 0; k < n; k++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const metodo = dv.getUint16(p + 10, true), tam = dv.getUint32(p + 20, true);
+    const ln = dv.getUint16(p + 28, true), le = dv.getUint16(p + 30, true), lc = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+    const nombre = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + ln));
+    const ini = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true);
+    ficheros[nombre] = { metodo, datos: u8.subarray(ini, ini + tam) };
+    p += 46 + ln + le + lc;
+  }
+  const texto = async nombre => {
+    const f = ficheros[nombre]; if (!f) return null;
+    if (f.metodo === 0) return new TextDecoder().decode(f.datos);
+    const s = new Blob([f.datos]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new TextDecoder().decode(await new Response(s).arrayBuffer());
+  };
+  const xml = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (_, d) => String.fromCharCode(+d)).replace(/&amp;/g, '&');
+  const ts = s => xml((s.match(/<t[^>]*>([\s\S]*?)<\/t>/g) || []).map(t => t.replace(/<[^>]+>/g, '')).join(''));
+  const comp = (await texto('xl/sharedStrings.xml')) || '';
+  const compartidas = (comp.match(/<si>[\s\S]*?<\/si>/g) || []).map(ts);
+  const hoja = Object.keys(ficheros).filter(f => /^xl\/worksheets\/sheet\d+\.xml$/.test(f)).sort()[0];
+  const sx = (hoja && await texto(hoja)) || '';
+  const col = ref => { let c = 0; for (const ch of ref.replace(/\d+/g, '')) c = c * 26 + ch.charCodeAt(0) - 64; return c - 1; };
+  return (sx.match(/<row[^>]*>[\s\S]*?<\/row>/g) || []).map(fila => {
+    const out = [];
+    for (const m of fila.matchAll(/<c ([^>]*?)(\/>|>([\s\S]*?)<\/c>)/g)) {
+      const at = m[1], cuerpo = m[3] || '', r = (at.match(/r="([A-Z]+)\d+"/) || [])[1], t = (at.match(/t="(\w+)"/) || [])[1];
+      if (!r) continue;
+      const v = (cuerpo.match(/<v>([\s\S]*?)<\/v>/) || [])[1];
+      out[col(r)] = t === 's' ? (compartidas[+v] || '') : t === 'inlineStr' ? ts(cuerpo) : (v != null ? xml(v) : '');
+    }
+    return Array.from(out, x => (x == null ? '' : String(x).trim()));
+  });
+}
+
+// Inscritos de un torneo para el campo: jugadores (licencia, nombre federativo, hándicap, equipo) de
+// consumer/player, cruzados por licencia con el Excel de inscripciones (DNI y respuestas «D - …»).
+// 5 llamadas a golfdirecto: cabe de sobra en el límite de 50 del plan gratuito.
+async function gdInscritos(env, game) {
+  const s = await gdSesion(env);
+  if (!s.cookie) throw new Fallo(502, 'golfdirecto no ha aceptado la cuenta');
+  const cl = await gdCliente(s.cookie);
+  if (cl.clubes.length !== 1) throw new Fallo(502, 'la cuenta de golfdirecto no tiene un solo club');
+  const cliente = cl.clubes[0].id;
+  const [pl, x] = await Promise.all([
+    gdLeer(s.cookie, '/consumer/player?game=' + game, cliente),
+    fetch(GD + '/api/v2/consumer/export/booking/xlsx?game=' + game, { headers: { ...GD_CAB, Cookie: s.cookie, client: cliente } }),
+  ]);
+  if (pl.status !== 200 || !pl.json) throw new Fallo(502, 'golfdirecto no da los jugadores (' + pl.status + ')');
+  const filas = x.ok ? await leerXlsx(await x.arrayBuffer()) : [];
+  const cab = filas[0] || [], idx = re => cab.findIndex(h => re.test(h));
+  const iLic = idx(/licen/i);
+  const iDni = cab.map((h, i) => (/dni/i.test(h) ? i : -1)).filter(i => i >= 0);
+  const iResp = cab.map((h, i) => (/^D - /.test(h) && !/dni/i.test(h) ? i : -1)).filter(i => i >= 0);
+  const porLic = {};
+  for (const f of filas.slice(1)) if (iLic >= 0 && f[iLic]) porLic[f[iLic].toUpperCase()] = f;
+  const jugadores = (pl.json.data || []).map(p => {
+    const f = porLic[String(p.license || '').toUpperCase()] || [];
+    const dni = iDni.map(i => f[i]).find(v => v) || null;
+    const respuestas = {}; iResp.forEach(i => { respuestas[cab[i].replace(/^D - /, '')] = f[i] || ''; });
+    return { licencia: p.license || null, apellidos: p.surname || '', nombre: p.firstName || '', hcp: p.hcpExact ?? null, hcpJuego: p.hcpGame ?? null, equipo: (p.team && p.team.name) || null, dni, respuestas, enExcel: !!f.length };
+  }).sort((a, b) => a.apellidos.localeCompare(b.apellidos, 'es'));
+  return { game, actualizado: ahoraMadrid(), preguntas: iResp.map(i => cab[i].replace(/^D - /, '')), excel: x.ok, jugadores };
+}
+
+function inscritosDePrueba(game) {
+  const j = (apellidos, nombre, hcp, equipo, dni, cena) => ({ licencia: 'CMPRUEBA' + apellidos.length, apellidos, nombre, hcp, hcpJuego: Math.round(hcp), equipo, dni, respuestas: { 'Cena Navidad': cena }, enExcel: true });
+  return { game, actualizado: ahoraMadrid(), preguntas: ['Cena Navidad'], excel: true, jugadores: [
+    j('PRUEBA UNO', 'ANA', 7.4, 'Equipo A', 'DNI-DE-PRUEBA-1', 'Sí, me quedo'),
+    j('PRUEBA DOS', 'LUIS', 12.1, 'Equipo B', null, 'No'),
+    j('PRUEBA TRES', 'EVA', 21, 'Equipo A', 'DNI-DE-PRUEBA-3', 'Sí, me quedo'),
+  ] };
+}
+
 // Forma de un valor: tipos y nombres de campo, nunca los valores.
 function forma(v, prof) {
   if (v === null) return 'null';
@@ -198,6 +287,17 @@ function forma(v, prof) {
   return typeof v;
 }
 async function diagGolfdirecto(env, game) {
+  // Comprobación del cruce real, sin valores: recuentos y nombres de las preguntas.
+  const ins = await gdInscritos(env, game);
+  return {
+    jugadores: ins.jugadores.length, enExcel: ins.jugadores.filter(j => j.enExcel).length,
+    conDni: ins.jugadores.filter(j => j.dni).length, conLicencia: ins.jugadores.filter(j => j.licencia).length,
+    preguntas: ins.preguntas, // Las preguntas que no son el DNI son de opciones («Sí, me quedo» / «No»): se ven las opciones y cuántas.
+    opciones: ins.preguntas.map(q => { const c = {}; ins.jugadores.forEach(j => { const v = j.respuestas[q] || '(vacía)'; c[v] = (c[v] || 0) + 1; }); return { pregunta: q, opciones: c }; }),
+    excel: ins.excel,
+  };
+}
+async function diagGolfdirectoForma(env, game) {
   const s = await gdSesion(env);
   if (!s.cookie) return { login: s.info, nota: 'sin sesión' };
   const cl = await gdCliente(s.cookie);

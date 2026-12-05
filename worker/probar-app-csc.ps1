@@ -54,7 +54,7 @@ Push-Location (Join-Path $repo 'worker')
 try {
   & npx wrangler d1 execute cuartillos --local --persist-to "$tmp\estado" --file esquema.sql 2>&1 | Out-Null
   $wr = Start-Process pwsh -ArgumentList '-NoProfile', '-Command',
-    "npx wrangler dev --local --port $puertoWorker --persist-to '$tmp\estado' --var DATOS_URL:$S/datos/ --var ORIGEN_EXTRA:$S --var CLAVE_ALVARO:$clave *> '$tmp\wrangler.log'" -PassThru -WindowStyle Hidden
+    "npx wrangler dev --local --port $puertoWorker --persist-to '$tmp\estado' --var DATOS_URL:$S/datos/ --var ORIGEN_EXTRA:$S --var CLAVE_ALVARO:$clave --var GD_PRUEBA:1 *> '$tmp\wrangler.log'" -PassThru -WindowStyle Hidden
   $listo = $false
   for ($i = 0; $i -lt 60 -and -not $listo; $i++) {
     Start-Sleep 1
@@ -63,6 +63,10 @@ try {
   if (-not $listo) { Get-Content "$tmp\wrangler.log" -Tail 20; throw 'wrangler dev no arrancó' }
   $env:PLAYWRIGHT_CORE = $PlaywrightCore
   & node (Join-Path $PSScriptRoot 'probar-app-csc.mjs') "$S/app.html" $jugA $jugB $sinAlta $clave $tmp
+  # El Excel que genera la app para el campo tiene que abrirse como un Excel de verdad.
+  if (Test-Path "$tmp\inscritos.xlsx") {
+    & python -c "import openpyxl,sys; ws=openpyxl.load_workbook(sys.argv[1]).active; f=[[c for c in r] for r in ws.iter_rows(values_only=True)]; print('Excel: %d filas · cabecera %s · primera %s' % (len(f), f[0], f[1]))" "$tmp\inscritos.xlsx"
+  } else { Write-Host 'FALLO  no se descargó el Excel' -ForegroundColor Red }
   Write-Host "Capturas: $tmp\csc-socio.png y $tmp\csc-organizador.png"
 }
 finally {
