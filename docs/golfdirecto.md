@@ -215,9 +215,17 @@ Medido el 2026-12-04 con la inscripción real de Álvaro en la Final:
 > Columnas del Excel (medidas): `Licencia | Hándicap | Nombre | Apellidos | Email | Teléfono | DNI |
 > Equipo | Hoyo | Hora | Semana (1-7) | Turno (1-2) | Estado | Pago | TPV | Fecha | Total | Localizador
 > | Origen | Inscripción | D - Cena Navidad | D - DNI | Publicidad | Comentarios`. La columna fija `DNI`
-> va vacía en todas: el DNI está en `D - DNI`, la pregunta personalizada. **Dos inscripciones
-> confirmadas tienen `D - DNI` vacío** aunque la pregunta se añadió como obligatoria: sin comprobar si
-> lo es de verdad (Inscripciones → Diseño) o si se inscribieron antes de que lo fuera.
+> va vacía en todas: el DNI está en `D - DNI`, la pregunta personalizada.
+>
+> **Corrección del mismo día: los 9 tienen DNI.** Dos inscripciones salían con `D - DNI` vacío en el
+> Excel. Descartado que la pregunta no fuera obligatoria (Álvaro lo vio marcado en Inscripciones →
+> Diseño), que se inscribieran antes de serlo (21:26 y 22:36, entre otras con DNI; la primera con DNI
+> es de las 20:13) y que las diera de alta un organizador (todas `Origen` web). En el detalle de la API
+> (`consumer/booking/<id>/detail`, `formInputValues`) **las 9 tienen DNI**; dos con 10 caracteres y 9
+> sin espacios: llevan un espacio de más, y por la hora son las dos vacías del Excel (la API va en UTC).
+> Conclusión: **la exportación a Excel deja vacía la respuesta que lleva espacios alrededor** (deducido
+> por la coincidencia; el XML del Excel no se ha mirado). El Worker completa con el detalle de la API a
+> quien le falte algo en el Excel: con la Final, 2 completados, 9 de 9 con DNI y cena.
 >
 > **Ojo con el límite del plan gratuito de Workers: 50 llamadas salientes por petición.** Leer el
 > detalle de cada inscripción son 4 + N llamadas; con más de unos 45 inscritos no cabe. El Excel son 4
