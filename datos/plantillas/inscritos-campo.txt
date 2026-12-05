@@ -1,0 +1,14 @@
+Asunto: Club de Golf Cuartillos · Inscritos del torneo del {{fecha}}
+
+Buenos días:
+
+Os enviamos en el Excel adjunto la lista de los {{jugadores}} jugadores inscritos en nuestro torneo del {{fecha}} en {{campo}}, con {{columnas}}.
+
+{{comida}}
+
+Cualquier cosa que necesitéis, nos decís.
+
+Muchas gracias. Un saludo,
+
+{{firma}}
+Club de Golf Cuartillos

@@ -1178,9 +1178,77 @@ function comitePeticion(){
     return h;
   });
 }
+/* Inscritos para el campo: el Worker cruza los jugadores de golfdirecto con su Excel de inscripciones
+   (licencia, nombre federativo, hándicap, DNI y respuestas). Aquí se arma el Excel para el campo, en el
+   propio dispositivo, y el correo con la comida. Nada de esto se guarda en ningún sitio. */
+function gameDe(t){var m=String(t&&t.urlGolfDirecto||'').match(/game\/([0-9a-f]{24})/);return m?m[1]:null;}
+function nombreLegible(j){var t=function(s){return String(s||'').toLowerCase().replace(/(^|[\s\-])\S/g,function(c){return c.toUpperCase();});};return (t(j.nombre)+' '+t(j.apellidos)).trim();}
+function preguntaComida(d){var p=(d.preguntas||[]).filter(function(q){return /cena|comida|men[uú]|c[oó]ctel|almuerzo/i.test(q);});return p[0]||null;}
+// «Sí», «Sí, me quedo»… (\b no sirve: en JavaScript la í no cuenta como letra para \b).
+function siComida(v){return /^s[ií](?![a-zñáéíóú])/i.test(String(v||'').trim());}
+function xlsxBlob(filas,hoja){
+  var enc=new TextEncoder(), x=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
+  var colL=function(i){var s='';i++;while(i){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;};
+  var sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+filas.map(function(f,r){return '<row r="'+(r+1)+'">'+f.map(function(v,c){var ref=colL(c)+(r+1);if(v==null||v==='')return '';return typeof v==='number'?'<c r="'+ref+'"><v>'+v+'</v></c>':'<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+x(v)+'</t></is></c>';}).join('')+'</row>';}).join('')+'</sheetData></worksheet>';
+  var partes=[['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>'],
+    ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="'+x(hoja||'Inscritos')+'" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+    ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>'],
+    ['xl/worksheets/sheet1.xml',sheet]];
+  var T=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0;}
+  var crc=function(b){var c=0xFFFFFFFF;for(var i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};
+  var trozos=[], central=[], off=0;
+  var h=function(n,b){var a=new Uint8Array(n);var d=new DataView(a.buffer);b(d);return a;};
+  partes.forEach(function(p){
+    var nom=enc.encode(p[0]), dat=enc.encode(p[1]), cr=crc(dat);
+    var loc=h(30,function(d){d.setUint32(0,0x04034b50,true);d.setUint16(4,20,true);d.setUint16(6,0x0800,true);d.setUint32(14,cr,true);d.setUint32(18,dat.length,true);d.setUint32(22,dat.length,true);d.setUint16(26,nom.length,true);});
+    var cen=h(46,function(d){d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(8,0x0800,true);d.setUint32(16,cr,true);d.setUint32(20,dat.length,true);d.setUint32(24,dat.length,true);d.setUint16(28,nom.length,true);d.setUint32(42,off,true);});
+    trozos.push(loc,nom,dat);central.push(cen,nom);off+=30+nom.length+dat.length;
+  });
+  var tamC=central.reduce(function(s,a){return s+a.length;},0);
+  var fin=h(22,function(d){d.setUint32(0,0x06054b50,true);d.setUint16(8,partes.length,true);d.setUint16(10,partes.length,true);d.setUint32(12,tamC,true);d.setUint32(16,off,true);});
+  return new Blob(trozos.concat(central,[fin]),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function comiteInscritos(){
+  return Promise.all([base(),comiteFetch(),fetch(D+'plantillas/inscritos-campo.txt',{cache:'no-cache'}).then(function(r){return r.ok?r.text():'';})]).then(function(x){
+    var cal=x[0], fichas=x[1].campos||[], plantilla=x[2], org=cscOrg();
+    var tors=S.insCal=cal.filter(function(t){return !t.jugado&&gameDe(t);}).sort(function(a,b){return a.fecha<b.fecha?-1:1;});
+    var I=S.ins=S.ins||{t:tors[0]?tors[0].id:'',datos:{},dni:null};
+    var t=tors.filter(function(z){return z.id===I.t;})[0];
+    var h=cabComite('Inscritos para el campo','De golfdirecto al momento. El Excel se crea en tu dispositivo.');
+    h+='<section class="card stack" style="gap:10px"><label class="xs muted" style="display:flex;flex-direction:column;gap:4px;font-weight:700">TORNEO<select class="sel full" data-act="insTorneo">'+(tors.length?'':'<option>No hay torneos sin jugar con inscripción en golfdirecto</option>')+tors.map(function(z){return '<option value="'+esc(z.id)+'"'+(z.id===I.t?' selected':'')+'>'+esc(z.campo)+' · '+fCorta(z.fecha)+'</option>';}).join('')+'</select></label>'+
+      (t?'<button class="btn gold" data-act="insTraer">'+(I.datos[I.t]?'Volver a traer de golfdirecto':'Traer los inscritos de golfdirecto')+'</button>':'')+'</section>';
+    var d=t&&I.datos[I.t];
+    if(d){
+      if(I.dni==null)I.dni=/santander/i.test(t.campo);
+      var js=d.jugadores||[], q=preguntaComida(d), comen=q?js.filter(function(j){return siComida(j.respuestas[q]);}):[], sinResp=q?js.filter(function(j){return !String(j.respuestas[q]||'').trim();}):[], sinDni=js.filter(function(j){return !j.dni;});
+      h+='<section class="card stack" style="gap:10px"><div style="display:flex;justify-content:space-between;align-items:baseline"><b>'+js.length+' inscritos</b><span class="xs muted">golfdirecto, '+esc(d.actualizado)+'</span></div>'+
+        (q?'<div class="sm"><b>'+esc(q)+':</b> '+comen.length+' se quedan'+(sinResp.length?' · <span style="color:var(--bad)">'+sinResp.length+' sin contestar: '+sinResp.map(function(j){return esc(nombreLegible(j));}).join(', ')+'</span>':'')+'</div>':'<div class="sm muted">Este torneo no tiene pregunta de comida.</div>')+
+        '<label class="sm" style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-act="insDni"'+(I.dni?' checked':'')+'> Incluir el DNI (lo pide Santander)</label>'+
+        (I.dni&&sinDni.length?'<div class="warn">Sin DNI en golfdirecto: '+sinDni.map(function(j){return esc(nombreLegible(j));}).join(', ')+'. Pídeselo antes de mandar la lista.</div>':'')+
+        '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr class="xs muted" style="text-align:left"><th style="padding:6px 4px">Licencia</th><th style="padding:6px 4px">Apellidos y nombre</th><th style="padding:6px 4px;text-align:right">Hcp</th>'+(I.dni?'<th style="padding:6px 4px">DNI</th>':'')+(q?'<th style="padding:6px 4px">Comida</th>':'')+'</tr>'+
+        js.map(function(j){return '<tr style="border-top:1px solid var(--line2)"><td style="padding:6px 4px;white-space:nowrap">'+esc(j.licencia||'')+'</td><td style="padding:6px 4px">'+esc(j.apellidos+', '+j.nombre)+'</td><td style="padding:6px 4px;text-align:right">'+(j.hcp!=null?coma(j.hcp,1):'–')+'</td>'+(I.dni?'<td style="padding:6px 4px">'+(j.dni?esc(j.dni):'<span style="color:var(--bad)">falta</span>')+'</td>':'')+(q?'<td style="padding:6px 4px">'+(siComida(j.respuestas[q])?'Sí':String(j.respuestas[q]||'').trim()?'No':'<span style="color:var(--bad)">?</span>')+'</td>':'')+'</tr>';}).join('')+'</table></div>';
+      var cols=['licencia','nombre completo','hándicap'];if(I.dni)cols.push('DNI');if(q)cols.push('si se queda a comer');
+      var listaCols=cols.slice(0,-1).join(', ')+' y '+cols[cols.length-1];
+      var fecha=fLarga(t.fecha)+' de '+t.fecha.slice(0,4);
+      var comidaTxt=q?(comen.length?'Para la comida seremos '+comen.length+': '+comen.map(nombreLegible).join(', ')+'.':'Esta vez nadie se queda a la comida.'):'';
+      var txt=plantilla.replace(/\{\{fecha\}\}/g,fecha).replace(/\{\{campo\}\}/g,t.campo).replace(/\{\{jugadores\}\}/g,js.length).replace(/\{\{columnas\}\}/g,listaCols).replace(/\{\{comida\}\}/g,comidaTxt).replace(/\{\{firma\}\}/g,FIRMAS[org.quien]||org.quien).replace(/\n{3,}/g,'\n\n');
+      var lin=txt.split('\n'), f=fichaDe(fichas,t.campo);
+      S.insMail={para:f?f.correos.map(function(c){return c.correo;}):[],asunto:(lin[0]||'').replace(/^Asunto:\s*/,''),
+        filas:[['Licencia','Apellidos y nombre','Hándicap'].concat(I.dni?['DNI']:[],q?['Comida']:[])].concat(js.map(function(j){return [j.licencia||'',j.apellidos+', '+j.nombre,j.hcp!=null?j.hcp:''].concat(I.dni?[j.dni||'']:[],q?[siComida(j.respuestas[q])?'Sí':String(j.respuestas[q]||'').trim()?'No':'']:[]);})),
+        fichero:'Cuartillos - '+t.campo.replace(/[\\\/:*?"<>|]/g,'')+' '+t.fecha+' - inscritos.xlsx'};
+      h+='<button class="btn line" data-act="insExcel">Descargar el Excel para el campo</button></section>'+
+        '<section class="card stack" style="gap:10px"><div class="sm"><b>Para:</b> '+(S.insMail.para.length?S.insMail.para.map(esc).join(', '):'<span style="color:var(--bad)">el campo no tiene correos en su ficha</span> · <a href="#/comite/campos">añadirlos</a>')+'</div><div class="sm"><b>Asunto:</b> '+esc(S.insMail.asunto)+'</div>'+
+        '<textarea id="ins-cuerpo" rows="14" style="width:100%;border:1px solid #C9D3E8;border-radius:10px;padding:10px;font:inherit;font-size:14px;line-height:1.45;color:var(--ink)">'+esc(lin.slice(1).join('\n').replace(/^\n+/,''))+'</textarea>'+
+        '<button class="btn gold" data-act="insCorreo">Abrir en mi correo</button><div class="xs muted">El correo no puede llevar el adjunto: descarga antes el Excel y adjúntalo tú. Texto en datos/plantillas/inscritos-campo.txt.</div></section>';
+    }
+    return h+'</div></main>';
+  });
+}
 VISTAS.comite=function(arg){
   var org=cscOrg();
   if(org&&WORKER&&arg==='campos') return comiteCampos();
+  if(org&&WORKER&&arg==='inscritos') return comiteInscritos();
   if(org&&WORKER&&arg==='peticion') return comitePeticion();
   var h='<div class="pagehead"><div class="wrap">'+back('#/mas','Más')+'<h1>Comité de dirección</h1>'+
     '<div class="sm" style="color:var(--on-navy)">'+(org?'Has entrado como <b style="color:#fff">'+esc(org.quien.charAt(0).toUpperCase()+org.quien.slice(1))+'</b>':'Organizadores y miembros del comité')+'</div></div></div><main><div class="wrap stack" style="max-width:720px">';
@@ -1189,7 +1257,7 @@ VISTAS.comite=function(arg){
   var herr=[
     ['mail','Petición de datos al campo','El correo estándar al campo con lo que hay que preguntar siempre, ya relleno con el torneo.','#/comite/peticion',null],
     ['doc','Fichas de los campos','Correos, teléfono y notas de cada campo.','#/comite/campos',null],
-    ['mail','Inscritos para el campo','El correo al campo con los asistentes: licencia, nombre completo de la federación, hándicap y, si hay comida, cuántos y quiénes (y DNI en Santander).',null,'Por definir: el DNI y la comida solo salen del Excel de organizador de golfdirecto; falta decidir cómo llega aquí.'],
+    ['mail','Inscritos para el campo','La lista de golfdirecto al momento: licencia, nombre federativo, hándicap, DNI si hace falta y quién se queda a comer; Excel para adjuntar y correo preparado.','#/comite/inscritos',null],
     ['euro','Saldos y cuotas','Saldo del banco y quién tiene pagadas las cuotas y las CSC.',null,'Por definir: los movimientos los subirá David desde su Claude Code a la base privada, nunca al repo; falta ver el formato del extracto del banco.']
   ];
   h+='<section class="card flush">'+herr.map(function(x){
@@ -1257,6 +1325,15 @@ document.addEventListener('click',function(e){
   }
   else if(a==='cscSalir'){try{localStorage.removeItem('cuartillos_comite');}catch(e){}rerender();}
   else if(a==='cscAsignar'&&S.cscCtx){S.sheet={asignar:true};pintarSheet();}
+  else if(a==='insTraer'&&S.ins){
+    var tz=(S.insCal||[]).filter(function(z){return z.id===S.ins.t;})[0], gid=gameDe(tz), og=cscOrg();
+    if(!gid||!og)return; b.disabled=true;b.textContent='Trayendo de golfdirecto…';
+    fetch(WORKER.replace(/\/$/,'')+'/comite/inscritos/'+gid,{headers:{Authorization:'Bearer '+og.clave},cache:'no-store'})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok)throw new Error(j.error||('error '+r.status));return j;});})
+      .then(function(j){S.ins.datos[S.ins.t]=j;rerender();},function(er){b.disabled=false;b.textContent='Traer los inscritos de golfdirecto';cscError(er);});
+  }
+  else if(a==='insExcel'&&S.insMail){var bl=xlsxBlob(S.insMail.filas,'Inscritos'),ua=URL.createObjectURL(bl),ae=document.createElement('a');ae.href=ua;ae.download=S.insMail.fichero;document.body.appendChild(ae);ae.click();ae.remove();setTimeout(function(){URL.revokeObjectURL(ua);},4000);}
+  else if(a==='insCorreo'&&S.insMail){var ti=document.getElementById('ins-cuerpo');location.href='mailto:'+S.insMail.para.map(encodeURIComponent).join(',')+'?subject='+encodeURIComponent(S.insMail.asunto)+'&body='+encodeURIComponent(ti?ti.value:'');}
   else if(a==='petCopiar'){var tx=document.getElementById('pet-cuerpo');if(tx&&navigator.clipboard)navigator.clipboard.writeText('Asunto: '+S.petMail.asunto+'\n\n'+tx.value).then(function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar el texto';},1500);},cscError);}
   else if(a==='petCorreo'){var tc=document.getElementById('pet-cuerpo');location.href='mailto:'+S.petMail.para.map(encodeURIComponent).join(',')+'?subject='+encodeURIComponent(S.petMail.asunto)+'&body='+encodeURIComponent(tc?tc.value:'');}
   else if(a==='fichaGuardar'&&S.fichas){
@@ -1276,6 +1353,8 @@ document.addEventListener('click',function(e){
 document.addEventListener('change',function(e){
   var s=e.target.closest('select[data-act],input[data-act]'); if(!s) return;
   var a=s.getAttribute('data-act');
+  if(a==='insTorneo'&&S.ins){S.ins.t=s.value;S.ins.dni=null;rerender();return;}
+  if(a==='insDni'&&S.ins){S.ins.dni=s.checked;rerender();return;}
   if(/^pet/.test(a)&&S.pet){
     if(a==='petTorneo'){var t=(S.petCal||[]).filter(function(x){return x.id===s.value;})[0];S.pet.t=s.value;if(t){S.pet.campo=t.campo;S.pet.fecha=t.fecha;S.pet.hora=t.hora||'';}}
     else if(a==='petCampo'){S.pet.campo=s.value;S.pet.t='';}
