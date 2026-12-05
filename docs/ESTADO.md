@@ -67,10 +67,12 @@ app y el vídeo de presentación (`docs/video-app/app-cuartillos.mp4`) el 2026-1
 1. **Green fee: confirmado en 64 €** (correo del campo a David del 2026-12-05, 08:10: «el precio son
    64€ con salidas consecutivas desde las 11h»; el de febrero también fue 64, no 63). **Hecho en la
    app**: `precio` 64 y quitada la coletilla de «pendiente» de las `observaciones` del T11. **Falta en
-   golfdirecto**: cambiar 63 por 64 en el texto de la Final y quitar «el precio de febrero, pendiente…».
-2. **Inscritos en la app**: relanzar `python herramientas/golfdirecto_inscritos.py --id 2026:11` de vez
-   en cuando y al cerrar la inscripción (viernes 18/12, 16:00), y subir el JSON.
-3. **Número para la cena**: del Excel de Inscrip. (online), solo las «Confirmada» con «Sí, me quedo».
+   golfdirecto**: cambiar 63 por 64 en el texto de la Final y quitar «el precio de febrero, pendiente…»
+   (medido de nuevo el 2026-12-05 por la tarde en la API pública: sigue diciendo 63 y «pendiente»).
+2. ~~Inscritos en la app: relanzar `golfdirecto_inscritos.py`~~ **Superado el 2026-12-05**: la app los
+   lee en vivo del Worker; la foto solo queda de respaldo (relanzarla al cerrar la inscripción).
+3. ~~Número para la cena: del Excel de Inscrip. (online)~~ **Superado el 2026-12-05**: sale en «Comité →
+   Inscritos para el campo», que además completa lo que el Excel de golfdirecto deja vacío.
 4. **Al cerrar la inscripción**, el proceso de las dos rondas de [`golfdirecto.md`](golfdirecto.md):
    generar e importar la ronda de ventaja con `herramientas/golfdirecto_ronda_ventaja.py`, finalizar la
    ronda 1, añadir la 2 con procesable y marcador, y salidas consecutivas desde las 11:00.
