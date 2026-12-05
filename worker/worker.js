@@ -13,6 +13,7 @@
  *    GET  /csc/inscripciones                 inscritos activos y asignaciones de la temporada
  *    POST /csc/apuntar | /csc/quitar         el propio socio, solo en el encuentro abierto
  *    GET  /csc/org/quien, /comite/quien      con clave del comité (secretos CLAVE_<NOMBRE>)
+ *    GET  | POST /comite/premios             entregas de premios y cajas de bolas (docs/premios.md)
  *    POST /csc/org/apuntar | /csc/org/quitar | /csc/org/parejas
  *    El encuentro abierto y los elegibles salen de datos/csc2.json publicado, con la misma regla
  *    que la app: el primer encuentro de Cuartillos sin partidos de cada liga.
