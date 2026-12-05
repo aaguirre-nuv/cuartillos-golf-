@@ -45,9 +45,8 @@
    para el campo y el correo con la comida. Medido con la Final: **los 9 con DNI y con la cena
    contestada**, tras dos correcciones del mismo día (el cruce cogía la inscripción cancelada de Álvaro,
    y el Excel de golfdirecto deja vacías las respuestas con espacios alrededor: se completan con la API).
-   Probado
-   en local (pantalla y Excel abierto con openpyxl) y en producción solo hasta el 401 sin clave: falta
-   que Álvaro lo abra con su clave.
+   Probado en local (pantalla y Excel abierto con openpyxl) y **en producción por Álvaro con su clave
+   el 2026-12-05: salen los 9**.
 
 Hecho el 2026-12-05 en la app (todo en `main`): partidas provisionales sin horas ni números (por
 clasificación o hándicap, sucesivas o a tiro, invitados con su anfitrión), inscritos en la portada,
