@@ -625,37 +625,37 @@ function torneoPrevio(t){
     var mx=x[0]||[], gd=x[1], est=x[2], cal=x[3]||[], socios=x[4]||[];
     var fin=t.tipoTorneo===1;
     var golpes={};mx.forEach(function(r){golpes[norm(r.jugador)]=golpesDe(r);});
-    var h=cabTorneo(t,TIPOS[t.tipoTorneo]==='The Final'?'medal play neto':'');
-    h+='<main><div class="wrap stack" style="max-width:720px">';
-    h+='<div class="grid2">'+
-      '<div class="card" style="padding:12px"><div class="xs muted">Salidas</div><div style="font-weight:700;font-size:16px">'+esc(t.hora||'Por confirmar')+'</div></div>'+
-      '<div class="card" style="padding:12px"><div class="xs muted">Green fee</div><div style="font-weight:700;font-size:16px">'+(t.precio?esc(t.precio)+' €':'Por confirmar')+'</div></div>'+
-      '<div class="card" style="padding:12px"><div class="xs muted">Barras</div><div style="font-weight:700;font-size:16px">'+esc(t.barras||'–')+'</div></div>'+
-      '<div class="card" style="padding:12px"><div class="xs muted">Par</div><div style="font-weight:700;font-size:16px">'+esc(t.parTotal||'–')+'</div></div></div>';
-    if(t.observaciones) h+='<div class="warn">'+esc(t.observaciones)+'</div>';
-    h+=t.urlGolfDirecto?'<a class="btn gold" href="'+esc(t.urlGolfDirecto)+'" target="_blank" rel="noopener">Inscribirme en golfdirecto</a>':'<div class="note">La inscripción aún no está abierta. Saldrá aquí en cuanto se publique.</div>';
-    if(fin){
-      h+='<section class="card stack" style="gap:10px"><h2>Cómo funciona la Final</h2><p style="margin:0;font-size:14px;line-height:1.55">Cada jugador sale con los <b>golpes de ventaja</b> que ha ganado en la liga: 1 golpe por cada 100 puntos de la clasificación general. <b>Gana el mejor neto menos los golpes de ventaja.</b></p></section>';
-    }
+    // Lo primero son los jugadores (decisión de Álvaro, 2026-12-05). Lo demás (cómo funciona, comida,
+    // secciones, observaciones, el campo) va en botones «En este torneo» que lo abren en una ventana.
+    var extras=[], P='<p style="margin:0;font-size:14px;line-height:1.55">';
+    var arriba='<section class="card" style="padding:12px 14px"><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center">'+
+      '<div><div class="xs muted">Salidas</div><b>'+esc(t.hora||'–')+'</b></div>'+
+      '<div><div class="xs muted">Green fee</div><b>'+(t.precio?esc(t.precio)+' €':'–')+'</b></div>'+
+      '<div><div class="xs muted">Barras</div><b>'+esc(t.barras||'–')+'</b></div>'+
+      '<div><div class="xs muted">Par</div><b>'+esc(t.parTotal||'–')+'</b></div></div></section>'+
+      (t.urlGolfDirecto?'<a class="btn gold" href="'+esc(t.urlGolfDirecto)+'" target="_blank" rel="noopener">Inscribirme en golfdirecto</a>':'<div class="note">La inscripción aún no está abierta. Saldrá aquí en cuanto se publique.</div>');
+    if(t.observaciones) extras.push({t:'Información práctica',ico:'doc',html:P+esc(t.observaciones)+'</p>'});
+    if(fin) extras.push({t:'Cómo funciona la Final',ico:'cup',html:P+'Cada jugador sale con los <b>golpes de ventaja</b> que ha ganado en la liga: 1 golpe por cada 100 puntos de la clasificación general. <b>Gana el mejor neto menos los golpes de ventaja.</b></p>'});
     // Comida o cena del torneo (calendario.json → comida): menú, precio y lo que pone el club.
     var cm=t.comida;
     if(cm){
       var paga=cm.precio!=null?cm.precio-(cm.subvencionClub||0):null;
-      h+='<section class="card stack" style="gap:10px"><h2>'+esc(cm.nombre||'Comida')+'</h2>'+
-        (cm.cuando?'<p style="margin:0;font-size:14px;line-height:1.55">'+esc(cm.cuando)+'</p>':'')+
+      extras.push({t:cm.nombre||'Comida',ico:'cal',html:
+        (cm.cuando?P+esc(cm.cuando)+'</p>':'')+
         (cm.menu&&cm.menu.length?'<ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.6">'+cm.menu.map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul>':'')+
         (cm.precio!=null?'<div class="grid2">'+
           '<div class="box"><div class="xs muted">Precio</div><div style="font-weight:700;font-size:16px">'+euros(cm.precio)+'</div></div>'+
           (cm.subvencionClub?'<div class="box"><div class="xs muted">Pones tú (el club pone '+euros(cm.subvencionClub)+')</div><div style="font-weight:700;font-size:16px;color:var(--navy)">'+euros(paga)+'</div></div>':'')+
         '</div>':'')+
-        (cm.nota?'<p class="xs muted" style="margin:0">'+esc(cm.nota)+'</p>':'')+'</section>';
+        (cm.nota?'<p class="xs muted" style="margin:0">'+esc(cm.nota)+'</p>':'')});
     }
     // Otras secciones del torneo (calendario.json → secciones): título y párrafos o pasos.
     (t.secciones||[]).forEach(function(s){
-      h+='<section class="card stack" style="gap:10px"><h2>'+esc(s.titulo)+'</h2>'+
-        (s.texto||[]).map(function(p){return '<p style="margin:0;font-size:14px;line-height:1.55">'+esc(p)+'</p>';}).join('')+
-        (s.pasos&&s.pasos.length?'<ol style="margin:0;padding-left:22px;font-size:14px;line-height:1.6">'+s.pasos.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ol>':'')+'</section>';
+      extras.push({t:s.titulo,ico:'flag',html:
+        (s.texto||[]).map(function(p){return P+esc(p)+'</p>';}).join('')+
+        (s.pasos&&s.pasos.length?'<ol style="margin:0;padding-left:22px;font-size:14px;line-height:1.6">'+s.pasos.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ol>':'')});
     });
+    var h='';
     if(gd&&gd.jugadores&&gd.jugadores.length){
       var porP={};gd.jugadores.forEach(function(j){var k=j.partida||'—';(porP[k]=porP[k]||[]).push(j);});
       var parts=(gd.partidas||[]).slice().sort(function(a,b){return (a.hora+a.tee)<(b.hora+b.tee)?-1:1;});
@@ -703,16 +703,27 @@ function torneoPrevio(t){
     if(ph.length){
       var vueltas=ph[0].partidas, veces=cal.filter(function(c){return c.jugado&&norm(c.campo)===norm(t.campo);}).length;
       var dif=ph.slice().sort(function(a,b){return b.mediaDifBruto-a.mediaDifBruto;});
-      h+='<section class="card stack" style="gap:10px"><h2>El campo, en nuestros torneos</h2><div class="grid3" style="text-align:center">'+
+      extras.push({t:'El campo',ico:'chart',html:'<div class="grid3" style="text-align:center">'+
         '<div class="box"><div class="num">'+veces+'</div><div class="xs muted">Torneos</div></div>'+
         '<div class="box"><div class="num">'+vueltas+'</div><div class="xs muted">Vueltas</div></div>'+
         '<div class="box"><div class="num">'+coma(sum(ph.map(function(h){return h.mediaBruto;})),0)+'</div><div class="xs muted">Bruto medio</div></div></div>'+
-        '<div class="sm">Los más difíciles: '+dif.slice(0,3).map(function(h){return '<b>el '+h.hoyo+'</b> (par '+h.par+', +'+coma(h.mediaDifBruto,2)+')';}).join(', ')+'.</div>'+
-        '<a href="#/estadisticas/'+encodeURIComponent(t.campo)+'" style="font-size:14px;font-weight:600">Todos los hoyos →</a></section>';
+        '<div class="sm">En nuestros torneos, los hoyos más difíciles: '+dif.slice(0,3).map(function(h){return '<b>el '+h.hoyo+'</b> (par '+h.par+', +'+coma(h.mediaDifBruto,2)+')';}).join(', ')+'.</div>'+
+        '<a href="#/estadisticas/'+encodeURIComponent(t.campo)+'" style="font-size:14px;font-weight:600">Todos los hoyos →</a>'});
     }
-    h+='</div></main>';
-    return h;
+    INFO=extras;
+    var botones=extras.length?'<div><div class="lbl" style="margin:0 2px 8px">EN ESTE TORNEO</div><div class="chips" style="margin:0 -16px;padding:0 16px 2px">'+
+      extras.map(function(e,i){return '<button class="chip" data-act="info" data-v="'+i+'" style="display:inline-flex;align-items:center;gap:6px">'+ico(e.ico,16,'style="color:var(--navy)"')+esc(e.t)+'</button>';}).join('')+'</div></div>':'';
+    return cabTorneo(t,TIPOS[t.tipoTorneo]==='The Final'?'medal play neto':'')+'<main><div class="wrap stack" style="max-width:720px">'+arriba+botones+h+'</div></main>';
   });
+}
+
+/* ---------- VENTANA DE INFORMACIÓN (botones «En este torneo») ---------- */
+var INFO=[];
+function abrirInfo(i){var e=INFO[i];if(!e)return;S.sheet={info:e};pintarSheet();}
+function pintarInfo(e){
+  return '<div class="sheet"><button class="back-drop" data-act="cerrar" aria-label="Cerrar"></button><div class="panel" role="dialog" aria-modal="true" aria-label="'+esc(e.t)+'">'+
+    '<div class="ph" style="background:#fff;border-bottom:1px solid var(--line2)"><span class="grab" style="background:#C9D3E8"></span><div style="display:flex;align-items:center;gap:12px"><span style="color:var(--navy)">'+ico(e.ico,22)+'</span><h2 class="disp" style="flex:1;font-size:24px">'+esc(e.t)+'</h2><button class="x" data-act="cerrar" aria-label="Cerrar">'+ico('x',20)+'</button></div></div>'+
+    '<div class="sec stack" style="gap:12px;border-bottom:0;padding:16px 16px 28px">'+e.html+'</div></div></div>';
 }
 
 /* ---------- VENTANA DE TARJETA ---------- */
@@ -740,6 +751,7 @@ function pintarSheet(){
   var st=S.sheet, el=document.getElementById('sheet');
   if(!st){el.innerHTML='';document.body.style.overflow='';return;}
   document.body.style.overflow='hidden';
+  if(st.info){el.innerHTML=pintarInfo(st.info);return;}
   var r=st.r, nc=r.noClasificado, inv=r.tipoParticipacion==='Inv';
   var h='<div class="sheet"><button class="back-drop" data-act="cerrar" aria-label="Cerrar la tarjeta"></button><div class="panel" role="dialog" aria-modal="true" aria-label="Tarjeta de '+esc(st.nom)+'">'+
     '<div class="ph"><span class="grab"></span><div style="display:flex;align-items:center;gap:12px"><span class="pos'+(!nc&&r.posicionTorneo<=3?' top':'')+'">'+(nc?'–':r.posicionTorneo)+'</span>'+escudoMini(!inv&&r.idTempEquipo?nombreDe(r.idTempEquipo):null)+
@@ -1012,6 +1024,7 @@ document.addEventListener('click',function(e){
   else if(a==='etiF'){S.etiF=v;rerender();}
   else if(a==='temp'&&v){S.temp=+v;rerender();}
   else if(a==='tarjeta'){abrirTarjeta(+b.getAttribute('data-i'));}
+  else if(a==='info'){abrirInfo(+v);}
   else if(a==='vueltaJ'){abrirVueltaJugador(b.getAttribute('data-t'),b.getAttribute('data-n'));}
   else if(a==='cerrar'){cerrarSheet();}
   else if(a==='modo'){S.sheet.modo=v;pintarSheet();}
