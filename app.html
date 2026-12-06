@@ -470,6 +470,54 @@ function cabTorneo(t,extra){
     '<h1>'+esc(t.tipoTorneo===1?'The Final · '+t.campo:'T'+t.nTorneo+' · '+t.campo)+'</h1></div></div>';
 }
 var TJ={}; // contexto del torneo para la ventana
+/* ---------- RITMO DE JUEGO ----------
+   Del Worker (/ritmo/<id>), que lo lee de golfdirecto con la cuenta de organizador: duración y retraso
+   de cada partida y minutos por hoyo (docs/golfdirecto.md, «Ritmo de juego»). Sin Worker o sin datos,
+   la sección no sale. */
+function ritmoDe(gid){
+  if(!gid||!WORKER) return Promise.resolve(null);
+  var ctl=typeof AbortController!=='undefined'?new AbortController():null;
+  var reloj=setTimeout(function(){if(ctl)ctl.abort();},6000);
+  return fetch(WORKER.replace(/\/$/,'')+'/ritmo/'+gid,{signal:ctl?ctl.signal:undefined})
+    .then(function(r){clearTimeout(reloj);return r.ok?r.json():null;}).catch(function(){clearTimeout(reloj);return null;});
+}
+function hm(m){if(m==null||isNaN(m))return '–';m=Math.round(m);return Math.floor(m/60)+' h '+String(m%60).padStart(2,'0');}
+function ritmoHtml(r){
+  var ps=r.partidas.filter(function(p){return !p.sinDatos&&!p.retirada;});
+  var acab=ps.filter(function(p){return p.duracion!=null&&p.hoyosJugados!==null?p.duracion>0:p.duracion>0;});
+  var media=acab.length?sum(acab.map(function(p){return p.duracion;}))/acab.length:null;
+  var conRet=ps.filter(function(p){return p.retraso!=null;});
+  var u=r.umbrales||{onTime:5,warning:15,alert:25};
+  var aTiro=ps.length>1&&ps.every(function(p){return p.salida===ps[0].salida;});
+  var prevH={};((r.previsto&&r.previsto.hoyos)||[]).forEach(function(h){if(h.min)prevH[h.hoyo]=h.min;});
+  var hayPrev=Object.keys(prevH).length>0;
+  var med={};for(var i=1;i<=18;i++){var v=ps.map(function(p){return p.hoyos&&p.hoyos[i];}).filter(function(x){return x>0;});med[i]=v.length?sum(v)/v.length:null;}
+  var maxM=Math.max.apply(null,Object.keys(med).map(function(k){return med[k]||0;}).concat([1]));
+  var exceso=Object.keys(med).filter(function(k){return med[k]!=null;}).map(function(k){return {h:+k,m:med[k],d:hayPrev&&prevH[k]?med[k]-prevH[k]:null};});
+  var lentos=hayPrev?exceso.filter(function(e){return e.d!=null&&e.d>0.5;}).sort(function(a,b){return b.d-a.d;}).slice(0,3):exceso.slice().sort(function(a,b){return b.m-a.m;}).slice(0,3);
+  var badge=function(p){
+    if(p.retraso==null) return '';
+    var d=p.retraso, st=d<=u.onTime?'background:var(--tint);color:var(--navy)':d<=u.warning?'background:var(--cream);color:var(--brown)':'background:var(--bad-bg);color:var(--bad)';
+    return '<span class="xs" style="font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap;'+st+'">'+(d<=0?'en tiempo':'+'+d+' min')+'</span>';
+  };
+  var h='<section class="card flush"><div style="display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px 8px"><span class="lbl">RITMO DE JUEGO</span><span class="xs muted">golfdirecto'+(aTiro?' · a tiro a las '+esc(ps[0].salida):'')+'</span></div>'+
+    '<div class="grid3" style="text-align:center;padding:0 14px 12px">'+
+      '<div class="box"><div class="num" style="font-size:20px">'+(r.previsto&&r.previsto.total?hm(r.previsto.total):'–')+'</div><div class="xs muted">Previsto</div></div>'+
+      '<div class="box"><div class="num" style="font-size:20px">'+hm(media)+'</div><div class="xs muted">Media real</div></div>'+
+      (conRet.length?'<div class="box"><div class="num" style="font-size:20px">'+signo(Math.round(sum(conRet.map(function(p){return p.retraso;}))/conRet.length))+' min</div><div class="xs muted">Retraso medio</div></div>'
+        :'<div class="box"><div class="num" style="font-size:20px">'+hm(acab.length?Math.max.apply(null,acab.map(function(p){return p.duracion;})):null)+'</div><div class="xs muted">La más larga</div></div>')+
+    '</div>'+
+    ps.map(function(p){return '<div class="row" style="min-height:58px;align-items:center"><span style="flex:0 0 66px"><b style="display:block;font-size:14px">'+(aTiro?'Tee '+esc(p.tee):esc(p.salida||''))+'</b><span class="xs muted">'+(aTiro?esc(p.salida||''):'tee '+esc(p.tee))+(p.fin?' → '+esc(p.fin):'')+'</span></span>'+
+      '<span class="grow"><span class="sub" style="color:var(--ink);font-size:13px;white-space:normal;line-height:1.35">'+(p.jugadores||[]).map(esc).join(' · ')+'</span></span>'+
+      '<span class="right" style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><b>'+hm(p.duracion)+'</b>'+badge(p)+'</span></div>';}).join('')+
+    (lentos.length?'<div class="sm" style="padding:12px 14px;border-top:1px solid var(--line2);line-height:1.5">'+(hayPrev?'Donde más tiempo se perdió frente a lo previsto: ':'Los hoyos más lentos: ')+lentos.map(function(e){return '<b>el '+e.h+'</b> ('+coma(e.m)+' min'+(e.d!=null?', +'+coma(e.d):'')+')';}).join(', ')+'.</div>':'')+
+    '<details style="border-top:1px solid var(--line2)"><summary style="list-style:none;min-height:44px;display:flex;align-items:center;padding:0 14px;font-size:14px;font-weight:600;color:var(--navy)">Minutos por hoyo</summary><div style="padding:0 14px 12px">'+
+      exceso.map(function(e){var w=Math.round(e.m/maxM*100), malo=e.d!=null&&e.d>1.5;
+        return '<div style="display:grid;grid-template-columns:28px 1fr 92px;gap:8px;align-items:center;padding:4px 0;font-size:13px"><b>'+e.h+'</b><span style="position:relative;height:8px;border-radius:4px;background:var(--line2)"><span style="position:absolute;left:0;top:0;bottom:0;border-radius:4px;width:'+w+'%;background:'+(malo?'var(--red)':'#C9D3E8')+'"></span>'+(prevH[e.h]?'<span style="position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--navy);left:'+Math.min(100,Math.round(prevH[e.h]/maxM*100))+'%"></span>':'')+'</span><span class="right">'+coma(e.m)+(prevH[e.h]?' <span class="muted">/ '+prevH[e.h]+'</span>':'')+'</span></div>';}).join('')+
+      '<div class="xs muted" style="margin-top:6px">Media de las partidas en cada hoyo'+(hayPrev?'; la raya y la cifra gris son lo previsto':'')+'. En rojo, más de minuto y medio por encima.</div></div></details></section>';
+  return h;
+}
+
 /* ---------- EQUIPOS ---------- */
 // Clasificación por equipos de un torneo (equipos_clasificacion_<año>.json → clasificacion). Reglas en
 // docs/clasificacion-por-equipos.md: los 2 mejores difNeto, 10 de asistencia por jugador presentado.
@@ -547,7 +595,8 @@ VISTAS.equipo=function(id){
 };
 function torneoJugado(t){
   var T=t.temporada;
-  return Promise.all([load('clasificacion_'+T+'.json'),load('tarjetas_'+T+'.json'),hoyosCampo(t.campo,t.barras),load('equipos_clasificacion_'+T+'.json')]).then(function(x){
+  var gidR=(String(t.urlGolfDirecto||'').match(/game\/([0-9a-f]{24})/)||[])[1];
+  return Promise.all([load('clasificacion_'+T+'.json'),load('tarjetas_'+T+'.json'),hoyosCampo(t.campo,t.barras),load('equipos_clasificacion_'+T+'.json'),ritmoDe(gidR)]).then(function(x){
     var eqT=((x[3]&&x[3].clasificacion)||[]).filter(function(r){return r.idTorneo===t.id;});
     var cl=(x[0]||[]).filter(function(r){return r.idTorneo===t.id;});
     var tj=(x[1]||[]).filter(function(c){return c.ntorn===t.nTorneo;});
@@ -570,6 +619,7 @@ function torneoJugado(t){
         return '<button class="row" data-act="tarjeta" data-i="'+i+'" aria-label="Ver la tarjeta de '+esc(nombreDe(r.idTempJugador))+'"><span class="pos'+(!nc&&r.posicionTorneo<=3?' top':'')+(nc?' none':'')+'">'+pos+'</span>'+escudoMini(!inv&&r.idTempEquipo?nombreDe(r.idTempEquipo):null)+'<span class="grow"><span class="name">'+esc(nombreDe(r.idTempJugador))+'</span><span class="sub">'+sub+'</span></span><b style="font-size:17px">'+(nc?'–':r.neto)+'</b><span class="chev">'+ico('chev',16)+'</span></button>';
       }).join('')+'</section><div class="sm muted" style="text-align:center">Toca un jugador para ver su tarjeta</div>';
     if(eqT.length) h+=equiposDelTorneo(eqT);
+    if(x[4]&&x[4].partidas&&x[4].partidas.length) h+=ritmoHtml(x[4]);
     if(t.urlGolfDirecto) h+='<a class="btn line" href="'+esc(t.urlGolfDirecto)+'" target="_blank" rel="noopener">Ver el torneo en golfdirecto</a>';
     h+='</div></main>';
     return h;
