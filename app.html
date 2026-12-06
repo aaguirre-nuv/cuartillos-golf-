@@ -990,7 +990,7 @@ function torneoPrevio(t){
       var vueltas=ph[0].partidas, veces=cal.filter(function(c){return c.jugado&&norm(c.campo)===norm(t.campo);}).length;
       var dif=ph.slice().sort(function(a,b){return b.mediaDifBruto-a.mediaDifBruto;});
       var bT=barrasCampo(camposF,t.campo).filter(function(b){return norm(b.barras)===norm(t.barras||'');})[0];
-      extras.push({t:'El campo',ico:'chart',html:(bT?'<div style="display:flex;align-items:center;gap:8px;font-size:14px">'+puntoBarra(bT.barras)+'<span><b>Barras '+esc(bT.barras.toLowerCase())+'</b>: par '+bT.par+(bT.metros?' · '+miles(bT.metros)+' m':'')+' · '+valorCampoTxt(bT)+'</span></div>':'')+'<div class="grid3" style="text-align:center">'+
+      extras.push({t:'El campo',ico:'chart',html:(bT?'<div style="display:flex;align-items:center;gap:8px;font-size:14px">'+puntoBarra(bT.barras)+'<span><b>Barras '+esc(bT.barras.toLowerCase())+'</b>: par '+bT.par+(bT.metros?' · '+miles(bT.metros)+' m':'')+' · '+valorCampoTxt(bT)+'</span></div>'+calcHtml('tor',[bT],bT.barras):'')+'<div class="grid3" style="text-align:center">'+
         '<div class="box"><div class="num">'+veces+'</div><div class="xs muted">Torneos</div></div>'+
         '<div class="box"><div class="num">'+vueltas+'</div><div class="xs muted">Vueltas</div></div>'+
         '<div class="box"><div class="num">'+coma(sum(ph.map(function(h){return h.mediaBruto;})),0)+'</div><div class="xs muted">Bruto medio</div></div></div>'+
@@ -1217,6 +1217,32 @@ function barrasCampo(campos,campo){
 }
 function puntoBarra(b){return '<span aria-hidden="true" style="flex:none;width:12px;height:12px;border-radius:50%;background:'+(BARRA_COL[b]||'#C9D3E8')+';box-shadow:inset 0 0 0 1px rgba(20,33,61,.25)"></span>';}
 function valorCampoTxt(x){return 'valor de campo '+coma(x.vc,1)+' · slope '+x.slope;}
+/* Calculadora de hándicap de campo (Sistema de Hándicap Mundial, como la de la RFEG):
+   campo = redondeo(HI × slope/113 + VC − par); juego = redondeo(95 % del de campo sin redondear), que es
+   el que da golfdirecto en nuestros torneos (comprobado con 382 de 408 tarjetas de 2025-26; las demás,
+   de campos que cambiaron de slope después). El hándicap se recuerda en el dispositivo. */
+var CALC={};
+function hcpGuardado(){try{return localStorage.getItem('cuartillos_hi')||'';}catch(e){return '';}}
+function calcHtml(id,bs,def){
+  CALC[id]=bs; var bd=bs.filter(function(b){return b.barras===def;})[0]||bs[0];
+  return '<div class="stack" style="gap:8px" data-calc="'+id+'"><div class="lbl">CALCULA TU HÁNDICAP DE CAMPO</div>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">'+
+    '<label class="xs" style="font-weight:600;flex:1 1 110px">Tu hándicap<input data-act="hcpCalc" data-calc-hi type="text" inputmode="decimal" placeholder="p. ej. 14,2" value="'+esc(hcpGuardado())+'" style="display:block;width:100%;min-height:44px;border:1px solid #C9D3E8;border-radius:10px;padding:0 10px;font:inherit;font-size:16px;margin-top:4px"></label>'+
+    (bs.length>1?'<label class="xs" style="font-weight:600;flex:1 1 130px">Barras<select data-act="hcpCalc" data-calc-b class="sel" style="display:block;width:100%;min-height:44px;margin-top:4px">'+bs.map(function(b){return '<option'+(b===bd?' selected':'')+'>'+esc(b.barras)+'</option>';}).join('')+'</select></label>':'<input type="hidden" data-calc-b value="'+esc(bd.barras)+'">')+
+    '</div><div data-calc-out>'+calcRes(bd,hcpGuardado())+'</div></div>';
+}
+function calcRes(b,txt){
+  var hi=parseFloat(String(txt||'').replace(',','.').replace(/^\+/,'-'));
+  if(String(txt||'').trim().charAt(0)==='+') hi=-Math.abs(hi);
+  if(!b||b.vc==null||!b.slope) return '<div class="xs muted">Esta barra no tiene valoración.</div>';
+  if(isNaN(hi)||hi<-10||hi>54) return '<div class="xs muted">Escribe tu hándicap (un «+» delante si es positivo).</div>';
+  var raw=hi*b.slope/113+b.vc-b.par, hc=Math.round(raw), hj=Math.round(raw*0.95);
+  var f=function(v){return v<0?'+'+Math.abs(v):String(v);};
+  return '<div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center">'+
+    '<div class="box"><div class="num">'+f(hc)+'</div><div class="xs muted">Hándicap de campo</div></div>'+
+    '<div class="box" style="background:var(--tint)"><div class="num" style="color:var(--navy)">'+f(hj)+'</div><div class="xs muted">De juego (95 %), el de nuestros torneos</div></div></div>'+
+    '<div class="xs muted" style="line-height:1.45">'+(hi<0?'(−'+String(-hi).replace('.',',')+')':String(hi).replace('.',','))+' × '+b.slope+' / 113 + ('+coma(b.vc,1)+' − '+b.par+') = '+(raw<0?'−'+coma(-raw,1):coma(raw,1))+' (un hándicap «+» cuenta en negativo). Golpes que recibes en el campo; golfdirecto da el de juego con tu hándicap del día.</div>';
+}
 VISTAS.estadisticas=function(campo){
   return Promise.all([base(),load('estadisticas.json'),load('campos.json')]).then(function(x){
     var cal=x[0], est=x[1]||{}, fichas=(x[2]&&x[2].hoyos)||[];
@@ -1256,7 +1282,7 @@ VISTAS.estadisticas=function(campo){
       if(bs.length) h+='<section class="card flush"><div style="display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px 8px"><span class="lbl">BARRAS Y VALORACIÓN</span><span class="xs muted">RFEG</span></div>'+
         '<div class="lbl" style="display:grid;grid-template-columns:1fr 40px 62px 50px 46px;gap:0 8px;padding:0 14px 6px"><span>BARRAS</span><span class="right">PAR</span><span class="right">METROS</span><span class="right">VC</span><span class="right">SLOPE</span></div>'+
         bs.map(function(b){var on=b.barras===barras;return '<div style="display:grid;grid-template-columns:1fr 40px 62px 50px 46px;gap:0 8px;align-items:center;padding:9px 14px;border-top:1px solid var(--line2);font-size:14px;'+(on?'background:var(--tint);font-weight:700':'')+'"><span style="display:flex;align-items:center;gap:8px;min-width:0">'+puntoBarra(b.barras)+esc(b.barras)+'</span><span class="right">'+b.par+'</span><span class="right">'+(b.metros?miles(b.metros):'–')+'</span><span class="right">'+(b.vc!=null?coma(b.vc,1):'–')+'</span><span class="right">'+(b.slope||'–')+'</span></div>';}).join('')+
-        '<div class="xs muted" style="padding:10px 14px;line-height:1.45">Valoración oficial de caballeros de la Federación Española: valor de campo (VC) y slope, que sirven para pasar el hándicap a hándicap de campo.'+(bs.some(function(b){return b.barras===barras;})?' Resaltadas, las barras con las que jugamos aquí la última vez.':'')+'</div></section>';
+        '<div class="xs muted" style="padding:10px 14px;line-height:1.45">Valoración oficial de caballeros de la Federación Española: valor de campo (VC) y slope, que sirven para pasar el hándicap a hándicap de campo.'+(bs.some(function(b){return b.barras===barras;})?' Resaltadas, las barras con las que jugamos aquí la última vez.':'')+'</div><div style="padding:4px 14px 14px">'+calcHtml('est',bs.filter(function(b){return b.vc!=null;}),barras)+'</div></section>';
       h+='<section class="card flush">'+
         '<div class="xs muted" style="padding:12px 14px 6px;line-height:1.45">Golpes sobre el par, de media. Dificultad: el puesto del hoyo para nosotros (1º, el que más cuesta) y su hándicap oficial'+(barras&&deCampo.length?' (barras '+esc(barras.toLowerCase())+')':'')+'.</div>'+
         '<div class="lbl" style="'+rejilla+';padding-top:6px;padding-bottom:8px"><span>HOYO</span><span></span><span class="right">BRUTO</span><span class="right">NETO</span><span class="right">DIFIC.</span></div>'+
@@ -1738,6 +1764,12 @@ VISTAS.mas=function(){
 };
 
 /* ---------- eventos ---------- */
+document.addEventListener('input',calcEvento);document.addEventListener('change',calcEvento);
+function calcEvento(e){var el=e.target;if(!el||!el.getAttribute||el.getAttribute('data-act')!=='hcpCalc')return;
+  var box=el.closest('[data-calc]'); if(!box)return; var bs=CALC[box.getAttribute('data-calc')]||[];
+  var hi=box.querySelector('[data-calc-hi]').value, bn=box.querySelector('[data-calc-b]').value;
+  try{localStorage.setItem('cuartillos_hi',hi);}catch(x){}
+  box.querySelector('[data-calc-out]').innerHTML=calcRes(bs.filter(function(b){return b.barras===bn;})[0],hi);}
 document.addEventListener('input',function(e){var el=e.target;if(el&&el.getAttribute&&el.getAttribute('data-act')==='evo'&&EVO){var d=document.getElementById('evo-tabla');if(d){if(e.isTrusted)evoParar();evoMarca(+el.value,false);}}});
 document.addEventListener('pointermove',function(e){if(!EVO_RELOJ&&e.target&&e.target.closest&&e.target.closest('#evo-svg'))evoPuntero(e);});
 document.addEventListener('pointerdown',function(e){if(e.target&&e.target.closest&&e.target.closest('#evo-svg')){evoParar();evoPuntero(e);}});

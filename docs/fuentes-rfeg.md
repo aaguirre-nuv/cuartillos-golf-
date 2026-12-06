@@ -95,3 +95,9 @@ en `https://rfegolf.es/club/<slug>`, y el índice de todas en `https://rfegolf.e
   nuevas; en Cabanillas, además, los metros de todas las barras y el par de 6 hoyos de las naranjas.
   Ningún par cambió en las barras que jugamos.
 - Para refrescarlos: `python herramientas/campos_rfeg.py --todos` (simula) y `--aplicar`.
+- **En la app (2026-12-06):** la ficha de cada campo (Estadísticas) enseña todas las barras con par, metros,
+  valor de campo y slope, y una **calculadora de hándicap de campo**; la ficha del próximo torneo, las
+  barras del día con la misma calculadora. Fórmula del Sistema de Hándicap Mundial: campo =
+  redondeo(HI × slope/113 + VC − par); **juego = redondeo(95 % del de campo sin redondear)**, que es el que
+  da golfdirecto en nuestros torneos: cuadra con 382 de 408 tarjetas de 2025-26 (no cuadran 2025:6
+  Calatayud y La Faisanera 2025:9 y 2026:8, que se jugaron con un slope anterior al de hoy).
