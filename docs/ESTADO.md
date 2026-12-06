@@ -9,9 +9,11 @@
 - **Estadísticas por campo al día (2026-12-06).** `estadisticas.json` estaba parado en el T3 de 2026: no
   salían Desert Springs ni Aguilón (T7) y El Encín, La Faisanera, Layos, Lerma y Saldaña iban sin sus
   torneos de 2026, como la asistencia del T4 al T10. Lo rehace `herramientas/estadisticas.py` con todas
-  las tarjetas, y `cargar_torneo.py --aplicar` lo llama al final. **A revisar:** las tarjetas del T3 de
-  2026 (Naturávila) traen el par del 17 y el 18 cambiados (5 y 4); la ficha del campo y los demás años
-  dicen 4 y 5, que es lo que toma la estadística. Desert Springs y Aguilón no tienen ficha oficial de
+  las tarjetas, y `cargar_torneo.py --aplicar` lo llama al final. Corregidas el mismo día las tarjetas del
+  T3 de 2026 (Naturávila): traían el par del 17 y el 18 cambiados (5 y 4; Álvaro: siempre han sido 4 y
+  5), y el calendario decía par 72 (es 73; la clasificación ya usaba 73). Y del T3 al T8 de 2026, `p3`,
+  `p4` y `p5` guardaban cuántos hoyos hay de cada par en vez de los golpes sobre el par: recalculados con
+  `derivar()` de `cargar_torneo.py`. Desert Springs y Aguilón no tienen ficha oficial de
   hoyos (metros y hándicap) en `campos.json`.
 - **Reconstrucción temporal de cada torneo: hecha el 2026-12-06** (idea de Álvaro). En la ficha del torneo
   jugado, «Cómo fue el torneo»: barra para ver la clasificación en cada momento (neto respecto al par de
