@@ -484,7 +484,9 @@ VISTAS.torneo=function(id){
 function cabTorneo(t,extra){
   return '<div class="pagehead dark"><div class="wrap">'+back('#/calendario','Calendario')+
     '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'+tagTorneo(t)+'<span class="sm" style="color:var(--on-navy)">'+esc(fLarga(t.fecha).replace(/^./,function(c){return c.toUpperCase();}))+(extra?' · '+extra:'')+'</span></div>'+
-    '<h1>'+esc(t.tipoTorneo===1?'The Final · '+t.campo:'T'+t.nTorneo+' · '+t.campo)+'</h1></div></div>';
+    '<h1>'+esc(t.tipoTorneo===1?'The Final · '+t.campo:'T'+t.nTorneo+' · '+t.campo)+'</h1>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'+(t.dobleVuelta&&t.campoR1?[t.campoR1,t.campoR2]:[t.campo]).filter(Boolean).map(function(c){
+      return '<a href="#/estadisticas/'+encodeURIComponent(c)+'" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:600;text-decoration:none">'+ico('chart',15)+'Estadísticas de '+esc(c)+'</a>';}).join('')+'</div></div></div>';
 }
 var TJ={}; // contexto del torneo para la ventana
 /* ---------- RITMO DE JUEGO ----------
@@ -1360,6 +1362,7 @@ VISTAS.estadisticas=function(campo){
     var ph=est.hoyosPorCampo||[];
     var campos=[];ph.forEach(function(h){if(campos.indexOf(h.campo)<0)campos.push(h.campo);});
     var prox=cal.filter(function(t){return !t.jugado&&dias(t.fecha)>=0;}).sort(function(a,b){return a.fecha<b.fecha?-1:1;})[0];
+    var sinJugar=campo&&campos.indexOf(campo)<0?campo:null;
     var sel=campo&&campos.indexOf(campo)>=0?campo:(S.campoE&&campos.indexOf(S.campoE)>=0?S.campoE:(prox&&campos.indexOf(prox.campo)>=0?prox.campo:campos[0]));
     S.campoE=sel;
     var vista=campo?'campos':(S.estV||'circuito'); S.estV=vista;
@@ -1370,6 +1373,7 @@ VISTAS.estadisticas=function(campo){
       '<div class="seg" role="tablist" style="background:rgba(255,255,255,.12);margin-bottom:12px">'+'<button role="tab" style="'+(vista==='circuito'?'background:var(--gold);color:var(--navy2)':'color:#fff')+'" class="'+(vista==='circuito'?'on':'')+'" data-act="estV" data-v="circuito" aria-selected="'+(vista==='circuito')+'">Circuito</button>'+'<button role="tab" style="'+(vista==='campos'?'background:var(--gold);color:var(--navy2)':'color:#fff')+'" class="'+(vista==='campos'?'on':'')+'" data-act="estV" data-v="campos" aria-selected="'+(vista==='campos')+'">Campos</button>'+'</div>'+
       (vista!=='campos'?'<div class="sm" style="color:var(--on-navy)">Todo el circuito, todas las temporadas.</div>':'<label class="xs" style="display:flex;flex-direction:column;gap:6px;font-weight:600;color:var(--on-navy)">CAMPO<select class="sel full" data-act="campoE">'+campos.map(function(c){return '<option'+(c===sel?' selected':'')+'>'+esc(c)+(prox&&prox.campo===c?' · próximo torneo':'')+'</option>';}).join('')+'</select></label>')+'</div></div>';
     h+='<main><div class="wrap stack"><div class="'+(vista==='campos'?'stack':'cols')+'"><div class="stack">';
+    if(vista==='campos'&&sinJugar) h+='<div class="note">Todavía no hemos jugado en '+esc(sinJugar)+': no hay estadísticas nuestras. Abajo, '+esc(sel)+'; elige otro campo arriba.</div>';
     if(vista==='campos'&&hs.length){
       h+='<section class="card stack" style="gap:12px"><div class="head" style="margin:0"><h2>Hoyos más difíciles</h2><span class="xs muted">'+hs[0].partidas+' vueltas nuestras</span></div>'+
         dif.slice(0,3).map(function(x){return '<div style="display:flex;align-items:center;gap:12px"><span style="flex:0 0 44px;height:44px;border-radius:12px;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center"><b class="disp" style="font-size:20px;line-height:1">'+x.hoyo+'</b><span style="font-size:10px">par '+x.par+'</span></span><span style="flex:1;display:flex;flex-direction:column;gap:4px"><span class="sm muted">Media '+coma(x.mediaBruto,2)+' golpes</span><span style="height:8px;border-radius:4px;background:var(--line2);display:block"><span style="display:block;height:8px;border-radius:4px;background:var(--red);width:'+Math.round(x.mediaDifBruto/maxD*100)+'%"></span></span></span><span class="disp" style="font-size:22px;color:var(--red)">+'+coma(x.mediaDifBruto,2)+'</span></div>';}).join('')+
