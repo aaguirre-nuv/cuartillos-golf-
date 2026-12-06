@@ -13,7 +13,12 @@
   T3 de 2026 (Naturávila): traían el par del 17 y el 18 cambiados (5 y 4; Álvaro: siempre han sido 4 y
   5), y el calendario decía par 72 (es 73; la clasificación ya usaba 73). Y del T3 al T8 de 2026, `p3`,
   `p4` y `p5` guardaban cuántos hoyos hay de cada par en vez de los golpes sobre el par: recalculados con
-  `derivar()` de `cargar_torneo.py`. Desert Springs y Aguilón no tienen ficha oficial de
+  `derivar()` de `cargar_torneo.py`.
+  **Aviso a golfdirecto** (borrador en el Gmail de Álvaro, 2026-12-06, a Juan Antonio Sánchez): que
+  corrijan el campo si el error está en su configuración, y si el máximo del medal +4 se calculó con el
+  par erróneo. Con par 4 en el 18, el máximo quedó un golpe por debajo: David Sequera y Javier Arcos
+  apuntaron justo ese máximo (8; con par 5 sería 9). Si levantaron la bola, se les contó un golpe de
+  menos; no se puede saber desde los datos. Los resultados no se han tocado. Desert Springs y Aguilón no tienen ficha oficial de
   hoyos (metros y hándicap) en `campos.json`.
 - **Reconstrucción temporal de cada torneo: hecha el 2026-12-06** (idea de Álvaro). En la ficha del torneo
   jugado, «Cómo fue el torneo»: barra para ver la clasificación en cada momento (neto respecto al par de
