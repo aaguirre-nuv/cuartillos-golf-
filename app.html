@@ -59,6 +59,22 @@ main{padding:16px 16px 96px}
 .pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
 .tag{font-size:10px;font-weight:700;letter-spacing:.5px;padding:2px 6px;border-radius:5px;white-space:nowrap}
 .t-major{background:var(--red);color:#fff}.t-final{background:var(--gold);color:var(--navy2)}.t-circ{background:var(--tint);color:var(--navy)}.t-csc{background:var(--csc-bg);color:var(--csc)}
+.rec-hitos{display:grid;grid-template-columns:1fr;gap:10px}
+.rec-hito{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:linear-gradient(135deg,#FFF6D6,#FCE7A2);color:var(--navy2)}
+.rec-hito .bola{flex:none;width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(20,33,61,.15),inset 0 0 0 3px var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.rec-hito .bola b{font-family:var(--disp,inherit);font-size:24px}
+.rec-hito .bola span{font-size:7.5px;font-weight:700;letter-spacing:0;text-transform:uppercase;color:var(--brown)}
+.rec-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rec-tile{border-radius:14px;background:var(--bg);padding:12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.rec-tile .v{font-size:28px;font-weight:800;color:var(--navy);line-height:1.05;letter-spacing:-.02em}
+.rec-tile .t{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.rec-tile .q{font-size:14px;font-weight:700;color:var(--ink);line-height:1.25}
+.rec-tile .d{font-size:11.5px;color:var(--muted);line-height:1.4}
+.rec-pod{display:flex;flex-direction:column;gap:6px}
+.rec-pod div{display:flex;align-items:center;gap:10px;font-size:14px}
+.rec-pod i{flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:800}
+.rec-car{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:760px){.rec-car{grid-template-columns:1fr 1fr}.rec-hitos{grid-template-columns:repeat(3,minmax(0,1fr))}.rec-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .box{background:var(--bg);border-radius:12px;padding:10px}
@@ -1266,6 +1282,9 @@ function recDatos(){
     });
   });
 }
+// Hitos por confirmar (Álvaro, 2026-12-06): se enseñan con la marca, no se borran del dato.
+var REC_DUDA=[{temp:2022,ntorn:11,nombre:'Alfonso Hidalgo',hoyo:12}];
+function recDuda(c,h){return REC_DUDA.some(function(d){return d.temp===c.temp&&d.ntorn===c.ntorn&&norm(d.nombre)===norm(c.nombre)&&d.hoyo===h;});}
 function recRacha(c){var m=0,r=0;for(var i=1;i<=18;i++){var x=c.hoyos[i]||c.hoyos[String(i)];if(x&&x.b>0&&x.b<=x.p){r++;if(r>m)m=r;}else r=0;}return m;}
 function recMedidas(){return [
   {k:'bruto',t:'Mejor vuelta en bruto',v:function(c){return c.total-c.parTotal;},min:true,f:function(v,c){return evoPar(v)+' ('+c.total+')';}},
@@ -1283,7 +1302,7 @@ function recLideres(cards,m){
 }
 function recDonde(x){return esc(x.campo)+' · T'+x.c.ntorn+(x.t.dobleVuelta&&x.c.ronda?' '+x.c.ronda+'ª vuelta':'')+' · '+(x.c.fecha?fCorta(x.c.fecha)+' ':'')+x.c.temp;}
 function recHitos(cards,nom){
-  var o=[];cards.forEach(function(x){if(nom&&norm(x.c.nombre)!==norm(nom))return;Object.keys(x.c.hoyos).forEach(function(k){var h=x.c.hoyos[k];if(h&&h.b>0&&h.p&&h.b-h.p<=-2)o.push({x:x,h:+k,b:h.b,p:h.p,tipo:h.b===1?'Hoyo en uno':h.b-h.p<=-3?'Albatros':'Eagle'});});});
+  var o=[];cards.forEach(function(x){if(nom&&norm(x.c.nombre)!==norm(nom))return;Object.keys(x.c.hoyos).forEach(function(k){var h=x.c.hoyos[k];if(h&&h.b>0&&h.p&&h.b-h.p<=-2)o.push({x:x,h:+k,b:h.b,p:h.p,duda:recDuda(x.c,+k),tipo:h.b===1?'Hoyo en uno':h.b-h.p<=-3?'Albatros':'Eagle'});});});
   return o.sort(function(a,b){return (b.x.c.fecha||'').localeCompare(a.x.c.fecha||'')||a.h-b.h;});
 }
 function recCarrera(clas){
@@ -1297,15 +1316,23 @@ function recFila(titulo,quien,valor,donde){
 function recLineas(L){var uno=L.length===1;var ns=L.map(function(o){return o.x.c.nombre;}).filter(function(v,i,a){return a.indexOf(v)===i;});return {quien:ns.length===1?esc(ns[0]):'Empate entre '+ns.length,donde:L.map(function(o){return (uno?'':'<b style="color:var(--ink)">'+esc(o.x.c.nombre)+'</b> · ')+recDonde(o.x);}).join('<br>'),uno:uno};}
 function recEstadisticasHtml(R){
   var soc=R.cards.filter(function(x){return x.socio;}), hitos=recHitos(R.cards).filter(function(o){return o.tipo!=='Eagle';});
-  var h='<section class="card" style="padding:12px 14px"><div class="head" style="margin:0 0 4px"><h2>Récords e hitos del circuito</h2><span class="xs muted">desde '+Math.min.apply(null,S.temps)+'</span></div>';
-  if(hitos.length) h+='<div class="lbl" style="margin:8px 0 2px">HITOS</div>'+hitos.map(function(o){return recFila(o.tipo+' · hoyo '+o.h+' (par '+o.p+')',esc(o.x.c.nombre)+(o.x.socio?'':' <span class="xs muted">(invitado)</span>'),o.b+(o.b===1?' golpe':' golpes'),recDonde(o.x));}).join('');
-  h+='<div class="lbl" style="margin:12px 0 2px">RÉCORDS DE UNA VUELTA</div>'+recMedidas().map(function(m){var L=recLideres(soc,m);if(!L.length)return '';
-    var q=recLineas(L);return recFila(m.t,q.quien,q.uno?m.f(L[0].v,L[0].x.c):m.f(L[0].v,L[0].x.c).replace(/ \(\d+\)$/,''),q.donde);}).join('');
-  var car=recCarrera(R.clas), lista=function(a){var t=a.slice(0,3);var corte=t.length?t[t.length-1].n:0;return a.filter(function(o){return o.n>=corte;}).map(function(o){return esc(o.j)+' <b>'+o.n+'</b>';}).join(' · ');};
-  h+='<div class="lbl" style="margin:12px 0 2px">RÉCORDS DE CARRERA</div>'+
-    recFila('Más victorias','',' ','<span class="sm" style="color:var(--ink)">'+lista(car.victorias)+'</span>')+
-    recFila('Más torneos jugados','',' ','<span class="sm" style="color:var(--ink)">'+lista(car.torneos)+'</span>')+
-    '<div class="xs muted" style="padding-top:8px;line-height:1.45">Récords: solo socios. Victoria: ganar el torneo en neto entre los socios. Los eagles, uno a uno, en su tabla.</div></section>';
+  var nEag=recHitos(R.cards).filter(function(o){return o.tipo==='Eagle';}).length;
+  var h='<section class="card stack" style="gap:14px;padding:14px"><div class="head" style="margin:0"><h2>Récords e hitos del circuito</h2><span class="xs muted">desde '+Math.min.apply(null,S.temps)+'</span></div>';
+  if(hitos.length) h+='<div class="rec-hitos">'+hitos.map(function(o){
+      return '<a class="rec-hito" href="#/jugador/'+encodeURIComponent(o.x.c.nombre)+'" style="text-decoration:none"><span class="bola"><b>'+o.b+'</b><span>'+(o.b===1?'golpe':'golpes')+'</span></span>'+
+        '<span style="min-width:0"><span style="display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brown)">'+o.tipo+(o.duda?' · por confirmar':'')+'</span>'+
+        '<b style="display:block;font-size:16px">'+esc(o.x.c.nombre)+(o.x.socio?'':' <span class="xs">(invitado)</span>')+'</b>'+
+        '<span style="display:block;font-size:12px;opacity:.8">Hoyo '+o.h+' (par '+o.p+') · '+recDonde(o.x)+'</span></span></a>';}).join('')+'</div>';
+  h+='<div><div class="lbl" style="margin-bottom:8px">RÉCORDS DE UNA VUELTA</div><div class="rec-tiles">'+recMedidas().map(function(m){var L=recLideres(soc,m);if(!L.length)return '';
+    var q=recLineas(L), val=m.f(L[0].v,L[0].x.c), corto=val.replace(/ \(\d+\)$/,'');
+    var num=corto.split(' ')[0], resto=corto.slice(num.length).trim();
+    return '<div class="rec-tile"><span class="t">'+m.t.replace(' en una vuelta','').replace('Mejor vuelta en ','Mejor ')+'</span><span class="v">'+num+(resto?' <span style="font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0">'+resto+'</span>':'')+'</span>'+
+      '<span class="q">'+q.quien+(q.uno&&val!==corto?' <span style="font-weight:500;color:var(--muted)">'+val.slice(corto.length).trim()+'</span>':'')+'</span><span class="d">'+q.donde+'</span></div>';}).join('')+'</div></div>';
+  var car=recCarrera(R.clas), col=['background:var(--gold);color:var(--navy2)','background:#D9DEE8;color:var(--navy2)','background:#E8C9A5;color:#5A3A12'];
+  var pod=function(a){var t=a.slice(0,3),corte=t.length?t[t.length-1].n:0,pos=0;return a.filter(function(o){return o.n>=corte;}).map(function(o,i,arr){if(i===0||o.n!==arr[i-1].n)pos=i+1;return '<div><i style="'+(col[pos-1]||col[2])+'">'+pos+'</i>'+escudoMini(eqDeJugador(o.j,S.temp))+'<span style="flex:1;min-width:0">'+esc(o.j)+'</span><b>'+o.n+'</b></div>';}).join('');};
+  h+='<div class="lbl" style="margin-bottom:-4px">RÉCORDS DE CARRERA</div><div class="rec-car"><div class="rec-tile"><span class="t">Más victorias</span><div class="rec-pod">'+pod(car.victorias)+'</div></div>'+
+    '<div class="rec-tile"><span class="t">Más torneos jugados</span><div class="rec-pod">'+pod(car.torneos)+'</div></div></div>'+
+    '<div class="xs muted" style="line-height:1.45">Récords solo de socios; con empate, todos. Victoria: ganar el torneo en neto entre los socios. '+nEag+' eagles, uno a uno, en su tabla.</div></section>';
   return h;
 }
 function recCampoHtml(R,campo){
@@ -1405,7 +1432,7 @@ VISTAS.estadisticas=function(campo){
         h=h.replace('</div></div></div></main>',extra+'</div></div></div></main>');
       }
       var calT={};(cal||[]).forEach(function(t){calT[t.temporada+':'+t.nTorneo]=t;});
-      var tipoE=function(e){return e.b===1?'hoyo en uno':e.b-e.p<=-3?'albatros':'eagle';};
+      var tipoE=function(e){return (e.b===1?'hoyo en uno':e.b-e.p<=-3?'albatros':'eagle')+(recDuda({temp:e.temp,ntorn:e.t,nombre:e.n},e.h)?' · por confirmar':'');};
       var exE='<section class="card"><div class="head"><h2>Eagles · '+S.temp+'</h2><span class="xs muted">'+(eag.length?eag.length+(eag.length===1?' eagle':' eagles'):'')+'</span></div>'+
         (eag.length?eag.map(function(e){return filaE(e,false);}).join('')
           :'<div class="sm muted">Ningún eagle esta temporada.</div>')+'</section>';
