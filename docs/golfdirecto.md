@@ -313,8 +313,9 @@ comparación limpia (hueco delante, o una tanda posterior por ese hoyo que se me
 y el T6), no se mide: con salidas mezcladas la diferencia de duraciones sale sesgada.
 **Correcciones (Álvaro, 2026-12-06):** una partida de 4 no se compara con una de 3 que lleva delante,
 porque la de 3 va más deprisa sin que nadie sea lento (en salidas sucesivas las de 3 salen primero: T5
-10:10, T6 9:40, T9 11:50 salían con +16, +5 y +16). La primera partida no tiene a nadie delante y no
-se mide; si fue más rápida que el tiempo previsto, la segunda se compara con lo previsto, no con ella.
+10:10, T6 9:40, T9 11:50 salían con +16, +5 y +16). La primera partida no tiene a nadie delante y
+se mide contra el tiempo previsto de golfdirecto (en sucesivas y si hay previsto; es su retraso), con el
+mismo máximo de 15 min; si fue más rápida que lo previsto, la segunda se compara con lo previsto, no con ella.
 Lo mismo en el ranking del comité.
 
 **Cómo fue el torneo (desde el 2026-12-06, público).** La ficha del torneo jugado cruza las tarjetas

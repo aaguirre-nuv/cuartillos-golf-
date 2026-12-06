@@ -664,7 +664,8 @@ async function listado(db, temporada) {
 // - La de delante: la anterior por el mismo tee; a tiro, si no la hay, la que salió a la vez del hoyo
 //   siguiente y sin otra posterior por ese hoyo. Sin comparación limpia, la partida no cuenta.
 // - Una partida de 4 tras una de 3 no se compara; tras la primera, si fue más rápida que lo previsto, la
-//   referencia es lo previsto (la primera no espera a nadie).
+//   referencia es lo previsto. La primera de unas sucesivas se mide contra lo previsto (no tiene a nadie
+//   delante), con el mismo máximo de 15 min.
 // - Solo cuenta lo perdido: un valor negativo es 0 (no se puede adelantar a la de delante; si tardó
 //   más, se retrasó por otra cosa).
 // - Modelo: lo perdido por una partida ≈ media de lo que aporta cada jugador; mínimos cuadrados con
@@ -698,7 +699,9 @@ async function ritmoJugadores(request, env, datos, cors, ctx) {
       let ref = de ? de.duracion : null;
       const prev = d.previsto && d.previsto.total;
       if (de && !aTiro && prev && !ps.some(q => q.tee === de.tee && mins(q.salida) < mins(de.salida))) ref = Math.max(ref, prev);
-      const dif = de ? p.duracion - ref : null;
+      // La primera de unas sucesivas no tiene a nadie delante: contra el tiempo previsto, con el mismo máximo.
+      const primera = !de && !aTiro && prev && !ps.some(q => q.tee === p.tee && mins(q.salida) < mins(p.salida));
+      const dif = de ? p.duracion - ref : primera ? p.duracion - prev : null;
       const pierde = dif == null ? null : Math.max(0, dif);
       if (pierde != null) obs.push({ jugadores: p.jugadores, pierde, ronda: j.nombre });
       return { salida: p.salida, tee: p.tee, duracion: p.duracion, dif, pierde, jugadores: p.jugadores };
