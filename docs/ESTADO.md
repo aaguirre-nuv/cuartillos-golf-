@@ -6,6 +6,13 @@
 
 ## Lo siguiente (al cerrar el 2026-12-05)
 
+- **Récords e hitos del circuito (2026-12-06, Álvaro).** En Estadísticas: hitos (hoyos en uno, albatros),
+  récords de una vuelta (mejor bruto y neto, más hoyos bajo par, más pares, racha de pares o mejor, mejores
+  9 hoyos) y de carrera (victorias, torneos jugados); el récord de cada campo en su ficha; y en la del
+  jugador, sus hitos y récords. Récords solo de socios; empates, todos. Lo calcula `app.html` con las
+  tarjetas y clasificaciones de todas las temporadas, sin fichero aparte. Al cargar un torneo,
+  `cargar_torneo.py` avisa de lo que bate o iguala (`herramientas/records.py`, mismas reglas).
+  **A confirmar:** el albatros de Alfonso Hidalgo (Olivar, hoyo 12 par 5, en 2 golpes, T11 de 2022).
 - **Estadísticas por campo al día (2026-12-06).** `estadisticas.json` estaba parado en el T3 de 2026: no
   salían Desert Springs ni Aguilón (T7) y El Encín, La Faisanera, Layos, Lerma y Saldaña iban sin sus
   torneos de 2026, como la asistencia del T4 al T10. Lo rehace `herramientas/estadisticas.py` con todas

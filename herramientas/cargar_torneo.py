@@ -14,7 +14,8 @@ Entradas (en --carpeta, se coge el mas reciente de cada uno):
 
 Salidas: ``tarjetas_<t>.json``, ``clasificacion_<t>.json``, ``clas_matrix_<t>.json``,
 ``equipos_clasificacion_<t>.json``, ``jugado`` en ``calendario.json`` y ``CV`` en ``microsite.html``;
-después rehace ``estadisticas.json`` (``herramientas/estadisticas.py``).
+después rehace ``estadisticas.json`` (``herramientas/estadisticas.py``). Antes de escribir avisa de
+los récords e hitos que bate o iguala el torneo (``herramientas/records.py``).
 
 Reglas que aplica, cada una con su documento:
   * Desempate RFEG: neto, hcp de juego, netos ultimos 9-12-15-16-17 (docs/desempates.md).
@@ -427,6 +428,15 @@ def main():
     print('\nEquipos temporada:')
     for e in sorted(eqc['equipos'], key=lambda e: -e['total']):
         print(f"  {e['nombre']:<32} {e['total']:>5}  (T{N}: {e['torneos'].get(tid)})")
+
+    # Récords e hitos que bate o iguala este torneo (herramientas/records.py), para contarlo en el grupo.
+    import importlib.util
+    spec_r = importlib.util.spec_from_file_location('records', os.path.join(REPO, 'herramientas', 'records.py'))
+    rec = importlib.util.module_from_spec(spec_r); spec_r.loader.exec_module(rec)
+    frases = rec.avisos(nuevas_t, nuevas_c)
+    print('\nRécords e hitos:' + ('' if frases else ' ninguno'))
+    for fr in frases:
+        print('  ' + fr)
 
     if not a.aplicar:
         print('\nSIMULACION: no se ha escrito nada. Repetir con --aplicar.')
