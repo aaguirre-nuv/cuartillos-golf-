@@ -8,6 +8,8 @@
  *    - Solo torneos sin jugar que estén en el calendario del club (no es un proxy abierto).
  *    - Solo nombre (el del club si casa con jugadores.json), hándicap de juego, equipo y partida.
  *    - Guarda la respuesta 5 minutos.
+ *    GET /ritmo/<id>: ritmo de juego de un torneo del calendario (jugado o no), con la cuenta de
+ *    organizador: tiempos de cada partida y los nombres del club. Caché 1 día si está jugado.
  *
  * 2. Inscripciones a las Ligas de Clubes sin Campo (CSC), guardadas en D1 (docs/inscripciones-csc.md):
  *    GET  /csc/inscripciones                 inscritos activos y asignaciones de la temporada
@@ -46,6 +48,8 @@ export default {
     try {
       const gd = url.pathname.match(/^\/golfdirecto\/([0-9a-f]{24})$/);
       if (gd && request.method === 'GET') return await golfdirecto(gd[1], datos, cors, ctx);
+      const rit = url.pathname.match(/^\/ritmo\/([0-9a-f]{24})$/);
+      if (rit && request.method === 'GET') return await ritmo(rit[1], env, datos, cors, ctx);
       if (url.pathname === '/comite/quien' && request.method === 'GET') {
         const quien = organizador(request, env);
         if (!quien) throw new Fallo(401, 'clave no válida');
@@ -66,9 +70,9 @@ export default {
       const diag = url.pathname.match(/^\/diag\/golfdirecto\/([0-9a-f]{24})$/);
       if (diag && env.DIAGNOSTICO === '1') return json(await diagGolfdirecto(env, diag[1]), 200, cors);
       // Diagnóstico de ritmo: solo con el secreto temporal DIAG_TOKEN (se borra al terminar) en la cabecera.
-      const ritmo = url.pathname.match(/^\/diag\/ritmo\/([0-9a-f]{24})$/);
-      if (ritmo && env.DIAG_TOKEN && env.DIAG_TOKEN.length >= 24 && iguales(request.headers.get('X-Diag') || '', env.DIAG_TOKEN))
-        return json(await diagRitmo(env, ritmo[1]), 200, { ...cors, 'Cache-Control': 'no-store' });
+      const diagR = url.pathname.match(/^\/diag\/ritmo\/([0-9a-f]{24})$/);
+      if (diagR && env.DIAG_TOKEN && env.DIAG_TOKEN.length >= 24 && iguales(request.headers.get('X-Diag') || '', env.DIAG_TOKEN))
+        return json(await diagRitmo(env, diagR[1]), 200, { ...cors, 'Cache-Control': 'no-store' });
       if (url.pathname.startsWith('/csc/')) return await csc(request, url.pathname, env, datos, cors);
       return json({ error: 'no encontrado' }, 404, cors);
     } catch (e) {
@@ -108,6 +112,43 @@ async function golfdirecto(game, datos, cors, ctx) {
     return json({ error: 'golfdirecto no responde', detalle: String((e && e.message) || e) }, 502, cors);
   }
   const resp = json(cuerpo, 200, { ...cors, 'Cache-Control': 'public, max-age=' + CACHE_SEG });
+  if (cache && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(clave, resp.clone()));
+  return resp;
+}
+
+/* ============================== ritmo de juego ============================== */
+// GET /ritmo/<id>: el ritmo de juego de un torneo del calendario del club (jugado o no), leído de
+// golfdirecto con la cuenta de organizador (/consumer/game/<id>/pace-of-play, docs/golfdirecto.md).
+// Público: devuelve solo tiempos y los nombres del club de cada partida (las partidas ya son públicas
+// en golfdirecto); nada de licencias ni datos de contacto. Caché: 1 día si está jugado, 2 min si no.
+async function ritmo(game, env, datos, cors, ctx) {
+  const cache = typeof caches !== 'undefined' ? caches.default : null;
+  const clave = new Request('https://cache.cuartillos/ritmo/' + game);
+  if (cache) { const g = await cache.match(clave); if (g) return conCors(g, cors); }
+  const [cal, jugadores] = await Promise.all([leerDatos(datos + 'calendario.json'), leerDatos(datos + 'jugadores.json')]);
+  const torneo = cal.find(t => String(t.urlGolfDirecto || '').includes('/game/' + game));
+  if (!torneo) return json({ error: 'torneo no publicado en el calendario del club' }, 404, cors);
+  const socios = jugadores.filter(j => j.temporada === torneo.temporada);
+  const s = await gdSesion(env);
+  if (!s.cookie) throw new Fallo(502, 'sin sesión en golfdirecto');
+  const cl = await gdCliente(s.cookie);
+  const r = await gdLeer(s.cookie, '/consumer/game/' + game + '/pace-of-play', cl.clubes[0] && cl.clubes[0].id);
+  const p = r.json && r.json.data;
+  if (r.status !== 200 || !p || !Array.isArray(p.groups)) return json({ error: 'sin datos de ritmo' }, 404, cors);
+  const min = (a, b) => (a && b ? Math.round((new Date(b) - new Date(a)) / 60000) : null);
+  const cuerpo = {
+    game, torneo: torneo.id, enCurso: !!p.isRunning, actualizado: ahoraMadrid(),
+    previsto: { total: p.totalMinutes ?? null, hoyos: (p.holes || []).map(h => ({ hoyo: h.number, par: h.par, min: (h.minutes || 0) + (h.extraMinutes || 0) })) },
+    umbrales: p.thresholds || null,
+    partidas: p.groups.map(g => ({
+      tee: g.teeNumber ?? null, salida: hora(g.teeTime), fin: hora(g.finishedAt), finPrevisto: hora(g.expectedEndAt),
+      duracion: min(g.teeTime, g.finishedAt), retraso: g.delay ?? null, estado: g.status || null,
+      sinDatos: !!g.isNoData, retirada: !!g.isRetired, hoyosJugados: g.holesPlayed ?? null,
+      hoyos: g.holeMinutes || {},
+      jugadores: (g.players || []).map(j => casar(j.name || '', socios) || titulo(j.name || '')),
+    })).sort((a, b) => (a.salida || '').localeCompare(b.salida || '') || (a.tee || 0) - (b.tee || 0)),
+  };
+  const resp = json(cuerpo, 200, { ...cors, 'Cache-Control': 'public, max-age=' + (torneo.jugado ? 86400 : 120) });
   if (cache && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(clave, resp.clone()));
   return resp;
 }

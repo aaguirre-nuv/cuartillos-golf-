@@ -77,7 +77,8 @@ llamadas desde el navegador del microsite**: hay que pasar por un servidor. Llam
 previsto en [`docs/golfdirecto.md`](docs/golfdirecto.md). Ese servidor es el **Worker de Cloudflare**
 (`worker/worker.js`), en producción desde 2026-12-05 en `https://cuartillos.cuartillos-golf.workers.dev`
 y desplegado con `npx wrangler deploy` desde `worker/`: detalle en [`docs/worker.md`](docs/worker.md).
-`app.html` lo usa (`WORKER`); si falla, tira de la foto del repo.
+`app.html` lo usa (`WORKER`); si falla, tira de la foto del repo. También sirve el **ritmo de juego**
+de cada torneo (`/ritmo/<id>`), que sale en la ficha del torneo jugado.
 
 ## Incorporación de socios y puntos del circuito interno
 

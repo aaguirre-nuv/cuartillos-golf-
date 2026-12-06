@@ -296,3 +296,11 @@ Cómo se midió: ruta `/diag/ritmo/<id>` del Worker, que solo responde con el se
 `DIAG_TOKEN` en la cabecera `X-Diag` y devuelve la forma de las respuestas y solo campos de tiempo (los
 nombres y licencias se tachan). El secreto se creó para medir y **se borró al terminar** (la ruta da 404).
 Para volver a usarla: `npx wrangler secret put DIAG_TOKEN` desde `worker/` y borrarlo después.
+
+**En la app (desde el 2026-12-06):** el Worker sirve `GET /ritmo/<id>` (público, solo tiempos y los
+nombres del club de cada partida; caché de 1 día si el torneo está jugado) y la ficha de cada torneo
+jugado con enlace de golfdirecto enseña la sección **«Ritmo de juego»**: previsto, media real, retraso
+medio, cada partida con su duración y retraso (en tiempo / aviso / alerta según los umbrales de
+golfdirecto), los hoyos donde más se perdió y los minutos por hoyo frente a lo previsto. Hay datos del
+T4 al T10 de 2026 (menos el T7, sin enlace); en T4, T5 y T8 no hay tiempo previsto ni retraso, solo
+duraciones.
