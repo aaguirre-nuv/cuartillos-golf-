@@ -199,7 +199,7 @@ details summary{cursor:pointer}
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#/"><img src="img/logo_cuartillos.jpeg" alt="Escudo del club Cuartillos"><span><b>CUARTILLOS GOLF</b><small id="subt">Circuito interno</small></span></a>
+    <a class="brand" href="#/"><img src="img/logo_cuartillos.jpeg" alt="Escudo del club Cuartillos"><span><b>CUARTILLOS GOLF</b><small id="subt">Liga interna</small></span></a>
     <nav class="topnav" aria-label="Secciones" id="topnav"></nav>
   </div>
 </header>
@@ -408,7 +408,7 @@ VISTAS.inicio=function(){
         '<a class="tile" href="#/csc">'+ico('team',24,'style="color:var(--navy)"')+'<b>Ligas CSC</b><span>Federación de Madrid</span></a>'+
         '<a class="tile" href="#/etiqueta">'+ico('flag',24,'style="color:var(--navy)"')+'<b>Guía de etiqueta</b><span>Cómo jugar entre todos</span></a>'+
         '<a class="tile" href="#/estadisticas">'+ico('chart',24,'style="color:var(--navy)"')+'<b>Estadísticas</b><span>Campos y temporadas</span></a>'+
-        '<a class="tile" href="#/calendario">'+ico('cal',24,'style="color:var(--navy)"')+'<b>Calendario</b><span>Circuito y ligas CSC</span></a></section>';
+        '<a class="tile" href="#/calendario">'+ico('cal',24,'style="color:var(--navy)"')+'<b>Calendario</b><span>Liga y ligas CSC</span></a></section>';
       h+='</div></div></div></main>';
       return h;
     });
@@ -445,7 +445,7 @@ VISTAS.calendario=function(){
       var aviso=choque?' <span class="tag" style="background:var(--cream);color:var(--brown)">MISMO FIN DE SEMANA</span>':'';
       if(e.t){
         var t=e.t, g=gan[t.id], fin=t.tipoTorneo===1;
-        var tag=fin?'<span class="tag t-final">FINAL</span>':t.tipoTorneo===3?'<span class="tag t-major">MAJOR</span>':'<span class="tag t-circ">CIRCUITO</span>';
+        var tag=fin?'<span class="tag t-final">FINAL</span>':t.tipoTorneo===3?'<span class="tag t-major">MAJOR</span>':'<span class="tag t-circ">LIGA</span>';
         var sub=t.jugado?(g?'Gana '+nombreDe(g.idTempJugador)+' · '+(nj[t.id]||0)+' jugadores':(nj[t.id]||0)+' jugadores'):(esc(t.barras||'')+(t.hora?' · '+esc(t.hora):'')+(t.urlGolfDirecto?' · inscripción abierta':''));
         var der=t.jugado&&g?'<span class="disp" style="font-size:18px;color:var(--navy)">'+g.neto+'</span>':(!t.jugado?'<span class="xs" style="font-weight:700;color:'+(fin?'var(--gold)':'var(--navy)')+'">'+(dias(t.fecha)<=60?'en '+dias(t.fecha)+' d':'')+'</span>':'');
         return '<a class="ev'+(fin?' final':'')+'" href="#/torneo/'+encodeURIComponent(t.id)+'">'+dt+'<div style="flex:1;min-width:0"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">'+tag+'<span class="t">'+esc(fin?'The Final · '+t.campo:'T'+t.nTorneo+' · '+t.campo)+'</span>'+aviso+'</div><div class="s">'+sub+'</div></div>'+der+'</a>';
@@ -454,7 +454,7 @@ VISTAS.calendario=function(){
       return '<a class="ev csc" href="#/csc/'+p.liga+'">'+dt+'<div style="flex:1;min-width:0"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="tag t-csc">CSC · '+(p.liga==='ES'?'ENTRE SEMANA':'FIN DE SEMANA')+'</span><span class="t">'+esc(p.rival||'')+'</span>'+aviso+'</div><div class="s">'+faseCsc(p.id)+' · '+esc(p.campo||'')+'</div></div>'+(p.resultado?'<span class="res '+p.resultado+'">'+p.resultado+'</span>':'')+'</a>';
     };
     var grupos=function(arr){var h='',m=null;arr.forEach(function(e){var mm=fecha(e.f).getMonth();if(mm!==m){m=mm;h+='<div class="month">'+MES[mm].toUpperCase()+'</div>';}h+=item(e);});return h;};
-    var chips=[['todo','Todo'],['circuito','Circuito'],['ES','CSC entre semana'],['FS','CSC fin de semana']];
+    var chips=[['todo','Todo'],['circuito','Liga'],['ES','CSC entre semana'],['FS','CSC fin de semana']];
     var h='<div class="pagehead"><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h1>Calendario</h1>'+selTemp()+'</div>'+
       '<div class="chips">'+chips.map(function(c){return '<button class="chip'+(f===c[0]?' on':'')+'" data-act="calF" data-v="'+c[0]+'" aria-pressed="'+(f===c[0])+'" style="'+(f===c[0]?'background:var(--gold);color:var(--navy2)':'background:transparent;color:#fff;border-color:rgba(255,255,255,.35)')+'">'+c[1]+'</button>';}).join('')+'</div></div></div>';
     h+='<main><div class="wrap stack" style="gap:8px;max-width:720px">';
@@ -1319,7 +1319,7 @@ function recLineas(L){var uno=L.length===1;var ns=L.map(function(o){return o.x.c
 function recEstadisticasHtml(R){
   var soc=R.cards.filter(function(x){return x.socio;}), hitos=recHitos(R.cards).filter(function(o){return o.tipo!=='Eagle';});
   var nEag=recHitos(R.cards).filter(function(o){return o.tipo==='Eagle';}).length;
-  var h='<section class="card stack" style="gap:14px;padding:14px"><div class="head" style="margin:0"><h2>Récords e hitos del circuito</h2><span class="xs muted">desde '+Math.min.apply(null,S.temps)+'</span></div>';
+  var h='<section class="card stack" style="gap:14px;padding:14px"><div class="head" style="margin:0"><h2>Récords e hitos de la Liga</h2><span class="xs muted">desde '+Math.min.apply(null,S.temps)+'</span></div>';
   if(hitos.length) h+='<div class="rec-hitos">'+hitos.map(function(o){
       return '<a class="rec-hito" href="#/jugador/'+encodeURIComponent(o.x.c.nombre)+'" style="text-decoration:none"><span class="bola"><b>'+o.b+'</b><span>'+(o.b===1?'golpe':'golpes')+'</span></span>'+
         '<span style="min-width:0"><span style="display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brown)">'+o.tipo+(o.duda?' · por confirmar':'')+'</span>'+
@@ -1370,8 +1370,8 @@ VISTAS.estadisticas=function(campo){
     var dif=hs.slice().sort(function(a,b){return b.mediaDifBruto-a.mediaDifBruto;});
     var maxD=dif.length?dif[0].mediaDifBruto:1;
     var h='<div class="pagehead"><div class="wrap">'+back('#/','Inicio')+'<h1>Estadísticas</h1>'+
-      '<div class="seg" role="tablist" style="background:rgba(255,255,255,.12);margin-bottom:12px">'+'<button role="tab" style="'+(vista==='circuito'?'background:var(--gold);color:var(--navy2)':'color:#fff')+'" class="'+(vista==='circuito'?'on':'')+'" data-act="estV" data-v="circuito" aria-selected="'+(vista==='circuito')+'">Circuito</button>'+'<button role="tab" style="'+(vista==='campos'?'background:var(--gold);color:var(--navy2)':'color:#fff')+'" class="'+(vista==='campos'?'on':'')+'" data-act="estV" data-v="campos" aria-selected="'+(vista==='campos')+'">Campos</button>'+'</div>'+
-      (vista!=='campos'?'<div class="sm" style="color:var(--on-navy)">Todo el circuito, todas las temporadas.</div>':'<label class="xs" style="display:flex;flex-direction:column;gap:6px;font-weight:600;color:var(--on-navy)">CAMPO<select class="sel full" data-act="campoE">'+campos.map(function(c){return '<option'+(c===sel?' selected':'')+'>'+esc(c)+(prox&&prox.campo===c?' · próximo torneo':'')+'</option>';}).join('')+'</select></label>')+'</div></div>';
+      '<div class="seg" role="tablist" style="background:rgba(255,255,255,.12);margin-bottom:12px">'+'<button role="tab" style="'+(vista==='circuito'?'background:var(--gold);color:var(--navy2)':'color:#fff')+'" class="'+(vista==='circuito'?'on':'')+'" data-act="estV" data-v="circuito" aria-selected="'+(vista==='circuito')+'">Liga</button>'+'<button role="tab" style="'+(vista==='campos'?'background:var(--gold);color:var(--navy2)':'color:#fff')+'" class="'+(vista==='campos'?'on':'')+'" data-act="estV" data-v="campos" aria-selected="'+(vista==='campos')+'">Campos</button>'+'</div>'+
+      (vista!=='campos'?'<div class="sm" style="color:var(--on-navy)">Toda la Liga, todas las temporadas.</div>':'<label class="xs" style="display:flex;flex-direction:column;gap:6px;font-weight:600;color:var(--on-navy)">CAMPO<select class="sel full" data-act="campoE">'+campos.map(function(c){return '<option'+(c===sel?' selected':'')+'>'+esc(c)+(prox&&prox.campo===c?' · próximo torneo':'')+'</option>';}).join('')+'</select></label>')+'</div></div>';
     h+='<main><div class="wrap stack"><div class="'+(vista==='campos'?'stack':'cols')+'"><div class="stack">';
     if(vista==='campos'&&sinJugar) h+='<div class="note">Todavía no hemos jugado en '+esc(sinJugar)+': no hay estadísticas nuestras. Abajo, '+esc(sel)+'; elige otro campo arriba.</div>';
     if(vista==='campos'&&hs.length){
@@ -1842,9 +1842,56 @@ function comiteRitmo(){
     return h;
   });
 }
+/* Mensajes de WhatsApp para convocar a los socios a un torneo de la Liga (Álvaro, 2026-12-06): la
+   convocatoria y el recordatorio, con los datos del calendario, los inscritos de golfdirecto (por el
+   Worker) y los enlaces a golfdirecto y a la app. Plantillas en datos/plantillas/whatsapp-*-liga.txt
+   ({{marca}}; una línea cuya marca queda vacía se quita). Las CSC, cuando esté definida su reforma. */
+var APP_URL='https://aaguirre-nuv.github.io/cuartillos-golf-/app.html';
+function cierreInscripcion(t){
+  if(t.cierreInscripcion) return t.cierreInscripcion;
+  var d=fecha(t.fecha); if(!d) return '';
+  do{d.setDate(d.getDate()-1);}while(d.getDay()!==5);   // golfdirecto cierra el viernes anterior
+  return 'viernes '+d.getDate()+' de '+MES[d.getMonth()];
+}
+function rellenaWa(pl,v){
+  return pl.split('\n').filter(function(l){var m=l.match(/\{\{(\w+)\}\}/g);return !m||m.every(function(k){return v[k.slice(2,-2)];});})
+    .join('\n').replace(/\{\{(\w+)\}\}/g,function(_,k){return v[k]||'';}).replace(/\n{3,}/g,'\n\n').trim();
+}
+function comiteWhatsapp(){
+  return Promise.all([base(),fetch(D+'plantillas/whatsapp-convocatoria-liga.txt',{cache:'no-cache'}).then(function(r){return r.ok?r.text():'';}),
+    fetch(D+'plantillas/whatsapp-recordatorio-liga.txt',{cache:'no-cache'}).then(function(r){return r.ok?r.text():'';})]).then(function(x){
+    var cal=x[0], prox=cal.filter(function(t){return !t.jugado&&!t.aplazado&&t.fecha&&dias(t.fecha)>=0;}).sort(function(a,b){return a.fecha<b.fecha?-1:1;});
+    var t=prox.filter(function(c){return c.id===S.waT;})[0]||prox[0];
+    if(!t) return cabComite('Mensajes de WhatsApp','')+'<div class="card">No hay torneos por jugar en el calendario.</div></div></main>';
+    S.waT=t.id;
+    return golfdirecto(gameDe(t)).then(function(gd){
+      var js=(gd&&gd.jugadores)||[];
+      var tipo=t.tipoSalida||(/tiro/i.test(t.observaciones||'')?'tiro':/sucesiv|consecutiv/i.test(t.observaciones||'')?'sucesivas':'');
+      var eur=function(n){return String(n).replace('.',',')+' €';}, com=t.comida?[t.comida.nombre||'Comida',t.comida.precio!=null?eur(t.comida.precio)+(t.comida.subvencionClub?' (el club pone '+eur(t.comida.subvencionClub)+')':''):''].filter(Boolean).join(' · ')+' · dilo al inscribirte':'';
+      var v={torneo:t.tipoTorneo===1?'The Final · '+t.campo:'Liga '+t.temporada+' · T'+t.nTorneo+' · '+t.campo,
+        fecha:fLarga(t.fecha).replace(/^./,function(c){return c.toUpperCase();}),hora:t.hora||'',salidas:tipo==='tiro'?'a tiro':tipo==='sucesivas'?'sucesivas':'',
+        campo:t.campo,barras:(t.barras||'').toLowerCase(),precio:t.precio!=null?t.precio+' €':'',comida:com,observaciones:(t.observaciones||'').replace(/\s+/g,' ').trim(),
+        cierre:cierreInscripcion(t),golfdirecto:t.urlGolfDirecto||'',app:APP_URL+'#/torneo/'+t.id,
+        inscritos:js.length?String(js.length):'',nombres:js.map(function(j){return j.nombre;}).join(', ')};
+      var conv=rellenaWa(x[1],v), rec=rellenaWa(x[2],v);
+      S.waTxt={conv:conv,rec:rec};
+      var caja=function(id,titulo,txt,nota){return '<section class="card stack" style="gap:10px"><div class="head" style="margin:0"><h2>'+titulo+'</h2></div>'+
+        '<textarea id="wa-'+id+'" rows="'+Math.min(26,Math.round(txt.length/34)+txt.split('\n').length)+'" style="width:100%;border:1px solid #C9D3E8;border-radius:10px;padding:10px;font:inherit;font-size:14px;line-height:1.45;color:var(--ink)">'+esc(txt)+'</textarea>'+
+        '<div class="grid2"><button class="btn line" data-act="waCopiar" data-v="'+id+'">Copiar</button><button class="btn gold" data-act="waAbrir" data-v="'+id+'">Abrir en WhatsApp</button></div>'+(nota?'<div class="xs muted">'+nota+'</div>':'')+'</section>';};
+      var h=cabComite('Mensajes de WhatsApp','Para convocar a los socios a un torneo de la Liga.');
+      h+='<section class="card stack" style="gap:8px"><label class="xs muted" style="display:flex;flex-direction:column;gap:4px;font-weight:700">TORNEO<select class="sel full" data-act="waTorneo">'+prox.map(function(c){return '<option value="'+esc(c.id)+'"'+(c.id===t.id?' selected':'')+'>'+esc((c.tipoTorneo===1?'The Final':'T'+c.nTorneo)+' · '+c.campo+' · '+fCorta(c.fecha))+'</option>';}).join('')+'</select></label>'+
+        (t.urlGolfDirecto?'':'<div class="xs" style="color:var(--bad)">Este torneo aún no tiene enlace de golfdirecto en el calendario: el mensaje sale sin él.</div>')+'</section>';
+      h+=caja('conv','Convocatoria',conv,'Al abrir la inscripción. Puedes retocar el texto antes de enviarlo.');
+      h+=caja('rec','Recordatorio',rec,'Unos días antes del cierre ('+esc(v.cierre)+'). Los inscritos salen de golfdirecto al momento'+(gd&&gd.actualizado?' ('+esc(gd.actualizado)+')':'')+'.');
+      h+='<div class="xs muted" style="line-height:1.45">Textos en datos/plantillas/whatsapp-convocatoria-liga.txt y whatsapp-recordatorio-liga.txt. El cierre es el viernes anterior al torneo, salvo que el calendario diga otra cosa (cierreInscripcion). Los mensajes de las CSC, cuando esté definida su reforma.</div></div></main>';
+      return h;
+    });
+  });
+}
 VISTAS.comite=function(arg){
   var org=cscOrg();
   if(org&&WORKER&&arg==='premios') return comitePremios();
+  if(org&&WORKER&&arg==='whatsapp') return comiteWhatsapp();
   if(org&&WORKER&&arg==='ritmo') return comiteRitmo();
   if(org&&WORKER&&arg==='campos') return comiteCampos();
   if(org&&WORKER&&arg==='inscritos') return comiteInscritos();
@@ -1854,6 +1901,7 @@ VISTAS.comite=function(arg){
   if(!WORKER) return h+'<div class="card">El área del comité no está disponible ahora mismo.</div></div></main>';
   if(!org) return h+'<section class="card stack" style="gap:12px"><div class="sm" style="line-height:1.5">Cada miembro del comité tiene su propia clave. Se queda guardada en este dispositivo hasta que pulses «Salir».</div><button class="btn gold" data-act="cscEntrar">Entrar con mi clave</button></section></div></main>';
   var herr=[
+    ['mail','Mensajes de WhatsApp','La convocatoria y el recordatorio de cada torneo de la Liga, con los datos, los inscritos y los enlaces, listos para enviar al grupo.','#/comite/whatsapp',null],
     ['mail','Petición de datos al campo','El correo estándar al campo con lo que hay que preguntar siempre, ya relleno con el torneo.','#/comite/peticion',null],
     ['doc','Fichas de los campos','Correos, teléfono y notas de cada campo.','#/comite/campos',null],
     ['mail','Inscritos para el campo','La lista de golfdirecto al momento: licencia, nombre federativo, hándicap, DNI si hace falta y quién se queda a comer; Excel para adjuntar y correo preparado.','#/comite/inscritos',null],
@@ -1892,7 +1940,7 @@ VISTAS.etiqueta=function(){
 
 /* ---------- MÁS ---------- */
 VISTAS.mas=function(){
-  var it=[['#/csc','team','Ligas CSC','Las dos ligas de la Federación de Madrid'],['#/etiqueta','flag','Guía de etiqueta','Cómo jugar entre todos'],['#/estadisticas','chart','Estadísticas','Récords del circuito y datos de cada campo'],['microsite.html','doc','Versión anterior','El microsite de siempre'],['#/comite','lock','Comité de dirección','Organizadores y comité, con clave']];
+  var it=[['#/csc','team','Ligas CSC','Las dos ligas de la Federación de Madrid'],['#/etiqueta','flag','Guía de etiqueta','Cómo jugar entre todos'],['#/estadisticas','chart','Estadísticas','Récords de la Liga y datos de cada campo'],['microsite.html','doc','Versión anterior','El microsite de siempre'],['#/comite','lock','Comité de dirección','Organizadores y comité, con clave']];
   return '<div class="pagehead"><div class="wrap"><h1>Más</h1></div></div><main><div class="wrap stack" style="max-width:720px"><section class="card flush">'+it.map(function(x){return '<a class="row" style="min-height:64px" href="'+x[0]+'"><span style="color:var(--navy)">'+ico(x[1],24)+'</span><span class="grow"><span class="name">'+x[2]+'</span><span class="sub">'+x[3]+'</span></span><span class="chev">'+ico('chev',16)+'</span></a>';}).join('')+'</section></div></main>';
 };
 
@@ -1920,6 +1968,9 @@ document.addEventListener('click',function(e){
   var b=e.target.closest('[data-act]'); if(!b) return;
   var a=b.getAttribute('data-act'), v=b.getAttribute('data-v');
   if(a==='evoPlay'){evoPlay();return;}
+  if(a==='waCopiar'||a==='waAbrir'){var ta=document.getElementById('wa-'+v),tx=ta?ta.value:'';
+    if(a==='waAbrir'){window.open('https://wa.me/?text='+encodeURIComponent(tx),'_blank','noopener');return;}
+    (navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(function(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar';},1500);},function(){if(ta){ta.select();document.execCommand('copy');}});return;}
   if(a==='ritmoOrden'){S.ritmoOrden=v;rerender();return;}
   if(a==='calF'){S.calF=v;guardar();rerender();}
   else if(a==='clasV'){S.clasV=v;rerender();}
@@ -1993,6 +2044,7 @@ document.addEventListener('click',function(e){
 document.addEventListener('change',function(e){
   var s=e.target.closest('select[data-act],input[data-act]'); if(!s) return;
   var a=s.getAttribute('data-act');
+  if(a==='waTorneo'){S.waT=s.value;rerender();return;}
   if(a==='insTorneo'&&S.ins){S.ins.t=s.value;S.ins.dni=null;rerender();return;}
   if(a==='insDni'&&S.ins){S.ins.dni=s.checked;rerender();return;}
   if(/^pet/.test(a)&&S.pet){

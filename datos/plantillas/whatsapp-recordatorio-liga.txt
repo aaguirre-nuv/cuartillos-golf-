@@ -1,0 +1,8 @@
+⏰ *Recordatorio · {{torneo}}*
+La inscripción cierra el *{{cierre}}*.
+
+📅 {{fecha}} · {{campo}}
+👥 Ya somos {{inscritos}}: {{nombres}}
+
+¿Te apuntas? {{golfdirecto}}
+Partidas provisionales y detalles en la app: {{app}}
