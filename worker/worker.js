@@ -126,8 +126,11 @@ async function ritmo(game, env, datos, cors, ctx) {
   const clave = new Request('https://cache.cuartillos/ritmo/' + game);
   if (cache) { const g = await cache.match(clave); if (g) return conCors(g, cors); }
   const [cal, jugadores] = await Promise.all([leerDatos(datos + 'calendario.json'), leerDatos(datos + 'jugadores.json')]);
-  const torneo = cal.find(t => String(t.urlGolfDirecto || '').includes('/game/' + game));
+  // Los torneos a dos vueltas (T7 de 2026) tienen una partida de golfdirecto por ronda: urlGolfDirectoR1/R2.
+  const enUrl = u => String(u || '').includes('/game/' + game);
+  const torneo = cal.find(t => enUrl(t.urlGolfDirecto) || enUrl(t.urlGolfDirectoR1) || enUrl(t.urlGolfDirectoR2));
   if (!torneo) return json({ error: 'torneo no publicado en el calendario del club' }, 404, cors);
+  const ronda = enUrl(torneo.urlGolfDirectoR1) ? 1 : enUrl(torneo.urlGolfDirectoR2) ? 2 : null;
   const socios = jugadores.filter(j => j.temporada === torneo.temporada);
   const s = await gdSesion(env);
   if (!s.cookie) throw new Fallo(502, 'sin sesión en golfdirecto');
@@ -137,7 +140,7 @@ async function ritmo(game, env, datos, cors, ctx) {
   if (r.status !== 200 || !p || !Array.isArray(p.groups)) return json({ error: 'sin datos de ritmo' }, 404, cors);
   const min = (a, b) => (a && b ? Math.round((new Date(b) - new Date(a)) / 60000) : null);
   const cuerpo = {
-    game, torneo: torneo.id, enCurso: !!p.isRunning, actualizado: ahoraMadrid(),
+    game, torneo: torneo.id, ronda, enCurso: !!p.isRunning, actualizado: ahoraMadrid(),
     previsto: { total: p.totalMinutes ?? null, hoyos: (p.holes || []).map(h => ({ hoyo: h.number, par: h.par, min: (h.minutes || 0) + (h.extraMinutes || 0) })) },
     umbrales: p.thresholds || null,
     partidas: p.groups.map(g => ({

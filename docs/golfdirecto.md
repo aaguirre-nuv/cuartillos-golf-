@@ -302,8 +302,9 @@ nombres del club de cada partida; caché de 1 día si el torneo está jugado) y 
 jugado con enlace de golfdirecto enseña la sección **«Ritmo de juego»**: previsto, media real, retraso
 medio, cada partida con su duración y retraso (en tiempo / aviso / alerta según los umbrales de
 golfdirecto), los hoyos donde más se perdió y los minutos por hoyo frente a lo previsto. Hay datos del
-T4 al T10 de 2026 (menos el T7, sin enlace); en T4, T5 y T8 no hay tiempo previsto ni retraso, solo
-duraciones.
+T4 al T10 de 2026; en T4, T5 y T8 no hay tiempo previsto ni retraso, solo duraciones. Los torneos a
+dos vueltas (T7: `dobleVuelta`, `urlGolfDirectoR1/R2`) tienen una partida de golfdirecto por ronda: el
+Worker reconoce las dos (devuelve `ronda`) y la ficha enseña un «Ritmo de juego» por vuelta.
 
 **Tiempo perdido con la partida de delante** (Álvaro, 2026-12-06: no debería pasar de 15 min en la vuelta):
 duración propia − duración de la partida de delante. La de delante: en sucesivas, la anterior por el mismo
