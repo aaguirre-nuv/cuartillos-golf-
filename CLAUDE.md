@@ -36,6 +36,8 @@ página estática que se sirve tal cual y lee ficheros JSON de la carpeta `datos
   La portada enseña cuántos inscritos hay.
 - `datos/` — los datos, en JSON por temporada (2021 a 2026):
   - `jugadores.json`, `handicaps.json`, `calendario.json`, `campos.json`, `estadisticas.json`.
+    `campos.json` (tarjeta oficial de cada campo) sale de la ficha del club en la web de la RFEG:
+    `herramientas/campos_rfeg.py` y [`docs/fuentes-rfeg.md`](docs/fuentes-rfeg.md).
   - `tarjetas_<año>.json` y `clasificacion_<año>.json` — resultados hoyo a hoyo y por torneo.
   - `clas_matrix_<año>.json` — clasificación general del circuito interno.
   - `equipos_clasificacion_<año>.json` — clasificación por equipos del circuito interno.
