@@ -1634,14 +1634,16 @@ function comiteRitmo(){
     h+='<div class="note" style="line-height:1.5">Solo para el comité. Cada partida se compara con la que juega justo delante: los minutos que tardó de más son su pérdida (si tardó menos, cuenta 0: no se puede adelantar a la de delante). A cada jugador se le suma la pérdida de sus partidas. '+d.partidasMedidas+' partidas medidas en '+d.rondas.length+' rondas. <b>Indica quién va en las partidas que se retrasan, no prueba quién es el lento</b>; con pocas partidas, una mala vuelta pesa mucho.</div>';
     var fila=function(j,i){
       var col=j.media>=10?'color:var(--bad)':j.media>=5?'color:var(--brown)':'';
+      var colSP=j.sinPeor>=10?'color:var(--bad)':j.sinPeor>=5?'color:var(--brown)':'';
       return '<details style="border-top:1px solid var(--line2)"><summary style="display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;list-style:none">'+
         '<span class="pos">'+(i+1)+'</span>'+escudoMini(eqDeJugador(j.nombre,T))+
-        '<span style="flex:1;min-width:0"><b style="font-size:15px">'+esc(j.nombre)+'</b><span class="xs muted" style="display:block">'+j.partidas+' partidas · '+j.total+' min en total'+(j.mas15?' · <span style="color:var(--bad)">'+j.mas15+' de más de '+MAXP+'</span>':'')+'</span></span>'+
-        '<span class="right"><b style="font-size:17px;'+col+'">'+String(j.media).replace('.',',')+'</b><span class="xs muted" style="display:block">min/vuelta</span></span></summary>'+
+        '<span style="flex:1;min-width:0"><b style="font-size:15px">'+esc(j.nombre)+'</b><span class="xs muted" style="display:block">'+j.partidas+' partidas · '+j.total+' min'+(j.mas15?' · <span style="color:var(--bad)">'+j.mas15+'×&gt;'+MAXP+'</span>':'')+'</span></span>'+
+        '<span class="right" style="width:58px"><b style="font-size:17px;'+col+'">'+String(j.media).replace('.',',')+'</b><span class="xs muted" style="display:block">media</span></span>'+
+        '<span class="right" style="width:58px"><b style="font-size:17px;'+colSP+'">'+(j.sinPeor==null?'–':String(j.sinPeor).replace('.',','))+'</b><span class="xs muted" style="display:block">sin peor</span></span></summary>'+
         '<div style="padding:0 14px 12px 54px" class="sm">'+j.detalle.map(function(x){return '<span style="display:inline-block;margin:2px 10px 2px 0">'+esc(x.ronda)+' <b style="'+(x.pierde>MAXP?'color:var(--bad)':'')+'">'+(x.pierde?'+'+x.pierde:'0')+'</b></span>';}).join('')+
         '<div class="xs muted" style="margin-top:6px">Modelo (separado de sus compañeros): '+(j.modelo>0?'+':'')+String(j.modelo).replace('.',',')+' min por vuelta</div></div></details>';
     };
-    h+='<section class="card flush"><div style="display:flex;justify-content:space-between;padding:12px 14px 8px" class="lbl"><span>CON 3 PARTIDAS O MÁS</span><span>MEDIA</span></div>'+fijos.map(fila).join('')+'</section>';
+    h+='<section class="card flush"><div style="display:flex;justify-content:space-between;padding:12px 14px 8px" class="lbl"><span>CON 3 PARTIDAS O MÁS</span><span>MIN POR VUELTA</span></div>'+fijos.map(fila).join('')+'<div class="xs muted" style="padding:10px 14px;line-height:1.45">«Sin peor»: la media quitando su peor vuelta. Si baja mucho, está arriba por una sola partida.</div></section>';
     if(pocos.length) h+='<details class="card" style="padding:12px 14px"><summary class="sm" style="font-weight:600;color:var(--navy);cursor:pointer">Con 1 o 2 partidas ('+pocos.length+')</summary><div class="sm" style="margin-top:8px;line-height:1.7">'+pocos.map(function(j){return esc(j.nombre)+' <span class="muted">('+j.detalle.map(function(x){return esc(x.ronda)+' '+(x.pierde?'+'+x.pierde:'0');}).join(', ')+')</span>';}).join(' · ')+'</div></details>';
     h+='<section class="card" style="padding:12px 14px"><div class="lbl" style="margin-bottom:6px">PARTIDAS QUE PERDIERON MÁS DE '+MAXP+' MIN</div>'+
       d.rondas.map(function(r){

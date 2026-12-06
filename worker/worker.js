@@ -722,6 +722,8 @@ async function ritmoJugadores(request, env, datos, cors, ctx) {
     const mias = obs.filter(o => o.jugadores.includes(nm));
     const tot = mias.reduce((a, o) => a + o.pierde, 0);
     return { nombre: nm, partidas: mias.length, total: tot, media: Math.round(tot / mias.length * 10) / 10,
+      // Sensibilidad (Álvaro, 2026-12-06): la media quitando su peor vuelta, para ver quién está arriba por una sola.
+      sinPeor: mias.length > 1 ? Math.round((tot - Math.max(...mias.map(o => o.pierde))) / (mias.length - 1) * 10) / 10 : null,
       mas15: mias.filter(o => o.pierde > 15).length, modelo: Math.round(B[i] / A[i][i] * 10) / 10,
       detalle: mias.map(o => ({ ronda: o.ronda, pierde: o.pierde })) };
   }).sort((a, b) => b.media - a.media || b.total - a.total);
