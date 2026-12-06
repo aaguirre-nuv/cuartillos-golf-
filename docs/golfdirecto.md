@@ -273,3 +273,26 @@ torneos de antes.
 - La Final (T11, Santander, 19/12) aún no tiene `urlGolfDirecto` en el calendario. Cuando la tenga,
   probar con ella las salidas consecutivas (en el T10 fueron a tiro).
 - No medido: si `card` trae las partidas antes de que el organizador publique las salidas, o vacío.
+
+## Ritmo de juego (medido el 2026-12-06, con la cuenta de organizador)
+
+golfdirecto tiene un **reloj de ritmo** por torneo y **sí guarda lo que pasa en la vuelta**. Llamadas de
+organizador (sesión del Worker, `GD_USUARIO`/`GD_CLAVE`), encontradas en el código de su web:
+
+| Llamada | Qué trae |
+|---|---|
+| `GET /api/v2/consumer/game/<id>/pace-of-play` | Minutos previstos por hoyo y totales, umbrales (`onTime` 5, `warning` 15, `alert` 25 min de retraso), turnos, y **por partida**: salida, tee, hoyo en curso, `enteredHoleAt`, `expectedEndAt`, `finishedAt`, `delay` (minutos), `status` (p. ej. `warning`), `holeMinutes` (**minutos en cada hoyo**) y sus jugadores |
+| `GET /api/v2/consumer/game/<id>/player/total-play` | Excel por jugador: licencia, nombre, sexo, HCP, barras, hoyo de salida, hora, fin y **tiempo total** |
+| `GET /api/v2/consumer/client/<cliente>/game/<id>/card/list` | Lista de partidas |
+| `GET /api/v2/public/pace-of-play/<shareKey>/game/<id>` | La misma vista, pública, si el organizador genera un enlace para compartir |
+
+Las horas vienen en UTC. **T10 de Layos (28/11, a tiro a las 9:00):** previsto 290 min (4 h 50) y fin a
+las 13:50; las cinco partidas acabaron entre las 13:58 y las 14:14, con **8 a 14 minutos de retraso**
+(todas en `warning`) y entre 4 h 57 y 5 h 04 de vuelta. Media real 302 min. Hoyos más lentos frente a lo
+previsto: el 4 (par 5, 21,0 min frente a 18), el 3 y el 6 (18,5 y 18,0 frente a 16); los pares 3, por
+debajo. **La Final ya tiene el ritmo configurado: 270 min (4 h 30).**
+
+Cómo se midió: ruta `/diag/ritmo/<id>` del Worker, que solo responde con el secreto temporal
+`DIAG_TOKEN` en la cabecera `X-Diag` y devuelve la forma de las respuestas y solo campos de tiempo (los
+nombres y licencias se tachan). El secreto se creó para medir y **se borró al terminar** (la ruta da 404).
+Para volver a usarla: `npx wrangler secret put DIAG_TOKEN` desde `worker/` y borrarlo después.

@@ -65,6 +65,10 @@ export default {
       // de las respuestas (campos y tipos), sin ningún valor.
       const diag = url.pathname.match(/^\/diag\/golfdirecto\/([0-9a-f]{24})$/);
       if (diag && env.DIAGNOSTICO === '1') return json(await diagGolfdirecto(env, diag[1]), 200, cors);
+      // Diagnóstico de ritmo: solo con el secreto temporal DIAG_TOKEN (se borra al terminar) en la cabecera.
+      const ritmo = url.pathname.match(/^\/diag\/ritmo\/([0-9a-f]{24})$/);
+      if (ritmo && env.DIAG_TOKEN && env.DIAG_TOKEN.length >= 24 && iguales(request.headers.get('X-Diag') || '', env.DIAG_TOKEN))
+        return json(await diagRitmo(env, ritmo[1]), 200, { ...cors, 'Cache-Control': 'no-store' });
       if (url.pathname.startsWith('/csc/')) return await csc(request, url.pathname, env, datos, cors);
       return json({ error: 'no encontrado' }, 404, cors);
     } catch (e) {
@@ -337,6 +341,40 @@ async function diagGolfdirecto(env, game) {
       return { estado: f[iEst], licenciaRepetida: vistas[lic] > 1, fecha: col(/^Fecha$/i), origen: col(/^Origen$/i), inscripcion: col(/^Inscripci/i), comentario: col(/^Comentarios$/i) ? 'sí' : 'no', rellenas: cab.map((h, i) => (/dni|^D - /i.test(h) ? h + ':' + (f[i] ? 'sí' : 'no') : null)).filter(Boolean) };
     }),
   };
+}
+// Diagnóstico del ritmo de juego de golfdirecto (2026-12-06): forma de /game/<id>/pace-of-play, de la
+// lista de partidas y del Excel de tiempo total, y SOLO los valores de campos de tiempo (horas,
+// duraciones, retrasos). Nada de nombres, licencias ni datos personales.
+const ES_TIEMPO = /time|hour|minut|second|duration|delay|late|ahead|behind|pace|started|finished|At$|date|^hole|^number$|^tee|state|status|isNoData|isMismatch|isRetired/i;
+function soloTiempos(v, prof = 0) {
+  if (v === null || typeof v !== 'object') return undefined;
+  if (Array.isArray(v)) { const a = v.slice(0, 8).map(x => soloTiempos(x, prof + 1)).filter(x => x !== undefined); return a.length ? a : undefined; }
+  if (prof > 6) return undefined;
+  const o = {};
+  for (const [k, x] of Object.entries(v)) {
+    if (x !== null && typeof x === 'object' && !Array.isArray(x) && /holeMinutes|thresholds/.test(k)) o[k] = x;
+    else if (x !== null && typeof x === 'object') { const s = soloTiempos(x, prof + 1); if (s !== undefined) o[k] = s; }
+    else if (ES_TIEMPO.test(k)) o[k] = x;
+  }
+  return Object.keys(o).length ? o : undefined;
+}
+async function diagRitmo(env, game) {
+  const s = await gdSesion(env); const cl = await gdCliente(s.cookie); const cliente = cl.clubes[0].id;
+  const out = {};
+  for (const [n, ruta] of [['pace', '/consumer/game/' + game + '/pace-of-play'], ['cards', '/consumer/client/' + cliente + '/game/' + game + '/card/list']]) {
+    const r = await gdLeer(s.cookie, ruta, cliente);
+    out[n] = { status: r.status, forma: forma(r.json && r.json.data, 0), tiempos: soloTiempos(r.json && r.json.data) };
+  }
+  const x = await fetch(GD + '/api/v2/consumer/game/' + game + '/player/total-play', { headers: { ...GD_CAB, Cookie: s.cookie, client: cliente } });
+  const tipo = x.headers.get('Content-Type') || '';
+  const buf = await x.arrayBuffer();
+  let filas = null;
+  try { filas = await leerXlsx(buf); } catch (e) { filas = null; }
+  const cab = filas && filas[0] || [];
+  const personal = cab.map(h => /nombre|name|jugador|apellid|licen|dni|email|tel/i.test(String(h || '')));
+  out.totalPlay = { status: x.status, tipo, bytes: buf.byteLength, cabeceras: cab,
+    filas: filas ? filas.slice(1, 40).map(f => f.map((v, i) => (personal[i] ? '·' : v))) : null };
+  return out;
 }
 async function diagGolfdirectoCruce(env, game) {
   // Comprobación del cruce real, sin valores: recuentos y nombres de las preguntas.
