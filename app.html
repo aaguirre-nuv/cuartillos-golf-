@@ -689,7 +689,7 @@ function evoCuando(f){return (EVO.dos?(f.ronda+1)+'ª · ':'')+evoHora(f.t);}
 function evoTabla(k){
   var f=EVO.fotos[k], n=8, filas=f.tabla.slice(0,n);
   return '<div class="sm" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px"><b style="font-size:20px;color:var(--navy)">'+evoCuando(f)+'</b><span class="xs muted">'+f.tabla.length+' jugadores en el campo</span></div>'+
-    filas.map(function(x){return '<div style="display:flex;align-items:center;gap:10px;padding:5px 0;border-top:1px solid var(--line2)"><span class="pos'+(x.pos===1?' top':'')+'" style="width:26px;height:26px;font-size:12px">'+x.pos+'</span>'+escudoMini(eqDeJugador(x.j,S.temp))+'<span style="flex:1;min-width:0;font-size:14px;font-weight:'+(x.pos===1?700:500)+'">'+esc(x.j)+'</span><span class="xs muted" style="width:62px;text-align:right">'+(x.h>=18?'acabó':x.h===0?'sin empezar':x.h+' hoyos')+'</span><b style="width:40px;text-align:right;font-size:15px;'+(x.d<0?'color:var(--bad)':'')+'">'+evoPar(x.d)+'</b></div>';}).join('')+
+    filas.map(function(x){return '<div style="display:flex;align-items:center;gap:10px;padding:5px 0;border-top:1px solid var(--line2)"><span class="pos'+(x.pos===1?' top':'')+'" style="width:26px;height:26px;font-size:12px">'+x.pos+'</span>'+escudoMini(eqDeJugador(x.j,S.temp))+'<span style="flex:1;min-width:0;font-size:14px;font-weight:'+(x.pos===1?700:500)+'">'+esc(x.j)+'</span><span class="xs muted" style="width:62px;text-align:right">'+(x.h>=18?'acabó':x.h===0?'sin empezar':x.h+(x.h===1?' hoyo':' hoyos'))+'</span><b style="width:40px;text-align:right;font-size:15px;'+(x.d<0?'color:var(--bad)':'')+'">'+evoPar(x.d)+'</b></div>';}).join('')+
     (f.tabla.length>n?'<div class="xs muted" style="padding-top:4px">y '+(f.tabla.length-n)+' más</div>':'');
 }
 /* Gráfico de los primeros puestos (dataviz: paleta categórica validada, orden fijo, una sola escala;
@@ -772,14 +772,38 @@ function evoPuntero(ev){
   EVO.xs.forEach(function(v,k){if(Math.abs(v-x)<Math.abs(EVO.xs[best]-x))best=k;});
   evoMarca(best,true);
 }
+/* Reproducir: avanza la barra foto a foto, unos 40 s el torneo entero (entre 0,25 y 0,8 s por paso).
+   Se para al llegar al final, al tocar la barra o el gráfico, o al salir de la ficha. */
+var EVO_ICO={play:'<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>',
+  pausa:'<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>'};
+var EVO_RELOJ=null;
+function evoParar(){
+  if(EVO_RELOJ){clearTimeout(EVO_RELOJ);EVO_RELOJ=null;}
+  var b=document.getElementById('evo-play'); if(b){b.innerHTML=EVO_ICO.play+'Reproducir';b.setAttribute('aria-label','Reproducir el torneo');}
+}
+function evoPlay(){
+  if(EVO_RELOJ){evoParar();return;}
+  var sl=document.querySelector('input[data-act=evo]'); if(!sl||!EVO) return;
+  var n=EVO.fotos.length, paso=Math.max(250,Math.min(800,Math.round(40000/n))), k=+sl.value;
+  if(k>=n-1) k=0;
+  var b=document.getElementById('evo-play'); b.innerHTML=EVO_ICO.pausa+'Pausa'; b.setAttribute('aria-label','Pausar');
+  var tic=function(){
+    if(!document.getElementById('evo-play')){EVO_RELOJ=null;return;}
+    evoMarca(k,false);
+    if(k>=n-1){evoParar();return;}
+    k++; EVO_RELOJ=setTimeout(tic,paso);
+  };
+  tic();
+}
 function evoHtml(e){
   EVO=e; var k0=e.fotos.length-1;
   var h='<section class="card" style="padding:12px 14px"><div class="lbl" style="margin-bottom:4px">CÓMO FUE EL TORNEO</div>'+
-    '<div class="xs muted" style="margin-bottom:10px;line-height:1.45">La clasificación en cada momento: neto respecto al par de los hoyos jugados, con la hora a la que cada partida acabó cada hoyo (ritmo de golfdirecto). Mueve la barra.</div>'+
-    '<input type="range" min="0" max="'+k0+'" value="'+k0+'" data-act="evo" aria-label="Momento del torneo" style="width:100%;accent-color:var(--navy);margin:2px 0 4px">'+
+    '<div class="xs muted" style="margin-bottom:10px;line-height:1.45">La clasificación en cada momento: neto respecto al par de los hoyos jugados, con la hora a la que cada partida acabó cada hoyo (ritmo de golfdirecto). Pulsa Reproducir o mueve la barra.</div>'+
+    '<div style="display:flex;align-items:center;gap:10px;margin:2px 0 4px"><button class="chip on" data-act="evoPlay" id="evo-play" aria-label="Reproducir el torneo" style="flex:none;display:inline-flex;align-items:center;gap:6px">'+EVO_ICO.play+'Reproducir</button>'+
+    '<input type="range" min="0" max="'+k0+'" value="'+k0+'" data-act="evo" aria-label="Momento del torneo" style="flex:1;min-width:0;accent-color:var(--navy);margin:0"></div>'+
     '<div class="xs muted" style="display:flex;justify-content:space-between;margin-bottom:8px"><span>'+evoCuando(e.fotos[0])+'</span><span>'+evoCuando(e.fotos[k0])+'</span></div>'+
     '<div id="evo-tabla">'+evoTabla(k0)+'</div>';
-  h=h.replace('<input type="range"',evoGrafico(e)+'<input type="range"');
+  h=h.replace('<div style="display:flex;align-items:center;gap:10px;margin:2px 0 4px"><button',evoGrafico(e)+'<div style="display:flex;align-items:center;gap:10px;margin:2px 0 4px"><button');
   if(e.desde) h+='<div class="note" style="margin-top:10px">'+e.gan.map(esc).join(' y ')+' '+(e.gan.length>1?'van':'va')+' en cabeza'+(e.empate.length?' (compartida)':'')+' desde las '+evoCuando(e.desde)+(e.desde===e.fotos[0]?', de principio a fin':'')+'.'+(e.empate.length?' Acaba empatado con '+e.empate.map(esc).join(' y ')+' y gana en el desempate.':'')+'</div>';
   var cab=Object.keys(e.cabeza).filter(function(j){return e.cabeza[j]>0;}).sort(function(a,b){return e.cabeza[b]-e.cabeza[a];});
   if(cab.length) h+='<div class="lbl" style="margin:12px 0 4px">TIEMPO EN CABEZA</div><div class="sm" style="line-height:1.7">'+cab.map(function(j){return esc(j)+' <b>'+hm(e.cabeza[j])+'</b>';}).join(' · ')+'</div><div class="xs muted">Cuenta también el liderato compartido.</div>';
@@ -1675,13 +1699,14 @@ VISTAS.mas=function(){
 };
 
 /* ---------- eventos ---------- */
-document.addEventListener('input',function(e){var el=e.target;if(el&&el.getAttribute&&el.getAttribute('data-act')==='evo'&&EVO){var d=document.getElementById('evo-tabla');if(d)evoMarca(+el.value,false);}});
-document.addEventListener('pointermove',function(e){if(e.target&&e.target.closest&&e.target.closest('#evo-svg'))evoPuntero(e);});
-document.addEventListener('pointerdown',function(e){if(e.target&&e.target.closest&&e.target.closest('#evo-svg'))evoPuntero(e);});
+document.addEventListener('input',function(e){var el=e.target;if(el&&el.getAttribute&&el.getAttribute('data-act')==='evo'&&EVO){var d=document.getElementById('evo-tabla');if(d){if(e.isTrusted)evoParar();evoMarca(+el.value,false);}}});
+document.addEventListener('pointermove',function(e){if(!EVO_RELOJ&&e.target&&e.target.closest&&e.target.closest('#evo-svg'))evoPuntero(e);});
+document.addEventListener('pointerdown',function(e){if(e.target&&e.target.closest&&e.target.closest('#evo-svg')){evoParar();evoPuntero(e);}});
 document.addEventListener('pointerleave',function(e){var tp=document.getElementById('evo-tip');if(tp&&e.target&&e.target.id==='evo-svg')tp.style.display='none';},true);
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-act]'); if(!b) return;
   var a=b.getAttribute('data-act'), v=b.getAttribute('data-v');
+  if(a==='evoPlay'){evoPlay();return;}
   if(a==='calF'){S.calF=v;guardar();rerender();}
   else if(a==='clasV'){S.clasV=v;rerender();}
   else if(a==='vistaEq'){S.clasV='eq';}
