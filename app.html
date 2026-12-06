@@ -621,6 +621,91 @@ VISTAS.equipo=function(id){
     return h;
   });
 };
+/* ---------- CÓMO FUE EL TORNEO (reconstrucción en el tiempo) ----------
+   Idea de Álvaro (2026-12-06). Cruza las tarjetas hoyo a hoyo (tarjetas_<año>.json: neto y par de cada
+   hoyo) con el ritmo de juego de golfdirecto (hora de salida, tee y minutos de cada partida en cada
+   hoyo): así se sabe a qué hora acabó cada uno cada hoyo y cómo iba la clasificación en cada momento.
+   Clasificación = neto acumulado respecto al par de los hoyos jugados, solo socios clasificados (como
+   la del torneo). A tiro, cada partida empieza por su hoyo. A dos vueltas, la 2ª arranca con lo de la 1ª. */
+var EVO=null;
+function evoDatos(t,cl,tj,ritmos){
+  var socio={};cl.forEach(function(r){if(r.tipoParticipacion!=='Inv'&&!r.noClasificado)socio[nombreDe(r.idTempJugador)]=1;});
+  var mins=function(h){var m=String(h||'').match(/(\d+):(\d+)/);return m?(+m[1])*60+(+m[2]):null;};
+  var ev=[], base={};
+  for(var ri=0;ri<ritmos.length;ri++){
+    var r=ritmos[ri]; if(!r||!r.partidas||!r.partidas.length) return null;
+    var cards={};tj.forEach(function(c){if(!t.dobleVuelta||c.ronda===ri+1)cards[c.nombre]=c;});
+    var acum={};
+    r.partidas.forEach(function(p){
+      var t0=mins(p.salida); if(t0==null||!p.hoyos) return;
+      var reloj=t0, hoyo=p.tee||1;
+      // Algún hoyo sin minutos en golfdirecto (pasa en 6 partidas de 2026): lo que falta hasta la duración
+      // total se reparte a partes iguales entre esos hoyos; sin duración, la media de las demás partidas.
+      var falta=[],suma=0;for(var q=1;q<=18;q++){if(+p.hoyos[q]>0)suma+=+p.hoyos[q];else falta.push(q);}
+      var relleno=falta.length&&p.duracion>suma?(p.duracion-suma)/falta.length:null;
+      for(var k=0;k<18;k++){
+        var m=+p.hoyos[hoyo];
+        if(!(m>0)) m=relleno||(function(hh){var v=r.partidas.map(function(o){return +(o.hoyos&&o.hoyos[hh]);}).filter(function(x){return x>0;});return v.length?sum(v)/v.length:0;})(hoyo);
+        if(!(m>0)) break;
+        reloj+=m;
+        p.jugadores.forEach(function(j){var c=cards[j],h=c&&c.hoyos&&c.hoyos[hoyo];
+          if(socio[j]&&h&&h.n>0&&h.p>0) ev.push({ronda:ri,t:Math.round(reloj),j:j,d:h.n-h.p});});
+        hoyo=hoyo%18+1;
+      }
+    });
+    if(t.dobleVuelta&&ri===0){Object.keys(cards).forEach(function(j){var c=cards[j];if(socio[j]&&c.netoTotal&&c.parTotal)base[j]=c.netoTotal-c.parTotal;});}
+  }
+  if(!ev.length) return null;
+  ev.sort(function(a,b){return a.ronda-b.ronda||a.t-b.t;});
+  // Una foto de la clasificación cada vez que alguien termina un hoyo.
+  var fotos=[], tot={}, thru={}, i=0;
+  while(i<ev.length){
+    var r0=ev[i].ronda, t0=ev[i].t;
+    if(r0===1&&!fotos.some(function(f){return f.ronda===1;})){tot={};thru={};Object.keys(base).forEach(function(j){tot[j]=base[j];thru[j]=0;});}
+    while(i<ev.length&&ev[i].ronda===r0&&ev[i].t===t0){var e=ev[i];tot[e.j]=(tot[e.j]||0)+e.d;thru[e.j]=(thru[e.j]||0)+1;i++;}
+    var tabla=Object.keys(tot).map(function(j){return {j:j,d:tot[j],h:thru[j]};}).sort(function(a,b){return a.d-b.d||b.h-a.h||a.j.localeCompare(b.j);});
+    var pos=0;tabla.forEach(function(x,k){if(k===0||x.d!==tabla[k-1].d)pos=k+1;x.pos=pos;});
+    fotos.push({ronda:r0,t:t0,tabla:tabla});
+  }
+  // Líderes: cambios, minutos en cabeza (compartida cuenta) y desde cuándo manda el ganador.
+  var cambios=[], cabeza={}, prev='';
+  fotos.forEach(function(f,k){
+    var lid=f.tabla.filter(function(x){return x.pos===1;}), clave=lid.map(function(x){return x.j;}).sort().join('|');
+    var sig=fotos[k+1], dur=sig&&sig.ronda===f.ronda?sig.t-f.t:0;
+    lid.forEach(function(x){cabeza[x.j]=(cabeza[x.j]||0)+dur;});
+    if(clave!==prev){cambios.push({ronda:f.ronda,t:f.t,lid:lid});prev=clave;}
+  });
+  var fin=fotos[fotos.length-1], lider=fin.tabla.filter(function(x){return x.pos===1;}).map(function(x){return x.j;});
+  // El ganador oficial (rankingSocios 1): si acabaron empatados, lo decidió el desempate.
+  var ofi=cl.filter(function(r){return r.rankingSocios===1;}).map(function(r){return nombreDe(r.idTempJugador);}).filter(function(j){return lider.indexOf(j)>=0;});
+  var gan=ofi.length?ofi:lider, empate=lider.filter(function(j){return gan.indexOf(j)<0;});
+  var desde=null;
+  for(var k=fotos.length-1;k>=0;k--){var ok=fotos[k].tabla.some(function(x){return x.pos===1&&gan.indexOf(x.j)>=0;});if(!ok)break;desde=fotos[k];}
+  return {fotos:fotos,cambios:cambios,cabeza:cabeza,gan:gan,empate:empate,desde:desde,dos:ritmos.length>1};
+}
+function evoPar(d){return d===0?'par':(d>0?'+':'−')+Math.abs(d);}
+function evoHora(m){return Math.floor(m/60)+':'+String(m%60).padStart(2,'0');}
+function evoCuando(f){return (EVO.dos?(f.ronda+1)+'ª · ':'')+evoHora(f.t);}
+function evoTabla(k){
+  var f=EVO.fotos[k], n=8, filas=f.tabla.slice(0,n);
+  return '<div class="sm" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px"><b style="font-size:20px;color:var(--navy)">'+evoCuando(f)+'</b><span class="xs muted">'+f.tabla.length+' jugadores en el campo</span></div>'+
+    filas.map(function(x){return '<div style="display:flex;align-items:center;gap:10px;padding:5px 0;border-top:1px solid var(--line2)"><span class="pos'+(x.pos===1?' top':'')+'" style="width:26px;height:26px;font-size:12px">'+x.pos+'</span>'+escudoMini(eqDeJugador(x.j,S.temp))+'<span style="flex:1;min-width:0;font-size:14px;font-weight:'+(x.pos===1?700:500)+'">'+esc(x.j)+'</span><span class="xs muted" style="width:62px;text-align:right">'+(x.h>=18?'acabó':x.h===0?'sin empezar':x.h+' hoyos')+'</span><b style="width:40px;text-align:right;font-size:15px;'+(x.d<0?'color:var(--bad)':'')+'">'+evoPar(x.d)+'</b></div>';}).join('')+
+    (f.tabla.length>n?'<div class="xs muted" style="padding-top:4px">y '+(f.tabla.length-n)+' más</div>':'');
+}
+function evoHtml(e){
+  EVO=e; var k0=e.fotos.length-1;
+  var h='<section class="card" style="padding:12px 14px"><div class="lbl" style="margin-bottom:4px">CÓMO FUE EL TORNEO</div>'+
+    '<div class="xs muted" style="margin-bottom:10px;line-height:1.45">La clasificación en cada momento: neto respecto al par de los hoyos jugados, con la hora a la que cada partida acabó cada hoyo (ritmo de golfdirecto). Mueve la barra.</div>'+
+    '<input type="range" min="0" max="'+k0+'" value="'+k0+'" data-act="evo" aria-label="Momento del torneo" style="width:100%;accent-color:var(--navy);margin:2px 0 4px">'+
+    '<div class="xs muted" style="display:flex;justify-content:space-between;margin-bottom:8px"><span>'+evoCuando(e.fotos[0])+'</span><span>'+evoCuando(e.fotos[k0])+'</span></div>'+
+    '<div id="evo-tabla">'+evoTabla(k0)+'</div>';
+  if(e.desde) h+='<div class="note" style="margin-top:10px">'+e.gan.map(esc).join(' y ')+' '+(e.gan.length>1?'van':'va')+' en cabeza'+(e.empate.length?' (compartida)':'')+' desde las '+evoCuando(e.desde)+(e.desde===e.fotos[0]?', de principio a fin':'')+'.'+(e.empate.length?' Acaba empatado con '+e.empate.map(esc).join(' y ')+' y gana en el desempate.':'')+'</div>';
+  var cab=Object.keys(e.cabeza).filter(function(j){return e.cabeza[j]>0;}).sort(function(a,b){return e.cabeza[b]-e.cabeza[a];});
+  if(cab.length) h+='<div class="lbl" style="margin:12px 0 4px">TIEMPO EN CABEZA</div><div class="sm" style="line-height:1.7">'+cab.map(function(j){return esc(j)+' <b>'+hm(e.cabeza[j])+'</b>';}).join(' · ')+'</div><div class="xs muted">Cuenta también el liderato compartido.</div>';
+  h+='<details style="margin-top:10px"><summary class="sm" style="font-weight:600;color:var(--navy);cursor:pointer;min-height:36px;display:flex;align-items:center">Cambios de líder ('+e.cambios.length+')</summary><div class="sm" style="margin-top:4px">'+
+    e.cambios.map(function(c){return '<div style="padding:4px 0;border-top:1px solid var(--line2)"><b style="display:inline-block;width:'+(e.dos?'72px':'48px')+'">'+evoCuando(c)+'</b>'+c.lid.map(function(x){return esc(x.j);}).join(', ')+' <span class="muted">'+evoPar(c.lid[0].d)+'</span></div>';}).join('')+'</div></details></section>';
+  return h;
+}
 function torneoJugado(t){
   var T=t.temporada;
   var gidDe=function(u){return (String(u||'').match(/game\/([0-9a-f]{24})/)||[])[1];};
@@ -649,6 +734,7 @@ function torneoJugado(t){
         return '<button class="row" data-act="tarjeta" data-i="'+i+'" aria-label="Ver la tarjeta de '+esc(nombreDe(r.idTempJugador))+'"><span class="pos'+(!nc&&r.posicionTorneo<=3?' top':'')+(nc?' none':'')+'">'+pos+'</span>'+escudoMini(!inv&&r.idTempEquipo?nombreDe(r.idTempEquipo):null)+'<span class="grow"><span class="name">'+esc(nombreDe(r.idTempJugador))+'</span><span class="sub">'+sub+'</span></span><b style="font-size:17px">'+(nc?'–':r.neto)+'</b><span class="chev">'+ico('chev',16)+'</span></button>';
       }).join('')+'</section><div class="sm muted" style="text-align:center">Toca un jugador para ver su tarjeta</div>';
     if(eqT.length) h+=equiposDelTorneo(eqT);
+    var evo=evoDatos(t,cl,tj,x[4]); if(evo) h+=evoHtml(evo);
     x[4].forEach(function(r,i){
       if(r&&r.partidas&&r.partidas.length) h+=ritmoHtml(r,t.dobleVuelta?'RITMO DE JUEGO · '+(i+1)+'ª VUELTA'+((i?t.campoR2:t.campoR1)?' · '+(i?t.campoR2:t.campoR1).toUpperCase():''):null);
     });
@@ -1508,6 +1594,7 @@ VISTAS.mas=function(){
 };
 
 /* ---------- eventos ---------- */
+document.addEventListener('input',function(e){var el=e.target;if(el&&el.getAttribute&&el.getAttribute('data-act')==='evo'&&EVO){var d=document.getElementById('evo-tabla');if(d)d.innerHTML=evoTabla(+el.value);}});
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-act]'); if(!b) return;
   var a=b.getAttribute('data-act'), v=b.getAttribute('data-v');

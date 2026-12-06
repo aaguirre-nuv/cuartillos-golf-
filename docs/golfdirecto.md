@@ -312,6 +312,14 @@ tee; a tiro, la anterior del mismo tee si la hay o la que salió a la vez del ho
 comparación limpia (hueco delante, o una tanda posterior por ese hoyo que se mete en medio, como en el T4
 y el T6), no se mide: con salidas mezcladas la diferencia de duraciones sale sesgada.
 
+**Cómo fue el torneo (desde el 2026-12-06, público).** La ficha del torneo jugado cruza las tarjetas
+(`tarjetas_<año>.json`: neto `n` y par `p` de cada hoyo) con el ritmo: hora de salida + minutos de cada
+hoyo desde el tee de salida (a tiro, cada partida empieza por el suyo) da la hora a la que cada partida
+acabó cada hoyo. En cada uno de esos momentos se ordena a los socios clasificados por neto acumulado
+respecto al par de los hoyos jugados. A dos vueltas, la 2ª empieza con el resultado de la 1ª. Si
+golfdirecto no tiene los minutos de algún hoyo (6 partidas de 2026), lo que falta hasta la duración se
+reparte entre esos hoyos. Si al final hay empate, se nombra al ganador oficial («gana en el desempate»).
+
 **Jugadores lentos (solo comité, desde el 2026-12-06).** Idea de Álvaro: uno a uno no se puede medir,
 pero sí ver en qué partidas está cada uno. Dato elegido: la **pérdida frente a la partida de delante**,
 porque la duración o el retraso cargan a todas las partidas de detrás con la lentitud de una. Los
