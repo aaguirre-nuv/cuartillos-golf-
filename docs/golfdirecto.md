@@ -304,3 +304,9 @@ medio, cada partida con su duración y retraso (en tiempo / aviso / alerta segú
 golfdirecto), los hoyos donde más se perdió y los minutos por hoyo frente a lo previsto. Hay datos del
 T4 al T10 de 2026 (menos el T7, sin enlace); en T4, T5 y T8 no hay tiempo previsto ni retraso, solo
 duraciones.
+
+**Tiempo perdido con la partida de delante** (Álvaro, 2026-12-06: no debería pasar de 15 min en la vuelta):
+duración propia − duración de la partida de delante. La de delante: en sucesivas, la anterior por el mismo
+tee; a tiro, la anterior del mismo tee si la hay o la que salió a la vez del hoyo siguiente. Si no hay
+comparación limpia (hueco delante, o una tanda posterior por ese hoyo que se mete en medio, como en el T4
+y el T6), no se mide: con salidas mezcladas la diferencia de duraciones sale sesgada.
