@@ -1,0 +1,132 @@
+# Reglas locales y condiciones de la competición del circuito · propuesta
+
+**Borrador para el comité, empezado el 2026-12-06** a petición de Álvaro. Nada de esto está aprobado: cada
+apartado acaba en **«A decidir»**. Cuando el comité lo cierre, la versión aprobada irá a la app (pantalla
+de Reglas, con las del campo de cada torneo al lado).
+
+## Cómo encaja con las demás reglas
+
+En cada torneo se juega, por este orden de prioridad:
+
+1. **Las Reglas de Golf** (R&A/RFEG) y las **reglas locales del campo** donde se juega: fuera de límites,
+   áreas de penalización, terreno en reparación, árboles protegidos, zonas de dropaje… Eso lo decide cada
+   campo y **manda siempre**; no lo repetimos.
+2. **Estas reglas de Cuartillos**, que solo tratan cómo jugamos entre nosotros. Si alguna choca con una
+   del campo, gana la del campo.
+
+Salvo que se diga otra cosa, **la infracción de una regla local tiene la penalización general: dos golpes
+en stroke play** (así lo establecen también las reglas permanentes de la RFEG).
+
+**Hándicap:** las vueltas del circuito se envían a la federación, así que cualquier regla que adoptemos
+tiene que ser de las que permite el Sistema de Hándicap Mundial. Las de este documento lo son (marcado en
+cada una); un «máximo de golpes por hoyo» o recoger la bola, en cambio, **no caben en medal play neto**.
+
+**Fuentes:** Reglas Locales Permanentes y Condiciones de la Competición de la RFEG, enero de 2024
+([PDF](https://www.nextcaddy.com/uploads/competiciones/pdf/3835891515_5_reglas_permanentes_rfeg_(esp_2024).pdf),
+leído el 2026-12-06), y las Reglas Locales Modelo (RLM) de la Guía Oficial de las Reglas de Golf
+(Procedimientos del Comité, sección 8). *Los códigos E-3 y E-5 se citan de memoria: randa.org no es
+accesible desde la sesión en la nube; comprobarlos en la Guía antes de aprobar.*
+
+---
+
+## Las más relevantes (las que cambian el juego cada torneo)
+
+### 1. Colocar la bola («marcar bola») · RLM E-3, lies preferentes
+
+**Qué es.** Permite levantar la bola en zonas segadas a altura de calle o menos, limpiarla y colocarla en
+un área pequeña sin acercarse al hoyo. Es la «regla de invierno» de muchos clubes. Cuenta para hándicap.
+
+**Opciones.**
+- **a) No se coloca nunca**, salvo que el campo lo autorice ese día (lo más «reglamentario»).
+- **b) Se coloca siempre en calle**, a una distancia corta (lo habitual: una tarjeta de resultados, unos
+  15 cm, o un palo excepto el driver), sin acercarse al hoyo.
+- **c) Lo decide el comité en cada torneo** según el estado del campo y se publica en la ficha del torneo.
+
+**Detalles que hay que fijar si se coloca:** solo en calle (área general segada a altura de calle o
+menos) o también en el rough; si hay que marcar la bola antes de levantarla (las RLM lo exigen); que una
+vez colocada, la bola está en juego y no se vuelve a levantar.
+
+**Propuesta para empezar:** **c)**, con **una tarjeta de resultados de distancia, solo en calle, marcando
+antes**, y si el campo tiene ese día su propia regla de colocación, la del campo.
+
+**A decidir:** opción y distancia.
+
+### 2. Bola perdida o fuera de límites · RLM E-5, alternativa al golpe y distancia
+
+**Qué es.** En vez de volver a jugar desde donde se dio el golpe (golpe y distancia), el jugador dropa
+cerca de donde se perdió la bola o salió del campo, en la calle más próxima sin acercarse al hoyo, con
+**dos golpes de penalización**. Pensada para juego general y competiciones de club, **no** para alto nivel.
+Cuenta para hándicap. **No sirve** si la bola puede estar en un área de penalización.
+
+**Por qué importa.** Es la regla que más tiempo ahorra: evita volver al tee y reduce las provisionales.
+Encaja con el ritmo de juego que pide la guía de etiqueta.
+
+**Opciones.** a) En vigor en todos los torneos. b) No en vigor (golpe y distancia, y provisional).
+c) En vigor solo en algunos (por ejemplo, no en la Final).
+
+**Propuesta para empezar:** **a)**, y aun así **jugar provisional** cuando haya duda, que también vale.
+
+**A decidir.**
+
+### 3. Medidores de distancia · Regla 4.3 (y RLM G-5 si se prohíben)
+
+**Qué es.** Las Reglas permiten por defecto medidores de distancia (láser o GPS) que solo midan distancia.
+Medir **desnivel o pendiente** o recibir recomendaciones de palo **no** está permitido en competición:
+si el aparato lo tiene, la función debe estar desactivada. Solo se prohíben del todo poniendo la RLM G-5
+(la RFEG lo hace en pruebas profesionales).
+
+**Propuesta para empezar:** **permitidos**, con la función de pendiente desactivada, y se pueden
+compartir entre jugadores del grupo.
+
+**A decidir.**
+
+### 4. Ritmo de juego · política del comité (Procedimientos del Comité, ritmo de juego)
+
+**Qué es.** Cada comité puede fijar una política de ritmo: tiempo por hoyo o para la vuelta, cuándo un
+grupo «va fuera de posición» (pierde un hoyo libre con el de delante) y qué pasa si no recupera.
+
+**Propuesta para empezar (sin penalizaciones, al menos el primer año):**
+- **Juego listo** («ready golf») permitido en stroke play cuando sea seguro.
+- **Mantener la posición** respecto al grupo de delante; si un grupo pierde un hoyo libre, avisa y da paso.
+- **Dar paso en los pares 3** cuando el grupo de atrás espera en el tee (guía de etiqueta).
+- **Tiempo de búsqueda:** 3 minutos (ya es la Regla 18.2).
+- **Objetivo de vuelta:** [a fijar, por ejemplo 4 h 30 min para grupos de 4].
+
+**A decidir:** si se queda en recomendación o si un grupo que va fuera de posición y no recupera tiene
+alguna consecuencia.
+
+### 5. Buggies y carros
+
+**Qué es.** Las Reglas no prohíben el buggy salvo que el comité lo diga (la RFEG sí lo restringe en sus
+pruebas con la RLM G-6). Para nosotros es más bien una condición de la competición.
+
+**Propuesta para empezar:** **permitidos** donde el campo los permita.
+
+**A decidir.**
+
+---
+
+## Menores (condiciones de la competición)
+
+Para tratar después de las cinco de arriba. Algunas ya están decididas y solo hay que escribirlas.
+
+6. **Desempates.** Ya definido: [`desempates.md`](desempates.md) (hándicap: neto, hándicap de juego más
+   bajo, últimos 9-12-15-16-17 en neto; scratch: bruto, hándicap de juego más alto, últimos hoyos en bruto).
+7. **Barras de salida** por categoría (hoy, amarillas) y qué pasa con otras barras.
+8. **Anotar y entregar la tarjeta:** quién marca a quién, cómo se valida en golfdirecto, plazo para
+   firmar, y la penalización por no firmar (la RFEG la suaviza con la RLM L-1).
+9. **Inscripción, bajas y no presentados:** plazos (golfdirecto cierra el viernes anterior), qué pasa con
+   una baja de última hora o un no presentado (hoy: sin puntos ni asistencia).
+10. **Invitados:** juegan con quien les invita, no puntúan ni ganan premios, ocupan puesto en el torneo.
+11. **Premios:** campeón hándicap y scratch, solo socios, doble premio posible ([`premios.md`](premios.md)).
+12. **Suspensión por tormenta:** se para en cuanto lo diga el campo o el comité, sin esperar a acabar el
+    hoyo si hay peligro (Regla 5.7).
+13. **Código de conducta:** la [guía de etiqueta](../app.html#/etiqueta) y qué hace el comité ante una falta
+    grave.
+14. **Práctica antes de la vuelta** en el campo de prácticas: sin restricciones.
+
+## Pendiente
+
+- Que el comité decida las cinco primeras.
+- Comprobar en la Guía Oficial los códigos E-3 y E-5 y la redacción exacta de las RLM que se adopten.
+- Pasar la versión aprobada a la app, junto a las reglas locales de cada campo.
