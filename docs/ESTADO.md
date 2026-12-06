@@ -6,6 +6,14 @@
 
 ## Lo siguiente (al cerrar el 2026-12-05)
 
+- **«Liga» en vez de «Circuito» (Álvaro, 2026-12-06)** en la app: subtítulo, etiqueta de los torneos,
+  filtro del calendario, pestaña de Estadísticas y récords. En los documentos sigue «circuito interno».
+- **Mensajes de WhatsApp de la Liga (2026-12-06):** Comité → Mensajes de WhatsApp (convocatoria y
+  recordatorio). Ver `organizacion-2027.md`, herramienta 7. Pendiente: los de las CSC, tras su reforma.
+- **Ideas que quedan (Álvaro, 2026-12-06):** reforma de las CSC; ficha del jugador con toda su historia
+  sacada de la federación; las temporadas anteriores a 2021 (falta saber qué hay guardado). Propuestas
+  de Claude: resumen del torneo para el grupo, «añadir a mi calendario», app instalable, cara a cara,
+  pronóstico de la Final.
 - **Récords e hitos del circuito (2026-12-06, Álvaro).** En Estadísticas: hitos (hoyos en uno, albatros),
   récords de una vuelta (mejor bruto y neto, más hoyos bajo par, más pares, racha de pares o mejor, mejores
   9 hoyos) y de carrera (victorias, torneos jugados); el récord de cada campo en su ficha; y en la del

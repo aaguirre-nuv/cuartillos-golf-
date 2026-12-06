@@ -1,0 +1,13 @@
+⛳ *{{torneo}}*
+📅 {{fecha}}
+🕘 Salidas {{hora}} · {{salidas}}
+📍 {{campo}} · barras {{barras}}
+💶 Green fee {{precio}}
+🍽 {{comida}}
+ℹ️ {{observaciones}}
+
+Apuntaos en golfdirecto antes del *{{cierre}}*:
+{{golfdirecto}}
+
+Toda la información del torneo y cómo va la Liga, en la app:
+{{app}}
