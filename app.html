@@ -277,7 +277,8 @@ var ICON={
   team:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M17 8h4M19 6v4"/>',
   lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
   mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
-  euro:'<path d="M17 6a7 7 0 100 12"/><path d="M4 10h9M4 14h9"/>'
+  euro:'<path d="M17 6a7 7 0 100 12"/><path d="M4 10h9M4 14h9"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
 };
 function ico(n,sz,extra){return '<svg width="'+(sz||22)+'" height="'+(sz||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" '+(extra||'')+'>'+ICON[n]+'</svg>';}
 function back(href,txt){return '<a class="back" href="'+href+'">'+ico('back',18)+esc(txt)+'</a>';}
@@ -1415,9 +1416,47 @@ function comitePremios(){
     return h;
   });
 }
+/* Ritmo por jugador (comité, Álvaro 2026-12-06). Lo calcula el Worker con clave (/comite/ritmo):
+   minutos que pierde cada partida frente a la de delante (los negativos cuentan 0), acumulados por
+   jugador, y un modelo que reparte la pérdida entre los de la partida. No se publica fuera del comité. */
+function comiteRitmo(){
+  var T;
+  return base().then(function(){
+    T=S.temp;
+    var org=cscOrg();
+    return fetch(WORKER.replace(/\/$/,'')+'/comite/ritmo?temporada='+T,{headers:{Authorization:'Bearer '+(org&&org.clave)},cache:'no-store'})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok)throw new Error(j.error||('error '+r.status));return j;});});
+  }).then(function(d){
+    var MAXP=15, js=d.jugadores||[], fijos=js.filter(function(j){return j.partidas>=3;}), pocos=js.filter(function(j){return j.partidas<3;});
+    var h=cabComite('Ritmo de juego por jugador','Pérdida con la partida de delante · temporada '+T);
+    h+='<div>'+selTemp().replace('color:var(--on-navy)','color:var(--muted)')+'</div>';
+    if(!d.rondas||!d.rondas.length) return h+'<div class="card">No hay datos de ritmo de golfdirecto en '+T+'.</div></div></main>';
+    h+='<div class="note" style="line-height:1.5">Solo para el comité. Cada partida se compara con la que juega justo delante: los minutos que tardó de más son su pérdida (si tardó menos, cuenta 0: no se puede adelantar a la de delante). A cada jugador se le suma la pérdida de sus partidas. '+d.partidasMedidas+' partidas medidas en '+d.rondas.length+' rondas. <b>Indica quién va en las partidas que se retrasan, no prueba quién es el lento</b>; con pocas partidas, una mala vuelta pesa mucho.</div>';
+    var fila=function(j,i){
+      var col=j.media>=10?'color:var(--bad)':j.media>=5?'color:var(--brown)':'';
+      return '<details style="border-top:1px solid var(--line2)"><summary style="display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;list-style:none">'+
+        '<span class="pos">'+(i+1)+'</span>'+escudoMini(eqDeJugador(j.nombre,T))+
+        '<span style="flex:1;min-width:0"><b style="font-size:15px">'+esc(j.nombre)+'</b><span class="xs muted" style="display:block">'+j.partidas+' partidas · '+j.total+' min en total'+(j.mas15?' · <span style="color:var(--bad)">'+j.mas15+' de más de '+MAXP+'</span>':'')+'</span></span>'+
+        '<span class="right"><b style="font-size:17px;'+col+'">'+String(j.media).replace('.',',')+'</b><span class="xs muted" style="display:block">min/vuelta</span></span></summary>'+
+        '<div style="padding:0 14px 12px 54px" class="sm">'+j.detalle.map(function(x){return '<span style="display:inline-block;margin:2px 10px 2px 0">'+esc(x.ronda)+' <b style="'+(x.pierde>MAXP?'color:var(--bad)':'')+'">'+(x.pierde?'+'+x.pierde:'0')+'</b></span>';}).join('')+
+        '<div class="xs muted" style="margin-top:6px">Modelo (separado de sus compañeros): '+(j.modelo>0?'+':'')+String(j.modelo).replace('.',',')+' min por vuelta</div></div></details>';
+    };
+    h+='<section class="card flush"><div style="display:flex;justify-content:space-between;padding:12px 14px 8px" class="lbl"><span>CON 3 PARTIDAS O MÁS</span><span>MEDIA</span></div>'+fijos.map(fila).join('')+'</section>';
+    if(pocos.length) h+='<details class="card" style="padding:12px 14px"><summary class="sm" style="font-weight:600;color:var(--navy);cursor:pointer">Con 1 o 2 partidas ('+pocos.length+')</summary><div class="sm" style="margin-top:8px;line-height:1.7">'+pocos.map(function(j){return esc(j.nombre)+' <span class="muted">('+j.detalle.map(function(x){return esc(x.ronda)+' '+(x.pierde?'+'+x.pierde:'0');}).join(', ')+')</span>';}).join(' · ')+'</div></details>';
+    h+='<section class="card" style="padding:12px 14px"><div class="lbl" style="margin-bottom:6px">PARTIDAS QUE PERDIERON MÁS DE '+MAXP+' MIN</div>'+
+      d.rondas.map(function(r){
+        var malas=r.partidas.filter(function(p){return p.pierde>MAXP;});
+        return '<div style="padding:8px 0;border-top:1px solid var(--line2)"><b class="sm">'+esc(r.nombre)+'</b> <span class="xs muted">'+esc(r.campo||'')+'</span>'+
+          (malas.length?malas.map(function(p){return '<div class="sm" style="margin-top:4px"><b style="color:var(--bad)">+'+p.pierde+'</b> · '+esc(p.salida)+(r.partidas.some(function(q){return q.tee!==p.tee;})?' tee '+p.tee:'')+' · '+p.jugadores.map(esc).join(', ')+'</div>';}).join(''):'<div class="xs muted" style="margin-top:2px">Ninguna</div>')+'</div>';
+      }).join('')+'</section>';
+    h+='<div class="xs muted" style="text-align:center">Datos: ritmo de juego de golfdirecto · '+esc(d.actualizado||'')+'</div></div></main>';
+    return h;
+  });
+}
 VISTAS.comite=function(arg){
   var org=cscOrg();
   if(org&&WORKER&&arg==='premios') return comitePremios();
+  if(org&&WORKER&&arg==='ritmo') return comiteRitmo();
   if(org&&WORKER&&arg==='campos') return comiteCampos();
   if(org&&WORKER&&arg==='inscritos') return comiteInscritos();
   if(org&&WORKER&&arg==='peticion') return comitePeticion();
@@ -1430,6 +1469,7 @@ VISTAS.comite=function(arg){
     ['doc','Fichas de los campos','Correos, teléfono y notas de cada campo.','#/comite/campos',null],
     ['mail','Inscritos para el campo','La lista de golfdirecto al momento: licencia, nombre federativo, hándicap, DNI si hace falta y quién se queda a comer; Excel para adjuntar y correo preparado.','#/comite/inscritos',null],
     ['cup','Premios','Campeones hándicap y scratch de cada torneo, quién tiene la caja de bolas pendiente y cuántas quedan.','#/comite/premios',null],
+    ['clock','Ritmo de juego por jugador','Minutos que pierde con la partida de delante cada partida en la que juega cada uno; quién va en las partidas que se retrasan.','#/comite/ritmo',null],
     ['euro','Saldos y cuotas','Saldo del banco y quién tiene pagadas las cuotas y las CSC.',null,'Por definir: los movimientos los subirá David desde su Claude Code a la base privada, nunca al repo; falta ver el formato del extracto del banco.']
   ];
   h+='<section class="card flush">'+herr.map(function(x){

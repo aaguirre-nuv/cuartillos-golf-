@@ -16,6 +16,7 @@
  *    POST /csc/apuntar | /csc/quitar         el propio socio, solo en el encuentro abierto
  *    GET  /csc/org/quien, /comite/quien      con clave del comité (secretos CLAVE_<NOMBRE>)
  *    GET  | POST /comite/premios             entregas de premios y cajas de bolas (docs/premios.md)
+ *    GET  /comite/ritmo?temporada=AAAA       tiempo que cada jugador pierde con la partida de delante
  *    POST /csc/org/apuntar | /csc/org/quitar | /csc/org/parejas
  *    El encuentro abierto y los elegibles salen de datos/csc2.json publicado, con la misma regla
  *    que la app: el primer encuentro de Cuartillos sin partidos de cada liga.
@@ -57,6 +58,7 @@ export default {
       }
       if (url.pathname === '/comite/campos') return await camposFicha(request, env, cors);
       if (url.pathname === '/comite/premios') return await premios(request, env, cors);
+      if (url.pathname === '/comite/ritmo' && request.method === 'GET') return await ritmoJugadores(request, env, datos, cors, ctx);
       const insc = url.pathname.match(/^\/comite\/inscritos\/([0-9a-f]{24})$/);
       if (insc && request.method === 'GET') {
         if (!organizador(request, env)) throw new Fallo(401, 'clave no válida');
@@ -655,6 +657,65 @@ async function listado(db, temporada) {
   (ins.results || []).forEach(r => hueco(r.liga, r.encuentro).inscritos.push({ nombre: r.jugador, alta: r.alta }));
   (conv.results || []).forEach(r => { const h = hueco(r.liga, r.encuentro); h.parejas = JSON.parse(r.parejas); h.parejasPor = r.por; h.parejasFecha = r.actualizado; });
   return out;
+}
+
+// GET /comite/ritmo?temporada=AAAA (con clave del comité). Minutos que pierde cada partida frente a la
+// de delante, acumulados por jugador (Álvaro, 2026-12-06; docs/golfdirecto.md, «Jugadores lentos»).
+// - La de delante: la anterior por el mismo tee; a tiro, si no la hay, la que salió a la vez del hoyo
+//   siguiente y sin otra posterior por ese hoyo. Sin comparación limpia, la partida no cuenta.
+// - Solo cuenta lo perdido: un valor negativo es 0 (no se puede adelantar a la de delante; si tardó
+//   más, se retrasó por otra cosa).
+// - Modelo: lo perdido por una partida ≈ media de lo que aporta cada jugador; mínimos cuadrados con
+//   penalización (ridge, λ = 1) para separar a cada uno de sus compañeros.
+async function ritmoJugadores(request, env, datos, cors, ctx) {
+  if (!organizador(request, env)) throw new Fallo(401, 'clave no válida');
+  const cal = await leerDatos(datos + 'calendario.json');
+  const temp = Number(new URL(request.url).searchParams.get('temporada')) || Math.max(...cal.filter(t => t.jugado).map(t => t.temporada));
+  const gid = u => (String(u || '').match(/game\/([0-9a-f]{24})/) || [])[1];
+  const juegos = [];
+  cal.filter(t => t.temporada === temp && t.jugado).sort((a, b) => a.nTorneo - b.nTorneo).forEach(t => {
+    if (t.dobleVuelta) [1, 2].forEach(r => { const g = gid(t['urlGolfDirectoR' + r]); if (g) juegos.push({ t, g, nombre: 'T' + t.nTorneo + ' ' + r + 'ª' }); });
+    else { const g = gid(t.urlGolfDirecto); if (g) juegos.push({ t, g, nombre: 'T' + t.nTorneo }); }
+  });
+  const mins = h => { const m = String(h || '').match(/(\d+):(\d+)/); return m ? +m[1] * 60 + +m[2] : null; };
+  const rondas = [], obs = [];
+  for (const j of juegos) {
+    let d = null;
+    try { const r = await ritmo(j.g, env, datos, {}, ctx); if (r.ok) d = await r.json(); } catch (e) { d = null; }
+    if (!d || !Array.isArray(d.partidas)) continue;
+    const ps = d.partidas.filter(p => !p.sinDatos && !p.retirada && p.duracion > 0);
+    const aTiro = new Set(ps.map(p => p.tee)).size > 1;
+    const partidas = ps.map(p => {
+      let de = ps.filter(q => q !== p && q.tee === p.tee && mins(q.salida) < mins(p.salida)).sort((a, b) => mins(b.salida) - mins(a.salida))[0];
+      if (!de && aTiro) {
+        const sig = ps.filter(q => q.tee === (p.tee % 18) + 1), ig = sig.find(q => q.salida === p.salida);
+        if (ig && !sig.some(q => mins(q.salida) > mins(p.salida))) de = ig;
+      }
+      const dif = de ? p.duracion - de.duracion : null;
+      const pierde = dif == null ? null : Math.max(0, dif);
+      if (pierde != null) obs.push({ jugadores: p.jugadores, pierde, ronda: j.nombre });
+      return { salida: p.salida, tee: p.tee, duracion: p.duracion, dif, pierde, jugadores: p.jugadores };
+    });
+    rondas.push({ nombre: j.nombre, torneo: j.t.id, campo: d.ronda === 2 ? j.t.campoR2 : d.ronda === 1 ? j.t.campoR1 : j.t.campo, partidas });
+  }
+  const nom = [...new Set(obs.flatMap(o => o.jugadores))].sort(), ix = Object.fromEntries(nom.map((n, i) => [n, i])), n = nom.length;
+  // (XᵀX + λI) b = XᵀY, con X[k][j] = 1/tamaño de la partida si j juega en ella.
+  const A = Array.from({ length: n }, () => new Array(n).fill(0)), B = new Array(n).fill(0);
+  obs.forEach(o => { const w = 1 / o.jugadores.length; o.jugadores.forEach(a => { B[ix[a]] += w * o.pierde; o.jugadores.forEach(c => { A[ix[a]][ix[c]] += w * w; }); }); });
+  for (let i = 0; i < n; i++) A[i][i] += 1;
+  for (let c = 0; c < n; c++) {
+    let pv = c; for (let r = c + 1; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[pv][c])) pv = r;
+    [A[c], A[pv]] = [A[pv], A[c]]; [B[c], B[pv]] = [B[pv], B[c]];
+    for (let r = 0; r < n; r++) if (r !== c) { const f = A[r][c] / A[c][c]; if (f) { for (let k = c; k < n; k++) A[r][k] -= f * A[c][k]; B[r] -= f * B[c]; } }
+  }
+  const jugadores = nom.map((nm, i) => {
+    const mias = obs.filter(o => o.jugadores.includes(nm));
+    const tot = mias.reduce((a, o) => a + o.pierde, 0);
+    return { nombre: nm, partidas: mias.length, total: tot, media: Math.round(tot / mias.length * 10) / 10,
+      mas15: mias.filter(o => o.pierde > 15).length, modelo: Math.round(B[i] / A[i][i] * 10) / 10,
+      detalle: mias.map(o => ({ ronda: o.ronda, pierde: o.pierde })) };
+  }).sort((a, b) => b.media - a.media || b.total - a.total);
+  return json({ temporada: temp, rondas, partidasMedidas: obs.length, jugadores, actualizado: ahoraMadrid() }, 200, { ...cors, 'Cache-Control': 'no-store' });
 }
 
 // Una clave por miembro del comité: cada secreto CLAVE_<NOMBRE> de Cloudflare es la clave de <nombre>.
