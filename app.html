@@ -1614,6 +1614,19 @@ function comiteCampos(){
 }
 /* Petición de datos al campo: la plantilla datos/plantillas/peticion-datos-campo.txt rellena con el torneo.
    No envía nada: se copia o se abre como borrador en el correo de quien la usa. */
+/* Destinatarios de los correos al campo (Álvaro, 2026-12-06): la lista de la ficha del campo, cada uno con
+   su casilla y su nota, para elegir a quién va. Por defecto, el habitual (el primero de la ficha); lo que
+   se marca se recuerda por campo mientras la app está abierta. */
+S.paraSel=S.paraSel||{};
+function paraHtml(tipo,campo,correos){
+  if(!correos.length) return '<div class="sm"><b>Para:</b> <span style="color:var(--bad)">este campo no tiene correos en su ficha</span> · <a href="#/comite/campos">añadirlos</a></div>';
+  var sel=S.paraSel[norm(campo)]||[correos[0].correo];
+  return '<div class="stack" style="gap:6px"><div class="sm"><b>Para</b> <span class="xs muted">· marca a quién va</span></div>'+correos.map(function(c){
+    return '<label style="display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-width:0">'+
+      '<input type="checkbox" data-para="'+tipo+'" data-campo="'+esc(campo)+'" value="'+esc(c.correo)+'"'+(sel.indexOf(c.correo)>=0?' checked':'')+' style="width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--navy)">'+
+      '<span style="min-width:0;overflow-wrap:anywhere"><span class="sm" style="font-weight:600;color:var(--ink)">'+esc(c.correo)+'</span>'+(c.nota?'<span class="xs muted" style="display:block">'+esc(c.nota)+'</span>':'')+'</span></label>';}).join('')+'</div>';
+}
+function paraElegidos(tipo){return [].slice.call(document.querySelectorAll('input[data-para="'+tipo+'"]:checked')).map(function(i){return i.value;});}
 function comitePeticion(){
   return Promise.all([base(),comiteFetch(),fetch(D+'plantillas/peticion-datos-campo.txt',{cache:'no-cache'}).then(function(r){return r.ok?r.text():'';})]).then(function(x){
     var cal=x[0], fichas=x[1].campos||[], plantilla=x[2], org=cscOrg();
@@ -1632,8 +1645,7 @@ function comitePeticion(){
       '<label class="xs muted" style="'+campoIn+'">TORNEO<select class="sel full" data-act="petTorneo"><option value="">Otro (campo y fecha a mano)</option>'+prox.map(function(t){return '<option value="'+esc(t.id)+'"'+(t.id===P.t?' selected':'')+'>'+esc(t.campo)+' · '+fCorta(t.fecha)+'</option>';}).join('')+'</select></label>'+
       '<label class="xs muted" style="'+campoIn+'">CAMPO<select class="sel full" data-act="petCampo"><option value="">Elige…</option>'+campos.map(function(c){return '<option'+(c===P.campo?' selected':'')+'>'+esc(c)+'</option>';}).join('')+'</select></label>'+
       '<label class="xs muted" style="'+campoIn+'">FECHA<input type="date" class="sel full" data-act="petFecha" value="'+esc(P.fecha)+'"></label><div class="grid2"><label class="xs muted" style="'+campoIn+'">HORA<input class="sel full" data-act="petHora" placeholder="11:00" value="'+esc(P.hora)+'"></label><label class="xs muted" style="'+campoIn+'">JUGADORES<input type="number" min="1" class="sel full" data-act="petJug" value="'+esc(P.jug)+'"></label></div></section>';
-    h+='<section class="card stack" style="gap:10px"><div class="sm" style="overflow-wrap:anywhere;word-break:break-word"><b>Para:</b> '+(para.length?para.map(esc).join(', '):'<span style="color:var(--bad)">este campo no tiene correos en su ficha</span> · <a href="#/comite/campos">añadirlos</a>')+'</div>'+
-      '<div class="sm"><b>Asunto:</b> '+esc(asunto)+'</div>'+
+    h+='<section class="card stack" style="gap:10px">'+paraHtml('pet',P.campo,f?f.correos:[])+'<div class="sm"><b>Asunto:</b> '+esc(asunto)+'</div>'+
       '<textarea id="pet-cuerpo" rows="18" style="width:100%;border:1px solid #C9D3E8;border-radius:10px;padding:10px;font:inherit;font-size:14px;line-height:1.45;color:var(--ink)">'+esc(cuerpoTxt)+'</textarea>'+
       '<div class="grid2"><button class="btn line" data-act="petCopiar">Copiar el texto</button><button class="btn gold" data-act="petCorreo">Abrir en mi correo</button></div>'+
       '<div class="xs muted">El texto sale de datos/plantillas/peticion-datos-campo.txt; puedes retocarlo aquí antes de abrirlo en el correo.</div></section></div></main>';
@@ -1696,11 +1708,11 @@ function comiteInscritos(){
       var comidaTxt=q?(comen.length?'Para la comida seremos '+comen.length+': '+comen.map(nombreLegible).join(', ')+'.':'Esta vez nadie se queda a la comida.'):'';
       var txt=plantilla.replace(/\{\{fecha\}\}/g,fecha).replace(/\{\{campo\}\}/g,t.campo).replace(/\{\{jugadores\}\}/g,js.length).replace(/\{\{columnas\}\}/g,listaCols).replace(/\{\{comida\}\}/g,comidaTxt).replace(/\{\{firma\}\}/g,FIRMAS[org.quien]||org.quien).replace(/\n{3,}/g,'\n\n');
       var lin=txt.split('\n'), f=fichaDe(fichas,t.campo);
-      S.insMail={para:f?f.correos.map(function(c){return c.correo;}):[],asunto:(lin[0]||'').replace(/^Asunto:\s*/,''),
+      S.insMail={para:f?f.correos.map(function(c){return c.correo;}):[],correos:f?f.correos:[],campo:f?f.campo:'',asunto:(lin[0]||'').replace(/^Asunto:\s*/,''),
         filas:[['Licencia','Apellidos y nombre','Hándicap'].concat(I.dni?['DNI']:[],q?['Comida']:[])].concat(js.map(function(j){return [j.licencia||'',j.apellidos+', '+j.nombre,j.hcp!=null?j.hcp:''].concat(I.dni?[j.dni||'']:[],q?[siComida(j.respuestas[q])?'Sí':String(j.respuestas[q]||'').trim()?'No':'']:[]);})),
         fichero:'Cuartillos - '+t.campo.replace(/[\\\/:*?"<>|]/g,'')+' '+t.fecha+' - inscritos.xlsx'};
       h+='<button class="btn line" data-act="insExcel">Descargar el Excel para el campo</button></section>'+
-        '<section class="card stack" style="gap:10px"><div class="sm" style="overflow-wrap:anywhere;word-break:break-word"><b>Para:</b> '+(S.insMail.para.length?S.insMail.para.map(esc).join(', '):'<span style="color:var(--bad)">el campo no tiene correos en su ficha</span> · <a href="#/comite/campos">añadirlos</a>')+'</div><div class="sm"><b>Asunto:</b> '+esc(S.insMail.asunto)+'</div>'+
+        '<section class="card stack" style="gap:10px">'+paraHtml('ins',S.insMail.campo||'',S.insMail.correos||[])+'<div class="sm"><b>Asunto:</b> '+esc(S.insMail.asunto)+'</div>'+
         '<textarea id="ins-cuerpo" rows="14" style="width:100%;border:1px solid #C9D3E8;border-radius:10px;padding:10px;font:inherit;font-size:14px;line-height:1.45;color:var(--ink)">'+esc(lin.slice(1).join('\n').replace(/^\n+/,''))+'</textarea>'+
         '<button class="btn gold" data-act="insCorreo">Abrir en mi correo</button><div class="xs muted">El correo no puede llevar el adjunto: descarga antes el Excel y adjúntalo tú. Texto en datos/plantillas/inscritos-campo.txt.</div></section>';
     }
@@ -1956,6 +1968,7 @@ VISTAS.mas=function(){
     var rc=recCampoHtml(r[1],S.campoE||''), marca='<section class="card flush"><div style="display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px 8px"><span class="lbl">BARRAS Y VALORACIÓN';
     return h.indexOf(marca)>=0?h.replace(marca,rc+marca):meterAntesDelFinal(h,rc);});};
 })();
+document.addEventListener('change',function(e){var i=e.target;if(i&&i.getAttribute&&i.getAttribute('data-para')){S.paraSel[norm(i.getAttribute('data-campo'))]=paraElegidos(i.getAttribute('data-para'));}});
 document.addEventListener('input',calcEvento);document.addEventListener('change',calcEvento);
 function calcEvento(e){var el=e.target;if(!el||!el.getAttribute||el.getAttribute('data-act')!=='hcpCalc')return;
   var box=el.closest('[data-calc]'); if(!box)return; var bs=CALC[box.getAttribute('data-calc')]||[];
@@ -2026,9 +2039,9 @@ document.addEventListener('click',function(e){
       .then(function(j){S.ins.datos[S.ins.t]=j;rerender();},function(er){b.disabled=false;b.textContent='Traer los inscritos de golfdirecto';cscError(er);});
   }
   else if(a==='insExcel'&&S.insMail){var bl=xlsxBlob(S.insMail.filas,'Inscritos'),ua=URL.createObjectURL(bl),ae=document.createElement('a');ae.href=ua;ae.download=S.insMail.fichero;document.body.appendChild(ae);ae.click();ae.remove();setTimeout(function(){URL.revokeObjectURL(ua);},4000);}
-  else if(a==='insCorreo'&&S.insMail){var ti=document.getElementById('ins-cuerpo');location.href='mailto:'+S.insMail.para.map(encodeURIComponent).join(',')+'?subject='+encodeURIComponent(S.insMail.asunto)+'&body='+encodeURIComponent(ti?ti.value:'');}
+  else if(a==='insCorreo'&&S.insMail){var ti=document.getElementById('ins-cuerpo');if(!paraElegidos('ins').length&&document.querySelector('input[data-para="ins"]')){alert('Marca al menos un destinatario.');return;}location.href='mailto:'+paraElegidos('ins').map(encodeURIComponent).join(',')+'?subject='+encodeURIComponent(S.insMail.asunto)+'&body='+encodeURIComponent(ti?ti.value:'');}
   else if(a==='petCopiar'){var tx=document.getElementById('pet-cuerpo');if(tx&&navigator.clipboard)navigator.clipboard.writeText('Asunto: '+S.petMail.asunto+'\n\n'+tx.value).then(function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar el texto';},1500);},cscError);}
-  else if(a==='petCorreo'){var tc=document.getElementById('pet-cuerpo');location.href='mailto:'+S.petMail.para.map(encodeURIComponent).join(',')+'?subject='+encodeURIComponent(S.petMail.asunto)+'&body='+encodeURIComponent(tc?tc.value:'');}
+  else if(a==='petCorreo'){var tc=document.getElementById('pet-cuerpo');if(!paraElegidos('pet').length&&document.querySelector('input[data-para="pet"]')){alert('Marca al menos un destinatario.');return;}location.href='mailto:'+paraElegidos('pet').map(encodeURIComponent).join(',')+'?subject='+encodeURIComponent(S.petMail.asunto)+'&body='+encodeURIComponent(tc?tc.value:'');}
   else if(a==='fichaGuardar'&&S.fichas){
     var k=+v, fi=S.fichas[k], g=function(p){var el=document.getElementById('ficha-'+p+'-'+k);return el?el.value:'';};
     var correos=g('c').split('\n').map(function(l){return l.trim();}).filter(Boolean).map(function(l){var p=l.split(/\s+·\s+/);return {correo:p[0].trim(),nota:p.slice(1).join(' · ').trim()||null};});
