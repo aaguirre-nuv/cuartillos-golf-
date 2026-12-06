@@ -1325,7 +1325,7 @@ VISTAS.estadisticas=function(campo){
         (eag.length?eag.map(function(e){var t=calT[e.t],campo=t&&t.dobleVuelta?(t['campoR'+e.r]||t.campo):(t?t.campo:e.campo);
           return '<a class="row" style="min-height:52px" href="#/jugador/'+encodeURIComponent(e.n)+'"><span style="flex:0 0 44px;height:44px;border-radius:12px;background:var(--gold);color:var(--navy2);display:flex;flex-direction:column;align-items:center;justify-content:center"><b class="disp" style="font-size:20px;line-height:1">'+e.h+'</b><span style="font-size:10px">par '+e.p+'</span></span>'+
             '<span class="grow"><span class="name" style="font-weight:600">'+esc(e.n)+(e.inv?' <span class="xs muted">(invitado)</span>':'')+'</span><span class="sub">'+esc(campo)+' · T'+e.t+(e.r&&t&&t.dobleVuelta?' '+e.r+'ª vuelta':'')+(e.fecha?' · '+fCorta(e.fecha):'')+'</span></span>'+
-            '<span class="right"><b>'+e.b+'</b><span class="xs muted" style="display:block">'+tipoE(e)+'</span></span></a>';}).join('')
+            '<span class="right"><b>'+e.b+(e.b===1?' golpe':' golpes')+'</b><span class="xs muted" style="display:block">'+tipoE(e)+'</span></span></a>';}).join('')
           :'<div class="sm muted">Ningún eagle esta temporada.</div>')+'</section>';
       h=h.replace('</div></div></div></main>',exE+'</div></div></div></main>');
       return h;
