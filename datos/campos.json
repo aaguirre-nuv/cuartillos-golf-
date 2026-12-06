@@ -12959,6 +12959,1302 @@
       "barras": "Rojas",
       "campo": "Hills (Inf)",
       "campoBarra": "Hills (Inf)-Rojas"
+    },
+    {
+      "hoyo": 1,
+      "metros": 518,
+      "par": 5,
+      "handicap": 6,
+      "barras": "Blancas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Blancas"
+    },
+    {
+      "hoyo": 2,
+      "metros": 165,
+      "par": 3,
+      "handicap": 18,
+      "barras": "Blancas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Blancas"
+    },
+    {
+      "hoyo": 3,
+      "metros": 480,
+      "par": 5,
+      "handicap": 8,
+      "barras": "Blancas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Blancas"
+    },
+    {
+      "hoyo": 4,
+      "metros": 399,
+      "par": 4,
+      "handicap": 4,
+      "barras": "Blancas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Blancas"
+    },
+    {
+      "hoyo": 5,
+      "metros": 331,
+      "par": 4,
+      "handicap": 16,
+      "barras": "Blancas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Blancas"
+    },
+    {
+      "hoyo": 6,
+      "metros": 276,
+      "par": 4,
+      "handicap": 14,
+      "barras": "Blancas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Blancas"
+    },
+    {
+      "hoyo": 7,
+      "metros": 385,
+      "par": 4,
+      "handicap": 2,
+      "barras": "Blancas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Blancas"
+    },
+    {
+      "hoyo": 8,
+      "metros": 206,
+      "par": 3,
+      "handicap": 12,
+      "barras": "Blancas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Blancas"
+    },
+    {
+      "hoyo": 9,
+      "metros": 465,
+      "par": 5,
+      "handicap": 10,
+      "barras": "Blancas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Blancas"
+    },
+    {
+      "hoyo": 10,
+      "metros": 371,
+      "par": 4,
+      "handicap": 5,
+      "barras": "Blancas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Blancas"
+    },
+    {
+      "hoyo": 11,
+      "metros": 400,
+      "par": 4,
+      "handicap": 1,
+      "barras": "Blancas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Blancas"
+    },
+    {
+      "hoyo": 12,
+      "metros": 175,
+      "par": 3,
+      "handicap": 9,
+      "barras": "Blancas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Blancas"
+    },
+    {
+      "hoyo": 13,
+      "metros": 468,
+      "par": 5,
+      "handicap": 7,
+      "barras": "Blancas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Blancas"
+    },
+    {
+      "hoyo": 14,
+      "metros": 147,
+      "par": 3,
+      "handicap": 13,
+      "barras": "Blancas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Blancas"
+    },
+    {
+      "hoyo": 15,
+      "metros": 383,
+      "par": 4,
+      "handicap": 3,
+      "barras": "Blancas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Blancas"
+    },
+    {
+      "hoyo": 16,
+      "metros": 330,
+      "par": 4,
+      "handicap": 15,
+      "barras": "Blancas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Blancas"
+    },
+    {
+      "hoyo": 17,
+      "metros": 131,
+      "par": 3,
+      "handicap": 17,
+      "barras": "Blancas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Blancas"
+    },
+    {
+      "hoyo": 18,
+      "metros": 349,
+      "par": 4,
+      "handicap": 11,
+      "barras": "Blancas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Blancas"
+    },
+    {
+      "hoyo": 1,
+      "metros": 480,
+      "par": 5,
+      "handicap": 6,
+      "barras": "Amarillas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Amarillas"
+    },
+    {
+      "hoyo": 2,
+      "metros": 145,
+      "par": 3,
+      "handicap": 18,
+      "barras": "Amarillas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Amarillas"
+    },
+    {
+      "hoyo": 3,
+      "metros": 454,
+      "par": 5,
+      "handicap": 8,
+      "barras": "Amarillas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Amarillas"
+    },
+    {
+      "hoyo": 4,
+      "metros": 375,
+      "par": 4,
+      "handicap": 4,
+      "barras": "Amarillas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Amarillas"
+    },
+    {
+      "hoyo": 5,
+      "metros": 305,
+      "par": 4,
+      "handicap": 16,
+      "barras": "Amarillas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Amarillas"
+    },
+    {
+      "hoyo": 6,
+      "metros": 260,
+      "par": 4,
+      "handicap": 14,
+      "barras": "Amarillas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Amarillas"
+    },
+    {
+      "hoyo": 7,
+      "metros": 362,
+      "par": 4,
+      "handicap": 2,
+      "barras": "Amarillas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Amarillas"
+    },
+    {
+      "hoyo": 8,
+      "metros": 170,
+      "par": 3,
+      "handicap": 12,
+      "barras": "Amarillas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Amarillas"
+    },
+    {
+      "hoyo": 9,
+      "metros": 435,
+      "par": 5,
+      "handicap": 10,
+      "barras": "Amarillas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Amarillas"
+    },
+    {
+      "hoyo": 10,
+      "metros": 352,
+      "par": 4,
+      "handicap": 5,
+      "barras": "Amarillas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Amarillas"
+    },
+    {
+      "hoyo": 11,
+      "metros": 373,
+      "par": 4,
+      "handicap": 1,
+      "barras": "Amarillas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Amarillas"
+    },
+    {
+      "hoyo": 12,
+      "metros": 163,
+      "par": 3,
+      "handicap": 9,
+      "barras": "Amarillas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Amarillas"
+    },
+    {
+      "hoyo": 13,
+      "metros": 430,
+      "par": 5,
+      "handicap": 7,
+      "barras": "Amarillas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Amarillas"
+    },
+    {
+      "hoyo": 14,
+      "metros": 140,
+      "par": 3,
+      "handicap": 13,
+      "barras": "Amarillas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Amarillas"
+    },
+    {
+      "hoyo": 15,
+      "metros": 347,
+      "par": 4,
+      "handicap": 3,
+      "barras": "Amarillas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Amarillas"
+    },
+    {
+      "hoyo": 16,
+      "metros": 308,
+      "par": 4,
+      "handicap": 15,
+      "barras": "Amarillas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Amarillas"
+    },
+    {
+      "hoyo": 17,
+      "metros": 121,
+      "par": 3,
+      "handicap": 17,
+      "barras": "Amarillas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Amarillas"
+    },
+    {
+      "hoyo": 18,
+      "metros": 344,
+      "par": 4,
+      "handicap": 11,
+      "barras": "Amarillas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Amarillas"
+    },
+    {
+      "hoyo": 1,
+      "metros": 432,
+      "par": 5,
+      "handicap": 6,
+      "barras": "Rojas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Rojas"
+    },
+    {
+      "hoyo": 2,
+      "metros": 120,
+      "par": 3,
+      "handicap": 18,
+      "barras": "Rojas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Rojas"
+    },
+    {
+      "hoyo": 3,
+      "metros": 405,
+      "par": 5,
+      "handicap": 8,
+      "barras": "Rojas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Rojas"
+    },
+    {
+      "hoyo": 4,
+      "metros": 310,
+      "par": 4,
+      "handicap": 4,
+      "barras": "Rojas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Rojas"
+    },
+    {
+      "hoyo": 5,
+      "metros": 268,
+      "par": 4,
+      "handicap": 16,
+      "barras": "Rojas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Rojas"
+    },
+    {
+      "hoyo": 6,
+      "metros": 251,
+      "par": 4,
+      "handicap": 14,
+      "barras": "Rojas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Rojas"
+    },
+    {
+      "hoyo": 7,
+      "metros": 345,
+      "par": 4,
+      "handicap": 2,
+      "barras": "Rojas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Rojas"
+    },
+    {
+      "hoyo": 8,
+      "metros": 121,
+      "par": 3,
+      "handicap": 12,
+      "barras": "Rojas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Rojas"
+    },
+    {
+      "hoyo": 9,
+      "metros": 407,
+      "par": 5,
+      "handicap": 10,
+      "barras": "Rojas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Rojas"
+    },
+    {
+      "hoyo": 10,
+      "metros": 329,
+      "par": 4,
+      "handicap": 5,
+      "barras": "Rojas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Rojas"
+    },
+    {
+      "hoyo": 11,
+      "metros": 337,
+      "par": 4,
+      "handicap": 1,
+      "barras": "Rojas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Rojas"
+    },
+    {
+      "hoyo": 12,
+      "metros": 121,
+      "par": 3,
+      "handicap": 9,
+      "barras": "Rojas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Rojas"
+    },
+    {
+      "hoyo": 13,
+      "metros": 383,
+      "par": 5,
+      "handicap": 7,
+      "barras": "Rojas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Rojas"
+    },
+    {
+      "hoyo": 14,
+      "metros": 118,
+      "par": 3,
+      "handicap": 13,
+      "barras": "Rojas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Rojas"
+    },
+    {
+      "hoyo": 15,
+      "metros": 321,
+      "par": 4,
+      "handicap": 3,
+      "barras": "Rojas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Rojas"
+    },
+    {
+      "hoyo": 16,
+      "metros": 280,
+      "par": 4,
+      "handicap": 15,
+      "barras": "Rojas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Rojas"
+    },
+    {
+      "hoyo": 17,
+      "metros": 107,
+      "par": 3,
+      "handicap": 17,
+      "barras": "Rojas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Rojas"
+    },
+    {
+      "hoyo": 18,
+      "metros": 309,
+      "par": 4,
+      "handicap": 11,
+      "barras": "Rojas",
+      "campo": "Desert Springs",
+      "campoBarra": "Desert Springs-Rojas"
+    },
+    {
+      "hoyo": 1,
+      "metros": 401,
+      "par": 4,
+      "handicap": 4,
+      "barras": "Negras",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Negras"
+    },
+    {
+      "hoyo": 2,
+      "metros": 357,
+      "par": 4,
+      "handicap": 12,
+      "barras": "Negras",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Negras"
+    },
+    {
+      "hoyo": 3,
+      "metros": 199,
+      "par": 3,
+      "handicap": 6,
+      "barras": "Negras",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Negras"
+    },
+    {
+      "hoyo": 4,
+      "metros": 401,
+      "par": 4,
+      "handicap": 9,
+      "barras": "Negras",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Negras"
+    },
+    {
+      "hoyo": 5,
+      "metros": 481,
+      "par": 5,
+      "handicap": 7,
+      "barras": "Negras",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Negras"
+    },
+    {
+      "hoyo": 6,
+      "metros": 435,
+      "par": 4,
+      "handicap": 8,
+      "barras": "Negras",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Negras"
+    },
+    {
+      "hoyo": 7,
+      "metros": 358,
+      "par": 4,
+      "handicap": 11,
+      "barras": "Negras",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Negras"
+    },
+    {
+      "hoyo": 8,
+      "metros": 165,
+      "par": 3,
+      "handicap": 18,
+      "barras": "Negras",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Negras"
+    },
+    {
+      "hoyo": 9,
+      "metros": 542,
+      "par": 5,
+      "handicap": 1,
+      "barras": "Negras",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Negras"
+    },
+    {
+      "hoyo": 10,
+      "metros": 467,
+      "par": 5,
+      "handicap": 10,
+      "barras": "Negras",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Negras"
+    },
+    {
+      "hoyo": 11,
+      "metros": 328,
+      "par": 4,
+      "handicap": 13,
+      "barras": "Negras",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Negras"
+    },
+    {
+      "hoyo": 12,
+      "metros": 188,
+      "par": 3,
+      "handicap": 5,
+      "barras": "Negras",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Negras"
+    },
+    {
+      "hoyo": 13,
+      "metros": 390,
+      "par": 4,
+      "handicap": 3,
+      "barras": "Negras",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Negras"
+    },
+    {
+      "hoyo": 14,
+      "metros": 150,
+      "par": 3,
+      "handicap": 15,
+      "barras": "Negras",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Negras"
+    },
+    {
+      "hoyo": 15,
+      "metros": 271,
+      "par": 4,
+      "handicap": 17,
+      "barras": "Negras",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Negras"
+    },
+    {
+      "hoyo": 16,
+      "metros": 284,
+      "par": 4,
+      "handicap": 16,
+      "barras": "Negras",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Negras"
+    },
+    {
+      "hoyo": 17,
+      "metros": 130,
+      "par": 3,
+      "handicap": 14,
+      "barras": "Negras",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Negras"
+    },
+    {
+      "hoyo": 18,
+      "metros": 465,
+      "par": 5,
+      "handicap": 2,
+      "barras": "Negras",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Negras"
+    },
+    {
+      "hoyo": 1,
+      "metros": 401,
+      "par": 4,
+      "handicap": 4,
+      "barras": "Blancas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Blancas"
+    },
+    {
+      "hoyo": 2,
+      "metros": 322,
+      "par": 4,
+      "handicap": 12,
+      "barras": "Blancas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Blancas"
+    },
+    {
+      "hoyo": 3,
+      "metros": 174,
+      "par": 3,
+      "handicap": 6,
+      "barras": "Blancas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Blancas"
+    },
+    {
+      "hoyo": 4,
+      "metros": 377,
+      "par": 4,
+      "handicap": 9,
+      "barras": "Blancas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Blancas"
+    },
+    {
+      "hoyo": 5,
+      "metros": 481,
+      "par": 5,
+      "handicap": 7,
+      "barras": "Blancas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Blancas"
+    },
+    {
+      "hoyo": 6,
+      "metros": 389,
+      "par": 4,
+      "handicap": 8,
+      "barras": "Blancas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Blancas"
+    },
+    {
+      "hoyo": 7,
+      "metros": 345,
+      "par": 4,
+      "handicap": 11,
+      "barras": "Blancas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Blancas"
+    },
+    {
+      "hoyo": 8,
+      "metros": 165,
+      "par": 3,
+      "handicap": 18,
+      "barras": "Blancas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Blancas"
+    },
+    {
+      "hoyo": 9,
+      "metros": 474,
+      "par": 5,
+      "handicap": 1,
+      "barras": "Blancas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Blancas"
+    },
+    {
+      "hoyo": 10,
+      "metros": 435,
+      "par": 5,
+      "handicap": 10,
+      "barras": "Blancas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Blancas"
+    },
+    {
+      "hoyo": 11,
+      "metros": 328,
+      "par": 4,
+      "handicap": 13,
+      "barras": "Blancas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Blancas"
+    },
+    {
+      "hoyo": 12,
+      "metros": 188,
+      "par": 3,
+      "handicap": 5,
+      "barras": "Blancas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Blancas"
+    },
+    {
+      "hoyo": 13,
+      "metros": 377,
+      "par": 4,
+      "handicap": 3,
+      "barras": "Blancas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Blancas"
+    },
+    {
+      "hoyo": 14,
+      "metros": 150,
+      "par": 3,
+      "handicap": 15,
+      "barras": "Blancas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Blancas"
+    },
+    {
+      "hoyo": 15,
+      "metros": 271,
+      "par": 4,
+      "handicap": 17,
+      "barras": "Blancas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Blancas"
+    },
+    {
+      "hoyo": 16,
+      "metros": 284,
+      "par": 4,
+      "handicap": 16,
+      "barras": "Blancas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Blancas"
+    },
+    {
+      "hoyo": 17,
+      "metros": 130,
+      "par": 3,
+      "handicap": 14,
+      "barras": "Blancas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Blancas"
+    },
+    {
+      "hoyo": 18,
+      "metros": 465,
+      "par": 5,
+      "handicap": 2,
+      "barras": "Blancas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Blancas"
+    },
+    {
+      "hoyo": 1,
+      "metros": 362,
+      "par": 4,
+      "handicap": 4,
+      "barras": "Amarillas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Amarillas"
+    },
+    {
+      "hoyo": 2,
+      "metros": 260,
+      "par": 4,
+      "handicap": 10,
+      "barras": "Amarillas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Amarillas"
+    },
+    {
+      "hoyo": 3,
+      "metros": 148,
+      "par": 3,
+      "handicap": 7,
+      "barras": "Amarillas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Amarillas"
+    },
+    {
+      "hoyo": 4,
+      "metros": 337,
+      "par": 4,
+      "handicap": 9,
+      "barras": "Amarillas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Amarillas"
+    },
+    {
+      "hoyo": 5,
+      "metros": 455,
+      "par": 5,
+      "handicap": 5,
+      "barras": "Amarillas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Amarillas"
+    },
+    {
+      "hoyo": 6,
+      "metros": 338,
+      "par": 4,
+      "handicap": 6,
+      "barras": "Amarillas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Amarillas"
+    },
+    {
+      "hoyo": 7,
+      "metros": 310,
+      "par": 4,
+      "handicap": 11,
+      "barras": "Amarillas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Amarillas"
+    },
+    {
+      "hoyo": 8,
+      "metros": 154,
+      "par": 3,
+      "handicap": 18,
+      "barras": "Amarillas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Amarillas"
+    },
+    {
+      "hoyo": 9,
+      "metros": 459,
+      "par": 5,
+      "handicap": 1,
+      "barras": "Amarillas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Amarillas"
+    },
+    {
+      "hoyo": 10,
+      "metros": 400,
+      "par": 5,
+      "handicap": 12,
+      "barras": "Amarillas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Amarillas"
+    },
+    {
+      "hoyo": 11,
+      "metros": 295,
+      "par": 4,
+      "handicap": 13,
+      "barras": "Amarillas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Amarillas"
+    },
+    {
+      "hoyo": 12,
+      "metros": 136,
+      "par": 3,
+      "handicap": 8,
+      "barras": "Amarillas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Amarillas"
+    },
+    {
+      "hoyo": 13,
+      "metros": 329,
+      "par": 4,
+      "handicap": 3,
+      "barras": "Amarillas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Amarillas"
+    },
+    {
+      "hoyo": 14,
+      "metros": 128,
+      "par": 3,
+      "handicap": 14,
+      "barras": "Amarillas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Amarillas"
+    },
+    {
+      "hoyo": 15,
+      "metros": 241,
+      "par": 4,
+      "handicap": 15,
+      "barras": "Amarillas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Amarillas"
+    },
+    {
+      "hoyo": 16,
+      "metros": 284,
+      "par": 4,
+      "handicap": 16,
+      "barras": "Amarillas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Amarillas"
+    },
+    {
+      "hoyo": 17,
+      "metros": 103,
+      "par": 3,
+      "handicap": 17,
+      "barras": "Amarillas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Amarillas"
+    },
+    {
+      "hoyo": 18,
+      "metros": 390,
+      "par": 5,
+      "handicap": 2,
+      "barras": "Amarillas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Amarillas"
+    },
+    {
+      "hoyo": 1,
+      "metros": 313,
+      "par": 4,
+      "handicap": 4,
+      "barras": "Azules",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Azules"
+    },
+    {
+      "hoyo": 2,
+      "metros": 242,
+      "par": 4,
+      "handicap": 11,
+      "barras": "Azules",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Azules"
+    },
+    {
+      "hoyo": 3,
+      "metros": 124,
+      "par": 3,
+      "handicap": 9,
+      "barras": "Azules",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Azules"
+    },
+    {
+      "hoyo": 4,
+      "metros": 275,
+      "par": 4,
+      "handicap": 14,
+      "barras": "Azules",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Azules"
+    },
+    {
+      "hoyo": 5,
+      "metros": 426,
+      "par": 5,
+      "handicap": 5,
+      "barras": "Azules",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Azules"
+    },
+    {
+      "hoyo": 6,
+      "metros": 281,
+      "par": 4,
+      "handicap": 6,
+      "barras": "Azules",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Azules"
+    },
+    {
+      "hoyo": 7,
+      "metros": 275,
+      "par": 4,
+      "handicap": 7,
+      "barras": "Azules",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Azules"
+    },
+    {
+      "hoyo": 8,
+      "metros": 127,
+      "par": 3,
+      "handicap": 18,
+      "barras": "Azules",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Azules"
+    },
+    {
+      "hoyo": 9,
+      "metros": 398,
+      "par": 5,
+      "handicap": 1,
+      "barras": "Azules",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Azules"
+    },
+    {
+      "hoyo": 10,
+      "metros": 375,
+      "par": 5,
+      "handicap": 8,
+      "barras": "Azules",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Azules"
+    },
+    {
+      "hoyo": 11,
+      "metros": 265,
+      "par": 4,
+      "handicap": 15,
+      "barras": "Azules",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Azules"
+    },
+    {
+      "hoyo": 12,
+      "metros": 122,
+      "par": 3,
+      "handicap": 10,
+      "barras": "Azules",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Azules"
+    },
+    {
+      "hoyo": 13,
+      "metros": 310,
+      "par": 4,
+      "handicap": 2,
+      "barras": "Azules",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Azules"
+    },
+    {
+      "hoyo": 14,
+      "metros": 81,
+      "par": 3,
+      "handicap": 17,
+      "barras": "Azules",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Azules"
+    },
+    {
+      "hoyo": 15,
+      "metros": 221,
+      "par": 4,
+      "handicap": 12,
+      "barras": "Azules",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Azules"
+    },
+    {
+      "hoyo": 16,
+      "metros": 221,
+      "par": 4,
+      "handicap": 16,
+      "barras": "Azules",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Azules"
+    },
+    {
+      "hoyo": 17,
+      "metros": 76,
+      "par": 3,
+      "handicap": 13,
+      "barras": "Azules",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Azules"
+    },
+    {
+      "hoyo": 18,
+      "metros": 371,
+      "par": 5,
+      "handicap": 3,
+      "barras": "Azules",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Azules"
+    },
+    {
+      "hoyo": 1,
+      "metros": 275,
+      "par": 4,
+      "handicap": 4,
+      "barras": "Rojas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Rojas"
+    },
+    {
+      "hoyo": 2,
+      "metros": 222,
+      "par": 4,
+      "handicap": 11,
+      "barras": "Rojas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Rojas"
+    },
+    {
+      "hoyo": 3,
+      "metros": 103,
+      "par": 3,
+      "handicap": 9,
+      "barras": "Rojas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Rojas"
+    },
+    {
+      "hoyo": 4,
+      "metros": 236,
+      "par": 4,
+      "handicap": 14,
+      "barras": "Rojas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Rojas"
+    },
+    {
+      "hoyo": 5,
+      "metros": 391,
+      "par": 5,
+      "handicap": 5,
+      "barras": "Rojas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Rojas"
+    },
+    {
+      "hoyo": 6,
+      "metros": 255,
+      "par": 4,
+      "handicap": 6,
+      "barras": "Rojas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Rojas"
+    },
+    {
+      "hoyo": 7,
+      "metros": 222,
+      "par": 4,
+      "handicap": 7,
+      "barras": "Rojas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Rojas"
+    },
+    {
+      "hoyo": 8,
+      "metros": 106,
+      "par": 3,
+      "handicap": 18,
+      "barras": "Rojas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Rojas"
+    },
+    {
+      "hoyo": 9,
+      "metros": 367,
+      "par": 5,
+      "handicap": 1,
+      "barras": "Rojas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Rojas"
+    },
+    {
+      "hoyo": 10,
+      "metros": 375,
+      "par": 5,
+      "handicap": 8,
+      "barras": "Rojas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Rojas"
+    },
+    {
+      "hoyo": 11,
+      "metros": 265,
+      "par": 4,
+      "handicap": 15,
+      "barras": "Rojas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Rojas"
+    },
+    {
+      "hoyo": 12,
+      "metros": 103,
+      "par": 3,
+      "handicap": 10,
+      "barras": "Rojas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Rojas"
+    },
+    {
+      "hoyo": 13,
+      "metros": 278,
+      "par": 4,
+      "handicap": 2,
+      "barras": "Rojas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Rojas"
+    },
+    {
+      "hoyo": 14,
+      "metros": 81,
+      "par": 3,
+      "handicap": 17,
+      "barras": "Rojas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Rojas"
+    },
+    {
+      "hoyo": 15,
+      "metros": 200,
+      "par": 4,
+      "handicap": 12,
+      "barras": "Rojas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Rojas"
+    },
+    {
+      "hoyo": 16,
+      "metros": 221,
+      "par": 4,
+      "handicap": 16,
+      "barras": "Rojas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Rojas"
+    },
+    {
+      "hoyo": 17,
+      "metros": 76,
+      "par": 3,
+      "handicap": 13,
+      "barras": "Rojas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Rojas"
+    },
+    {
+      "hoyo": 18,
+      "metros": 371,
+      "par": 5,
+      "handicap": 3,
+      "barras": "Rojas",
+      "campo": "Aguilón",
+      "campoBarra": "Aguilón-Rojas"
     }
   ],
   "slope": [
@@ -13601,6 +14897,70 @@
       "parTotal": 66,
       "valorCampoTotal": 61.8,
       "valorSlopeTotal": 111
+    },
+    {
+      "campo": "Desert Springs",
+      "barras": "Blancas",
+      "campoBarra": "Desert Springs-Blancas",
+      "parTotal": 71,
+      "valorCampoTotal": 72.2,
+      "valorSlopeTotal": 132
+    },
+    {
+      "campo": "Desert Springs",
+      "barras": "Amarillas",
+      "campoBarra": "Desert Springs-Amarillas",
+      "parTotal": 71,
+      "valorCampoTotal": 70.6,
+      "valorSlopeTotal": 131
+    },
+    {
+      "campo": "Desert Springs",
+      "barras": "Rojas",
+      "campoBarra": "Desert Springs-Rojas",
+      "parTotal": 71,
+      "valorCampoTotal": 67.0,
+      "valorSlopeTotal": 122
+    },
+    {
+      "campo": "Aguilón",
+      "barras": "Negras",
+      "campoBarra": "Aguilón-Negras",
+      "parTotal": 71,
+      "valorCampoTotal": 72.5,
+      "valorSlopeTotal": 135
+    },
+    {
+      "campo": "Aguilón",
+      "barras": "Blancas",
+      "campoBarra": "Aguilón-Blancas",
+      "parTotal": 71,
+      "valorCampoTotal": 71.3,
+      "valorSlopeTotal": 132
+    },
+    {
+      "campo": "Aguilón",
+      "barras": "Amarillas",
+      "campoBarra": "Aguilón-Amarillas",
+      "parTotal": 71,
+      "valorCampoTotal": 67.9,
+      "valorSlopeTotal": 124
+    },
+    {
+      "campo": "Aguilón",
+      "barras": "Azules",
+      "campoBarra": "Aguilón-Azules",
+      "parTotal": 71,
+      "valorCampoTotal": 64.2,
+      "valorSlopeTotal": 112
+    },
+    {
+      "campo": "Aguilón",
+      "barras": "Rojas",
+      "campoBarra": "Aguilón-Rojas",
+      "parTotal": 71,
+      "valorCampoTotal": 62.9,
+      "valorSlopeTotal": 107
     }
   ]
 }

@@ -71,3 +71,21 @@ se pueden ver las vueltas de otro jugador. El inicio de sesión lo tendría que 
 - Con lo medido sí es posible, sin sesión, una **foto semanal del hándicap** de cada socio desde el
   buscador nuevo, enlazada con el histórico que ya hay (`datos/handicaps.json` desde 2018 y
   `Handicap actual.xlsx` desde 2025-02).
+
+## Tarjetas de los campos · medido el 2026-12-06
+
+Los datos de `datos/campos.json` (par, hándicap y metros de cada hoyo por barra, valor de campo y slope)
+salen de la RFEG. El micrositio por campo de antes ya no está; ahora cada club tiene una **ficha pública**
+en `https://rfegolf.es/club/<slug>`, y el índice de todas en `https://rfegolf.es/club-sitemap.xml` (577).
+
+- **No hay API ni MCP.** La API REST de WordPress de la web no expone los clubes
+  (`/wp-json/wp/v2/club/<id>` da 404). La tarjeta va en el HTML de la ficha: «Recorrido y Hoyos», un
+  panel por recorrido, barra y sexo con par, Hdcp y metros, y «Vc» y «Vs» debajo.
+- **`herramientas/campos_rfeg.py`** la lee y la pasa al formato de `campos.json` (barras de caballeros,
+  como lo que había). La tabla `CLUBES` del guion casa cada campo del calendario con su ficha;
+  `--buscar <texto>` busca en el índice. Comprobado con Naturávila (El Fresnillo): idéntico, hoyo a hoyo.
+- La sesión en la nube necesita `rfegolf.es` entre los sitios permitidos del entorno (añadido el 2026-12-06).
+- **Cargados el 2026-12-06: Desert Springs y Aguilón** (T7), que no estaban; su par y sus golpes de
+  hándicap cuadran con nuestras tarjetas. **Sin aplicar**: en Barberán, C Nacional, Cabanillas, El Encín,
+  La Faisanera, Norba, Santander y Valdeluz la ficha de hoy trae barras nuevas o datos distintos de los
+  nuestros; el resto coincide. Pendiente de que Álvaro decida si se actualizan.
