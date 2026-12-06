@@ -489,12 +489,34 @@ function ritmoHtml(r){
   var conRet=ps.filter(function(p){return p.retraso!=null;});
   var u=r.umbrales||{onTime:5,warning:15,alert:25};
   var aTiro=ps.length>1&&ps.every(function(p){return p.salida===ps[0].salida;});
+  // A tiro aunque alguna partida salga después por el mismo tee (como en el T10: dos por el 14).
+  var aTiroCampo=ps.length>1&&ps.some(function(p,i){return ps.some(function(q,j){return j!==i&&q.tee!==p.tee;});});
   var prevH={};((r.previsto&&r.previsto.hoyos)||[]).forEach(function(h){if(h.min)prevH[h.hoyo]=h.min;});
   var hayPrev=Object.keys(prevH).length>0;
   var med={};for(var i=1;i<=18;i++){var v=ps.map(function(p){return p.hoyos&&p.hoyos[i];}).filter(function(x){return x>0;});med[i]=v.length?sum(v)/v.length:null;}
   var maxM=Math.max.apply(null,Object.keys(med).map(function(k){return med[k]||0;}).concat([1]));
   var exceso=Object.keys(med).filter(function(k){return med[k]!=null;}).map(function(k){return {h:+k,m:med[k],d:hayPrev&&prevH[k]?med[k]-prevH[k]:null};});
   var lentos=hayPrev?exceso.filter(function(e){return e.d!=null&&e.d>0.5;}).sort(function(a,b){return b.d-a.d;}).slice(0,3):exceso.slice().sort(function(a,b){return b.m-a.m;}).slice(0,3);
+  // Tiempo perdido con la partida de delante (Álvaro, 2026-12-06): duración propia − duración de la de
+  // delante; no debería pasar de 15 min en el total de la vuelta. La de delante: en salidas sucesivas,
+  // la que salió justo antes por el mismo tee; a tiro, la anterior del mismo tee si la hay y, si no, la
+  // que salió a la vez del hoyo siguiente (juega un hoyo por delante). Si no hay comparación limpia
+  // (hueco delante, o una tanda posterior que se mete en medio), no se mide.
+  var MAXP=15, mins=function(hh){var m=String(hh||'').match(/(\d+):(\d+)/);return m?(+m[1])*60+(+m[2]):null;};
+  ps.forEach(function(p){
+    var mismo=ps.filter(function(q){return q!==p&&q.tee===p.tee&&mins(q.salida)<mins(p.salida);}).sort(function(a,b){return mins(b.salida)-mins(a.salida);});
+    var del=mismo[0];
+    if(!del&&aTiroCampo){
+      // Solo si en el hoyo siguiente salió una partida a la vez y ninguna después: si hay otra que salió
+      // más tarde por ese hoyo, se mete en medio y la comparación ya no es limpia.
+      var sig=ps.filter(function(q){return q.tee===(p.tee%18)+1;});
+      var igual=sig.filter(function(q){return q.salida===p.salida;})[0];
+      if(igual&&!sig.some(function(q){return mins(q.salida)>mins(p.salida);}))del=igual;
+    }
+    p.delante=del||null;
+    p.pierde=(del&&p.duracion>0&&del.duracion>0)?p.duracion-del.duracion:null;
+  });
+  var pasan=ps.filter(function(p){return p.pierde!=null&&p.pierde>MAXP;});
   var badge=function(p){
     if(p.retraso==null) return '';
     var d=p.retraso, st=d<=u.onTime?'background:var(--tint);color:var(--navy)':d<=u.warning?'background:var(--cream);color:var(--brown)':'background:var(--bad-bg);color:var(--bad)';
@@ -509,7 +531,12 @@ function ritmoHtml(r){
     '</div>'+
     ps.map(function(p){return '<div class="row" style="min-height:58px;align-items:center"><span style="flex:0 0 66px"><b style="display:block;font-size:14px">'+(aTiro?'Tee '+esc(p.tee):esc(p.salida||''))+'</b><span class="xs muted">'+(aTiro?esc(p.salida||''):'tee '+esc(p.tee))+(p.fin?' → '+esc(p.fin):'')+'</span></span>'+
       '<span class="grow"><span class="sub" style="color:var(--ink);font-size:13px;white-space:normal;line-height:1.35">'+(p.jugadores||[]).map(esc).join(' · ')+'</span></span>'+
-      '<span class="right" style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><b>'+hm(p.duracion)+'</b>'+badge(p)+'</span></div>';}).join('')+
+      '<span class="right" style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><b>'+hm(p.duracion)+'</b>'+badge(p)+
+        (p.pierde!=null?'<span class="xs" style="white-space:nowrap;'+(p.pierde>MAXP?'color:var(--bad);font-weight:700':'color:var(--muted)')+'" title="Minutos de más frente a la partida de delante">'+(p.pierde>0?'+'+p.pierde:p.pierde)+' vs delante</span>':'')+'</span></div>';}).join('')+
+    '<div class="sm" style="padding:12px 14px;border-top:1px solid var(--line2);line-height:1.5;'+(pasan.length?'background:var(--bad-bg);color:var(--bad)':'')+'">'+
+      (pasan.length?'<b>'+pasan.length+' partida'+(pasan.length===1?'':'s')+' perdi'+(pasan.length===1?'ó':'eron')+' más de '+MAXP+' min con la de delante:</b> '+pasan.map(function(p){return (aTiroCampo?'tee '+p.tee+' ('+p.salida+')':p.salida)+', +'+p.pierde;}).join('; ')+'.'
+        :(ps.some(function(p){return p.pierde!=null;})?'Ninguna partida perdió más de '+MAXP+' min con la de delante (máximo: '+signo(Math.max.apply(null,ps.filter(function(p){return p.pierde!=null;}).map(function(p){return p.pierde;})))+' min).':''))+
+    '</div>'+
     (lentos.length?'<div class="sm" style="padding:12px 14px;border-top:1px solid var(--line2);line-height:1.5">'+(hayPrev?'Donde más tiempo se perdió frente a lo previsto: ':'Los hoyos más lentos: ')+lentos.map(function(e){return '<b>el '+e.h+'</b> ('+coma(e.m)+' min'+(e.d!=null?', +'+coma(e.d):'')+')';}).join(', ')+'.</div>':'')+
     '<details style="border-top:1px solid var(--line2)"><summary style="list-style:none;min-height:44px;display:flex;align-items:center;padding:0 14px;font-size:14px;font-weight:600;color:var(--navy)">Minutos por hoyo</summary><div style="padding:0 14px 12px">'+
       exceso.map(function(e){var w=Math.round(e.m/maxM*100), malo=e.d!=null&&e.d>1.5;
