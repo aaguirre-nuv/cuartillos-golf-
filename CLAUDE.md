@@ -66,7 +66,9 @@ carpeta: `python herramientas/cargar_torneo.py --temp <año> --torneo <n> --carp
 simula; con `--aplicar` escribe los cuatro JSON, marca el torneo jugado y sube `CV`. Las reglas que
 aplica y cómo trata invitados, bajas y no clasificados están en la cabecera del propio guion. Guarda
 también el **orden scratch de golfdirecto** (`posicionScratch`, `rankingScratch`), que decide el premio
-scratch ([`docs/premios.md`](docs/premios.md)); para torneos ya cargados, `herramientas/orden_scratch.py`. Los
+scratch ([`docs/premios.md`](docs/premios.md)); para torneos ya cargados, `herramientas/orden_scratch.py`. Al final rehace
+`estadisticas.json` (hoyos por campo y asistencia) con `herramientas/estadisticas.py`, que también se puede
+lanzar suelto (hasta el 2026-12-06 nadie lo regeneraba y se quedó en el T3 de 2026). Los
 guiones del repo van en `herramientas/`.
 
 ## golfdirecto: inscritos y salidas

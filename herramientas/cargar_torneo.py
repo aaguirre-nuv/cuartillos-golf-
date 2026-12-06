@@ -13,7 +13,8 @@ Entradas (en --carpeta, se coge el mas reciente de cada uno):
   * ``... TORNEO <n> - Resultados SCRATCH.xlsx``   bruto respecto al par por hoyo (de ahi el par)
 
 Salidas: ``tarjetas_<t>.json``, ``clasificacion_<t>.json``, ``clas_matrix_<t>.json``,
-``equipos_clasificacion_<t>.json``, ``jugado`` en ``calendario.json`` y ``CV`` en ``microsite.html``.
+``equipos_clasificacion_<t>.json``, ``jugado`` en ``calendario.json`` y ``CV`` en ``microsite.html``;
+después rehace ``estadisticas.json`` (``herramientas/estadisticas.py``).
 
 Reglas que aplica, cada una con su documento:
   * Desempate RFEG: neto, hcp de juego, netos ultimos 9-12-15-16-17 (docs/desempates.md).
@@ -449,6 +450,11 @@ def main():
     with open(ruta_html, 'w', encoding='utf-8', newline='') as f:
         f.write(html)
     print(f'\nEscrito. CV {cv_viejo} -> {cv_nuevo}')
+    # Estadísticas por campo y asistencia: se rehacen con todas las tarjetas (herramientas/estadisticas.py).
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('estadisticas', os.path.join(REPO, 'herramientas', 'estadisticas.py'))
+    est = importlib.util.module_from_spec(spec); spec.loader.exec_module(est)
+    est.main(True)
 
 
 if __name__ == '__main__':
