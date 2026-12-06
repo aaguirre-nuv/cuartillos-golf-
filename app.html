@@ -515,7 +515,13 @@ function ritmoHtml(r,titulo){
       if(igual&&!sig.some(function(q){return mins(q.salida)>mins(p.salida);}))del=igual;
     }
     p.delante=del||null;
-    p.pierde=(del&&p.duracion>0&&del.duracion>0)?p.duracion-del.duracion:null;
+    // Una partida más grande detrás de una más pequeña (4 tras 3) no se compara: la de 3 juega más deprisa
+    // sin que nadie vaya lento. Si la de delante es la primera (no espera a nadie) y fue más rápida que lo
+    // previsto, la referencia es lo previsto (Álvaro, 2026-12-06).
+    if(del&&p.jugadores&&del.jugadores&&p.jugadores.length>del.jugadores.length){p.nota='4 tras 3';del=null;}
+    var ref=del&&del.duracion;
+    if(del&&!aTiroCampo&&r.previsto&&r.previsto.total&&!ps.some(function(q){return q.tee===del.tee&&mins(q.salida)<mins(del.salida);}))ref=Math.max(ref,r.previsto.total);
+    p.pierde=(del&&p.duracion>0&&ref>0)?p.duracion-ref:null;
   });
   var pasan=ps.filter(function(p){return p.pierde!=null&&p.pierde>MAXP;});
   var badge=function(p){
@@ -533,7 +539,7 @@ function ritmoHtml(r,titulo){
     ps.map(function(p){return '<div class="row" style="min-height:58px;align-items:center"><span style="flex:0 0 66px"><b style="display:block;font-size:14px">'+(aTiro?'Tee '+esc(p.tee):esc(p.salida||''))+'</b><span class="xs muted">'+(aTiro?esc(p.salida||''):'tee '+esc(p.tee))+(p.fin?' → '+esc(p.fin):'')+'</span></span>'+
       '<span class="grow"><span class="sub" style="color:var(--ink);font-size:13px;white-space:normal;line-height:1.35">'+(p.jugadores||[]).map(esc).join(' · ')+'</span></span>'+
       '<span class="right" style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><b>'+hm(p.duracion)+'</b>'+badge(p)+
-        (p.pierde!=null?'<span class="xs" style="white-space:nowrap;'+(p.pierde>MAXP?'color:var(--bad);font-weight:700':'color:var(--muted)')+'" title="Minutos de más frente a la partida de delante">'+(p.pierde>0?'+'+p.pierde:p.pierde)+' vs delante</span>':'')+'</span></div>';}).join('')+
+        (p.pierde!=null?'<span class="xs" style="white-space:nowrap;'+(p.pierde>MAXP?'color:var(--bad);font-weight:700':'color:var(--muted)')+'" title="Minutos de más frente a la partida de delante">'+(p.pierde>0?'+'+p.pierde:p.pierde)+' vs delante</span>':(p.nota?'<span class="xs muted" style="white-space:nowrap" title="Una partida de 4 no se compara con una de 3, que juega más deprisa">de 4 tras una de 3</span>':''))+'</span></div>';}).join('')+
     '<div class="sm" style="padding:12px 14px;border-top:1px solid var(--line2);line-height:1.5;'+(pasan.length?'background:var(--bad-bg);color:var(--bad)':'')+'">'+
       (pasan.length?'<b>'+pasan.length+' partida'+(pasan.length===1?'':'s')+' perdi'+(pasan.length===1?'ó':'eron')+' más de '+MAXP+' min con la de delante:</b> '+pasan.map(function(p){return (aTiroCampo?'tee '+p.tee+' ('+p.salida+')':p.salida)+', +'+p.pierde;}).join('; ')+'.'
         :(ps.some(function(p){return p.pierde!=null;})?'Ninguna partida perdió más de '+MAXP+' min con la de delante (máximo: '+signo(Math.max.apply(null,ps.filter(function(p){return p.pierde!=null;}).map(function(p){return p.pierde;})))+' min).':''))+
