@@ -336,5 +336,6 @@ en el T4 y el T6 la partida del 18 se encuentra en el 1 la tanda posterior). A c
 la pérdida de sus partidas, y un modelo (mínimos cuadrados con ridge, λ = 1) reparte la de cada
 partida entre sus jugadores aprovechando que las partidas cambian de un torneo a otro. Lo calcula el
 Worker en `GET /comite/ritmo?temporada=AAAA` (con clave) y lo enseña «Comité → Ritmo de juego por
-jugador». Con 2026 (33 partidas medibles, 3 a 7 por jugador) se ve una señal en los dos primeros y
+jugador», con la media y la media **sin su peor vuelta** (sensibilidad: si baja mucho, está arriba por una
+sola partida). Con 2026 (33 partidas medibles, 3 a 7 por jugador) se ve una señal en los dos primeros y
 poco más: es indicio de quién va en las partidas que se retrasan, no prueba de quién es el lento.
