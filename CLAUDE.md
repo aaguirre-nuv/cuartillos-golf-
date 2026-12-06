@@ -70,7 +70,8 @@ aplica y cómo trata invitados, bajas y no clasificados están en la cabecera de
 también el **orden scratch de golfdirecto** (`posicionScratch`, `rankingScratch`), que decide el premio
 scratch ([`docs/premios.md`](docs/premios.md)); para torneos ya cargados, `herramientas/orden_scratch.py`. Al final rehace
 `estadisticas.json` (hoyos por campo y asistencia) con `herramientas/estadisticas.py`, que también se puede
-lanzar suelto (hasta el 2026-12-06 nadie lo regeneraba y se quedó en el T3 de 2026). Los
+lanzar suelto (hasta el 2026-12-06 nadie lo regeneraba y se quedó en el T3 de 2026). Antes de escribir
+avisa de los récords e hitos que bate o iguala el torneo (`herramientas/records.py`), para contarlo. Los
 guiones del repo van en `herramientas/`.
 
 ## golfdirecto: inscritos y salidas

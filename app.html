@@ -1243,6 +1243,90 @@ function calcRes(b,txt){
     '<div class="box" style="background:var(--tint)"><div class="num" style="color:var(--navy)">'+f(hj)+'</div><div class="xs muted">De juego (95 %), el de nuestros torneos</div></div></div>'+
     '<div class="xs muted" style="line-height:1.45">'+(hi<0?'(−'+String(-hi).replace('.',',')+')':String(hi).replace('.',','))+' × '+b.slope+' / 113 + ('+coma(b.vc,1)+' − '+b.par+') = '+(raw<0?'−'+coma(-raw,1):coma(raw,1))+' (un hándicap «+» cuenta en negativo). Golpes que recibes en el campo; golfdirecto da el de juego con tu hándicap del día.</div>';
 }
+/* ---------- RÉCORDS E HITOS DEL CIRCUITO (Álvaro, 2026-12-06) ----------
+   De las tarjetas y clasificaciones de todas las temporadas. Récords: solo socios (invitado en la
+   tarjeta o en la clasificación, o sin fila de clasificación, no cuenta). Hitos (hoyo en uno, albatros,
+   eagles): todos, marcando al invitado. Una vuelta de un torneo a dos rondas cuenta como una vuelta.
+   El campo sale del calendario (campoR1/R2 en los de dos vueltas). Empates: salen todos. */
+var REC=null;
+function recDatos(){
+  if(REC) return Promise.resolve(REC);
+  return base().then(function(cal){
+    var ts=S.temps;
+    return Promise.all(ts.map(function(a){return load('tarjetas_'+a+'.json');}).concat(ts.map(function(a){return load('clasificacion_'+a+'.json');}))).then(function(x){
+      var calT={};cal.forEach(function(t){calT[t.id]=t;});
+      var clas=[];ts.forEach(function(a,i){clas=clas.concat(x[ts.length+i]||[]);});
+      var fila={};clas.forEach(function(r){fila[r.idTorneo+'|'+norm(nombreDe(r.idTempJugador))]=r;});
+      var cards=[];ts.forEach(function(a,i){(x[i]||[]).forEach(function(c){
+        if(!c.total||!c.hoyos) return;
+        var id=c.temp+':'+c.ntorn, t=calT[id]||{}, f=fila[id+'|'+norm(c.nombre)];
+        cards.push({c:c,id:id,t:t,campo:(t.dobleVuelta&&c.ronda?t['campoR'+c.ronda]:t.campo)||c.campo,socio:!c.invitado&&!!f&&f.tipoParticipacion!=='Inv'});
+      });});
+      REC={cards:cards,clas:clas,calT:calT};return REC;
+    });
+  });
+}
+function recRacha(c){var m=0,r=0;for(var i=1;i<=18;i++){var x=c.hoyos[i]||c.hoyos[String(i)];if(x&&x.b>0&&x.b<=x.p){r++;if(r>m)m=r;}else r=0;}return m;}
+function recMedidas(){return [
+  {k:'bruto',t:'Mejor vuelta en bruto',v:function(c){return c.total-c.parTotal;},min:true,f:function(v,c){return evoPar(v)+' ('+c.total+')';}},
+  {k:'neto',t:'Mejor vuelta en neto',v:function(c){return c.netoTotal-c.parTotal;},min:true,f:function(v,c){return evoPar(v)+' ('+c.netoTotal+')';}},
+  {k:'birdies',t:'Más hoyos bajo par en una vuelta',v:function(c){return (c.birdie||0)+(c.eagle||0);},min:false,f:function(v){return v+' bajo par';}},
+  {k:'pares',t:'Más pares en una vuelta',v:function(c){return c.par||0;},min:false,f:function(v){return v+' pares';}},
+  {k:'racha',t:'Racha de pares o mejor',v:recRacha,min:false,f:function(v){return v+' hoyos seguidos';}},
+  {k:'nueve',t:'Mejores 9 hoyos en bruto',v:function(c){return Math.min(c.ida-c.parIda,c.vta-c.parVta);},min:true,f:function(v,c){return evoPar(v)+' en la '+((c.ida-c.parIda)<=(c.vta-c.parVta)?'ida':'vuelta');}}
+];}
+function recLideres(cards,m){
+  var vs=cards.map(function(x){return {x:x,v:m.v(x.c)};}).filter(function(o){return o.v!=null&&!isNaN(o.v);});
+  if(!vs.length) return [];
+  var best=vs.reduce(function(a,o){return m.min?Math.min(a,o.v):Math.max(a,o.v);},m.min?Infinity:-Infinity);
+  return vs.filter(function(o){return o.v===best;});
+}
+function recDonde(x){return esc(x.campo)+' · T'+x.c.ntorn+(x.t.dobleVuelta&&x.c.ronda?' '+x.c.ronda+'ª vuelta':'')+' · '+(x.c.fecha?fCorta(x.c.fecha)+' ':'')+x.c.temp;}
+function recHitos(cards,nom){
+  var o=[];cards.forEach(function(x){if(nom&&norm(x.c.nombre)!==norm(nom))return;Object.keys(x.c.hoyos).forEach(function(k){var h=x.c.hoyos[k];if(h&&h.b>0&&h.p&&h.b-h.p<=-2)o.push({x:x,h:+k,b:h.b,p:h.p,tipo:h.b===1?'Hoyo en uno':h.b-h.p<=-3?'Albatros':'Eagle'});});});
+  return o.sort(function(a,b){return (b.x.c.fecha||'').localeCompare(a.x.c.fecha||'')||a.h-b.h;});
+}
+function recCarrera(clas){
+  var v={},n={};clas.forEach(function(r){if(r.tipoParticipacion==='Inv')return;var j=nombreDe(r.idTempJugador);n[j]=(n[j]||0)+1;if(r.rankingSocios===1)v[j]=(v[j]||0)+1;});
+  var top=function(o){return Object.keys(o).map(function(k){return {j:k,n:o[k]};}).sort(function(a,b){return b.n-a.n||a.j.localeCompare(b.j);});};
+  return {victorias:top(v),torneos:top(n)};
+}
+function recFila(titulo,quien,valor,donde){
+  return '<div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line2)"><span style="flex:1;min-width:0"><span class="xs muted" style="display:block">'+titulo+'</span><b style="font-size:15px">'+quien+'</b>'+(donde?'<span class="xs muted" style="display:block;line-height:1.45">'+donde+'</span>':'')+'</span><b class="right" style="white-space:nowrap;color:var(--navy)">'+valor+'</b></div>';
+}
+function recLineas(L){var uno=L.length===1;var ns=L.map(function(o){return o.x.c.nombre;}).filter(function(v,i,a){return a.indexOf(v)===i;});return {quien:ns.length===1?esc(ns[0]):'Empate entre '+ns.length,donde:L.map(function(o){return (uno?'':'<b style="color:var(--ink)">'+esc(o.x.c.nombre)+'</b> · ')+recDonde(o.x);}).join('<br>'),uno:uno};}
+function recEstadisticasHtml(R){
+  var soc=R.cards.filter(function(x){return x.socio;}), hitos=recHitos(R.cards).filter(function(o){return o.tipo!=='Eagle';});
+  var h='<section class="card" style="padding:12px 14px"><div class="head" style="margin:0 0 4px"><h2>Récords e hitos del circuito</h2><span class="xs muted">desde '+Math.min.apply(null,S.temps)+'</span></div>';
+  if(hitos.length) h+='<div class="lbl" style="margin:8px 0 2px">HITOS</div>'+hitos.map(function(o){return recFila(o.tipo+' · hoyo '+o.h+' (par '+o.p+')',esc(o.x.c.nombre)+(o.x.socio?'':' <span class="xs muted">(invitado)</span>'),o.b+(o.b===1?' golpe':' golpes'),recDonde(o.x));}).join('');
+  h+='<div class="lbl" style="margin:12px 0 2px">RÉCORDS DE UNA VUELTA</div>'+recMedidas().map(function(m){var L=recLideres(soc,m);if(!L.length)return '';
+    var q=recLineas(L);return recFila(m.t,q.quien,q.uno?m.f(L[0].v,L[0].x.c):m.f(L[0].v,L[0].x.c).replace(/ \(\d+\)$/,''),q.donde);}).join('');
+  var car=recCarrera(R.clas), lista=function(a){var t=a.slice(0,3);var corte=t.length?t[t.length-1].n:0;return a.filter(function(o){return o.n>=corte;}).map(function(o){return esc(o.j)+' <b>'+o.n+'</b>';}).join(' · ');};
+  h+='<div class="lbl" style="margin:12px 0 2px">RÉCORDS DE CARRERA</div>'+
+    recFila('Más victorias','',' ','<span class="sm" style="color:var(--ink)">'+lista(car.victorias)+'</span>')+
+    recFila('Más torneos jugados','',' ','<span class="sm" style="color:var(--ink)">'+lista(car.torneos)+'</span>')+
+    '<div class="xs muted" style="padding-top:8px;line-height:1.45">Récords: solo socios. Victoria: ganar el torneo en neto entre los socios. Los eagles, uno a uno, en su tabla.</div></section>';
+  return h;
+}
+function recCampoHtml(R,campo){
+  var cs=R.cards.filter(function(x){return x.socio&&norm(x.campo)===norm(campo);});
+  if(!cs.length) return '';
+  var ms=recMedidas().filter(function(m){return m.k==='bruto'||m.k==='neto';});
+  return '<section class="card" style="padding:12px 14px"><div class="head" style="margin:0 0 4px"><h2>Récord del campo</h2><span class="xs muted">nuestro, socios</span></div>'+
+    ms.map(function(m){var L=recLideres(cs,m),q=recLineas(L);return recFila(m.t,q.quien,q.uno?m.f(L[0].v,L[0].x.c):m.f(L[0].v,L[0].x.c).replace(/ \(\d+\)$/,''),q.donde);}).join('')+'</section>';
+}
+function recJugadorHtml(R,nom){
+  var hit=recHitos(R.cards,nom), soc=R.cards.filter(function(x){return x.socio;}), mios=[];
+  recMedidas().forEach(function(m){var L=recLideres(soc,m).filter(function(o){return norm(o.x.c.nombre)===norm(nom);});if(L.length)mios.push({t:m.t,v:m.f(L[0].v,L[0].x.c),d:L.map(function(o){return recDonde(o.x);}).join('<br>')});});
+  var campos={};soc.forEach(function(x){campos[norm(x.campo)]=x.campo;});
+  Object.keys(campos).forEach(function(k){var cs=soc.filter(function(x){return norm(x.campo)===k;});
+    recMedidas().filter(function(m){return m.k==='bruto'||m.k==='neto';}).forEach(function(m){var L=recLideres(cs,m).filter(function(o){return norm(o.x.c.nombre)===norm(nom);});if(L.length)mios.push({t:'Récord de '+esc(campos[k])+' en '+m.k,v:m.f(L[0].v,L[0].x.c),d:recDonde(L[0].x)});});});
+  if(!hit.length&&!mios.length) return '';
+  return '<section class="card" style="padding:12px 14px"><div class="head" style="margin:0 0 4px"><h2>Hitos y récords</h2><span class="xs muted">todas las temporadas</span></div>'+
+    hit.map(function(o){return recFila(o.tipo+' · hoyo '+o.h+' (par '+o.p+')','',o.b+(o.b===1?' golpe':' golpes'),recDonde(o.x));}).join('')+
+    mios.map(function(r){return recFila(r.t,'',r.v,r.d);}).join('')+'</section>';
+}
+function meterAntesDelFinal(h,extra){var i=h.lastIndexOf('</div></main>');return i<0?h+extra:h.slice(0,i)+extra+h.slice(i);}
 VISTAS.estadisticas=function(campo){
   return Promise.all([base(),load('estadisticas.json'),load('campos.json')]).then(function(x){
     var cal=x[0], est=x[1]||{}, fichas=(x[2]&&x[2].hoyos)||[];
@@ -1779,6 +1863,15 @@ VISTAS.mas=function(){
 };
 
 /* ---------- eventos ---------- */
+(function(){
+  var vJ=VISTAS.jugador, vE=VISTAS.estadisticas;
+  VISTAS.jugador=function(nom){return Promise.all([vJ(nom),recDatos().catch(function(){return null;})]).then(function(r){return r[1]?meterAntesDelFinal(r[0],recJugadorHtml(r[1],nom)):r[0];});};
+  VISTAS.estadisticas=function(campo){return Promise.all([vE(campo),recDatos().catch(function(){return null;})]).then(function(r){
+    var h=r[0]; if(!r[1]) return h;
+    var rc=recCampoHtml(r[1],S.campoE||''), marca='<section class="card flush"><div style="display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px 8px"><span class="lbl">BARRAS Y VALORACIÓN';
+    h=h.indexOf(marca)>=0?h.replace(marca,rc+marca):meterAntesDelFinal(h,rc);
+    return meterAntesDelFinal(h,recEstadisticasHtml(r[1]));});};
+})();
 document.addEventListener('input',calcEvento);document.addEventListener('change',calcEvento);
 function calcEvento(e){var el=e.target;if(!el||!el.getAttribute||el.getAttribute('data-act')!=='hcpCalc')return;
   var box=el.closest('[data-calc]'); if(!box)return; var bs=CALC[box.getAttribute('data-calc')]||[];
