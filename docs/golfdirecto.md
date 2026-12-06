@@ -311,3 +311,14 @@ duración propia − duración de la partida de delante. La de delante: en suces
 tee; a tiro, la anterior del mismo tee si la hay o la que salió a la vez del hoyo siguiente. Si no hay
 comparación limpia (hueco delante, o una tanda posterior por ese hoyo que se mete en medio, como en el T4
 y el T6), no se mide: con salidas mezcladas la diferencia de duraciones sale sesgada.
+
+**Jugadores lentos (solo comité, desde el 2026-12-06).** Idea de Álvaro: uno a uno no se puede medir,
+pero sí ver en qué partidas está cada uno. Dato elegido: la **pérdida frente a la partida de delante**,
+porque la duración o el retraso cargan a todas las partidas de detrás con la lentitud de una. Los
+negativos cuentan 0 (no se puede adelantar a la de delante; si tardó más, se retrasó por otra cosa:
+en el T4 y el T6 la partida del 18 se encuentra en el 1 la tanda posterior). A cada jugador se le suma
+la pérdida de sus partidas, y un modelo (mínimos cuadrados con ridge, λ = 1) reparte la de cada
+partida entre sus jugadores aprovechando que las partidas cambian de un torneo a otro. Lo calcula el
+Worker en `GET /comite/ritmo?temporada=AAAA` (con clave) y lo enseña «Comité → Ritmo de juego por
+jugador». Con 2026 (33 partidas medibles, 3 a 7 por jugador) se ve una señal en los dos primeros y
+poco más: es indicio de quién va en las partidas que se retrasan, no prueba de quién es el lento.
