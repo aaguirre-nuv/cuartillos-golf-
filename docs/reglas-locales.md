@@ -1,6 +1,6 @@
 # Reglas locales y condiciones de la competición del circuito · propuesta
 
-**Borrador para el comité, empezado el 2026-12-06** a petición de Álvaro. Nada de esto está aprobado: cada
+**Borrador para el comité, empezado el 2026-12-06** (1, 3, 4 y 5 aprobadas por Álvaro el mismo día) a petición de Álvaro. Nada de esto está aprobado: cada
 apartado acaba en **«A decidir»**. Cuando el comité lo cierre, la versión aprobada irá a la app (pantalla
 de Reglas, con las del campo de cada torneo al lado).
 
@@ -17,9 +17,13 @@ En cada torneo se juega, por este orden de prioridad:
 Salvo que se diga otra cosa, **la infracción de una regla local tiene la penalización general: dos golpes
 en stroke play** (así lo establecen también las reglas permanentes de la RFEG).
 
-**Hándicap:** las vueltas del circuito se envían a la federación, así que cualquier regla que adoptemos
-tiene que ser de las que permite el Sistema de Hándicap Mundial. Las de este documento lo son (marcado en
-cada una); un «máximo de golpes por hoyo» o recoger la bola, en cambio, **no caben en medal play neto**.
+**Modalidad: medal +4** (Álvaro, 2026-12-06). Es stroke play con **resultado máximo** (Regla 21.2): en
+cada hoyo el máximo es **par + golpes de hándicap que recibe el jugador en ese hoyo + 4**, y al llegar a él
+se puede levantar la bola y apuntar ese máximo. Vale para hándicap: el Sistema de Hándicap Mundial admite
+el resultado máximo (y para el hándicap ajusta además cada hoyo a doble bogey neto).
+
+**Hándicap:** las vueltas se envían a la federación, así que las reglas que adoptemos tienen que ser de las
+que permite el Sistema de Hándicap Mundial. Las de este documento lo son.
 
 **Fuentes:** Reglas Locales Permanentes y Condiciones de la Competición de la RFEG, enero de 2024
 ([PDF](https://www.nextcaddy.com/uploads/competiciones/pdf/3835891515_5_reglas_permanentes_rfeg_(esp_2024).pdf),
@@ -46,10 +50,9 @@ un área pequeña sin acercarse al hoyo. Es la «regla de invierno» de muchos c
 menos) o también en el rough; si hay que marcar la bola antes de levantarla (las RLM lo exigen); que una
 vez colocada, la bola está en juego y no se vuelve a levantar.
 
-**Propuesta para empezar:** **c)**, con **una tarjeta de resultados de distancia, solo en calle, marcando
-antes**, y si el campo tiene ese día su propia regla de colocación, la del campo.
-
-**A decidir:** opción y distancia.
+**Aprobado por Álvaro (2026-12-06), pendiente del comité:** **c)**, con **una tarjeta de resultados de
+distancia, solo en calle, marcando antes**, y si el campo tiene ese día su propia regla de colocación, la del
+campo.
 
 ### 2. Bola perdida o fuera de límites · RLM E-5, alternativa al golpe y distancia
 
@@ -66,6 +69,16 @@ c) En vigor solo en algunos (por ejemplo, no en la Final).
 
 **Propuesta para empezar:** **a)**, y aun así **jugar provisional** cuando haya duda, que también vale.
 
+**Dudas de Álvaro (2026-12-06):** le parece una de las reglas «más anti golf», aunque ahorra tiempo.
+**Qué se usa en Madrid:** de 14 pruebas de 2026 con reglas locales leídas enteras en NextCaddy (10 de
+Madrid: Campeonato de Madrid de 2ª y dobles profesionales en el Centro Nacional, Abierto Femenino de Madrid
+en Golf Santander, Circuito de Profesionales en El Encín y Lomas-Bosque, la jornada CSC de El Robledal, y
+pruebas de golf adaptado, infantil, pitch & putt y circuito juvenil), **ninguna aplica E-5**; casi todas
+aplican E-3. Son todas pruebas oficiales o de profesionales, justo donde la R&A no la recomienda; de torneos
+sociales como el nuestro no hay reglas publicadas. **Con medal +4** el hoyo malo ya tiene tope, así que lo
+que ahorra E-5 es sobre todo la vuelta al tee tras un fuera de límites o una bola perdida; si los grupos
+juegan provisional cuando hay duda, la ganancia es pequeña.
+
 **A decidir.**
 
 ### 3. Medidores de distancia · Regla 4.3 (y RLM G-5 si se prohíben)
@@ -75,10 +88,8 @@ Medir **desnivel o pendiente** o recibir recomendaciones de palo **no** está pe
 si el aparato lo tiene, la función debe estar desactivada. Solo se prohíben del todo poniendo la RLM G-5
 (la RFEG lo hace en pruebas profesionales).
 
-**Propuesta para empezar:** **permitidos**, con la función de pendiente desactivada, y se pueden
-compartir entre jugadores del grupo.
-
-**A decidir.**
+**Aprobado por Álvaro (2026-12-06), pendiente del comité:** **permitidos**, con la función de pendiente
+desactivada, y se pueden compartir entre jugadores del grupo.
 
 ### 4. Ritmo de juego · política del comité (Procedimientos del Comité, ritmo de juego)
 
@@ -92,17 +103,15 @@ grupo «va fuera de posición» (pierde un hoyo libre con el de delante) y qué 
 - **Tiempo de búsqueda:** 3 minutos (ya es la Regla 18.2).
 - **Objetivo de vuelta:** [a fijar, por ejemplo 4 h 30 min para grupos de 4].
 
-**A decidir:** si se queda en recomendación o si un grupo que va fuera de posición y no recupera tiene
-alguna consecuencia.
+**Aprobado por Álvaro (2026-12-06), pendiente del comité:** la propuesta, **sin penalizaciones** el primer
+año. **Falta fijar** el objetivo de duración de la vuelta.
 
 ### 5. Buggies y carros
 
 **Qué es.** Las Reglas no prohíben el buggy salvo que el comité lo diga (la RFEG sí lo restringe en sus
 pruebas con la RLM G-6). Para nosotros es más bien una condición de la competición.
 
-**Propuesta para empezar:** **permitidos** donde el campo los permita.
-
-**A decidir.**
+**Aprobado por Álvaro (2026-12-06), pendiente del comité:** **permitidos** donde el campo los permita.
 
 ---
 
@@ -127,6 +136,6 @@ Para tratar después de las cinco de arriba. Algunas ya están decididas y solo 
 
 ## Pendiente
 
-- Que el comité decida las cinco primeras.
+- Álvaro: decidir la 2 (E-5). Comité: validar las cinco y fijar el tiempo objetivo de vuelta.
 - Comprobar en la Guía Oficial los códigos E-3 y E-5 y la redacción exacta de las RLM que se adopten.
 - Pasar la versión aprobada a la app, junto a las reglas locales de cada campo.
