@@ -85,7 +85,13 @@ en `https://rfegolf.es/club/<slug>`, y el índice de todas en `https://rfegolf.e
   como lo que había). La tabla `CLUBES` del guion casa cada campo del calendario con su ficha;
   `--buscar <texto>` busca en el índice. Comprobado con Naturávila (El Fresnillo): idéntico, hoyo a hoyo.
 - La sesión en la nube necesita `rfegolf.es` entre los sitios permitidos del entorno (añadido el 2026-12-06).
-- **Cargados el 2026-12-06: Desert Springs y Aguilón** (T7), que no estaban; su par y sus golpes de
-  hándicap cuadran con nuestras tarjetas. **Sin aplicar**: en Barberán, C Nacional, Cabanillas, El Encín,
-  La Faisanera, Norba, Santander y Valdeluz la ficha de hoy trae barras nuevas o datos distintos de los
-  nuestros; el resto coincide. Pendiente de que Álvaro decida si se actualizan.
+- **La RFEG es la fuente de verdad** (Álvaro, 2026-12-06). `campos.json` es la tarjeta **de hoy** de cada
+  campo; los resultados (`tarjetas_<año>.json`) guardan el par y el neto de cada hoyo **del día que se
+  jugó** y no se tocan aunque el campo cambie después. La app enseña las tarjetas con su propio par.
+- **2026-12-06**: cargados Desert Springs y Aguilón (T7), que faltaban (su par y sus golpes de hándicap
+  cuadran con nuestras tarjetas), y actualizados todos con la ficha de hoy. Coincidían Calatayud, Layos,
+  Lerma, Naturávila, Olivar (Olivar de la Hinojosa), Palomarejos, Retamares, Saldaña y Valdecañas.
+  Cambiaron sobre todo valor de campo y slope (C Nacional, La Faisanera, Santander, Barberán…) y barras
+  nuevas; en Cabanillas, además, los metros de todas las barras y el par de 6 hoyos de las naranjas.
+  Ningún par cambió en las barras que jugamos.
+- Para refrescarlos: `python herramientas/campos_rfeg.py --todos` (simula) y `--aplicar`.

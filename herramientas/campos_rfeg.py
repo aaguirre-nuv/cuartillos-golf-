@@ -36,7 +36,7 @@ CLUBES = {
     'El Encin': 'el-encin-golf', 'La Faisanera': 'c-d-la-faisanera-golf-segovia',
     'Layos': 'layos-casa-campo-s-a', 'Lerma': 'club-de-golf-de-lerma',
     'Naturávila': 'club-deportivo-el-fresnillo', 'Norba': 'norba-club-de-golf',
-    'Palomarejos': 'palomarejos-golf', 'Retamares': 'golf-los-retamares',
+    'Olivar': 'club-de-golf-olivar-de-la-hinojosa', 'Palomarejos': 'palomarejos-golf', 'Retamares': 'golf-los-retamares',
     'Saldaña': 'club-deportivo-golf-saldana-de-burgos', 'Santander': 'golf-santander-s-a',
     'Valdecañas': 'golf-isla-valdecanas', 'Valdeluz': 'montealvar-golf-club',
 }
