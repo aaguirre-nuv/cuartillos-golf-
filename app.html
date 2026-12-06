@@ -110,7 +110,9 @@ main{padding:16px 16px 96px}
 .pagehead h1{font-family:"Barlow Condensed",sans-serif;font-size:34px;line-height:1}
 .back{color:var(--on-navy);font-size:14px;font-weight:600;min-height:40px;display:inline-flex;align-items:center;gap:6px}
 .sel{min-height:44px;border-radius:10px;border:0;padding:0 10px;font-weight:600;color:var(--navy2);background:#fff;font-size:15px}
-.sel.full{width:100%;min-height:48px;border:1px solid #C9D3E8}
+.sel.full{width:100%;min-height:48px;border:1px solid #C9D3E8;box-sizing:border-box;max-width:100%;min-width:0}
+input.sel[type=date]{-webkit-appearance:none;appearance:none;display:block;text-align:left}
+.card,.stack>*{min-width:0}
 .month{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--muted);padding:12px 2px 2px}
 .ev{display:flex;gap:12px;align-items:center;border-radius:14px;padding:10px 12px;background:#fff;border:1px solid var(--line);color:var(--ink)}
 .ev.csc{border:1px dashed var(--csc-line)}
@@ -1630,7 +1632,7 @@ function comitePeticion(){
       '<label class="xs muted" style="'+campoIn+'">TORNEO<select class="sel full" data-act="petTorneo"><option value="">Otro (campo y fecha a mano)</option>'+prox.map(function(t){return '<option value="'+esc(t.id)+'"'+(t.id===P.t?' selected':'')+'>'+esc(t.campo)+' · '+fCorta(t.fecha)+'</option>';}).join('')+'</select></label>'+
       '<label class="xs muted" style="'+campoIn+'">CAMPO<select class="sel full" data-act="petCampo"><option value="">Elige…</option>'+campos.map(function(c){return '<option'+(c===P.campo?' selected':'')+'>'+esc(c)+'</option>';}).join('')+'</select></label>'+
       '<label class="xs muted" style="'+campoIn+'">FECHA<input type="date" class="sel full" data-act="petFecha" value="'+esc(P.fecha)+'"></label><div class="grid2"><label class="xs muted" style="'+campoIn+'">HORA<input class="sel full" data-act="petHora" placeholder="11:00" value="'+esc(P.hora)+'"></label><label class="xs muted" style="'+campoIn+'">JUGADORES<input type="number" min="1" class="sel full" data-act="petJug" value="'+esc(P.jug)+'"></label></div></section>';
-    h+='<section class="card stack" style="gap:10px"><div class="sm"><b>Para:</b> '+(para.length?para.map(esc).join(', '):'<span style="color:var(--bad)">este campo no tiene correos en su ficha</span> · <a href="#/comite/campos">añadirlos</a>')+'</div>'+
+    h+='<section class="card stack" style="gap:10px"><div class="sm" style="overflow-wrap:anywhere;word-break:break-word"><b>Para:</b> '+(para.length?para.map(esc).join(', '):'<span style="color:var(--bad)">este campo no tiene correos en su ficha</span> · <a href="#/comite/campos">añadirlos</a>')+'</div>'+
       '<div class="sm"><b>Asunto:</b> '+esc(asunto)+'</div>'+
       '<textarea id="pet-cuerpo" rows="18" style="width:100%;border:1px solid #C9D3E8;border-radius:10px;padding:10px;font:inherit;font-size:14px;line-height:1.45;color:var(--ink)">'+esc(cuerpoTxt)+'</textarea>'+
       '<div class="grid2"><button class="btn line" data-act="petCopiar">Copiar el texto</button><button class="btn gold" data-act="petCorreo">Abrir en mi correo</button></div>'+
@@ -1698,7 +1700,7 @@ function comiteInscritos(){
         filas:[['Licencia','Apellidos y nombre','Hándicap'].concat(I.dni?['DNI']:[],q?['Comida']:[])].concat(js.map(function(j){return [j.licencia||'',j.apellidos+', '+j.nombre,j.hcp!=null?j.hcp:''].concat(I.dni?[j.dni||'']:[],q?[siComida(j.respuestas[q])?'Sí':String(j.respuestas[q]||'').trim()?'No':'']:[]);})),
         fichero:'Cuartillos - '+t.campo.replace(/[\\\/:*?"<>|]/g,'')+' '+t.fecha+' - inscritos.xlsx'};
       h+='<button class="btn line" data-act="insExcel">Descargar el Excel para el campo</button></section>'+
-        '<section class="card stack" style="gap:10px"><div class="sm"><b>Para:</b> '+(S.insMail.para.length?S.insMail.para.map(esc).join(', '):'<span style="color:var(--bad)">el campo no tiene correos en su ficha</span> · <a href="#/comite/campos">añadirlos</a>')+'</div><div class="sm"><b>Asunto:</b> '+esc(S.insMail.asunto)+'</div>'+
+        '<section class="card stack" style="gap:10px"><div class="sm" style="overflow-wrap:anywhere;word-break:break-word"><b>Para:</b> '+(S.insMail.para.length?S.insMail.para.map(esc).join(', '):'<span style="color:var(--bad)">el campo no tiene correos en su ficha</span> · <a href="#/comite/campos">añadirlos</a>')+'</div><div class="sm"><b>Asunto:</b> '+esc(S.insMail.asunto)+'</div>'+
         '<textarea id="ins-cuerpo" rows="14" style="width:100%;border:1px solid #C9D3E8;border-radius:10px;padding:10px;font:inherit;font-size:14px;line-height:1.45;color:var(--ink)">'+esc(lin.slice(1).join('\n').replace(/^\n+/,''))+'</textarea>'+
         '<button class="btn gold" data-act="insCorreo">Abrir en mi correo</button><div class="xs muted">El correo no puede llevar el adjunto: descarga antes el Excel y adjúntalo tú. Texto en datos/plantillas/inscritos-campo.txt.</div></section>';
     }
