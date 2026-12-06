@@ -11,6 +11,9 @@
   los hoyos jugados, solo socios clasificados), quién manda desde cuándo, tiempo en cabeza y cambios de
   líder. Cruza las tarjetas hoyo a hoyo con el ritmo de golfdirecto (`golfdirecto.md`, «Cómo fue el
   torneo»). Hay datos del T4 al T10 de 2026; la clasificación final coincide con la oficial en todos.
+  No en directo (Álvaro: para eso está el directo de golfdirecto); sale al cargar el torneo. **Pendiente
+  para la Final:** que cada jugador arranque con sus golpes de ventaja, o la clasificación final no
+  coincidirá con la oficial; se ajusta al cargar sus resultados.
 
 - **Premios de cada torneo, hecho el 2026-12-05** ([`premios.md`](premios.md)): campeones hándicap y
   scratch calculados por la app, entregas y cajas de bolas en D1, en el área del comité. Probado en la
