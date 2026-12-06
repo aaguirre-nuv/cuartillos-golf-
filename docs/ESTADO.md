@@ -6,6 +6,13 @@
 
 ## Lo siguiente (al cerrar el 2026-12-05)
 
+- **Idea para más adelante (Álvaro, 2026-12-06): reconstrucción temporal de cada torneo.** Con el ritmo
+  de golfdirecto (hora de salida, tee y `holeMinutes` de cada partida, ver «Ritmo de juego» en
+  [`golfdirecto.md`](golfdirecto.md)) se sabe a qué hora acabó cada partida cada hoyo; cruzado con las
+  tarjetas hoyo a hoyo, sale la clasificación en cada momento: quién iba líder a las 10, a las 11…, cómo
+  cambió y cuándo se decidió. Ojo con la salida a tiro (cada partida empieza en un hoyo distinto).
+  Antes, lo pequeño: sección «Ritmo de juego» en la ficha del torneo (duración, retraso, hoyos lentos).
+
 - **Premios de cada torneo, hecho el 2026-12-05** ([`premios.md`](premios.md)): campeones hándicap y
   scratch calculados por la app, entregas y cajas de bolas en D1, en el área del comité. Probado en la
   nube (API y pantalla). **Tablas creadas y Worker desplegado el mismo día** desde la nube con un token de
