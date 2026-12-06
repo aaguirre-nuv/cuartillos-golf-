@@ -102,9 +102,11 @@ grupo «va fuera de posición» (pierde un hoyo libre con el de delante) y qué 
 - **Dar paso en los pares 3** cuando el grupo de atrás espera en el tee (guía de etiqueta).
 - **Una partida no debe perder más de 15 minutos con la de delante en el total de la vuelta**
   (Álvaro, 2026-12-06): su duración menos la de la partida que juega justo delante. La app lo mide en
-  cada torneo con el ritmo de golfdirecto (ficha del torneo, «Ritmo de juego»). En 2026: T9, las de
-  las 11:50 y 12:00 con +16; T5, la de las 10:10 con +16; T7 (dos vueltas), en la 1ª la de las 10:48
-  con +25 y en la 2ª la de las 10:51 con +20; T4, T6, T8 y T10, ninguna.
+  cada torneo con el ritmo de golfdirecto (ficha del torneo, «Ritmo de juego»). Una partida de 4 no se
+  compara con una de 3 que lleva delante (la de 3 juega más deprisa), y la primera partida no se mide
+  (no tiene a nadie delante); si fue más rápida que lo previsto, la segunda se compara con lo previsto.
+  En 2026: T9, la de las 12:00 con +16; T7 (dos vueltas), en la 1ª la de las 10:48 con +25 y en la 2ª
+  la de las 10:51 con +20; T4, T5, T6, T8 y T10, ninguna.
 - **Tiempo de búsqueda:** 3 minutos (ya es la Regla 18.2).
 - **Objetivo de vuelta:** [a fijar, por ejemplo 4 h 30 min para grupos de 4].
 

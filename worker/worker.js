@@ -663,6 +663,8 @@ async function listado(db, temporada) {
 // de delante, acumulados por jugador (Álvaro, 2026-12-06; docs/golfdirecto.md, «Jugadores lentos»).
 // - La de delante: la anterior por el mismo tee; a tiro, si no la hay, la que salió a la vez del hoyo
 //   siguiente y sin otra posterior por ese hoyo. Sin comparación limpia, la partida no cuenta.
+// - Una partida de 4 tras una de 3 no se compara; tras la primera, si fue más rápida que lo previsto, la
+//   referencia es lo previsto (la primera no espera a nadie).
 // - Solo cuenta lo perdido: un valor negativo es 0 (no se puede adelantar a la de delante; si tardó
 //   más, se retrasó por otra cosa).
 // - Modelo: lo perdido por una partida ≈ media de lo que aporta cada jugador; mínimos cuadrados con
@@ -691,7 +693,12 @@ async function ritmoJugadores(request, env, datos, cors, ctx) {
         const sig = ps.filter(q => q.tee === (p.tee % 18) + 1), ig = sig.find(q => q.salida === p.salida);
         if (ig && !sig.some(q => mins(q.salida) > mins(p.salida))) de = ig;
       }
-      const dif = de ? p.duracion - de.duracion : null;
+      // 4 tras 3 no se compara; tras la primera partida, si fue más rápida que lo previsto, la referencia es lo previsto.
+      if (de && p.jugadores.length > de.jugadores.length) de = null;
+      let ref = de ? de.duracion : null;
+      const prev = d.previsto && d.previsto.total;
+      if (de && !aTiro && prev && !ps.some(q => q.tee === de.tee && mins(q.salida) < mins(de.salida))) ref = Math.max(ref, prev);
+      const dif = de ? p.duracion - ref : null;
       const pierde = dif == null ? null : Math.max(0, dif);
       if (pierde != null) obs.push({ jugadores: p.jugadores, pierde, ronda: j.nombre });
       return { salida: p.salida, tee: p.tee, duracion: p.duracion, dif, pierde, jugadores: p.jugadores };
