@@ -8,8 +8,8 @@ leyendo los **contactos del club en golfdirecto**, **lunes y viernes** (cron des
 hecha el mismo día; la primera del cron, el viernes 2026-12-11. Descartado por Álvaro: la web de la RFEG
 (su buscador da 403 a lo que no es su página) y calcular nada. **Pendiente:** comprobar el viernes que
 el cron corre y si golfdirecto refresca el hándicap de quien no juega (H4; si no, plan B de Álvaro: un
-torneo en construcción con todos y «actualizar hándicap»); y enseñarlo en la ficha del jugador,
-visible para todos, en escalones. **El histórico desde 2018 ya está junto en D1** (2.755 filas de 60
+torneo en construcción con todos y «actualizar hándicap»). **La gráfica en escalones ya está en la ficha del jugador** (2026-12-08),
+visible para todos. **El histórico desde 2018 ya está junto en D1** (2.755 filas de 60
 socios; en 2026, mediana de 5 registros por socio). Detalle en
 [`fuentes-rfeg.md`](fuentes-rfeg.md) y [`worker.md`](worker.md).
 

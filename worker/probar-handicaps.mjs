@@ -14,10 +14,11 @@ const D1 = {
       async run() { db.prepare(sql).run(...this.args); return {}; } };
     return st;
   },
-  // Como D1: el lote entero o nada.
+  // Como D1: el lote entero o nada, y devuelve el resultado de cada sentencia.
   async batch(lote) {
     db.exec('BEGIN');
-    try { for (const s of lote) await s.run(); db.exec('COMMIT'); } catch (e) { db.exec('ROLLBACK'); throw e; }
+    try { const r = []; for (const s of lote) r.push(await s.all()); db.exec('COMMIT'); return r; }
+    catch (e) { db.exec('ROLLBACK'); throw e; }
   },
 };
 
@@ -82,6 +83,22 @@ globalThis.fetch = async () => new Response('no', { status: 500 });
 try { await leer(); } catch (e) { /* esperado */ }
 const err = db.prepare("SELECT error FROM handicap_lecturas WHERE estado = 'error'").all();
 comprobar('fallo registrado como error', err.length === 1);
+
+// 7. Ruta pública de la serie de un socio: sus filas en orden, y la primera y la última lectura buena.
+const serie = async (lic) => (await worker.fetch(new Request('https://w/handicaps/' + lic), env, {})).json();
+// La ruta solo acepta licencias con forma de licencia (6 a 16 letras o cifras): las de arriba (A, B, C) no.
+let s = await worker.fetch(new Request('https://w/handicaps/B'), env, {});
+comprobar('serie: una «licencia» de una letra no se acepta (404)', s.status === 404);
+db.exec("UPDATE handicap_socios SET licencia = 'CMPRUEBA0B' WHERE licencia = 'B'");
+s = await serie('CMPRUEBA0B');
+comprobar('serie: 2 filas en orden, con valor, variación y fuente',
+  s.serie.length === 2 && s.serie[0].f < s.serie[1].f && s.serie[1].h === 21 && s.serie[1].v === 0.5 && s.serie[1].o === 'golfdirecto');
+comprobar('serie: lecturas primera y última', !!s.lecturas.primera && !!s.lecturas.ultima && s.lecturas.primera <= s.lecturas.ultima);
+db.exec("INSERT INTO handicap_socios (licencia, fecha, hcp, leido, fuente) VALUES ('CM00188458', '2026-01-01', 1.9, 'x', 'torneo')");
+s = await serie('4401188458');
+comprobar('serie: la licencia vieja de Carlos Maestro da la nueva', s.licencia === 'CM00188458' && s.serie.length === 1);
+s = await serie('NOEXISTE');
+comprobar('serie de una licencia sin datos: vacía, sin error', Array.isArray(s.serie) && s.serie.length === 0);
 
 console.log(fallos ? `${fallos} fallos` : 'todo bien');
 process.exit(fallos ? 1 : 0);

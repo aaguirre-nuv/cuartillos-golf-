@@ -336,7 +336,20 @@ versiona); la comparación, con `herramientas/handicap_contactos_vs_tarjetas.py`
   mismo día**, a propuesta de Claude: se guarda el valor en cada cambio **y** la variación respecto al
   anterior (solo la variación descuadra todo lo que viene detrás si falla una lectura), **desplegado**
   (`worker.md`); y la gráfica, en **escalones** (el hándicap vale lo mismo hasta el siguiente cambio), con
-  el tramo largo sin lecturas en **trazo discontinuo**. La gráfica está por hacer.
+  el tramo largo sin lecturas en **trazo discontinuo**. **Gráfica hecha el 2026-12-08** (Álvaro: *«empieza
+  ya con la gráfica en escalones»*): en la ficha del jugador de `app.html`, sustituye a la línea anterior
+  (que unía en diagonal los puntos de `handicaps.json`). Lee la serie del Worker por la licencia del
+  jugador (`GET /handicaps/<licencia>`); si el Worker no responde, pinta `handicaps.json` y lo dice.
+  - Escalones; **discontinuo** un tramo de más de 90 días sin ningún dato, salvo que ya lo vigile el Worker
+    (desde su primera lectura). La línea llega hasta la última lectura del Worker si el socio está en
+    golfdirecto; si no, acaba en su último dato.
+  - Más bajo, arriba (como la gráfica anterior). Periodo: 1 año, 3 años o todo. Al pasar el dedo o el
+    ratón: el hándicap, cuánto subió o bajó, **desde cuándo** (la fecha del cambio, no del último registro
+    que lo repite) y de dónde sale. Debajo, los 6 últimos cambios con «sube» o «baja».
+  - La cabecera de la ficha (la casilla «Hándicap») toma también el último valor del Worker.
+  - Probado con `worker/probar-app-handicap.mjs` (Carlos Maestro en móvil, Alfonso Hidalgo en ordenador
+    y sin Worker): 11 de 11, y mirado en capturas; en el móvil, lienzo más estrecho para que el texto de
+    los ejes se lea.
 
 ## Tarjetas de los campos · medido el 2026-12-06
 
