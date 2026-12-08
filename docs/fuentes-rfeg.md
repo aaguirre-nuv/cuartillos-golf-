@@ -301,6 +301,20 @@ versiona); la comparación, con `herramientas/handicap_contactos_vs_tarjetas.py`
   `handicap_lecturas` (cada lectura): detalle en [`worker.md`](worker.md), «Hándicap de los socios».
   Primera lectura el mismo día: 48 socios. El histórico anterior (`handicaps.json` y tarjetas) sigue en el
   repo; se junta con este cuando se enseñe en la app (Álvaro: visible para todos), que está **por hacer**.
+- **Histórico juntado el 2026-12-08** (Álvaro: *«junta el histórico desde 2018 con lo del Worker y completa
+  con los torneos nuestros… menos es nada»*). Todo en `handicap_socios` de la D1, una serie por licencia,
+  con la columna `fuente`. Guion `herramientas/handicap_historico.py` (simula y genera el SQL; reglas en su
+  cabecera), ensayo `worker/probar-historico.mjs` sobre una copia del estado de producción, y después
+  aplicado. **Medido en producción:** 2.755 filas de 60 socios, del 2018-07-29 al 2026-12-08: 2.460 de
+  `handicaps.json`, 247 de las tarjetas de 2026 y 48 del Worker; ninguna fila sin variación salvo la
+  primera de cada socio, y los 48 de golfdirecto con historia.
+  - **Las tarjetas de 2021 a 2025 no añaden nada**: todas sus fechas ya estaban en `handicaps.json`, que
+    además traía a los socios que no jugaban. Solo aportan las de 2026.
+  - **Registros por socio y año (mediana):** 2018 4 · 2019 10 · 2020 6 · 2021 15 · 2022 15 · 2023 12 ·
+    2024 12 · 2025 11 · **2026 5**, porque en 2026 solo está el hándicap de quien jugó cada torneo.
+  - **Saltado:** Íñigo Rosas (11 puntos) y Ricardo Muelas (8), que están en `handicaps.json` pero no en
+    `jugadores.json` y no tienen licencia; 4 tarjetas con hándicap 0 que faltaba; 2 tarjetas con el tope
+    de 30 (manda `handicaps.json`). Carlos Maestro, unido bajo `CM00188458` (alias de `4401188458`).
 - **Para resolver la H4:** comparar las lecturas de las próximas semanas con quién ha jugado o se ha
   inscrito en algo entre una y otra.
 - **Cómo se ve, planteado por Álvaro el 2026-12-08:** la gráfica sin «huecos», y apuntar las

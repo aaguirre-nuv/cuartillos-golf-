@@ -464,7 +464,7 @@ async function leerHandicaps(env) {
       if (r.fecha < fecha) anterior.set(r.licencia, r.hcp);
     }
     const nuevos = lecturas.filter(x => !ultimo.has(x.lic) || Math.abs(ultimo.get(x.lic) - x.hcp) >= 0.05);
-    const ins = env.DB.prepare('INSERT OR REPLACE INTO handicap_socios (licencia, fecha, hcp, variacion, leido) VALUES (?, ?, ?, ?, ?)');
+    const ins = env.DB.prepare("INSERT OR REPLACE INTO handicap_socios (licencia, fecha, hcp, variacion, leido, fuente) VALUES (?, ?, ?, ?, ?, 'golfdirecto')");
     const lote = nuevos.map(x => ins.bind(x.lic, fecha, x.hcp,
       anterior.has(x.lic) ? Math.round((x.hcp - anterior.get(x.lic)) * 10) / 10 : null, leido));
     lote.push(env.DB.prepare('INSERT INTO handicap_lecturas (leido, fecha, contactos, cambios, estado) VALUES (?, ?, ?, ?, ?)')

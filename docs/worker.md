@@ -57,6 +57,11 @@ del club (`GET /api/v2/consumer/contact`, solo lectura) y apunta en D1:
   el mismo día, la fila del día se reescribe y la variación sigue contando desde el día anterior.
   Sin nombres ni datos de contacto. La columna `variacion` se añadió el 2026-12-08 con
   `worker/migraciones/2026-12-08-variacion-handicap.sql`.
+  **Columna `fuente`** (2026-12-08, `migraciones/2026-12-08-fuente-handicap.sql`): `golfdirecto` (lo que
+  apunta el Worker), `historico` (`datos/handicaps.json`) y `torneo` (tarjetas). **El histórico desde 2018
+  está cargado en esta misma tabla** (Álvaro, 2026-12-08) con `herramientas/handicap_historico.py`: ahí
+  cada punto conocido es una fila aunque no cambie (variación 0); las del Worker, solo cuando cambia.
+  Detalle y cifras en [`fuentes-rfeg.md`](fuentes-rfeg.md), «Histórico juntado».
 - `handicap_lecturas (leido, fecha, contactos, cambios, estado, error)`: cada lectura, haya cambios o no,
   y los fallos con su mensaje.
 
