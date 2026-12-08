@@ -51,8 +51,12 @@ Rutas `/csc/...` sobre la base D1 `cuartillos`: diseño, API, claves de organiza
 `scheduled` → `leerHandicaps`, que entra en golfdirecto con `GD_USUARIO`/`GD_CLAVE`, lee los contactos
 del club (`GET /api/v2/consumer/contact`, solo lectura) y apunta en D1:
 
-- `handicap_socios (licencia, fecha, hcp, leido)`: **una fila solo cuando cambia** el hándicap de esa
-  licencia (`federated.hcpExact`). Sin nombres ni datos de contacto.
+- `handicap_socios (licencia, fecha, hcp, variacion, leido)`: **una fila solo cuando cambia** el hándicap
+  de esa licencia (`federated.hcpExact`), con el **valor** y la **variación** respecto al anterior,
+  redondeada a una décima (`null` en la primera fila de cada licencia). Si hay dos lecturas con cambio
+  el mismo día, la fila del día se reescribe y la variación sigue contando desde el día anterior.
+  Sin nombres ni datos de contacto. La columna `variacion` se añadió el 2026-12-08 con
+  `worker/migraciones/2026-12-08-variacion-handicap.sql`.
 - `handicap_lecturas (leido, fecha, contactos, cambios, estado, error)`: cada lectura, haya cambios o no,
   y los fallos con su mensaje.
 
@@ -63,8 +67,12 @@ Sin el secreto, la ruta no existe.
 **Desplegado el 2026-12-08** (versión `34fb2aaf`, sobre el despliegue del 2026-12-06 del commit `a265783`,
 que coincidía con el repo); tablas creadas con `esquema.sql`. **Primera lectura** a las 17:56 UTC por la
 ruta temporal: 48 contactos y 48 filas, iguales licencia a licencia a la foto leída esa tarde con
-`/diag/contactos`; `DIAG_TOKEN` borrado después (comprobado con `wrangler secret list`). **Sin probar
-todavía**: una lectura sin cambios y el propio cron; la primera, el viernes 2026-12-11. Para mirarlo:
+`/diag/contactos`; `DIAG_TOKEN` borrado después (comprobado con `wrangler secret list`).
+**Variación añadida y desplegada el mismo día** (versión `54ff2c26`, aprobada por Álvaro): prueba local
+`node probar-handicaps.mjs` desde `worker/` (D1 falsa en SQLite y golfdirecto simulado: primera lectura,
+sin cambios, subida y bajada con su variación, dos lecturas el mismo día y fallo registrado; 10 de 10,
+tres veces), y en producción una segunda lectura a las 18:20 UTC: **48 contactos, 0 cambios**. **Sin
+probar todavía: el propio cron**; el primero, el viernes 2026-12-11. Para mirarlo:
 `npx wrangler d1 execute cuartillos --remote --command "SELECT * FROM handicap_lecturas"`.
 Por qué y para qué: [`fuentes-rfeg.md`](fuentes-rfeg.md), «Prueba con el Worker».
 

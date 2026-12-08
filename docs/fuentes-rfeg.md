@@ -304,10 +304,11 @@ versiona); la comparación, con `herramientas/handicap_contactos_vs_tarjetas.py`
 - **Para resolver la H4:** comparar las lecturas de las próximas semanas con quién ha jugado o se ha
   inscrito en algo entre una y otra.
 - **Cómo se ve, planteado por Álvaro el 2026-12-08:** la gráfica sin «huecos», y apuntar las
-  **variaciones** (subidas y bajadas), porque el hándicap es lo acumulado. Propuesta de Claude, **sin
-  decidir**: guardar el valor en cada cambio (como ya hace `handicap_socios`) y además la variación
-  respecto al anterior, y dibujar en escalones (el hándicap vale lo mismo hasta el siguiente cambio); el
-  tramo sin lecturas, en trazo discontinuo.
+  **variaciones** (subidas y bajadas), porque el hándicap es lo acumulado. **Decidido por Álvaro el
+  mismo día**, a propuesta de Claude: se guarda el valor en cada cambio **y** la variación respecto al
+  anterior (solo la variación descuadra todo lo que viene detrás si falla una lectura), **desplegado**
+  (`worker.md`); y la gráfica, en **escalones** (el hándicap vale lo mismo hasta el siguiente cambio), con
+  el tramo largo sin lecturas en **trazo discontinuo**. La gráfica está por hacer.
 
 ## Tarjetas de los campos · medido el 2026-12-06
 

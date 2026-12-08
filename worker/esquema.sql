@@ -72,6 +72,7 @@ CREATE TABLE IF NOT EXISTS handicap_socios (
   licencia TEXT NOT NULL,
   fecha    TEXT NOT NULL,                -- día de la lectura, AAAA-MM-DD en hora de Madrid
   hcp      REAL,                         -- federated.hcpExact de golfdirecto
+  variacion REAL,                        -- hcp − el anterior de esa licencia (null en la primera fila)
   leido    TEXT NOT NULL,                -- ISO 8601 UTC
   PRIMARY KEY (licencia, fecha)
 );
