@@ -53,6 +53,10 @@ await caso('eje: el hándicap más alto arriba (Álvaro, 2026-12-08)', async () 
   const arriba = ys.reduce((a, b) => (b.y < a.y ? b : a)), abajo = ys.reduce((a, b) => (b.y > a.y ? b : a));
   if (!(arriba.v > abajo.v)) throw new Error(JSON.stringify(ys));
 });
+await caso('si el mejor se repite, la vez más reciente (Carlos: 0,8 en oct 2023 y may 2026 → may 2026)', async () => {
+  const t = (await graf(pag).locator('.grid3').innerText()).replace(/\s+/g, ' ');
+  if (!/0,8 Mejor · may 2026/.test(t)) throw new Error(t);
+});
 await caso('resumen: mejor, peor y cambio del periodo, y las dos marcas en la gráfica', async () => {
   const t = await graf(pag).innerText();
   if (!/Mejor ·/.test(t) || !/Peor ·/.test(t) || !/(Sube|Baja|Igual) desde \d{4}/.test(t)) throw new Error(t.slice(0, 300));
