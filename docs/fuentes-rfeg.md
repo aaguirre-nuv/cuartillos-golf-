@@ -296,6 +296,13 @@ versiona); la comparación, con `herramientas/handicap_contactos_vs_tarjetas.py`
   Álvaro de un torneo en construcción con los 48 socios y «actualizar hándicap»
   (`POST /player-lookup/hcp-update?game=<id>`, que **escribe** en golfdirecto: necesita su aprobación,
   sea a mano o desde el Worker).
+- **Aprobado y desplegado el 2026-12-08** (Álvaro: *«sí, despliégalo lunes y viernes»*). El dato se guarda
+  en la **D1 del Worker**, tablas `handicap_socios` (una fila por licencia solo cuando cambia) y
+  `handicap_lecturas` (cada lectura): detalle en [`worker.md`](worker.md), «Hándicap de los socios».
+  Primera lectura el mismo día: 48 socios. El histórico anterior (`handicaps.json` y tarjetas) sigue en el
+  repo; se junta con este cuando se enseñe en la app (Álvaro: visible para todos), que está **por hacer**.
+- **Para resolver la H4:** comparar las lecturas de las próximas semanas con quién ha jugado o se ha
+  inscrito en algo entre una y otra.
 
 ## Tarjetas de los campos · medido el 2026-12-06
 

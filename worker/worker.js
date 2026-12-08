@@ -31,6 +31,10 @@ const CACHE_SEG = 300;
 const LIGAS = ['ES', 'FS'];
 
 export default {
+  // Cron de wrangler.toml: lunes y viernes, hándicap de los socios desde golfdirecto.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(leerHandicaps(env).catch(e => console.error('leerHandicaps', e && e.message)));
+  },
   async fetch(request, env, ctx) {
     env = env || {};
     const origenes = ORIGENES.concat(env.ORIGEN_EXTRA ? [env.ORIGEN_EXTRA] : []);
@@ -73,6 +77,10 @@ export default {
       if (diag && env.DIAGNOSTICO === '1') return json(await diagGolfdirecto(env, diag[1]), 200, cors);
       if (url.pathname === '/diag/contactos' && env.DIAGNOSTICO === '1') return json(await diagContactos(env), 200, cors);
       // Diagnóstico de ritmo: solo con el secreto temporal DIAG_TOKEN (se borra al terminar) en la cabecera.
+      // Lectura de hándicaps fuera del cron (la primera, o tras refrescarlos): mismo secreto temporal DIAG_TOKEN.
+      if (url.pathname === '/diag/handicaps/leer' && request.method === 'POST' && env.DIAG_TOKEN && env.DIAG_TOKEN.length >= 24
+          && iguales(request.headers.get('X-Diag') || '', env.DIAG_TOKEN))
+        return json(await leerHandicaps(env), 200, { ...cors, 'Cache-Control': 'no-store' });
       const diagR = url.pathname.match(/^\/diag\/ritmo\/([0-9a-f]{24})$/);
       if (diagR && env.DIAG_TOKEN && env.DIAG_TOKEN.length >= 24 && iguales(request.headers.get('X-Diag') || '', env.DIAG_TOKEN))
         return json(await diagRitmo(env, diagR[1]), 200, { ...cors, 'Cache-Control': 'no-store' });
@@ -423,6 +431,44 @@ async function diagRitmo(env, game) {
     filas: filas ? filas.slice(1, 40).map(f => f.map((v, i) => (personal[i] ? '·' : v))) : null };
   return out;
 }
+// Hándicap de los socios (2026-12-08, docs/fuentes-rfeg.md): lunes y viernes (cron de wrangler.toml) lee
+// los contactos del club en golfdirecto con la cuenta de organizador y apunta en D1 el hándicap de cada
+// licencia solo si ha cambiado desde la última fila. Cada lectura queda en handicap_lecturas.
+async function leerHandicaps(env) {
+  const leido = new Date().toISOString(), fecha = hoyMadrid();
+  try {
+    const s = await gdSesion(env);
+    if (!s.cookie) throw new Error('sin sesión en golfdirecto: ' + JSON.stringify(s.info));
+    const cl = await gdCliente(s.cookie);
+    if (!cl.clubes.length) throw new Error('sin club en golfdirecto (status ' + cl.status + ')');
+    const cliente = cl.clubes[0].id;
+    const contactos = [];
+    for (let pag = 1; pag <= 10; pag++) {
+      const l = await gdLeer(s.cookie, '/consumer/contact?page=' + pag + '&limit=100&sort=-updatedAt', cliente);
+      const d = l.json && l.json.data;
+      if (l.status !== 200 || !d || !Array.isArray(d.docs)) throw new Error('lista de contactos: status ' + l.status);
+      contactos.push(...d.docs);
+      if (contactos.length >= (d.totalDocs || 0) || !d.docs.length) break;
+    }
+    const lecturas = contactos.map(c => ({ lic: c.federated && c.federated.license, hcp: c.federated ? c.federated.hcpExact : null }))
+      .filter(x => x.lic && typeof x.hcp === 'number');
+    const prev = await env.DB.prepare(
+      'SELECT licencia, hcp FROM handicap_socios h WHERE fecha = (SELECT MAX(fecha) FROM handicap_socios WHERE licencia = h.licencia)').all();
+    const ultimo = new Map((prev.results || []).map(r => [r.licencia, r.hcp]));
+    const nuevos = lecturas.filter(x => !ultimo.has(x.lic) || Math.abs(ultimo.get(x.lic) - x.hcp) >= 0.05);
+    const ins = env.DB.prepare('INSERT OR REPLACE INTO handicap_socios (licencia, fecha, hcp, leido) VALUES (?, ?, ?, ?)');
+    const lote = nuevos.map(x => ins.bind(x.lic, fecha, x.hcp, leido));
+    lote.push(env.DB.prepare('INSERT INTO handicap_lecturas (leido, fecha, contactos, cambios, estado) VALUES (?, ?, ?, ?, ?)')
+      .bind(leido, fecha, contactos.length, nuevos.length, 'ok'));
+    await env.DB.batch(lote);
+    return { fecha, contactos: contactos.length, conHandicap: lecturas.length, cambios: nuevos.length };
+  } catch (e) {
+    await env.DB.prepare('INSERT INTO handicap_lecturas (leido, fecha, estado, error) VALUES (?, ?, ?, ?)')
+      .bind(leido, fecha, 'error', String(e && e.message || e).slice(0, 500)).run();
+    throw e;
+  }
+}
+
 // Diagnóstico de los contactos del club (2026-12-08): ¿sirve la lista de contactos de golfdirecto como
 // fuente semanal del hándicap? Forma de /consumer/contact y de /contact/<id>/history, y por contacto SOLO
 // la licencia (ya pública en datos/jugadores.json), el hándicap y las fechas. Nada de nombres ni contacto.

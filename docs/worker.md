@@ -45,6 +45,29 @@ Rutas `/csc/...` sobre la base D1 `cuartillos`: diseño, API, claves de organiza
 [`inscripciones-csc.md`](inscripciones-csc.md). Pruebas en local: `worker/probar-csc.ps1` (API) y
 `worker/probar-app-csc.ps1` (pantalla de la app). Esquema: `worker/esquema.sql`.
 
+### Hándicap de los socios (desde el 2026-12-08)
+
+**Cron lunes y viernes a las 05:00 UTC** (`[triggers]` de `wrangler.toml`, `0 5 * * MON,FRI`):
+`scheduled` → `leerHandicaps`, que entra en golfdirecto con `GD_USUARIO`/`GD_CLAVE`, lee los contactos
+del club (`GET /api/v2/consumer/contact`, solo lectura) y apunta en D1:
+
+- `handicap_socios (licencia, fecha, hcp, leido)`: **una fila solo cuando cambia** el hándicap de esa
+  licencia (`federated.hcpExact`). Sin nombres ni datos de contacto.
+- `handicap_lecturas (leido, fecha, contactos, cambios, estado, error)`: cada lectura, haya cambios o no,
+  y los fallos con su mensaje.
+
+Lectura fuera del cron: `POST /diag/handicaps/leer` con el secreto temporal `DIAG_TOKEN` en `X-Diag`
+(`npx wrangler secret put DIAG_TOKEN`, y borrarlo después con `npx wrangler secret delete DIAG_TOKEN`).
+Sin el secreto, la ruta no existe.
+
+**Desplegado el 2026-12-08** (versión `34fb2aaf`, sobre el despliegue del 2026-12-06 del commit `a265783`,
+que coincidía con el repo); tablas creadas con `esquema.sql`. **Primera lectura** a las 17:56 UTC por la
+ruta temporal: 48 contactos y 48 filas, iguales licencia a licencia a la foto leída esa tarde con
+`/diag/contactos`; `DIAG_TOKEN` borrado después (comprobado con `wrangler secret list`). **Sin probar
+todavía**: una lectura sin cambios y el propio cron; la primera, el viernes 2026-12-11. Para mirarlo:
+`npx wrangler d1 execute cuartillos --remote --command "SELECT * FROM handicap_lecturas"`.
+Por qué y para qué: [`fuentes-rfeg.md`](fuentes-rfeg.md), «Prueba con el Worker».
+
 ## Dónde vive
 
 - **Cuenta de Cloudflare de Álvaro** (personal, no de Nuvirta), plan gratuito. Creada el 2026-12-05.
