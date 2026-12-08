@@ -169,9 +169,47 @@ momento. Lo de «sin sesión, medido el 2026-10-20» de la tabla de arriba **ya 
 - **Álvaro, 2026-12-08:** sin una forma de tener el hándicap **actual**, el histórico no le sirve; y el
   hándicap es público en la web oficial. Se le plantea la decisión de cómo consultarlo (respuesta de
   Claude del mismo día); hasta que decida, no se prueba nada más contra el endpoint.
+- **Decisión de Álvaro, 2026-12-08 (después):** *«olvídalo… reconstruyamos el hándicap con los datos que
+  tenemos… ninguno de la web»*. **Se abandona la fuente 1** (ni la consulta automática, ni la manual en
+  la página, ni pedir permiso a la federación). Ver «Reconstrucción con nuestros datos», abajo.
 - **Mientras esté abierta, la fuente 1 está en suspenso**: no se construye el *cron* ni se prueba a
   llamarla desde otro origen (el Worker), con cabeceras de navegador ni desde un navegador automatizado.
   Eso sería saltarse un bloqueo, que es justo la línea que puso Álvaro.
+
+## Reconstrucción con nuestros datos · medido el 2026-12-08
+
+Sin nada de la web: `tarjetas_<año>.json` (bruto `b`, neto `n` y par `p` de cada hoyo, `hcp` oficial del día
+y `licencia`), `calendario.json` (campo y barras de cada torneo) y `campos.json` → `slope` (valor de campo y
+slope **de hoy** por campo y barra). Guiones: `herramientas/handicap_viabilidad.py` y
+`herramientas/handicap_indice_liga.py` (pruebas, no producción).
+
+**Viabilidad.** De 1.224 tarjetas (2021-2026), **1.176 permiten calcular el diferencial**; todas con 18
+hoyos. Las 48 que no: Desert Springs / Aguilón (T7 de 2026), que no tiene fila en `campos.json` → `slope`
+con ese nombre. Con el valor de campo y el slope de hoy, el hándicap de juego recalculado cuadra con el del
+día en **1.091** (974 al 95 % y 117 al 100 %, este sobre todo en 2021); **no cuadra en 85**, donde el
+slope o el valor de campo de aquel día eran otros: su diferencial sale aproximado.
+
+**Cálculo de prueba.** Bruto ajustado hoyo a hoyo con el máximo de doble bogey neto
+(`min(b, p + 2 + (b − n))`, porque `b − n` son los golpes recibidos en el hoyo); diferencial =
+`113 / slope × (ajustado − valor de campo)`, **sin PCC**; índice = media de las mejores 8 de las últimas
+20, con la tabla del Sistema de Hándicap Mundial para menos de 20 (mínimo 3). **Sin tope blando ni duro.**
+
+**Contraste con el oficial.** Para cada vuelta, el índice calculado con las vueltas **anteriores** frente al
+`hcp` oficial de ese día: **549 comparaciones de 50 jugadores; diferencia media −0,6 (mediana −0,5),
+desviación típica 1,7; el 79 % dentro de ±2 golpes y el 95 % dentro de ±4.** Interpretación, sin medir: el
+calculado sale algo más bajo porque nuestra liga es una parte de lo que juega cada uno y faltan PCC y
+topes. Los que más vueltas tienen llevan 35 en seis años: 20 vueltas son unos dos o tres años de liga,
+así que el índice calculado reacciona despacio.
+
+**Lo que da, sin web:**
+
+- **Hándicap oficial en cada torneo**, exacto, por licencia (el `hcp` de la tarjeta), de 2021 al último
+  torneo jugado (2026-11-28, T10). Antes de 2021, `handicaps.json` (por nombre: hay que casarlo con
+  `jugadores.json`). **El «actual» es el del último torneo que jugó cada uno.**
+- **Índice de la liga**: el hándicap que tendría cada uno si solo contaran nuestros torneos. Es el
+  **nivel de juego en torneos** que Álvaro quería para elegir, y sigue al oficial de cerca.
+
+Diseño **pendiente de aprobar por Álvaro**.
 
 ## Tarjetas de los campos · medido el 2026-12-06
 
