@@ -315,6 +315,20 @@ versiona); la comparación, con `herramientas/handicap_contactos_vs_tarjetas.py`
   - **Saltado:** Íñigo Rosas (11 puntos) y Ricardo Muelas (8), que están en `handicaps.json` pero no en
     `jugadores.json` y no tienen licencia; 4 tarjetas con hándicap 0 que faltaba; 2 tarjetas con el tope
     de 30 (manda `handicaps.json`). Carlos Maestro, unido bajo `CM00188458` (alias de `4401188458`).
+  - **Álvaro, el mismo día:** Íñigo Rosas y Ricardo Muelas **ya no son de Cuartillos: fuera, de momento**.
+    Y **se registra siempre el hándicap REAL** (exacto), nunca el de juego: el tope de 30 solo afecta al de
+    juego, y **las tarjetas tienen que llevar el real** en `hcp`. `handicap_socios` ya guardaba solo el
+    real (`hcpExact` de golfdirecto y `hcp` de tarjetas e histórico); `cargar_torneo.py` lo toma de la
+    columna `HCPE` (exacto) del Excel de golfdirecto, así que lo que se cargue no repite el fallo.
+  - **Corregidas el 2026-12-08** con `herramientas/corregir_hcp_real_2023.py` las tres tarjetas de 2023 que
+    no llevaban el real (Eduardo Buendía 2023-02-19, 30,0 → 36; Juan Luis Nieto 2023-04-15, 30,0 → 34,2;
+    José Antonio Santana 2023-07-22, 0 → 26,2), con el valor de `handicaps.json` de ese día; solo cambia
+    `hcp`. Rehecha la simulación del histórico: ya no hay tarjetas distintas de `handicaps.json`. La D1 no
+    cambia (ya tenía esos valores reales).
+  - **Quedan sin hándicap real** tres tarjetas del 2021-06-05 (Álvaro Montoya, Nacho Casas, Ruslan
+    Kochman): `hcp` 0 y `hcpJ` 0, y no hay dato en `handicaps.json` ese día. Y la de Santana sigue con
+    `hcpJ` 0, aunque su neto (87 con 117 de bruto) se calculó con 30 golpes: el resultado está bien, el
+    campo no.
 - **Para resolver la H4:** comparar las lecturas de las próximas semanas con quién ha jugado o se ha
   inscrito en algo entre una y otra.
 - **Cómo se ve, planteado por Álvaro el 2026-12-08:** la gráfica sin «huecos», y apuntar las
