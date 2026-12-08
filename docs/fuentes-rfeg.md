@@ -148,7 +148,13 @@ momento. Lo de «sin sesión, medido el 2026-10-20» de la tabla de arriba **ya 
 - **Objetivo fijado por Álvaro el mismo día:** *«lo que quiero es tener el histórico del hándicap de mis
   socios»*. Dice que la sesión de `golf-dashboard` tiene el proceso para acceder; se le ha preguntado
   cuál es (endpoint, identidad, si da histórico, si funciona hoy), con la condición de la decisión de
-  arriba. **Sin respuesta todavía.**
+  arriba. **Respuesta de `golf-dashboard` (2026-12-08, leído en su código, HEAD `9f32d0b`):** allí **no
+  hay ningún proceso para otras licencias**. Todo va con la cuenta de Álvaro en la RFEG
+  (`POST api.rfegolf.es/auth/login?realm=FED`, `GET /users/me`, `GET /federated/<id>/games`), con sus
+  secretos en el Worker `golf-personal`: da **sus** vueltas oficiales con diferencial y tarjeta hoyo a
+  hoyo. Su histórico de hándicap no lo da la RFEG hecho: lo **recalcula** `build_handicap_history.py`
+  con un Excel suyo (2008-2018) y sus vueltas (2010-2026). No usan el buscador `/wp-json/handicap-search`.
+  Extenderlo a otros socios es el caso descartado por la decisión de arriba.
 - **Histórico que ya hay en el repo (medido el 2026-12-08):** `datos/handicaps.json`, 2.479 filas de 56
   jugadores en 85 fechas, del 2018-07-29 al **2025-11-22**, todas `tipo: Fed`, **por nombre y sin
   licencia**; 52 de esas fechas son de torneo. Y cada tarjeta de `tarjetas_<año>.json` (2021-2026, 1.224)
