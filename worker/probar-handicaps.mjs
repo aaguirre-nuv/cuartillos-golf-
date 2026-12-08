@@ -39,7 +39,7 @@ const leer = async () => {
   return res.json();
 };
 const c = (lic, hcp) => ({ federated: { license: lic, hcpExact: hcp } });
-const filas = () => db.prepare('SELECT licencia, fecha, hcp, variacion FROM handicap_socios ORDER BY licencia, fecha').all();
+const filas = () => db.prepare('SELECT licencia, fecha, hcp, variacion, fuente FROM handicap_socios ORDER BY licencia, fecha').all();
 let fallos = 0;
 const comprobar = (nombre, ok) => { console.log((ok ? 'OK   ' : 'FALLO') + ' ' + nombre); if (!ok) fallos++; };
 
@@ -71,6 +71,7 @@ r = await leer();
 const b = filas().filter(f => f.licencia === 'B');
 comprobar('mismo día: B sigue con 2 filas', b.length === 2);
 comprobar('mismo día: variación B +0,5 desde el día anterior', b[1].hcp === 21 && b[1].variacion === 0.5);
+comprobar('todas las filas del Worker con fuente golfdirecto', filas().every(f => f.fuente === 'golfdirecto'));
 
 // 5. Cada una de las cuatro lecturas queda registrada.
 const lect = db.prepare('SELECT estado, cambios FROM handicap_lecturas').all();
