@@ -363,9 +363,11 @@ permite. Valen, por este orden: el hándicap semanal del buscador público por l
 nuestra liga, las vueltas de un socio con su consentimiento y el histórico de OneDrive solo en el área
 del comité. Se empieza por las dos primeras. Detalle, y diseño propuesto **sin aprobar**, en
 [`fuentes-rfeg.md`](fuentes-rfeg.md), «Decisión del 2026-12-08» y «Diseño propuesto».
-**Pendiente de Álvaro:** qué miró y qué echó en falta la última vez que eligió a quién llevar a un
-partido de la CSC; si el hándicap semanal se ve en la ficha pública del jugador o solo en el comité; y
-*cron* del Worker o guion.
+**Contestado por Álvaro el mismo día:** lo que quiere para elegir es el **nivel de juego en los
+torneos**, que el hándicap (8 mejores de 20) no enseña; el hándicap semanal, visible para todos; y
+automático, lunes y viernes. **Pero el buscador público da hoy 403 («Request blocked») a una llamada
+fuera de la página** (medido el 2026-12-08; la web sí responde): la fuente 1 queda en suspenso y no se
+intenta saltar el bloqueo. Lo que queda en firme es la forma en nuestra liga con las tarjetas.
 
 ## Frente abierto · rediseño de la sección CSC (2026-10-26)
 

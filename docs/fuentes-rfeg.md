@@ -126,6 +126,29 @@ La respuesta puede cambiar qué se enseña; no cambia de dónde salen los datos.
 Preguntas para Álvaro, además de la de arriba: si el hándicap semanal se enseña a todos en la ficha del
 jugador o solo en el área del comité; y si el *cron* del Worker le vale o prefiere el guion.
 
+### Respuestas de Álvaro (2026-12-08)
+
+- **Qué quiere para elegir:** el **nivel de juego en los torneos**, que el hándicap no enseña porque sale
+  de las 8 mejores de las últimas 20. Preguntó si el buscador deja sacar las tarjetas que componen el
+  hándicap: **no**. Lo medido el 2026-10-20 da solo hándicap y fecha de su último cambio, sin vueltas; las
+  20 últimas solo se ven en MIGOLF con sesión, y para los datos de uno mismo (decisión de arriba).
+- **Hándicap semanal:** visible para **todos**, en la ficha del jugador.
+- **Frecuencia:** automática, **lunes y viernes**.
+
+### Corrección · el buscador público responde 403 (medido el 2026-12-08)
+
+Desde esta máquina, con `curl`, una sola llamada a
+`/wp-json/handicap-search/v1/search?q=CME6628917&size=1` devuelve **403 de CloudFront, «Request
+blocked»** (HTML, no JSON). La página `consulta-handicap` y `club-sitemap.xml` dan **200** en ese mismo
+momento. Lo de «sin sesión, medido el 2026-10-20» de la tabla de arriba **ya no se puede dar por bueno**.
+
+- **H2 · ABIERTA.** El 403 es una regla del cortafuegos de la RFEG contra clientes que no son la propia
+  página (no navegador), y no algo pasajero. Lo que la falsearía: que la misma llamada vuelva a dar 200
+  otro día desde la misma máquina, sin cambiar nada.
+- **Mientras esté abierta, la fuente 1 está en suspenso**: no se construye el *cron* ni se prueba a
+  llamarla desde otro origen (el Worker), con cabeceras de navegador ni desde un navegador automatizado.
+  Eso sería saltarse un bloqueo, que es justo la línea que puso Álvaro.
+
 ## Tarjetas de los campos · medido el 2026-12-06
 
 Los datos de `datos/campos.json` (par, hándicap y metros de cada hoyo por barra, valor de campo y slope)
