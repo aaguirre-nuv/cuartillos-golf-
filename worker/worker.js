@@ -433,7 +433,9 @@ async function diagRitmo(env, game) {
 }
 // Hándicap de los socios (2026-12-08, docs/fuentes-rfeg.md): lunes y viernes (cron de wrangler.toml) lee
 // los contactos del club en golfdirecto con la cuenta de organizador y apunta en D1 el hándicap de cada
-// licencia solo si ha cambiado desde la última fila. Cada lectura queda en handicap_lecturas.
+// licencia solo si ha cambiado desde la última fila, con su valor y su variación (decisión de Álvaro,
+// 2026-12-08: el valor se sostiene solo y la variación es la resta con el anterior). Cada lectura queda
+// en handicap_lecturas.
 async function leerHandicaps(env) {
   const leido = new Date().toISOString(), fecha = hoyMadrid();
   try {
@@ -452,12 +454,19 @@ async function leerHandicaps(env) {
     }
     const lecturas = contactos.map(c => ({ lic: c.federated && c.federated.license, hcp: c.federated ? c.federated.hcpExact : null }))
       .filter(x => x.lic && typeof x.hcp === 'number');
-    const prev = await env.DB.prepare(
-      'SELECT licencia, hcp FROM handicap_socios h WHERE fecha = (SELECT MAX(fecha) FROM handicap_socios WHERE licencia = h.licencia)').all();
-    const ultimo = new Map((prev.results || []).map(r => [r.licencia, r.hcp]));
+    // Último valor de cada licencia (para saber si ha cambiado) y último de antes de hoy (para la variación:
+    // si hoy ya hubo una lectura con cambio, la fila de hoy se reescribe y su variación sigue contando
+    // desde el día anterior).
+    const prev = await env.DB.prepare('SELECT licencia, fecha, hcp FROM handicap_socios ORDER BY licencia, fecha').all();
+    const ultimo = new Map(), anterior = new Map();
+    for (const r of prev.results || []) {
+      ultimo.set(r.licencia, r.hcp);
+      if (r.fecha < fecha) anterior.set(r.licencia, r.hcp);
+    }
     const nuevos = lecturas.filter(x => !ultimo.has(x.lic) || Math.abs(ultimo.get(x.lic) - x.hcp) >= 0.05);
-    const ins = env.DB.prepare('INSERT OR REPLACE INTO handicap_socios (licencia, fecha, hcp, leido) VALUES (?, ?, ?, ?)');
-    const lote = nuevos.map(x => ins.bind(x.lic, fecha, x.hcp, leido));
+    const ins = env.DB.prepare('INSERT OR REPLACE INTO handicap_socios (licencia, fecha, hcp, variacion, leido) VALUES (?, ?, ?, ?, ?)');
+    const lote = nuevos.map(x => ins.bind(x.lic, fecha, x.hcp,
+      anterior.has(x.lic) ? Math.round((x.hcp - anterior.get(x.lic)) * 10) / 10 : null, leido));
     lote.push(env.DB.prepare('INSERT INTO handicap_lecturas (leido, fecha, contactos, cambios, estado) VALUES (?, ?, ?, ?, ?)')
       .bind(leido, fecha, contactos.length, nuevos.length, 'ok'));
     await env.DB.batch(lote);
