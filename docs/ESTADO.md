@@ -367,7 +367,11 @@ del comité. Se empieza por las dos primeras. Detalle, y diseño propuesto **sin
 torneos**, que el hándicap (8 mejores de 20) no enseña; el hándicap semanal, visible para todos; y
 automático, lunes y viernes. **Pero el buscador público da hoy 403 («Request blocked») a una llamada
 fuera de la página** (medido el 2026-12-08; la web sí responde): la fuente 1 queda en suspenso y no se
-intenta saltar el bloqueo. Lo que queda en firme es la forma en nuestra liga con las tarjetas.
+intenta saltar el bloqueo. **Después, Álvaro: nada de la web; se reconstruye el hándicap con nuestros
+datos.** Medido: el índice calculado solo con nuestras tarjetas sigue al oficial del día (media −0,6,
+79 % dentro de ±2 golpes), y el hándicap oficial de cada uno está en sus tarjetas hasta el T10 de 2026.
+Diseño pendiente de su visto bueno: [`fuentes-rfeg.md`](fuentes-rfeg.md), «Reconstrucción con nuestros
+datos».
 
 ## Frente abierto · rediseño de la sección CSC (2026-10-26)
 
