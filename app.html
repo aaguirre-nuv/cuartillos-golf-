@@ -1213,10 +1213,14 @@ function hcpGrafica(d,nom){
   });
   var cx=X(fin).toFixed(1), cy=Y(ult.h).toFixed(1);
   // Datos representativos del periodo (Álvaro, 2026-12-08): el mejor y el peor, marcados en su escalón.
-  var iMin=0,iMax=0; vis.forEach(function(p,i){if(p.h<vis[iMin].h)iMin=i;if(p.h>vis[iMax].h)iMax=i;});
+  // Si se repite, la vez más reciente (Álvaro, 2026-12-08), desde que llegó a ese valor en esa racha.
+  var iMin=0,iMax=0; vis.forEach(function(p,i){if(p.h<=vis[iMin].h)iMin=i;if(p.h>=vis[iMax].h)iMax=i;});
+  var inicioRacha=function(i){while(i>0&&vis[i-1].h===vis[i].h)i--;return i;};
+  iMin=inicioRacha(iMin); iMax=inicioRacha(iMax);
   var desdeDe=function(i){return vis[i].desde||vis[i].f;};
   var marca=function(i,arriba){
-    var p=vis[i], hasta=vis[i+1]?vis[i+1].f:fin, xm=(X(p.f)+X(hasta))/2;
+    var p=vis[i], k=i+1; while(vis[k]&&vis[k].h===p.h)k++;
+    var hasta=vis[k]?vis[k].f:fin, xm=(X(p.f)+X(hasta))/2;
     xm=Math.max(ml+16,Math.min(W-mr-16,xm));
     // Encima del escalón el peor y debajo el mejor; si no cabe junto al borde, al otro lado.
     var yy=Y(p.h)+(arriba?-8:16);

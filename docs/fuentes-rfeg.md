@@ -347,7 +347,8 @@ versiona); la comparación, con `herramientas/handicap_contactos_vs_tarjetas.py`
     hacia abajo»*; la primera iba al revés, como la gráfica anterior). **Datos representativos** (Álvaro:
     *«poner algún dato… los más representativos»*; interpretado por Claude, a confirmar): encima, tres
     cifras del periodo elegido (mejor, peor, con el mes en que llegó a él, y cuánto sube o baja), y en la
-    gráfica, el mejor y el peor marcados en su escalón. Periodo: 1 año, 3 años o todo. Al pasar el dedo o el
+    gráfica, el mejor y el peor marcados en su escalón. **Si el mejor o el peor se repiten, la vez más reciente**
+    (Álvaro, 2026-12-08). Periodo: 1 año, 3 años o todo. Al pasar el dedo o el
     ratón: el hándicap, cuánto subió o bajó, **desde cuándo** (la fecha del cambio, no del último registro
     que lo repite) y de dónde sale. Debajo, los 6 últimos cambios con «sube» o «baja».
   - La cabecera de la ficha (la casilla «Hándicap») toma también el último valor del Worker.

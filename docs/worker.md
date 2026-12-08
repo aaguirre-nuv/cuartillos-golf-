@@ -70,7 +70,7 @@ del club (`GET /api/v2/consumer/contact`, solo lectura) y apunta en D1:
 fuente; y la primera y la última lectura buena del Worker). Traduce `4401188458` a `CM00188458` (Carlos
 Maestro, pendiente 7). La usa la gráfica de la ficha del jugador de `app.html`. Pruebas:
 `probar-handicaps.mjs` (16 casos, también la ruta) y `probar-app-handicap.mjs` (la app en Edge sin
-ventana contra el Worker publicado, 13 casos).
+ventana contra el Worker publicado, 14 casos).
 
 Lectura fuera del cron: `POST /diag/handicaps/leer` con el secreto temporal `DIAG_TOKEN` en `X-Diag`
 (`npx wrangler secret put DIAG_TOKEN`, y borrarlo después con `npx wrangler secret delete DIAG_TOKEN`).
