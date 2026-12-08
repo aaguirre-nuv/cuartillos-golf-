@@ -145,6 +145,15 @@ momento. Lo de «sin sesión, medido el 2026-10-20» de la tabla de arriba **ya 
 - **H2 · ABIERTA.** El 403 es una regla del cortafuegos de la RFEG contra clientes que no son la propia
   página (no navegador), y no algo pasajero. Lo que la falsearía: que la misma llamada vuelva a dar 200
   otro día desde la misma máquina, sin cambiar nada.
+- **Objetivo fijado por Álvaro el mismo día:** *«lo que quiero es tener el histórico del hándicap de mis
+  socios»*. Dice que la sesión de `golf-dashboard` tiene el proceso para acceder; se le ha preguntado
+  cuál es (endpoint, identidad, si da histórico, si funciona hoy), con la condición de la decisión de
+  arriba. **Sin respuesta todavía.**
+- **Histórico que ya hay en el repo (medido el 2026-12-08):** `datos/handicaps.json`, 2.479 filas de 56
+  jugadores en 85 fechas, del 2018-07-29 al **2025-11-22**, todas `tipo: Fed`, **por nombre y sin
+  licencia**; 52 de esas fechas son de torneo. Y cada tarjeta de `tarjetas_<año>.json` (2021-2026, 1.224)
+  guarda el hándicap del jugador ese día y su licencia: es lo único de 2026. Todos los jugadores de
+  `jugadores.json` (2020-2026) tienen licencia.
 - **Mientras esté abierta, la fuente 1 está en suspenso**: no se construye el *cron* ni se prueba a
   llamarla desde otro origen (el Worker), con cabeceras de navegador ni desde un navegador automatizado.
   Eso sería saltarse un bloqueo, que es justo la línea que puso Álvaro.
