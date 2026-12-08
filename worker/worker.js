@@ -71,6 +71,7 @@ export default {
       // de las respuestas (campos y tipos), sin ningún valor.
       const diag = url.pathname.match(/^\/diag\/golfdirecto\/([0-9a-f]{24})$/);
       if (diag && env.DIAGNOSTICO === '1') return json(await diagGolfdirecto(env, diag[1]), 200, cors);
+      if (url.pathname === '/diag/contactos' && env.DIAGNOSTICO === '1') return json(await diagContactos(env), 200, cors);
       // Diagnóstico de ritmo: solo con el secreto temporal DIAG_TOKEN (se borra al terminar) en la cabecera.
       const diagR = url.pathname.match(/^\/diag\/ritmo\/([0-9a-f]{24})$/);
       if (diagR && env.DIAG_TOKEN && env.DIAG_TOKEN.length >= 24 && iguales(request.headers.get('X-Diag') || '', env.DIAG_TOKEN))
@@ -420,6 +421,33 @@ async function diagRitmo(env, game) {
   const personal = cab.map(h => /nombre|name|jugador|apellid|licen|dni|email|tel/i.test(String(h || '')));
   out.totalPlay = { status: x.status, tipo, bytes: buf.byteLength, cabeceras: cab,
     filas: filas ? filas.slice(1, 40).map(f => f.map((v, i) => (personal[i] ? '·' : v))) : null };
+  return out;
+}
+// Diagnóstico de los contactos del club (2026-12-08): ¿sirve la lista de contactos de golfdirecto como
+// fuente semanal del hándicap? Forma de /consumer/contact y de /contact/<id>/history, y por contacto SOLO
+// la licencia (ya pública en datos/jugadores.json), el hándicap y las fechas. Nada de nombres ni contacto.
+// Solo con DIAGNOSTICO=1 (wrangler dev --remote --var DIAGNOSTICO:1); en producción no existe.
+const ES_HCP_O_FECHA = /hcp|handicap|license|licence|At$|date|status|state|active|unsubscribed/i;
+function soloHcp(v, prof = 0) {
+  if (v === null || typeof v !== 'object' || prof > 4) return undefined;
+  if (Array.isArray(v)) { const a = v.slice(0, 5).map(x => soloHcp(x, prof + 1)).filter(x => x !== undefined); return a.length ? a : undefined; }
+  const o = {};
+  for (const [k, x] of Object.entries(v)) {
+    if (/email|phone|mail|tel|dni|address|name|surname|photo|birth/i.test(k)) continue;
+    if (x !== null && typeof x === 'object') { const s = soloHcp(x, prof + 1); if (s !== undefined) o[k] = s; }
+    else if (ES_HCP_O_FECHA.test(k)) o[k] = x;
+  }
+  return Object.keys(o).length ? o : undefined;
+}
+async function diagContactos(env) {
+  const s = await gdSesion(env); const cl = await gdCliente(s.cookie); const cliente = cl.clubes[0].id;
+  const l = await gdLeer(s.cookie, '/consumer/contact?page=1&limit=100&sort=-updatedAt', cliente);
+  const d = l.json && l.json.data; const docs = (d && d.docs) || [];
+  const out = { lista: { status: l.status, forma: forma(d, 0), total: d && d.totalDocs, contactos: docs.map(x => soloHcp(x)) } };
+  if (docs[0]) {
+    const h = await gdLeer(s.cookie, '/consumer/contact/' + docs[0]._id + '/history', cliente);
+    out.historialPrimero = { status: h.status, forma: forma(h.json && h.json.data, 0), valores: soloHcp(h.json && h.json.data) };
+  }
   return out;
 }
 async function diagGolfdirectoCruce(env, game) {
