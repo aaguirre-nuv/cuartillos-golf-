@@ -1,6 +1,7 @@
 # Estado del proyecto
 
-**Al 2026-12-05.** Los estados anteriores están en el historial de git.
+**Al 2026-12-08.** Los estados anteriores están en el historial de git. Lo único nuevo del 2026-12-08
+es el frente de evolución de forma y hándicap (más abajo): decisión de fuentes y diseño propuesto.
 
 ---
 
@@ -355,10 +356,16 @@ jugadores no tienen hoy fuente pública** (la página antigua de las 20 últimas
 `docs/Untitled-1.txt` y `docs/Untitled-2.txt` son el texto de los dos flujos antiguos de PAD: **sin
 subir a propósito** (pesan 6 MB y llevan el usuario de la web).
 
-**Para retomar (fin de semana del 24-25/10):** Álvaro dice que ha visto y extraído las vueltas de
-todos sin problema. Primer paso: que inicie sesión en MIGOLF y ver juntos cómo se llega a las vueltas
-de otra licencia. Después, seguir definiendo qué tiene que enseñar el microsite; quedó sin contestar
-**qué miró y qué echó en falta la última vez que eligió a quién llevar a un partido de la CSC**.
+**Retomado el 2026-12-08 desde la sesión de `golf-dashboard`.** El paso que se había apuntado (que
+Álvaro inicie sesión en MIGOLF y mirar cómo se llega a las vueltas de otra licencia) **ya no se hace**:
+decidió no usar sus credenciales de la RFEG para leer datos de otros socios ni probar si la API lo
+permite. Valen, por este orden: el hándicap semanal del buscador público por licencia, las tarjetas de
+nuestra liga, las vueltas de un socio con su consentimiento y el histórico de OneDrive solo en el área
+del comité. Se empieza por las dos primeras. Detalle, y diseño propuesto **sin aprobar**, en
+[`fuentes-rfeg.md`](fuentes-rfeg.md), «Decisión del 2026-12-08» y «Diseño propuesto».
+**Pendiente de Álvaro:** qué miró y qué echó en falta la última vez que eligió a quién llevar a un
+partido de la CSC; si el hándicap semanal se ve en la ficha pública del jugador o solo en el comité; y
+*cron* del Worker o guion.
 
 ## Frente abierto · rediseño de la sección CSC (2026-10-26)
 

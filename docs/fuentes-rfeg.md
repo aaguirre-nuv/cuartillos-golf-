@@ -3,7 +3,8 @@
 **Medido el 2026-10-20.** Exploración para el frente nuevo de **evolución semanal de forma y hándicap
 de cada jugador**, pensado como ayuda para seleccionar a quién llevar a la CSC (ver
 [`reglamento-csc-2026.md`](reglamento-csc-2026.md) §15, donde quedó apuntado separar **forma** e
-**implicación** para 2027). Todavía no hay diseño aprobado: esto es solo qué fuentes hay y qué dan.
+**implicación** para 2027). Todavía no hay diseño aprobado: esto es qué fuentes hay, qué dan y, desde el
+**2026-12-08**, cuáles se pueden usar y el diseño propuesto (al final).
 
 ## Lo que había · dos flujos de Power Automate Desktop, abandonados
 
@@ -62,15 +63,68 @@ se pueden ver las vueltas de otro jugador. El inicio de sesión lo tendría que 
 
 ## Lo que queda abierto
 
-- **H1 · EN VALIDACIÓN.** No hay hoy una fuente **pública** de las **vueltas** de otros jugadores: la del
-  servidor antiguo está rota y la web nueva sin sesión solo da el hándicap. **Álvaro, 2026-10-20:** *«he
-  visto y extraído las vueltas de todos… sin problema»*. **Sin medir** si fue desde MIGOLF
-  (`app.rfegolf.es`) o con los flujos antiguos. **Lo primero al retomar:** que Álvaro inicie sesión en
-  MIGOLF en el navegador compartido y mirar cómo se llega a las vueltas de otra licencia, y si hay una
-  API por debajo como en el buscador público.
+- **H1 · DESCARTADA COMO VÍA el 2026-12-08, por decisión y no por evidencia.** No hay hoy una fuente
+  **pública** de las **vueltas** de otros jugadores: la del servidor antiguo está rota y la web nueva sin
+  sesión solo da el hándicap. **Álvaro, 2026-10-20:** *«he visto y extraído las vueltas de todos… sin
+  problema»*. El paso siguiente que se había apuntado era iniciar sesión en MIGOLF y mirar si desde ahí
+  se llega a las vueltas de otra licencia. **Ya no se hace** (ver la decisión de abajo). Queda **sin
+  medir**, y así se queda, si MIGOLF o `api.rfegolf.es` lo permiten: no se prueba.
 - Con lo medido sí es posible, sin sesión, una **foto semanal del hándicap** de cada socio desde el
   buscador nuevo, enlazada con el histórico que ya hay (`datos/handicaps.json` desde 2018 y
   `Handicap actual.xlsx` desde 2025-02).
+
+## Decisión del 2026-12-08 · solo fuentes legítimas
+
+Tomada por Álvaro en la sesión de `golf-dashboard`, y trasladada aquí por esa sesión el mismo día.
+
+**No se usan credenciales personales de la RFEG para leer datos de otras licencias.** Álvaro tiene
+acceso con las suyas a `api.rfegolf.es` / MIGOLF (lo usa el Worker `golf-personal` de `golf-dashboard`),
+pero ese acceso es para **los datos de uno mismo**. No se usa para leer vueltas de otros socios **ni se
+prueba si la API lo permite**. La línea, en palabras de Álvaro: *«sin infringir ningún bloqueo»*.
+Reconsiderar solo si la RFEG ofrece al club una vía oficial (fuente 3).
+
+Fuentes que sí valen, por orden de prioridad:
+
+| # | Fuente | Qué da | Condición |
+|---|---|---|---|
+| 1 | Buscador público de hándicap, `GET https://rfegolf.es/wp-json/handicap-search/v1/search?q=<licencia>&size=1`, sin sesión (medido el 2026-10-20) | Hándicap actual y fecha de su último cambio, una vez por semana | Por **licencia**, sacada de nuestro maestro (`datos/jugadores.json`), nunca buscando por club. Volumen bajo: los socios de la temporada, una llamada cada uno por semana y con pausa entre llamadas |
+| 2 | Tarjetas hoyo a hoyo de los torneos de la liga (`datos/tarjetas_<año>.json`, de golfdirecto, donde estamos como organizadores) | Forma en **nuestras** competiciones | Ya están en el repo |
+| 3 | Vueltas completas de un socio | Forma fuera del club | **Solo con su consentimiento**: que las exporte él desde MIGOLF o lo autorice por escrito; o que el club pregunte a la federación si hay una vía oficial |
+| 4 | Histórico ya extraído en OneDrive (`Golf\Cuartillos\Comité Dirección\Jugadores\`: `Vueltas.xlsx` hasta 2024-03-16 y `HandicapMundial\` hasta 2025-11-23) | Punto de partida histórico | **Solo en el área del comité** (D1 con clave), **nunca en el repo ni en la parte pública de la app** |
+
+Se empieza por **1 + 2**. Las fuentes 3 y 4 no entran en la primera fase.
+
+## Diseño propuesto · pendiente de Álvaro (2026-12-08)
+
+Propuesta de Claude, **sin aprobar**. Antes de cerrarla falta la pregunta que quedó sin contestar el
+2026-10-20: **qué miró Álvaro y qué echó en falta la última vez que eligió a quién llevar a la CSC**.
+La respuesta puede cambiar qué se enseña; no cambia de dónde salen los datos.
+
+1. **Hándicap semanal (fuente 1).** Un *cron trigger* semanal del Worker (lunes de madrugada) recorre las
+   licencias de los socios de la temporada en curso, pregunta al buscador público y guarda en una tabla
+   D1 `handicap_semanal` (licencia, fecha de la foto, `handicap`, `date_hdc_updated_at`). Solo se guarda
+   fila nueva si el hándicap o su fecha cambian. Un *endpoint* público del Worker devuelve la serie de
+   un jugador: el hándicap ya es público en la RFEG. No depende de que nadie ejecute nada en su máquina.
+   Alternativa: un guion `herramientas/handicap_rfeg.py` que añada a `datos/handicaps.json`; es más
+   sencillo pero alguien tiene que lanzarlo cada semana.
+   **Hueco a resolver:** `handicaps.json` va por **nombre**, no por licencia; para enlazar las dos series
+   hay que casarlas por `jugadores.json` (nombre + temporada → licencia), y vigilar los cambios de
+   licencia (caso de Carlos Maestro).
+2. **Forma en la liga (fuente 2).** Calculada por `app.html` con las tarjetas, sin fichero aparte, como
+   los récords. Medida base: **golpes respecto a su hándicap de juego** en cada torneo (`netoTotal −
+   parTotal`), exacta con lo que guardamos. Encima, media de los últimos 3 y 5 torneos y tendencia. El
+   **diferencial** del Sistema de Hándicap Mundial (comparable con el índice) sería mejor, pero necesita el
+   valor de campo y el slope **del día**, y `campos.json` guarda los de hoy (en 2025:6 y en La Faisanera
+   2025:9 y 2026:8 ya no coinciden): queda para un segundo paso, si se guarda la barra y su slope al cargar
+   cada torneo.
+3. **Dónde se ve.** En la ficha del jugador (`#/jugador`): una gráfica con el hándicap semana a semana
+   (escalones) y, encima, un punto por torneo de la liga con sus golpes respecto al hándicap. La tabla
+   comparativa para elegir convocados de la CSC **no se hace todavía**: está el freno sobre la sección
+   CSC hasta definir su reforma (`rediseno-csc.md`). Cuando se haga, iría en el área del comité y
+   separaría **forma** de **implicación**, como quedó apuntado en `reglamento-csc-2026.md` §15.
+
+Preguntas para Álvaro, además de la de arriba: si el hándicap semanal se enseña a todos en la ficha del
+jugador o solo en el área del comité; y si el *cron* del Worker le vale o prefiere el guion.
 
 ## Tarjetas de los campos · medido el 2026-12-06
 
