@@ -231,6 +231,37 @@ que todos se pasaron por la federación. Hoy el hándicap que vale es el oficial
   247 tarjetas de 2026.
 - Va **por nombre, sin licencia**.
 
+### Fuente nueva · los contactos del club en golfdirecto (2026-12-08)
+
+El flujo de Power Automate que daba el hándicap de **todos** los socios en cada fecha de
+`handicaps.json` es el que dejó de funcionar (Álvaro, 2026-12-08). Álvaro propone **golfdirecto**, donde el
+club es organizador, y enseña la pantalla **Contactos** (`/client/695f774869f4f8374d4fd605/contact/list`,
+captura del 2026-12-08): **48 contactos, 48 activos, 0 sin licencia**, lista «Cuartillos 2026», y por
+socio licencia, club, provincia, estado, **HCP** y **Actualizado** (ordenada por esa columna, la más
+reciente era del **17-nov-2026**, aunque el T10 se jugó el 28-nov).
+
+Leído en el JavaScript público de su web (bajado sin sesión el 2026-12-08, **sin probar con la cuenta**);
+todas bajo `/api/v2/consumer/` con la cabecera `client`, como las de inscripciones:
+
+| Llamada | Para qué la usa su web |
+|---|---|
+| `GET /contact` (pantalla `contact/list`) | La lista de contactos |
+| `GET /export/contact/xlsx` (`?tag=<lista>`) | El botón «Exportar a Excel» |
+| `GET /contact/<id>` y `GET /contact/<id>/history` | La ficha de un contacto y su pestaña de historial (sin saber qué trae) |
+| `GET /contact/player/<federatedId>` y `/history` | Ficha de un jugador federado que no es contacto |
+| `GET /federated/search`, `/federated/search/one`, `/rfeg/federated/search` | Buscar un federado por licencia o nombre («Añadir federado») |
+| `POST /player-lookup/hcp-update` (`?game=<id>`) | Actualizar el hándicap de los jugadores **de un torneo**, no de los contactos |
+
+**Valoración de Claude:** leer la lista de contactos del club es usar una función que golfdirecto da al
+club como organizador, con la cuenta de Álvaro, que el Worker ya usa para leer (decisión del
+2026-12-05); no se salta nada. Buscar federados uno a uno para refrescar el hándicap sería usar «Añadir
+federado» para otra cosa: no se propone.
+
+- **H3 · ABIERTA.** golfdirecto **no** refresca solo el hándicap de los contactos cada semana; «Actualizado»
+  cambia por otros motivos (alta, edición, inscripción). Lo que la sostiene: ningún contacto actualizado
+  después del 17-nov, con un torneo el 28-nov y hoy 8-dic. Lo que la falsearía: que la lista cambie de
+  un lunes a otro sin que nadie toque nada, o que la ayuda de golfdirecto diga que se sincroniza.
+
 ## Tarjetas de los campos · medido el 2026-12-06
 
 Los datos de `datos/campos.json` (par, hándicap y metros de cada hoyo por barra, valor de campo y slope)
