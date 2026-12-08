@@ -1,4 +1,4 @@
-"""Prueba de viabilidad (2026-12-08): ¿se puede calcular el diferencial WHS de cada tarjeta con lo que hay en datos/? Uso: python herramientas/handicap_viabilidad.py <raíz del repo>"""
+"""DESCARTADO por Álvaro el 2026-12-08 (no se calcula nada; ver docs/fuentes-rfeg.md). Prueba de viabilidad (2026-12-08): ¿se puede calcular el diferencial WHS de cada tarjeta con lo que hay en datos/? Uso: python herramientas/handicap_viabilidad.py <raíz del repo>"""
 import json, glob, collections, sys
 
 R = sys.argv[1]

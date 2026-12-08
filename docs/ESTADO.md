@@ -368,10 +368,10 @@ torneos**, que el hándicap (8 mejores de 20) no enseña; el hándicap semanal, 
 automático, lunes y viernes. **Pero el buscador público da hoy 403 («Request blocked») a una llamada
 fuera de la página** (medido el 2026-12-08; la web sí responde): la fuente 1 queda en suspenso y no se
 intenta saltar el bloqueo. **Después, Álvaro: nada de la web; se reconstruye el hándicap con nuestros
-datos.** Medido: el índice calculado solo con nuestras tarjetas sigue al oficial del día (media −0,6,
-79 % dentro de ±2 golpes), y el hándicap oficial de cada uno está en sus tarjetas hasta el T10 de 2026.
-Diseño pendiente de su visto bueno: [`fuentes-rfeg.md`](fuentes-rfeg.md), «Reconstrucción con nuestros
-datos».
+datos.** Se probó a calcular un índice con nuestras tarjetas y **Álvaro lo descartó: no se calcula nada,
+se va almacenando el hándicap oficial**. El almacén es `handicaps.json`, igual que el `hcp` de las
+tarjetas en 971 de 974 casos, **parado desde el 2025-11-22**: `cargar_torneo.py` no lo escribe. Ver
+[`fuentes-rfeg.md`](fuentes-rfeg.md), «Corrección · no se calcula nada; se almacena».
 
 ## Frente abierto · rediseño de la sección CSC (2026-10-26)
 

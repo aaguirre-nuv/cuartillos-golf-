@@ -1,4 +1,4 @@
-"""Prueba (2026-12-08): índice WHS calculado solo con las vueltas de la liga frente al hándicap oficial del día. Uso: python herramientas/handicap_indice_liga.py <raíz del repo>"""
+"""DESCARTADO por Álvaro el 2026-12-08 (no se calcula nada; ver docs/fuentes-rfeg.md). Prueba (2026-12-08): índice WHS calculado solo con las vueltas de la liga frente al hándicap oficial del día. Uso: python herramientas/handicap_indice_liga.py <raíz del repo>"""
 import json, glob, collections, sys, statistics
 
 R = sys.argv[1]
