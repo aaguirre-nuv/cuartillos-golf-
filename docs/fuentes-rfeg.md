@@ -211,6 +211,26 @@ así que el índice calculado reacciona despacio.
 
 Diseño **pendiente de aprobar por Álvaro**.
 
+### Corrección · no se calcula nada; se almacena (Álvaro, 2026-12-08)
+
+**El cálculo de arriba queda descartado** (los guiones se quedan como prueba de lo que se midió, no para
+usarlos). Álvaro: *«no quiero que calculemos nada… si no tenemos todos los datos no se puede calcular
+nada… simplemente hay que ir almacenando información»*. Y **el «hándicap de la liga» no existe**: hubo un
+tiempo en que el club lo calculaba porque sus torneos no eran oficiales y no ajustaban el hándicap, hasta
+que todos se pasaron por la federación. Hoy el hándicap que vale es el oficial.
+
+**El almacén ya existe y está parado** (medido el 2026-12-08):
+
+- `datos/handicaps.json` y el `hcp` de las tarjetas son **el mismo dato**: de 974 pares fecha + jugador
+  comunes, **971 iguales**. Los 3 distintos: Eduardo Buendía (2023-02-19, 36 frente a 30), Juan Luis
+  Nieto (2023-04-15, 34,2 frente a 30) y José Antonio Santana (2023-07-22, 26,2 frente a 0); en los dos
+  primeros la tarjeta parece llevar el tope de 30 y no el hándicap exacto (**sin comprobar**).
+- `handicaps.json` guarda **unos 39 socios por fecha**, más que los que juegan cada torneo: **sin saber de
+  dónde salían** los hándicaps de los que no jugaban (pregunta a Álvaro).
+- **Se dejó de rellenar el 2025-11-22**: `cargar_torneo.py` no lo escribe. Lo de 2026 solo está en las
+  247 tarjetas de 2026.
+- Va **por nombre, sin licencia**.
+
 ## Tarjetas de los campos · medido el 2026-12-06
 
 Los datos de `datos/campos.json` (par, hándicap y metros de cada hoyo por barra, valor de campo y slope)
