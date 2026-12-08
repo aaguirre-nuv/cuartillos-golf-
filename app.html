@@ -1196,7 +1196,7 @@ function hcpGrafica(d,nom){
   var X=function(f){return ml+(t(f)-t0)/(t1-t0)*(W-ml-mr);};
   var hs=vis.map(function(p){return p.h;}), y0=Math.floor(Math.min.apply(null,hs)), y1=Math.ceil(Math.max.apply(null,hs));
   if(y1-y0<2){y0-=1;y1+=1;}
-  var Y=function(h){return mt+(h-y0)/(y1-y0)*(H-mt-mb);};   // más bajo (mejor) arriba
+  var Y=function(h){return mt+(y1-h)/(y1-y0)*(H-mt-mb);};   // más alto arriba: subir es subir (Álvaro, 2026-12-08)
   var paso=y1-y0<=4?1:y1-y0<=10?2:y1-y0<=20?5:10, g='';
   for(var yv=Math.ceil(y0/paso)*paso;yv<=y1;yv+=paso)
     g+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(yv).toFixed(1)+'" y2="'+Y(yv).toFixed(1)+'" stroke="var(--line2)" stroke-width="1"/><text x="'+(ml-6)+'" y="'+(Y(yv)+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="var(--soft)">'+yv+'</text>';
@@ -1212,16 +1212,36 @@ function hcpGrafica(d,nom){
     if(q) lleno+='M'+X(q.f).toFixed(1)+' '+Y(p.h).toFixed(1)+'V'+Y(q.h).toFixed(1);
   });
   var cx=X(fin).toFixed(1), cy=Y(ult.h).toFixed(1);
+  // Datos representativos del periodo (Álvaro, 2026-12-08): el mejor y el peor, marcados en su escalón.
+  var iMin=0,iMax=0; vis.forEach(function(p,i){if(p.h<vis[iMin].h)iMin=i;if(p.h>vis[iMax].h)iMax=i;});
+  var desdeDe=function(i){return vis[i].desde||vis[i].f;};
+  var marca=function(i,arriba){
+    var p=vis[i], hasta=vis[i+1]?vis[i+1].f:fin, xm=(X(p.f)+X(hasta))/2;
+    xm=Math.max(ml+16,Math.min(W-mr-16,xm));
+    // Encima del escalón el peor y debajo el mejor; si no cabe junto al borde, al otro lado.
+    var yy=Y(p.h)+(arriba?-8:16);
+    if(arriba&&yy<mt+4) yy=Y(p.h)+16; else if(!arriba&&yy>H-mb-4) yy=Y(p.h)-8;
+    return '<text x="'+xm.toFixed(1)+'" y="'+yy.toFixed(1)+'" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" stroke="#fff" stroke-width="3" paint-order="stroke">'+coma(p.h)+'</text>';
+  };
+  var marcas=(vis[iMax].h>vis[iMin].h?marca(iMax,true)+marca(iMin,false):'');
+  var cambio=Math.round((ult.h-vis[0].h)*10)/10;
+  var nomR={'1':'en el último año','3':'en 3 años','todo':'desde '+s[0].f.slice(0,4)}[R];
+  var mesA=function(f){return MES[fecha(f).getMonth()].slice(0,3)+' '+f.slice(0,4);};
+  var resumen='<div class="grid3" style="text-align:center">'+
+    '<div class="box"><div class="num">'+coma(vis[iMin].h)+'</div><div class="xs muted">Mejor · '+mesA(desdeDe(iMin))+'</div></div>'+
+    '<div class="box"><div class="num">'+coma(vis[iMax].h)+'</div><div class="xs muted">Peor · '+mesA(desdeDe(iMax))+'</div></div>'+
+    '<div class="box"><div class="num">'+(cambio?(cambio>0?'+':'−')+coma(Math.abs(cambio)):'0')+'</div><div class="xs muted">'+(cambio>0?'Sube ':cambio<0?'Baja ':'Igual ')+nomR+'</div></div></div>';
   var datos=esc(JSON.stringify({p:vis.map(function(p){return [p.f,p.h,p.v,p.o,p.desde||null];}),ini:ini,fin:fin,ml:ml,mr:mr,W:W,mt:mt,mb:mb,H:H,y0:y0,y1:y1}));
   var rangos=[['1','1 año'],['3','3 años'],['todo','Todo']];
   var cambios=s.filter(function(p){return p.v;}).slice(-6).reverse();
   return '<section class="card stack" style="gap:10px"><div class="head" style="margin:0"><h2>Hándicap</h2><span class="xs muted">'+coma(ult.h)+' · '+fCorta(ult.f)+' '+ult.f.slice(0,4)+'</span></div>'+
-    '<div class="chips" role="group" aria-label="Periodo">'+rangos.map(function(r){var on=R===r[0];return '<button class="chip'+(on?' on':'')+'" data-act="hcpR" data-v="'+r[0]+'" aria-pressed="'+on+'" style="min-height:34px;font-size:13px">'+r[1]+'</button>';}).join('')+'</div>'+
+    '<div class="chips" role="group" aria-label="Periodo">'+rangos.map(function(r){var on=R===r[0];return '<button class="chip'+(on?' on':'')+'" data-act="hcpR" data-v="'+r[0]+'" aria-pressed="'+on+'" style="min-height:34px;font-size:13px">'+r[1]+'</button>';}).join('')+'</div>'+resumen+
     '<div class="hcp-graf" style="position:relative;touch-action:pan-y">'+
-      '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Hándicap exacto de '+esc(nom)+' desde '+fCorta(ini)+' '+ini.slice(0,4)+': de '+coma(vis[0].h)+' a '+coma(ult.h)+'. Más bajo, arriba." data-hcp="'+datos+'" style="display:block;overflow:visible">'+
+      '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Hándicap exacto de '+esc(nom)+' desde '+fCorta(ini)+' '+ini.slice(0,4)+': de '+coma(vis[0].h)+' a '+coma(ult.h)+'; mejor '+coma(vis[iMin].h)+', peor '+coma(vis[iMax].h)+'." data-hcp="'+datos+'" style="display:block;overflow:visible">'+
         g+xs+
         '<path d="'+hueco+'" fill="none" stroke="var(--navy)" stroke-width="2" stroke-dasharray="4 4" opacity=".55"/>'+
         '<path d="'+lleno+'" fill="none" stroke="var(--navy)" stroke-width="2" stroke-linejoin="round"/>'+
+        marcas+
         '<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="var(--navy)" stroke="#fff" stroke-width="2"/>'+
         '<text x="'+(+cx+8)+'" y="'+(+cy+4)+'" font-size="13" font-weight="700" fill="var(--ink)">'+coma(ult.h)+'</text>'+
         '<line class="hcp-cruz" x1="0" x2="0" y1="'+mt+'" y2="'+(H-mb)+'" stroke="var(--muted)" stroke-width="1" style="display:none"/>'+
@@ -1233,7 +1253,7 @@ function hcpGrafica(d,nom){
     '<div class="xs muted" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">'+
       '<span><svg width="22" height="8" aria-hidden="true"><path d="M0 4H22" stroke="var(--navy)" stroke-width="2"/></svg> con datos</span>'+
       '<span><svg width="22" height="8" aria-hidden="true"><path d="M0 4H22" stroke="var(--navy)" stroke-width="2" stroke-dasharray="4 4" opacity=".55"/></svg> más de tres meses sin datos</span>'+
-      '<span>Más bajo, arriba. Hándicap exacto.</span></div>'+
+      '<span>Hándicap exacto.</span></div>'+
     (cambios.length?'<div><div class="lbl" style="margin-bottom:4px">Últimos cambios</div>'+cambios.map(function(p){return '<div style="display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--line2);font-size:14px"><span style="flex:1">'+fCorta(p.f)+' '+p.f.slice(0,4)+'</span><b>'+coma(p.h)+'</b><span class="xs muted" style="min-width:76px;text-align:right">'+hcpVar(p.v)+'</span></div>';}).join('')+'</div>':'')+
     '<div class="xs muted">'+(d.respaldo?'Sin conexión con el servidor del club: solo el histórico guardado en la web.':'Del histórico del club, del hándicap de cada torneo y, desde diciembre de 2026, de golfdirecto los lunes y viernes.')+'</div></section>';
 }
@@ -1248,7 +1268,7 @@ function hcpMover(e){
   // «Desde» es cuándo cambió a ese valor, no el último registro que lo repite (variación 0).
   var j=i; while(j>0&&d.p[j-1][1]===d.p[i][1])j--;
   var p=d.p[i].slice(); p[4]=d.p[j][4]||d.p[j][0]; p[2]=d.p[j][2];
-  var y=d.mt+(p[1]-d.y0)/(d.y1-d.y0)*(d.H-d.mt-d.mb);
+  var y=d.mt+(d.y1-p[1])/(d.y1-d.y0)*(d.H-d.mt-d.mb);
   var cr=svg.querySelector('.hcp-cruz'), pt=svg.querySelector('.hcp-punto');
   cr.setAttribute('x1',x);cr.setAttribute('x2',x);cr.style.display='';
   pt.setAttribute('cx',x);pt.setAttribute('cy',y);pt.style.display='';

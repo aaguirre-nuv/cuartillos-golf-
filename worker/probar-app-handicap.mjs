@@ -47,6 +47,18 @@ await caso('la línea tiene tramos (path con datos)', async () => {
   const d = await graf(pag).locator('svg path').nth(1).getAttribute('d');
   if (!d || d.length < 20) throw new Error('path vacío');
 });
+await caso('eje: el hándicap más alto arriba (Álvaro, 2026-12-08)', async () => {
+  const ys = await graf(pag).locator('.hcp-graf svg text[text-anchor="end"]').evaluateAll(ts =>
+    ts.map(t => ({ v: +t.textContent, y: +t.getAttribute('y') })));
+  const arriba = ys.reduce((a, b) => (b.y < a.y ? b : a)), abajo = ys.reduce((a, b) => (b.y > a.y ? b : a));
+  if (!(arriba.v > abajo.v)) throw new Error(JSON.stringify(ys));
+});
+await caso('resumen: mejor, peor y cambio del periodo, y las dos marcas en la gráfica', async () => {
+  const t = await graf(pag).innerText();
+  if (!/Mejor ·/.test(t) || !/Peor ·/.test(t) || !/(Sube|Baja|Igual) desde \d{4}/.test(t)) throw new Error(t.slice(0, 300));
+  const n = await graf(pag).locator('.hcp-graf svg text[font-weight="700"]').count();
+  if (n < 3) throw new Error(n + ' textos en negrita (mejor, peor y valor final)');
+});
 await caso('últimos cambios: 6 como mucho, con sube o baja', async () => {
   const t = await graf(pag).innerText();
   if (!/Últimos cambios/.test(t) || !/(sube|baja) \d/.test(t)) throw new Error(t.slice(0, 200));
