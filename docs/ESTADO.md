@@ -1,7 +1,16 @@
 # Estado del proyecto
 
-**Al 2026-12-08.** Los estados anteriores están en el historial de git. Lo único nuevo del 2026-12-08
-es el frente de evolución de forma y hándicap (más abajo): decisión de fuentes y diseño propuesto.
+**Al 2026-12-08.** Los estados anteriores están en el historial de git.
+
+**Nuevo del 2026-12-08 · hándicap de los socios.** El Worker guarda ya el hándicap de los 48 socios
+leyendo los **contactos del club en golfdirecto**, **lunes y viernes** (cron desplegado y aprobado por
+Álvaro), en D1 (`handicap_socios`, una fila solo cuando cambia, y `handicap_lecturas`). Primera lectura
+hecha el mismo día; la primera del cron, el viernes 2026-12-11. Descartado por Álvaro: la web de la RFEG
+(su buscador da 403 a lo que no es su página) y calcular nada. **Pendiente:** comprobar el viernes que
+el cron corre y si golfdirecto refresca el hándicap de quien no juega (H4; si no, plan B de Álvaro: un
+torneo en construcción con todos y «actualizar hándicap»); juntar este histórico con `handicaps.json` y
+las tarjetas y enseñarlo en la ficha del jugador, visible para todos. Detalle en
+[`fuentes-rfeg.md`](fuentes-rfeg.md) y [`worker.md`](worker.md).
 
 ---
 

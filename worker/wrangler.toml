@@ -13,3 +13,8 @@ workers_dev = true
 binding = "DB"
 database_name = "cuartillos"
 database_id = "a9a045a3-15c0-47ac-8f64-381594a0db26"
+
+# Hándicap de los socios desde golfdirecto (docs/fuentes-rfeg.md): lunes y viernes a las 05:00 UTC
+# (06:00 en Madrid en invierno, 07:00 en verano). Días por nombre, para no depender de en qué número empieza la semana.
+[triggers]
+crons = ["0 5 * * MON,FRI"]

@@ -64,3 +64,24 @@ CREATE TABLE IF NOT EXISTS premios_stock (
   nota     TEXT,
   por      TEXT    NOT NULL
 );
+
+-- Hándicap de los socios (docs/fuentes-rfeg.md, 2026-12-08): el Worker lee los contactos del club en
+-- golfdirecto los lunes y viernes (cron) y apunta una fila solo cuando cambia el hándicap de una licencia.
+-- Solo licencia y hándicap: nada de nombres ni datos de contacto. El hándicap es público en la RFEG.
+CREATE TABLE IF NOT EXISTS handicap_socios (
+  licencia TEXT NOT NULL,
+  fecha    TEXT NOT NULL,                -- día de la lectura, AAAA-MM-DD en hora de Madrid
+  hcp      REAL,                         -- federated.hcpExact de golfdirecto
+  leido    TEXT NOT NULL,                -- ISO 8601 UTC
+  PRIMARY KEY (licencia, fecha)
+);
+
+-- Cada lectura, haya cambios o no: sirve para saber si golfdirecto refresca el hándicap (H4).
+CREATE TABLE IF NOT EXISTS handicap_lecturas (
+  leido     TEXT PRIMARY KEY,            -- ISO 8601 UTC
+  fecha     TEXT NOT NULL,
+  contactos INTEGER,
+  cambios   INTEGER,
+  estado    TEXT NOT NULL,               -- ok | error
+  error     TEXT
+);
