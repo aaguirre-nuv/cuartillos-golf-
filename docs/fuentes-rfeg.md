@@ -160,6 +160,15 @@ momento. Lo de «sin sesión, medido el 2026-10-20» de la tabla de arriba **ya 
   licencia**; 52 de esas fechas son de torneo. Y cada tarjeta de `tarjetas_<año>.json` (2021-2026, 1.224)
   guarda el hándicap del jugador ese día y su licencia: es lo único de 2026. Todos los jugadores de
   `jugadores.json` (2020-2026) tienen licencia.
+- **Cómo lo pide la página oficial (leído el 2026-12-08 en su HTML y en
+  `handicap-search/assets/handicap-autocomplete.js?ver=1.3.0`):** el **mismo** endpoint,
+  `GET /wp-json/handicap-search/v1/search?q=&size=` con solo `Accept: application/json`, **sin sesión ni
+  nonce**. El JS trata un **429** («Demasiadas búsquedas seguidas. Espera unos segundos»): hay límite de
+  ritmo pensado para personas. Así que el dato y la API son los mismos; lo que da 403 es **quién llama**
+  (un cliente que no es el navegador), no qué se pide. Refuerza la H2.
+- **Álvaro, 2026-12-08:** sin una forma de tener el hándicap **actual**, el histórico no le sirve; y el
+  hándicap es público en la web oficial. Se le plantea la decisión de cómo consultarlo (respuesta de
+  Claude del mismo día); hasta que decida, no se prueba nada más contra el endpoint.
 - **Mientras esté abierta, la fuente 1 está en suspenso**: no se construye el *cron* ni se prueba a
   llamarla desde otro origen (el Worker), con cabeceras de navegador ni desde un navegador automatizado.
   Eso sería saltarse un bloqueo, que es justo la línea que puso Álvaro.
