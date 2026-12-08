@@ -65,6 +65,13 @@ del club (`GET /api/v2/consumer/contact`, solo lectura) y apunta en D1:
 - `handicap_lecturas (leido, fecha, contactos, cambios, estado, error)`: cada lectura, haya cambios o no,
   y los fallos con su mensaje.
 
+**Ruta pública `GET /handicaps/<licencia>`** (2026-12-08; caché de 10 minutos): la serie de un socio,
+`{licencia, serie: [{f, h, v, o}], lecturas: {primera, ultima}}` (fecha, hándicap exacto, variación,
+fuente; y la primera y la última lectura buena del Worker). Traduce `4401188458` a `CM00188458` (Carlos
+Maestro, pendiente 7). La usa la gráfica de la ficha del jugador de `app.html`. Pruebas:
+`probar-handicaps.mjs` (16 casos, también la ruta) y `probar-app-handicap.mjs` (la app en Edge sin
+ventana contra el Worker publicado, 11 casos).
+
 Lectura fuera del cron: `POST /diag/handicaps/leer` con el secreto temporal `DIAG_TOKEN` en `X-Diag`
 (`npx wrangler secret put DIAG_TOKEN`, y borrarlo después con `npx wrangler secret delete DIAG_TOKEN`).
 Sin el secreto, la ruta no existe.

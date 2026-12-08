@@ -76,11 +76,14 @@ export default {
       const diag = url.pathname.match(/^\/diag\/golfdirecto\/([0-9a-f]{24})$/);
       if (diag && env.DIAGNOSTICO === '1') return json(await diagGolfdirecto(env, diag[1]), 200, cors);
       if (url.pathname === '/diag/contactos' && env.DIAGNOSTICO === '1') return json(await diagContactos(env), 200, cors);
-      // Diagnóstico de ritmo: solo con el secreto temporal DIAG_TOKEN (se borra al terminar) en la cabecera.
-      // Lectura de hándicaps fuera del cron (la primera, o tras refrescarlos): mismo secreto temporal DIAG_TOKEN.
+      // Lectura de hándicaps fuera del cron (la primera, o tras refrescarlos): con el secreto temporal DIAG_TOKEN.
       if (url.pathname === '/diag/handicaps/leer' && request.method === 'POST' && env.DIAG_TOKEN && env.DIAG_TOKEN.length >= 24
           && iguales(request.headers.get('X-Diag') || '', env.DIAG_TOKEN))
         return json(await leerHandicaps(env), 200, { ...cors, 'Cache-Control': 'no-store' });
+      // Serie de hándicap de un socio, pública (Álvaro, 2026-12-08: el hándicap lo ve todo el mundo).
+      const hs = url.pathname.match(/^\/handicaps\/([A-Za-z0-9]{6,16})$/);
+      if (hs && request.method === 'GET') return json(await serieHandicap(env, hs[1]), 200, { ...cors, 'Cache-Control': 'public, max-age=600' });
+      // Diagnóstico de ritmo: solo con el secreto temporal DIAG_TOKEN (se borra al terminar) en la cabecera.
       const diagR = url.pathname.match(/^\/diag\/ritmo\/([0-9a-f]{24})$/);
       if (diagR && env.DIAG_TOKEN && env.DIAG_TOKEN.length >= 24 && iguales(request.headers.get('X-Diag') || '', env.DIAG_TOKEN))
         return json(await diagRitmo(env, diagR[1]), 200, { ...cors, 'Cache-Control': 'no-store' });
@@ -476,6 +479,24 @@ async function leerHandicaps(env) {
       .bind(leido, fecha, 'error', String(e && e.message || e).slice(0, 500)).run();
     throw e;
   }
+}
+
+// Serie de un socio para la gráfica de la app: todas sus filas (valor, variación y fuente) y las fechas de la
+// primera y la última lectura buena del Worker, para saber qué tramos están vigilados de verdad.
+// Licencias que el maestro (jugadores.json) aún tiene con el valor viejo: ESTADO.md, pendiente 7.
+const ALIAS_LICENCIA = { '4401188458': 'CM00188458' };
+async function serieHandicap(env, lic) {
+  const licencia = ALIAS_LICENCIA[lic] || lic;
+  const [s, l] = await env.DB.batch([
+    env.DB.prepare('SELECT fecha, hcp, variacion, fuente FROM handicap_socios WHERE licencia = ? ORDER BY fecha').bind(licencia),
+    env.DB.prepare("SELECT MIN(fecha) primera, MAX(fecha) ultima FROM handicap_lecturas WHERE estado = 'ok'"),
+  ]);
+  const lec = (l.results && l.results[0]) || {};
+  return {
+    licencia,
+    serie: (s.results || []).map(r => ({ f: r.fecha, h: r.hcp, v: r.variacion, o: r.fuente })),
+    lecturas: { primera: lec.primera || null, ultima: lec.ultima || null },
+  };
 }
 
 // Diagnóstico de los contactos del club (2026-12-08): ¿sirve la lista de contactos de golfdirecto como
