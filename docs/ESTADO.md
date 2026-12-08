@@ -13,6 +13,18 @@ visible para todos. **El histórico desde 2018 ya está junto en D1** (2.755 fil
 socios; en 2026, mediana de 5 registros por socio). Detalle en
 [`fuentes-rfeg.md`](fuentes-rfeg.md) y [`worker.md`](worker.md).
 
+**Lo primero al volver (cerrado el 2026-12-08 por la noche):**
+
+1. **Viernes 2026-12-11, después de las 06:00:** mirar que el cron ha leído
+   (`npx wrangler d1 execute cuartillos --remote --command "SELECT * FROM handicap_lecturas"` desde
+   `worker/`): una fila `ok` con fecha del 11 y 48 contactos. Si no está o sale `error`, es lo primero.
+2. **H4, en dos o tres semanas:** cruzar los cambios de `handicap_socios` (`fuente = 'golfdirecto'`) con
+   quién ha jugado o se ha inscrito en algo entre lecturas. Si solo cambia con torneos, plan B de Álvaro.
+3. **Sin hándicap exacto:** tres tarjetas del 2021-06-05 (Álvaro Montoya, Nacho Casas, Ruslan Kochman),
+   por si Álvaro lo encuentra.
+4. **Que Álvaro vea la gráfica en su móvil** en la web publicada (probada en Edge sin ventana a tamaño de
+   móvil y mirada en capturas; en la web, solo vista por él en ordenador).
+
 ---
 
 ## Lo siguiente (al cerrar el 2026-12-05)

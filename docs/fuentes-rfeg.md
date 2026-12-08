@@ -345,7 +345,7 @@ versiona); la comparación, con `herramientas/handicap_contactos_vs_tarjetas.py`
     golfdirecto; si no, acaba en su último dato.
   - **Más alto, arriba** (Álvaro, 2026-12-08, viendo la primera versión: *«subir hacia arriba y bajar
     hacia abajo»*; la primera iba al revés, como la gráfica anterior). **Datos representativos** (Álvaro:
-    *«poner algún dato… los más representativos»*; interpretado por Claude, a confirmar): encima, tres
+    *«poner algún dato… los más representativos»*; interpretado por Claude y dado por bueno por Álvaro al verlo publicado): encima, tres
     cifras del periodo elegido (mejor, peor, con el mes en que llegó a él, y cuánto sube o baja), y en la
     gráfica, el mejor y el peor marcados en su escalón. **Si el mejor o el peor se repiten, la vez más reciente**
     (Álvaro, 2026-12-08). Periodo: 1 año, 3 años o todo. Al pasar el dedo o el
