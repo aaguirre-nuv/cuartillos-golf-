@@ -274,6 +274,14 @@ torneos de antes.
   probar con ella las salidas consecutivas (en el T10 fueron a tiro).
 - No medido: si `card` trae las partidas antes de que el organizador publique las salidas, o vacío.
 
+## Contactos del club (medido el 2026-12-08, con la cuenta de organizador)
+
+`GET /api/v2/consumer/contact?page=&limit=&sort=-updatedAt` (cabecera `client`) da los 48 contactos del
+club: hándicap en `federated.hcpExact` y licencia en `federated.license`; `updatedAt` es la ficha, no el
+hándicap. `GET /api/v2/consumer/contact/<id>/history`: torneos del contacto con su hándicap en cada ronda.
+Para qué se mide y qué se sacó (fuente del hándicap semanal): [`fuentes-rfeg.md`](fuentes-rfeg.md),
+«Prueba con el Worker». Ruta de diagnóstico `/diag/contactos`, solo con `DIAGNOSTICO=1` en local.
+
 ## Ritmo de juego (medido el 2026-12-06, con la cuenta de organizador)
 
 golfdirecto tiene un **reloj de ritmo** por torneo y **sí guarda lo que pasa en la vuelta**. Llamadas de

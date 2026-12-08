@@ -261,6 +261,41 @@ federado» para otra cosa: no se propone.
   cambia por otros motivos (alta, edición, inscripción). Lo que la sostiene: ningún contacto actualizado
   después del 17-nov, con un torneo el 28-nov y hoy 8-dic. Lo que la falsearía: que la lista cambie de
   un lunes a otro sin que nadie toque nada, o que la ayuda de golfdirecto diga que se sincroniza.
+  **Reformulada tras la prueba de abajo:** «Actualizado» es el `updatedAt` **de la ficha del contacto**, no
+  del hándicap; la pregunta buena es si se refresca `federated.hcpExact`.
+
+### Prueba con el Worker · medido el 2026-12-08
+
+Pedida por Álvaro. Ruta de diagnóstico `/diag/contactos` en `worker/worker.js`, que **solo existe con
+`DIAGNOSTICO=1`** y se lanzó con `npx wrangler dev --remote --var DIAGNOSTICO:1` desde `worker/`: **no se
+desplegó nada** y producción no la tiene. Solo lecturas (`GET`) con la cuenta de Álvaro, y solo devuelve
+licencia, hándicap y fechas. La foto quedó en `privado/golfdirecto-contactos-2026-12-08.json` (no se
+versiona); la comparación, con `herramientas/handicap_contactos_vs_tarjetas.py`.
+
+- `GET /api/v2/consumer/contact?page=1&limit=100&sort=-updatedAt` → **200, 48 contactos**. El hándicap
+  está en **`federated.hcpExact`** (el `hcpExact` del propio contacto va a `null` en los 48), junto a
+  `federated.license`. `createdAt` y `updatedAt` son de la ficha: en los cuatro primeros, `updatedAt` es el
+  alta o segundos después. **La columna «Actualizado» no dice cuándo cambió el hándicap.**
+- `GET /api/v2/consumer/contact/<id>/history` → 200: los **torneos de ese contacto en golfdirecto**, con
+  `hcpExact` y `hcpGame` de cada ronda. Es su hándicap en cada torneo, no un histórico semanal.
+- **Comparado con nuestras tarjetas:** de 48 contactos, 2 no tienen tarjeta; **18 tienen el mismo
+  hándicap que en su último torneo con nosotros y 28 otro distinto**, entre ellos 9 que jugaron el T10
+  (28-nov) y 4 del T9 (22-nov). Es decir, **golfdirecto tiene un hándicap más reciente que el nuestro**
+  en muchos socios.
+- **Por qué cambió, a medias:** la inscripción a un torneo actualiza el hándicap con la RFEG (texto de su
+  web). Por valor, **3 de los 9 del T10 cambiados coinciden con hándicaps de inscritos en la Final**; otros
+  tres del T9 también (14,4, 15,6 y 21). Los demás, incluidos socios cuyo último torneo con nosotros es de
+  2023, han cambiado por algo que no sabemos. (Cruzar por licencia con la parte pública no vale:
+  `__licenseKey` no es la licencia en claro.)
+- **H4 · ABIERTA.** `federated.hcpExact` es un registro **común a todo golfdirecto** que se refresca cuando
+  ese jugador pasa por cualquier torneo de cualquier club en golfdirecto (o cuando un organizador lo
+  actualiza), **no cada semana**. Lo que la falsearía: que cambie el de un socio que no ha jugado ni se ha
+  inscrito en nada entre dos fotos.
+- **Cómo se resuelve: con la propia foto.** Guardar la lista lunes y viernes y comparar. Si cambia para
+  quien no ha jugado, sirve tal cual; si solo cambia con torneos, hará falta el **refresco**: la idea de
+  Álvaro de un torneo en construcción con los 48 socios y «actualizar hándicap»
+  (`POST /player-lookup/hcp-update?game=<id>`, que **escribe** en golfdirecto: necesita su aprobación,
+  sea a mano o desde el Worker).
 
 ## Tarjetas de los campos · medido el 2026-12-06
 
