@@ -1,6 +1,11 @@
 # Estado del proyecto
 
-**Al 2026-12-08.** Los estados anteriores están en el historial de git.
+**Al 2026-12-10.** Los estados anteriores están en el historial de git.
+
+**Hoy 2026-12-10, 18:30 · reunión con David y Alfonso (Alfonso por confirmar)**: presentar la app y dar de
+alta a David en el repo con su Claude. Plan en [`reunion-2026-12-10-presentacion-app.md`](reunion-2026-12-10-presentacion-app.md).
+Medido por la mañana: **David aún no es colaborador** (sin invitación pendiente), no hay regla de rama en
+`main` y la economía no está construida. Al terminar, apuntar aquí lo decidido.
 
 **Nuevo del 2026-12-08 · hándicap de los socios.** El Worker guarda ya el hándicap de los 48 socios
 leyendo los **contactos del club en golfdirecto**, **lunes y viernes** (cron desplegado y aprobado por
