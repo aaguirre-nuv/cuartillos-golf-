@@ -103,7 +103,10 @@ def main():
     cuerpo = dict(r, accion='subir')
     pet = urllib.request.Request(a.worker.rstrip('/') + '/comite/reuniones', method='POST',
                                  data=json.dumps(cuerpo, ensure_ascii=False).encode('utf-8'),
+                                 # User-Agent propio: Cloudflare da 403 (error 1010) al de Python por
+                                 # defecto, «Python-urllib/3.x» (medido el 2026-12-10; en local no pasa).
                                  headers={'Content-Type': 'application/json; charset=utf-8',
+                                          'User-Agent': 'cuartillos-subir-reunion/1.0',
                                           'Authorization': 'Bearer ' + clave})
     try:
         with urllib.request.urlopen(pet, timeout=30) as resp:
