@@ -19,9 +19,10 @@ el Worker con la clave del comité.
   (lo vio Álvaro); arreglado y publicado.
 - **Fichas de los campos más cómodas** (Álvaro: meter los datos era molesto): cada correo en su fila con
   su nota, «Hacer habitual», quitar con ✕, «+ Añadir correo», y lo escrito no se pierde al añadir o quitar
-  filas (marca «sin guardar» hasta Guardar). Mismo formato en D1: no toca el Worker. Probado en local.
-- El documento de Claude con la guía no se puede borrar desde aquí: lo borra Álvaro en Claude → Artifacts. Antes se
-  hizo un documento de Claude con la misma guía, que sobra (ver abajo).
+  filas (marca «sin guardar» hasta Guardar). Mismo formato en D1: no toca el Worker. Probado en local y
+  por Álvaro en su móvil: bien.
+- El documento de Claude con la guía, que sobraba, lo borró Álvaro en Claude → Artifacts. Antes se
+  hizo un documento de Claude con la misma guía; ya está borrado.
 
 Al terminar la reunión, apuntar aquí lo decidido.
 
