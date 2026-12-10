@@ -52,6 +52,11 @@ await pag.goto(APP + '#/comite');
 await caso('guía: sin clave, el enlace está en la entrada del comité', () => pag.getByRole('link', { name: /Cómo empezar a colaborar/ }).waitFor({ timeout: 8000 }));
 await pag.getByRole('link', { name: /Cómo empezar a colaborar/ }).click();
 await caso('guía: sin clave, el mensaje pide entrar', () => ve('Entra con tu clave del comité y el mensaje saldrá'));
+// En pantalla ancha (portátil) no hay barra de abajo ni «Más»: el comité tiene que estar en la de arriba.
+await pag.setViewportSize({ width: 1280, height: 800 });
+await pag.goto(APP + '#/');
+await caso('portátil: «Comité» en la barra de arriba', async () => { const l = pag.locator('#topnav a', { hasText: 'Comité' }); await l.waitFor({ timeout: 8000 }); await l.click(); await ve('Cómo empezar a colaborar'); });
+await pag.screenshot({ path: capturas + '/portatil-comite.png' });
 await caso('sin errores en la consola', async () => { if (errores.length) throw new Error(errores.join(' | ')); });
 await navegador.close();
 process.exit(fallos ? 1 : 0);
