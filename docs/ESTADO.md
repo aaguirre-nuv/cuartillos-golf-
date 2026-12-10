@@ -22,7 +22,8 @@ el Worker con la clave del comité.
   filas (marca «sin guardar» hasta Guardar). Mismo formato en D1: no toca el Worker. Probado en local y
   por Álvaro en su móvil: bien.
 - **Variante ChatGPT de la guía** (por si Alfonso no tiene Claude): selector Claude o ChatGPT y `AGENTS.md`
-  para Codex, que remite a `CLAUDE.md`. Sin probar con una cuenta de ChatGPT real.
+  para Codex, que remite a `CLAUDE.md`. Vista por Álvaro en su móvil: bien. Sin probar con una cuenta de
+  ChatGPT real (si Codex clona solo y el nombre del botón de abrir carpeta).
 - El documento de Claude con la guía, que sobraba, lo borró Álvaro en Claude → Artifacts. Antes se
   hizo un documento de Claude con la misma guía; ya está borrado.
 
