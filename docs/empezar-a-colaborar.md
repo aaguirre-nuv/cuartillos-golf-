@@ -8,6 +8,11 @@ porque no lleva nada privado, y el enlace está en la entrada del comité.
   Es la única fuente: aquí no se repite, para que no haya dos versiones.
 - Cuatro pasos (GitHub, Claude, Git, bajar el proyecto y presentarse a Claude), la regla de que todo lo
   subido es público, cómo se trabaja y lo que viene de la economía.
+- **Claude o ChatGPT**: arriba se elige el asistente. Con ChatGPT se trabaja con **Codex**, en la aplicación
+  de ChatGPT para el ordenador (Windows o Mac), que viene en todos sus planes, también el gratuito, con
+  límites de uso según el plan (ayuda de OpenAI, leída el 2026-12-10). Codex lee `AGENTS.md`, que remite a
+  `CLAUDE.md`. **Sin comprobar con una cuenta real**: si Codex clona el repo él solo (la ayuda no lo dice;
+  la guía da el `git clone` a mano por si no) y cómo se llama exactamente el botón de abrir carpeta.
 - Lo que cada uno marca se recuerda en su dispositivo. Con la clave del comité, el mensaje para su Claude
   sale con su nombre y cargo, y las dudas que apunta van a «Propuestas e ideas».
 

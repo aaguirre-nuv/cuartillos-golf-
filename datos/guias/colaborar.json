@@ -1,12 +1,12 @@
 {
-  "_nota": "Guía «Cómo empezar a colaborar» del área del comité de app.html (#/comite/colaborar). Se edita aquí, sin tocar código. En los textos valen **negrita**, `código` y [enlace](url). En «mensaje», {nombre} y {cargo} se rellenan con quien ha entrado con su clave. Creada el 2026-12-10 para David y Alfonso y para quien se incorpore después.",
+  "_nota": "Guía «Cómo empezar a colaborar» del área del comité de app.html (#/comite/colaborar). Se edita aquí, sin tocar código. En los textos valen **negrita**, `código` y [enlace](url). En «mensaje», {nombre} y {cargo} se rellenan con quien ha entrado con su clave. Creada el 2026-12-10 para David y Alfonso y para quien se incorpore después. Variante ChatGPT (2026-12-10): {asistente} se cambia por «Claude» o «Codex» según lo que elija cada uno arriba; un paso con «chatgpt» sustituye sus campos por esos cuando se elige ChatGPT. Codex lee AGENTS.md, que remite a CLAUDE.md.",
   "titulo": "Cómo empezar a colaborar",
   "subtitulo": "Para quien se suma al comité: cuatro pasos, una sola vez, una media hora.",
-  "intro": "Con esto podrás pedirle a tu propio Claude que añada o cambie información de la app: fechas, precios, el calendario del año que viene y, cuando esté lista, la economía.",
+  "intro": "Con esto podrás pedirle a tu propio asistente (Claude o ChatGPT) que añada o cambie información de la app: fechas, precios, el calendario del año que viene y, cuando esté lista, la economía.",
   "sinNada": "Para usar la app y esta área del comité (entrar con tu clave, apuntar una propuesta, preparar los correos al campo) no hace falta nada de esto: va en el móvil, como hasta ahora.",
   "regla": {
     "titulo": "La regla: todo lo que se sube es público",
-    "texto": "Lo que se sube al proyecto se puede leer en internet, para siempre. **Nunca** movimientos del banco, cuotas de cada uno, DNI, teléfonos, correos de personas ni claves. Lo privado va a esta área del comité, que solo se abre con clave. Tu Claude lo sabe y hay un freno automático, pero la regla es tuya."
+    "texto": "Lo que se sube al proyecto se puede leer en internet, para siempre. **Nunca** movimientos del banco, cuotas de cada uno, DNI, teléfonos, correos de personas ni claves. Lo privado va a esta área del comité, que solo se abre con clave. Tu {asistente} lo sabe y hay un freno automático, pero la regla es tuya."
   },
   "pasos": [
     {
@@ -49,7 +49,21 @@
           "id": "app",
           "texto": "Descarga la aplicación de Claude para el ordenador en [claude.ai/download](https://claude.ai/download) e inicia sesión."
         }
-      ]
+      ],
+      "chatgpt": {
+        "titulo": "ChatGPT en el ordenador (Codex)",
+        "texto": "Codex viene en **todos los planes de ChatGPT**, también en el gratuito; lo que cambia según el plan es cuánto se puede usar. Solo funciona en la aplicación para el ordenador, no en la web ni en el móvil.",
+        "tareas": [
+          {
+            "id": "plan",
+            "texto": "Ten una cuenta de ChatGPT (con un plan de pago tendrás más margen de uso)."
+          },
+          {
+            "id": "app",
+            "texto": "Descarga la aplicación de ChatGPT para el ordenador en [chatgpt.com/features/desktop](https://chatgpt.com/features/desktop/) (Windows o Mac), inicia sesión y elige **Codex** en el menú."
+          }
+        ]
+      }
     },
     {
       "id": "git",
@@ -66,10 +80,10 @@
     },
     {
       "id": "proyecto",
-      "titulo": "Bajar el proyecto y presentarte a tu Claude",
+      "titulo": "Bajar el proyecto y presentarte a tu {asistente}",
       "minutos": 10,
       "icono": "flag",
-      "texto": "Está listo cuando tu Claude te cuenta qué te toca.",
+      "texto": "Está listo cuando tu {asistente} te cuenta qué te toca.",
       "tareas": [
         {
           "id": "carpeta",
@@ -88,7 +102,28 @@
           "texto": "La primera vez que suba algo se abrirá el navegador: entra con tu cuenta de GitHub."
         }
       ],
-      "mensaje": "Clona el repositorio https://github.com/aaguirre-nuv/cuartillos-golf- en esta carpeta y ábrelo.\nSoy {nombre}, {cargo} del club. Mi correo de GitHub para los commits es <el que acaba en @users.noreply.github.com>.\nConfigúralo en este repo, activa el gancho de datos privados y lee el CLAUDE.md y docs/organizacion-2027.md.\nLuego cuéntame qué me toca a mí."
+      "mensaje": "Clona el repositorio https://github.com/aaguirre-nuv/cuartillos-golf- en esta carpeta y ábrelo.\nSoy {nombre}, {cargo} del club. Mi correo de GitHub para los commits es <el que acaba en @users.noreply.github.com>.\nConfigúralo en este repo, activa el gancho de datos privados y lee el CLAUDE.md y docs/organizacion-2027.md.\nLuego cuéntame qué me toca a mí.",
+      "chatgpt": {
+        "tareas": [
+          {
+            "id": "carpeta",
+            "texto": "Crea una carpeta para el club, por ejemplo `Documentos/Cuartillos`."
+          },
+          {
+            "id": "abrir",
+            "texto": "En la aplicación de ChatGPT, elige **Codex** en el menú y **abre esa carpeta** (abrir una carpeta local)."
+          },
+          {
+            "id": "mensaje",
+            "texto": "Cópiale el mensaje de abajo, con tu correo de GitHub en su sitio. Si te dice que no puede clonar, abre Terminal (Mac) o PowerShell (Windows) en esa carpeta, escribe `git clone https://github.com/aaguirre-nuv/cuartillos-golf-` y vuelve a abrir en Codex la carpeta `cuartillos-golf-`."
+          },
+          {
+            "id": "login",
+            "texto": "La primera vez que suba algo se abrirá el navegador: entra con tu cuenta de GitHub."
+          }
+        ],
+        "mensaje": "Clona el repositorio https://github.com/aaguirre-nuv/cuartillos-golf- en esta carpeta y trabaja dentro de él.\nSoy {nombre}, {cargo} del club. Mi correo de GitHub para los commits es <el que acaba en @users.noreply.github.com>.\nConfigúralo en este repo, activa el gancho de datos privados y lee el AGENTS.md (te remite al CLAUDE.md, que vale igual para ti) y docs/organizacion-2027.md.\nLuego cuéntame qué me toca a mí."
+      }
     }
   ],
   "trabajo": [
@@ -115,7 +150,7 @@
     {
       "icono": "doc",
       "titulo": "Lo que no está escrito, el otro no lo sabe",
-      "texto": "Si decidís algo, pídele a tu Claude que lo apunte en el proyecto."
+      "texto": "Si decidís algo, pídele a tu {asistente} que lo apunte en el proyecto."
     },
     {
       "icono": "lock",
@@ -128,11 +163,17 @@
     "texto": "Saldos y cuotas aún no están hechos. Cuando lo estén, **cualquiera de los dos con acceso al banco** (David o Alfonso) podrá cargar los movimientos, así:",
     "pasos": [
       "Bájate el extracto del banco a la carpeta `privado/` del proyecto, en tu ordenador. Esa carpeta **nunca se sube**: el freno automático lo impide.",
-      "Dile a tu Claude «carga el extracto». Lo lee e identifica cada movimiento: quién paga y por qué (cuota anual, CSC, green fee…).",
+      "Dile a tu {asistente} «carga el extracto». Lo lee e identifica cada movimiento: quién paga y por qué (cuota anual, CSC, green fee…).",
       "Lo que no sepa identificar te lo pregunta: no lo supone.",
       "Lo carga en la parte privada del comité con tu clave. Queda apuntado quién cargó qué, y si un movimiento ya estaba (porque el otro subió un extracto que se solapa), no se duplica."
     ],
-    "nota": "El extracto lo lee tu Claude, así que pasa por tu cuenta de Claude, aunque nunca llega al proyecto. Para montarlo falta ver el formato del extracto (lo abre uno de vosotros en su ordenador; no se manda a nadie) y saber qué cuotas hay en 2027 y de cuánto."
+    "nota": "El extracto lo lee tu {asistente}, así que pasa por tu cuenta de {cuenta}, aunque nunca llega al proyecto. Para montarlo falta ver el formato del extracto (lo abre uno de vosotros en su ordenador; no se manda a nadie) y saber qué cuotas hay en 2027 y de cuánto."
   },
-  "dudas": "¿Te has atascado o tienes una duda? Apúntala aquí: queda en «Propuestas e ideas» para que la vea el resto del comité."
+  "dudas": "¿Te has atascado o tienes una duda? Apúntala aquí: queda en «Propuestas e ideas» para que la vea el resto del comité.",
+  "asistentes": {
+    "pregunta": "¿Qué asistente usas?",
+    "claude": "Claude",
+    "chatgpt": "ChatGPT",
+    "notaChatgpt": "Con ChatGPT se trabaja con **Codex**, su asistente para proyectos, que viene en la aplicación de ChatGPT para el ordenador. El ChatGPT de chat normal (web o móvil) no sirve para esto."
+  }
 }

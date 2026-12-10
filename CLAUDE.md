@@ -54,7 +54,8 @@ organizadores previstos, y cómo trabajar con git entre dos están en
 [`docs/organizacion-2027.md`](docs/organizacion-2027.md). Leerlo antes de tocar datos de otra área.
 La guía de instalación para quien empieza a colaborar (GitHub, Claude, Git, primeras frases a su Claude)
 está en la app, «Comité → Cómo empezar a colaborar»; su texto, en `datos/guias/colaborar.json`
-([`docs/empezar-a-colaborar.md`](docs/empezar-a-colaborar.md)).
+([`docs/empezar-a-colaborar.md`](docs/empezar-a-colaborar.md)), con variante para quien use ChatGPT (Codex), que
+lee [`AGENTS.md`](AGENTS.md): ese fichero solo remite a este, que vale igual para Codex.
 
 ## Dos competiciones distintas, que no hay que mezclar
 

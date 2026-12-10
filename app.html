@@ -2121,7 +2121,11 @@ function fmtGuia(t){
     .replace(/`([^`]+)`/g,'<code style="font-size:13px;background:var(--tint);border-radius:6px;padding:1px 5px;overflow-wrap:anywhere">$1</code>');
 }
 function comiteColaborar(){
-  return fetch(D+'guias/colaborar.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('sin guía');return r.json();}).then(function(g){
+  return fetch(D+'guias/colaborar.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('sin guía');return r.text();}).then(function(txt){
+    // Claude o ChatGPT (Codex), lo que elija cada uno; se recuerda en el dispositivo.
+    var asis='claude';try{asis=localStorage.getItem('cuartillos_asistente')==='chatgpt'?'chatgpt':'claude';}catch(e){}
+    var g=JSON.parse(txt.split('{asistente}').join(asis==='chatgpt'?'Codex':'Claude').split('{cuenta}').join(asis==='chatgpt'?'ChatGPT':'Claude'));
+    if(asis==='chatgpt')g.pasos=g.pasos.map(function(p){return p.chatgpt?Object.assign({},p,p.chatgpt):p;});
     var org=cscOrg(), hecho=colabEstado(), total=0, listas=0;
     g.pasos.forEach(function(p){p.tareas.forEach(function(t){total++;if(hecho[p.id+'.'+t.id])listas++;});});
     var firma=org&&FIRMAS[org.quien]?FIRMAS[org.quien].split('\n'):null;
@@ -2131,6 +2135,9 @@ function comiteColaborar(){
       '<div style="display:flex;align-items:center;gap:12px"><div style="flex:1;height:10px;background:var(--tint);border-radius:999px;overflow:hidden"><div style="height:100%;width:'+Math.round(100*listas/total)+'%;background:var(--gold);border-radius:999px"></div></div>'+
       '<span class="num" style="font-size:20px;color:var(--navy)">'+listas+'/'+total+'</span></div>'+
       '<div class="xs muted">'+(listas===total?'Todo hecho. Bienvenido al proyecto.':'Ve marcando lo que tengas hecho: se recuerda en este dispositivo.')+'</div></section>';
+    if(g.asistentes)h+='<section class="card stack" style="gap:10px"><b>'+esc(g.asistentes.pregunta)+'</b><div style="display:flex;gap:8px">'+
+      ['claude','chatgpt'].map(function(k){return '<button class="chip'+(asis===k?' on':'')+'" style="flex:1" data-act="colabAsis" data-v="'+k+'"'+(asis===k?' aria-pressed="true"':'')+'>'+esc(g.asistentes[k])+'</button>';}).join('')+'</div>'+
+      (asis==='chatgpt'?'<div class="sm" style="line-height:1.5;color:#3D4A66">'+fmtGuia(g.asistentes.notaChatgpt)+'</div>':'')+'</section>';
     h+='<div class="note" style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--navy);flex:none">'+ico('home',20)+'</span><span>'+fmtGuia(g.sinNada)+'</span></div>';
     h+='<section class="warn" style="display:flex;gap:12px;align-items:flex-start;padding:14px"><span style="color:var(--red);flex:none">'+ico('lock',24)+'</span><span><b style="display:block;font-size:15px;margin-bottom:4px">'+esc(g.regla.titulo)+'</b>'+fmtGuia(g.regla.texto)+'</span></section>';
     g.pasos.forEach(function(p,i){
@@ -2314,6 +2321,7 @@ document.addEventListener('click',function(e){
   else if(a==='propEstado'){
     b.disabled=true;propFetch({accion:'estado',id:+v,estado:b.getAttribute('data-e')}).then(rerender,function(er){b.disabled=false;cscError(er);});
   }
+  else if(a==='colabAsis'){try{localStorage.setItem('cuartillos_asistente',v);}catch(e){}rerender();}
   else if(a==='colabCopiar'&&S.colabMsg){if(navigator.clipboard)navigator.clipboard.writeText(S.colabMsg).then(function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar el mensaje';},1500);},cscError);}
   else if(a==='colabDuda'){
     var td=document.getElementById('colab-duda'), txd=td?td.value.trim():'';
