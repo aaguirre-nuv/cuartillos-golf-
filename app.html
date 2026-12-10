@@ -296,7 +296,8 @@ var ICON={
   lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
   mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
   euro:'<path d="M17 6a7 7 0 100 12"/><path d="M4 10h9M4 14h9"/>',
-  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  idea:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z"/>'
 };
 function ico(n,sz,extra){return '<svg width="'+(sz||22)+'" height="'+(sz||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" '+(extra||'')+'>'+ICON[n]+'</svg>';}
 function back(href,txt){return '<a class="back" href="'+href+'">'+ico('back',18)+esc(txt)+'</a>';}
@@ -2031,8 +2032,53 @@ function comiteWhatsapp(){
     });
   });
 }
+/* Propuestas e ideas del comité (idea de Alfonso Hidalgo, 2026-12-10): cualquiera del comité apunta una
+   idea o mejora, los demás la comentan y se marca su estado. Viven en D1 (/comite/propuestas), privadas. */
+var EST_PROP={abierta:['Por decidir','var(--brown)','var(--cream)'],aceptada:['Aceptada','var(--navy)','var(--tint)'],hecha:['Hecha','#1E6B3A','#E3F2E8'],descartada:['Descartada','var(--muted)','var(--line2)']};
+function propFetch(cuerpo){
+  var org=cscOrg(), h={Authorization:'Bearer '+(org&&org.clave)};
+  if(cuerpo)h['Content-Type']='application/json';
+  return fetch(WORKER.replace(/\/$/,'')+'/comite/propuestas',{method:cuerpo?'POST':'GET',headers:h,body:cuerpo?JSON.stringify(cuerpo):undefined,cache:'no-store'})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok)throw new Error(j.error||('error '+r.status));return j;});});
+}
+function quienBonito(q){q=String(q||'');return FIRMAS[q]?FIRMAS[q].split(/[ \n]/)[0]:q.charAt(0).toUpperCase()+q.slice(1);}
+function fHora(iso){var d=new Date(iso);return isNaN(d)?'':d.getDate()+' '+MES[d.getMonth()].slice(0,3)+(d.getFullYear()!==new Date().getFullYear()?' '+d.getFullYear():'');}
+function comitePropuestas(){
+  return propFetch().then(function(j){
+    var ps=j.propuestas||[], ta='width:100%;margin-top:4px;border:1px solid #C9D3E8;border-radius:10px;padding:8px;font:inherit;font-size:15px;color:var(--ink);font-weight:400';
+    var tarjeta=function(p){
+      var e=EST_PROP[p.estado]||EST_PROP.abierta;
+      return '<section class="card stack" style="gap:8px;padding:12px 14px">'+
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="xs muted"><b style="color:var(--ink)">'+esc(quienBonito(p.autor))+'</b> · '+fHora(p.creada)+'</span>'+
+        '<span class="xs" style="font-weight:700;color:'+e[1]+';background:'+e[2]+';border-radius:999px;padding:3px 10px">'+e[0]+'</span></div>'+
+        '<div style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5">'+esc(p.texto)+'</div>'+
+        (p.estado_por&&p.estado!=='abierta'?'<span class="xs muted">'+e[0]+' por '+esc(quienBonito(p.estado_por))+', '+fHora(p.estado_fecha)+'</span>':'')+
+        (p.comentarios.length?'<div class="stack" style="gap:6px;border-left:3px solid var(--line);padding-left:10px">'+p.comentarios.map(function(c){
+          return '<div><span class="xs muted"><b style="color:var(--ink)">'+esc(quienBonito(c.autor))+'</b> · '+fHora(c.creado)+'</span><div class="sm" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45">'+esc(c.texto)+'</div></div>';}).join('')+'</div>':'')+
+        '<details><summary class="sm" style="font-weight:600;color:var(--navy);min-height:40px;display:flex;align-items:center">Comentar o cambiar el estado</summary><div class="stack" style="gap:8px;margin-top:4px">'+
+          '<textarea id="prop-c-'+p.id+'" rows="3" placeholder="Tu comentario" style="'+ta+'"></textarea>'+
+          '<button class="btn gold" data-act="propComentar" data-v="'+p.id+'">Comentar</button>'+
+          '<div style="display:flex;flex-wrap:wrap;gap:6px">'+Object.keys(EST_PROP).map(function(k){return '<button class="chip'+(k===p.estado?' on':'')+'" data-act="propEstado" data-v="'+p.id+'" data-e="'+k+'"'+(k===p.estado?' disabled':'')+'>'+EST_PROP[k][0]+'</button>';}).join('')+'</div>'+
+        '</div></details></section>';
+    };
+    var grupo=function(tit,lista,abierto){
+      if(!lista.length)return '';
+      var cuerpo=lista.map(tarjeta).join('');
+      return abierto?'<div class="head" style="margin:6px 0 0"><h2>'+tit+'</h2><span class="xs muted">'+lista.length+'</span></div>'+cuerpo
+        :'<details><summary class="head" style="margin:6px 0 0;cursor:pointer;list-style:none"><h2>'+tit+'</h2><span class="xs muted">'+lista.length+' ›</span></summary><div class="stack">'+cuerpo+'</div></details>';
+    };
+    var h=cabComite('Propuestas e ideas','El cajón de sastre del comité: apunta lo que se te ocurra y lo comentáis entre todos. Solo lo ve el comité.');
+    h+='<section class="card stack" style="gap:8px"><label class="xs muted" style="font-weight:700">NUEVA PROPUESTA O IDEA<textarea id="prop-nueva" rows="4" placeholder="Lo que se te haya ocurrido: una mejora, algo que proponer al resto, una idea suelta…" style="'+ta+'"></textarea></label>'+
+      '<button class="btn gold" data-act="propNueva">Apuntar</button></section>';
+    var de=function(est){return ps.filter(function(p){return est.indexOf(p.estado)>=0;});};
+    h+=grupo('Por decidir',de(['abierta']),true)+grupo('Aceptadas',de(['aceptada']),true)+grupo('Hechas y descartadas',de(['hecha','descartada']),false);
+    if(!ps.length)h+='<div class="note">Todavía no hay ninguna. La primera puede ser la tuya.</div>';
+    return h+'</div></main>';
+  });
+}
 VISTAS.comite=function(arg){
   var org=cscOrg();
+  if(org&&WORKER&&arg==='propuestas') return comitePropuestas();
   if(org&&WORKER&&arg==='premios') return comitePremios();
   if(org&&WORKER&&arg==='whatsapp') return comiteWhatsapp();
   if(org&&WORKER&&arg==='ritmo') return comiteRitmo();
@@ -2049,6 +2095,7 @@ VISTAS.comite=function(arg){
     ['doc','Fichas de los campos','Correos, teléfono y notas de cada campo.','#/comite/campos',null],
     ['mail','Inscritos para el campo','La lista de golfdirecto al momento: licencia, nombre federativo, hándicap, DNI si hace falta y quién se queda a comer; Excel para adjuntar y correo preparado.','#/comite/inscritos',null],
     ['cup','Premios','Campeones hándicap y scratch de cada torneo, quién tiene la caja de bolas pendiente y cuántas quedan.','#/comite/premios',null],
+    ['idea','Propuestas e ideas','El cajón de sastre del comité: cualquiera apunta una idea o mejora, los demás la comentan y se decide.','#/comite/propuestas',null],
     ['clock','Ritmo de juego por jugador','Minutos que pierde con la partida de delante cada partida en la que juega cada uno; quién va en las partidas que se retrasan.','#/comite/ritmo',null],
     ['euro','Saldos y cuotas','Saldo del banco y quién tiene pagadas las cuotas y las CSC.',null,'Por definir: los movimientos los subirá David desde su Claude Code a la base privada, nunca al repo; falta ver el formato del extracto del banco.']
   ];
@@ -2158,6 +2205,19 @@ document.addEventListener('click',function(e){
     if(!cj){alert('Pon cuántas cajas (en negativo para un ajuste).');return;}
     b.disabled=true;
     premiosFetch({accion:'stock',cajas:cj,custodio:(document.getElementById('pr-cust')||{}).value,nota:(document.getElementById('pr-nota')||{}).value}).then(rerender,function(er){b.disabled=false;cscError(er);});
+  }
+  else if(a==='propNueva'){
+    var tn=document.getElementById('prop-nueva'), txn=tn?tn.value.trim():'';
+    if(!txn){alert('Escribe la propuesta o la idea.');return;}
+    b.disabled=true;propFetch({accion:'nueva',texto:txn}).then(rerender,function(er){b.disabled=false;cscError(er);});
+  }
+  else if(a==='propComentar'){
+    var tcm=document.getElementById('prop-c-'+v), txc=tcm?tcm.value.trim():'';
+    if(!txc){alert('Escribe el comentario.');return;}
+    b.disabled=true;propFetch({accion:'comentar',id:+v,texto:txc}).then(rerender,function(er){b.disabled=false;cscError(er);});
+  }
+  else if(a==='propEstado'){
+    b.disabled=true;propFetch({accion:'estado',id:+v,estado:b.getAttribute('data-e')}).then(rerender,function(er){b.disabled=false;cscError(er);});
   }
   else if(a==='cscSalir'){try{localStorage.removeItem('cuartillos_comite');}catch(e){}rerender();}
   else if(a==='cscAsignar'&&S.cscCtx){S.sheet={asignar:true};pintarSheet();}
