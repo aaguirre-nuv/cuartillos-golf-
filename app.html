@@ -1962,13 +1962,15 @@ function comitePremios(){
       var c=campeones(t,cl,tj), lin='';
       [['handicap','Hándicap','netos'],['scratch','Scratch','golpes']].forEach(function(tp){
         (c[tp[0]]||[]).forEach(function(w){
-          var e=hecho[t.id+'|'+tp[0]+'|'+norm(w.jugador)];
+          var e=hecho[t.id+'|'+tp[0]+'|'+norm(w.jugador)], dat='data-t="'+esc(t.id)+'" data-tipo="'+tp[0]+'" data-n="'+esc(w.jugador)+'"';
           if(!e)pend.push({t:t,tipo:tp[0],jugador:w.jugador});
           lin+='<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line2)">'+escudoMini(eqDeJugador(w.jugador,T))+
             '<span style="flex:1;min-width:0"><span class="xs muted" style="display:block">'+tp[1]+'</span><b style="font-size:15px">'+esc(w.jugador)+'</b> <span class="xs muted">'+w.res+' '+tp[2]+'</span>'+
-            (e?'<span class="xs" style="display:block;color:var(--navy)">Entregado el '+fCorta(e.entregado.slice(0,10))+' · '+esc(e.por)+(e.nota?' · '+esc(e.nota):'')+'</span>':'')+'</span>'+
-            (e?'<button class="chip" data-act="premioDeshacer" data-t="'+esc(t.id)+'" data-tipo="'+tp[0]+'" data-n="'+esc(w.jugador)+'" aria-label="Deshacer la entrega">Deshacer</button>'
-              :'<button class="chip on" data-act="premioEntregar" data-t="'+esc(t.id)+'" data-tipo="'+tp[0]+'" data-n="'+esc(w.jugador)+'">Entregado</button>')+'</div>';
+            (e?'<span class="xs muted" style="display:flex;align-items:center;flex-wrap:wrap;gap:0 6px">El '+fCorta(e.entregado.slice(0,10))+' · '+esc(e.por.charAt(0).toUpperCase()+e.por.slice(1))+(e.nota?' · '+esc(e.nota):'')+
+                '<button data-act="premioDeshacer" '+dat+' aria-label="Deshacer la entrega a '+esc(w.jugador)+'" style="background:none;border:0;padding:8px 4px;margin:-8px 0;font:inherit;font-size:12px;color:var(--muted);text-decoration:underline">deshacer</button></span>'
+              :'<span class="xs" style="display:block;color:var(--brown);font-weight:600">Sin entregar</span>')+'</span>'+
+            (e?'<span style="flex:none;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 12px;border-radius:999px;background:var(--csc-bg);color:var(--csc);font-size:14px;font-weight:700">'+ico('check',16)+'Entregado</span>'
+              :'<button class="chip" data-act="premioEntregar" '+dat+' aria-label="Marcar entregado a '+esc(w.jugador)+'" style="border:0;background:var(--gold);color:var(--navy2);font-weight:700">Entregar</button>')+'</div>';
         });
       });
       if(c.notaScratch) lin+='<div class="xs" style="color:var(--brown);background:var(--cream);border-radius:8px;padding:6px 8px;margin-top:4px;line-height:1.4">'+esc(c.notaScratch)+'</div>';
@@ -1987,7 +1989,8 @@ function comitePremios(){
         '<button class="btn gold" data-act="premioStock">Guardar</button></div></details></section>';
     if(pend.length){
       h+='<div class="warn"><b>'+pend.length+' premio'+(pend.length===1?'':'s')+' sin entregar:</b> '+pend.map(function(q){return esc(q.jugador)+' ('+(q.tipo==='handicap'?'hándicap':'scratch')+', T'+q.t.nTorneo+')';}).join(', ')+'.'+
-        '<div style="margin-top:8px"><button class="chip" data-act="premioTodos">Marcar todos como entregados</button></div></div>';
+        '<details style="margin-top:4px"><summary class="xs muted" style="cursor:pointer;min-height:32px;display:flex;align-items:center;gap:4px">Más opciones ▾</summary>'+
+          '<div style="margin-top:4px"><button class="chip" data-act="premioTodos">Marcar todos como entregados</button></div></details></div>';
     } else if(jug.length) h+='<div class="note">Todos los premios de '+T+' están entregados.</div>';
     S.premiosPend=pend;
     h+=filas.join('')+(jug.length?'':'<div class="card">No hay torneos jugados en '+T+'.</div>')+'</div></main>';

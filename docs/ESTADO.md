@@ -36,6 +36,11 @@ el Worker con la clave del comité.
   repintar, la vuelta a la posición iba a los 60 ms y el Worker respondía después; ahora el repintado
   no pone el esqueleto y deja la posición al llegar los datos (vale para todas las pantallas del comité
   que guardan algo). Probado con el Worker simulado a 500 ms: antes 2.124 → 0, ahora se queda en 2.124.
+- **Premios más claros** (Álvaro: entregar y deshacer confundían; el botón de un pendiente decía
+  «Entregado»): pendiente = «Sin entregar» y botón dorado «Entregar»; entregado = etiqueta verde
+  «✓ Entregado» (no es botón), con fecha, quién y un enlace pequeño «deshacer». «Marcar todos como
+  entregados», escondido en «Más opciones ▾». Probado con el Worker simulado: entregar, deshacer y
+  desplegable, sin perder la posición.
 - **La guía «Cómo empezar a colaborar», solo con clave** (Álvaro): ya no sale en la entrada del comité
   ni se abre por su enlace sin haber entrado. Probado en local a tamaño de iPhone con y sin clave.
 - El documento de Claude con la guía, que sobraba, lo borró Álvaro en Claude → Artifacts. Antes se
