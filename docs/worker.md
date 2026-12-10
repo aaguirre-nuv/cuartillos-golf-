@@ -39,6 +39,12 @@ Detalles de golfdirecto: [`golfdirecto.md`](golfdirecto.md).
 `GET /comite/quien` (a quién pertenece una clave) y `GET|POST /comite/campos` (fichas de los campos,
 tabla `campos_ficha` de D1). Todo con clave del comité (`CLAVE_<NOMBRE>`) y sin caché.
 
+`GET|POST /comite/propuestas` (2026-12-10, idea de Alfonso Hidalgo): propuestas e ideas del comité, con
+comentarios y estado (`abierta`, `aceptada`, `hecha`, `descartada`); el autor sale de la clave. Tablas
+`propuestas` y `propuestas_comentarios`; para la base publicada, `migraciones/2026-12-10-propuestas.sql`.
+Pruebas en local: `worker/probar-propuestas.ps1` (API, 13 casos) y con `-Pantalla` también la app (6 casos).
+**Desplegado:** pendiente de la aprobación de Álvaro (migración en D1 y `wrangler deploy`).
+
 ### Inscripciones CSC (desde el 2026-12-05)
 
 Rutas `/csc/...` sobre la base D1 `cuartillos`: diseño, API, claves de organizador y estado en

@@ -97,9 +97,10 @@ Lo que necesita el comité (Álvaro, 2026-12-05):
 | 1 | **Petición de datos al campo** | El correo estándar con lo que hay que preguntar siempre, relleno con campo, fecha, hora y jugadores, firmado por quien entra. Destinatarios de la ficha del campo. Se copia o se abre como borrador en el correo de quien lo usa. | **Hecho el 2026-12-05.** Texto en `datos/plantillas/peticion-datos-campo.txt` (se edita ahí, sin tocar código). Revisado por Álvaro el mismo día: fuera barras, anticipo, condiciones de cambio o suspensión y cóctel (lo normal es comida); de carro y buggy se pregunta precio y si hay que reservarlos, no cuántos hay. |
 | 2 | **Fichas de los campos** | Correos (el habitual primero, con nota), teléfono, web y notas de cada campo. | **Hecho el 2026-12-05**, en D1 (privado: lleva correos de personas). Cargadas 15 fichas desde el Gmail de Álvaro, de más reciente a más antiguo (orden por el identificador de los hilos, sin abrir los correos). **Valdeluz es Montealvar, en Guadalajara** (Álvaro): su ficha lleva los correos de montealvar.com. Sin correos: Barberán y Norba; Palomarejos solo con el de la tienda. |
 | 3 | **Inscritos para el campo** | **Licencia y nombre completo de la federación**, **hándicap** (el exacto de golfdirecto; el «real» de la RFEG es mejora prevista para 2027, `fuentes-rfeg.md`), **DNI** (por defecto solo en Santander) y la comida, **cuántos y quiénes**. Excel para adjuntar (lo genera la app en el dispositivo) y correo preparado con la comida (`datos/plantillas/inscritos-campo.txt`). | **Hecho el 2026-12-05.** Decidido por Álvaro: el Worker entra en golfdirecto con su cuenta (secretos `GD_USUARIO`, `GD_CLAVE`) cuando se pide, en lugar de subir el Excel; Excel adjunto y correo con la comida. Cómo lee golfdirecto: `golfdirecto.md`. Medido con la Final: **9 inscritos, los 9 con DNI y con la cena contestada.** *Correcciones del mismo día*: primero salían 3 sin DNI y 1 sin cena porque el cruce cogía la inscripción **cancelada** de Álvaro; después, 2 sin DNI porque el Excel de golfdirecto deja vacías las respuestas con espacios alrededor. Ahora las canceladas no se usan y lo que falte en el Excel se completa con la API (`golfdirecto.md`). |
-| 4 | **Saldos y cuotas** | Saldo de la cuenta del club y quién tiene pagadas las cuotas y las CSC. | Por definir. **Los movimientos los subirá David desde su Claude Code**, cuando esté conectado al repo: el extracto a `privado/` (ignorado) y de ahí, por un guion, a D1; nunca al repo (ver «Datos privados» en `CLAUDE.md` y el gancho de `herramientas/git-hooks/`). Falta ver el formato del extracto del banco, qué cuotas hay y de cuánto. |
+| 4 | **Saldos y cuotas** | Saldo de la cuenta del club y quién tiene pagadas las cuotas y las CSC. | Por definir. **Los movimientos los subirá David desde su Claude Code**, cuando esté conectado al repo: el extracto a `privado/` (ignorado) y de ahí, por un guion, a D1 **a través del Worker con su clave del comité** (decisión de Álvaro, 2026-12-10: no hace falta darle la cuenta de Cloudflare, que le dejaría tocar secretos y base); nunca al repo. **Abierto el 2026-12-10:** si la economía la lleva David o Alfonso, que es el tesorero (ver «Datos privados» en `CLAUDE.md` y el gancho de `herramientas/git-hooks/`). Falta ver el formato del extracto del banco, qué cuotas hay y de cuánto. |
 | 6 | **Ritmo de juego por jugador** | Minutos que pierde cada partida frente a la de delante (los negativos, 0), sumados a cada jugador de la partida, con su detalle ronda a ronda, un modelo que separa a cada uno de sus compañeros y las partidas que pasaron de 15 min. | **Hecho el 2026-12-06** (Álvaro). Datos: el ritmo de juego de golfdirecto, que el Worker ya lee (`/ritmo/<id>`); lo agrega `/comite/ritmo?temporada=AAAA`, solo con clave. Método y cautelas en `golfdirecto.md`, «Jugadores lentos». **No se publica fuera del comité.** |
 | 7 | **Mensajes de WhatsApp** | Convocatoria y recordatorio de cada torneo de la Liga: datos del calendario (fecha, hora, salidas, campo, barras, precio, comida, observaciones), cierre de inscripción, inscritos de golfdirecto y enlaces a golfdirecto y a la app. Copiar o abrir en WhatsApp. | **Hecho el 2026-12-06** (Álvaro). Plantillas en `datos/plantillas/whatsapp-convocatoria-liga.txt` y `whatsapp-recordatorio-liga.txt` (una línea cuya marca queda vacía se quita). Cierre: el viernes anterior, salvo `cierreInscripcion` en el calendario. **Los de las CSC, cuando esté definida su reforma.** |
+| 8 | **Propuestas e ideas** | Cajón de sastre del comité: cualquiera apunta una idea o mejora, los demás la comentan y se marca aceptada, hecha o descartada. | **Hecho el 2026-12-10** (idea de Alfonso Hidalgo, por WhatsApp a Álvaro ese día). En D1 (`/comite/propuestas`, `worker.md`), privado. Probado en local (API y pantalla). Despliegue pendiente de aprobación de Álvaro. |
 | 5 | **CSC: añadir o modificar a otro, emparejamientos y correo a la federación** | Lo que el comité necesita de las CSC (cada jugador se inscribe él mismo). | **Retirada del comité el 2026-12-05** hasta la reforma de las CSC; requisitos en [`rediseno-csc.md`](rediseno-csc.md). |
 
 **Correos**: ninguno sale solo. Las herramientas 1 y 2 preparan el texto (para copiar o abrir en el
@@ -144,6 +145,9 @@ va primero y sirve de modelo.
 ## 4. Cómo se trabaja con git entre dos
 
 ### Alta de David
+
+La guía paso a paso para ellos, escrita para quien no ha usado GitHub: [`empezar-a-colaborar.md`](empezar-a-colaborar.md)
+(2026-12-10). Lo de abajo es el resumen para Álvaro.
 
 1. David crea su cuenta de GitHub.
 2. Álvaro le invita: *Settings → Collaborators → Add people*. David acepta desde el correo.
@@ -200,6 +204,10 @@ que escribe la carga) a un fichero propio, para que el calendario solo lo toque 
 ## Pendiente de decidir
 
 - Si el área de organizadores va dentro del microsite o en una página aparte.
-- Dónde se guarda la economía: base de datos de Cloudflare o bin privado de JSONBin.
-- Si se activa la regla de GitHub que exige pull request para `main`.
+- ~~Dónde se guarda la economía~~ **Decidido**: en D1, y se carga **a través del Worker con la clave del
+  comité**, no con `wrangler` ni con la cuenta de Cloudflare (Álvaro, 2026-12-10). Reconsiderar si el
+  guion necesitara algo que el Worker no puede hacer.
+- ~~Si se activa la regla de GitHub que exige pull request para `main`~~ **Decidido: todavía no** (Álvaro,
+  2026-12-10): frenaría los cambios del día a día. Se activa si algo entra mal en `main`.
+- Quién lleva la economía: David (lo escrito el 2026-12-03) o Alfonso (tesorero desde el 2026-12-05).
 - Lista concreta de mejoras del microsite para 2027.

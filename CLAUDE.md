@@ -52,6 +52,8 @@ A partir de 2027 el microsite lo llevan **Álvaro y David Sequera**, cada uno co
 de tareas, por qué **nada privado (economía, claves) puede ir al repo**, el Worker y el área de
 organizadores previstos, y cómo trabajar con git entre dos están en
 [`docs/organizacion-2027.md`](docs/organizacion-2027.md). Leerlo antes de tocar datos de otra área.
+La guía de instalación para quien empieza a colaborar (GitHub, Claude, Git, primeras frases a su Claude):
+[`docs/empezar-a-colaborar.md`](docs/empezar-a-colaborar.md).
 
 ## Dos competiciones distintas, que no hay que mezclar
 
