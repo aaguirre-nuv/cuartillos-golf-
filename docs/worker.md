@@ -47,6 +47,21 @@ Pruebas en local: `worker/probar-propuestas.ps1` (API, 13 casos) y con `-Pantall
 existen las dos tablas) y versión `3e14d1d7`, con el cron de lunes y viernes intacto. Comprobado sin clave:
 `/comite/propuestas` da 401 (una ruta inventada da 404). Con clave real, probado por Álvaro en su móvil el mismo día: funciona.
 
+`GET|POST /comite/reuniones` (2026-12-10, Álvaro; diseño en
+`docs/superpowers/specs/2026-12-10-reuniones-design.md`): resumen de cada reunión del comité (temas
+tratados con su conclusión) y pendientes vivos. Sin transcripción (decisión de Álvaro: ya está en Teams).
+`POST` con `accion`: `subir` (reunión y pendientes en un solo batch; 409 si ya hay una con esa fecha y
+título, índice único `reuniones_fecha_titulo`), `reemplazar` (fecha, título, asistentes o tratados de una ya
+subida, sin tocar sus pendientes; así se corrige una reunión), `pendiente`, `resolver` (con nota opcional;
+si ya estaba resuelto no cambia nada) y `reabrir`. Cuerpo hasta 100.000 bytes (las demás rutas, 20.000).
+Tablas `reuniones` y `reuniones_pendientes`; para la base publicada, `migraciones/2026-12-10-reuniones.sql`.
+Las reuniones se suben con `herramientas/subir_reunion.py --resumen privado/<fecha>-reunion.json`
+(`--simular` primero), que lee la clave de `privado/clave-comite.txt`. Pruebas en local:
+`worker/probar-reuniones.ps1` (API y guion, 27 casos) y con `-Pantalla` también la app (15 casos).
+**Desplegado el 2026-12-10** con aprobación de Álvaro: migración aplicada en la D1 remota y versión
+`7070f979`, con el cron de lunes y viernes intacto y los cinco secretos en su sitio. Comprobado sin clave:
+`/comite/reuniones` da 401.
+
 ### Inscripciones CSC (desde el 2026-12-05)
 
 Rutas `/csc/...` sobre la base D1 `cuartillos`: diseño, API, claves de organizador y estado en

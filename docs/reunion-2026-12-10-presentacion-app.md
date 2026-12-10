@@ -99,6 +99,9 @@ Repasar lo decidido y quién hace qué. Lo apunta Álvaro (o su Claude) esa noch
 
 ## Resultado
 
+> **Desde el 2026-12-10, el resumen y los pendientes de esta reunión viven en la app** («Comité →
+> Reuniones»). Lo de abajo se queda como se escribió; los pendientes se siguen allí, no aquí.
+
 Sacado de la transcripción de Teams (18:30–19:40) el mismo día, a petición de Álvaro. La transcripción
 **no está en el repo**: es privada (se dijeron una clave y datos de la cuenta del club). Vive en
 `privado/2026-12-10-reunion-comite.vtt` y su versión compacta `.txt` (sacada con
