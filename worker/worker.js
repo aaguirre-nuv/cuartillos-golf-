@@ -18,6 +18,7 @@
  *    GET  | POST /comite/premios             entregas de premios y cajas de bolas (docs/premios.md)
  *    GET  /comite/ritmo?temporada=AAAA       tiempo que cada jugador pierde con la partida de delante
  *    GET  | POST /comite/propuestas          ideas y propuestas del comité, con comentarios y estado
+ *    GET  | POST /comite/reuniones           resumen de cada reunión del comité y pendientes vivos
  *    POST /csc/org/apuntar | /csc/org/quitar | /csc/org/parejas
  *    El encuentro abierto y los elegibles salen de datos/csc2.json publicado, con la misma regla
  *    que la app: el primer encuentro de Cuartillos sin partidos de cada liga.
@@ -64,6 +65,7 @@ export default {
       if (url.pathname === '/comite/campos') return await camposFicha(request, env, cors);
       if (url.pathname === '/comite/premios') return await premios(request, env, cors);
       if (url.pathname === '/comite/propuestas') return await propuestas(request, env, cors);
+      if (url.pathname === '/comite/reuniones') return await reuniones(request, env, cors);
       if (url.pathname === '/comite/ritmo' && request.method === 'GET') return await ritmoJugadores(request, env, datos, cors, ctx);
       const insc = url.pathname.match(/^\/comite\/inscritos\/([0-9a-f]{24})$/);
       if (insc && request.method === 'GET') {
@@ -692,6 +694,100 @@ async function propuestas(request, env, cors) {
   return json({ propuestas: (p.results || []).map(x => ({ ...x, comentarios: com[x.id] || [] })) }, 200, { ...cors, 'Cache-Control': 'no-store' });
 }
 
+/* ============================== reuniones (comité) ============================== */
+// Álvaro, 2026-12-10 (docs/superpowers/specs/2026-12-10-reuniones-design.md): resumen ligero de cada
+// reunión (temas tratados con su conclusión) y pendientes vivos, que salen arriba hasta resolverse. Sin
+// transcripción: ya la tienen en Teams. Privado: solo con clave del comité. Las sube el Claude de quien
+// tenga la transcripción con herramientas/subir_reunion.py.
+// GET  /comite/reuniones
+// POST /comite/reuniones {accion:'subir', fecha, titulo, asistentes?, tratados:[...], pendientes?:[{texto, quien?, para?, estado?, nota?}]}
+//                        {accion:'reemplazar', id, fecha?, titulo?, asistentes?, tratados?}   (no toca pendientes)
+//                        {accion:'pendiente', texto, quien?, para?, reunion?}
+//                        {accion:'resolver', id, nota?}   (si ya está resuelto, no cambia nada)
+//                        {accion:'reabrir', id}
+const FECHA_RE = /^\d{4}-\d{2}-\d{2}$/;
+async function reuniones(request, env, cors) {
+  if (!env.DB) throw new Fallo(503, 'base de datos no configurada');
+  const quien = organizador(request, env);
+  if (!quien) throw new Fallo(401, 'clave no válida');
+  let id = null;
+  if (request.method === 'POST') {
+    const b = await cuerpo(request, 100000);
+    const ahora = new Date().toISOString();
+    const txt = (v, nombre, max, obligatorio) => {
+      const t = v == null ? '' : String(v).trim();
+      if (obligatorio && !t) throw new Fallo(400, 'falta ' + nombre);
+      if (t.length > max) throw new Fallo(400, nombre + ' demasiado largo (máximo ' + max.toLocaleString('es-ES') + ' caracteres)');
+      return t || null;
+    };
+    const fecha = (v, nombre, obligatoria) => {
+      const f = txt(v, nombre, 10, obligatoria);
+      if (f && !FECHA_RE.test(f)) throw new Fallo(400, nombre + ' no válida (AAAA-MM-DD)');
+      return f;
+    };
+    const tratados = v => {
+      if (!Array.isArray(v)) throw new Fallo(400, 'los temas tratados tienen que ser una lista');
+      if (v.length > 30) throw new Fallo(400, 'demasiados temas tratados (máximo 30)');
+      return JSON.stringify(v.map(x => txt(x, 'un tema tratado', 1000, true)));
+    };
+    const pend = (p, reunion) => {
+      if (!p || typeof p !== 'object') throw new Fallo(400, 'pendiente no válido');
+      const estado = p.estado == null ? 'abierto' : p.estado;
+      if (!['abierto', 'resuelto'].includes(estado)) throw new Fallo(400, 'estado de pendiente no válido');
+      const r = estado === 'resuelto';
+      return env.DB.prepare('INSERT INTO reuniones_pendientes (reunion, texto, quien, para, estado, nota, creado_por, creado, resuelto_por, resuelto_fecha) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        .bind(reunion, txt(p.texto, 'el texto del pendiente', 1000, true), txt(p.quien, 'quién', 200), fecha(p.para, 'la fecha del pendiente'),
+          estado, txt(p.nota, 'la nota', 1000), quien, ahora, r ? quien : null, r ? ahora : null);
+    };
+    const existe = async (tabla, v) => {
+      const n = Number(v);
+      if (!Number.isInteger(n) || n < 1) throw new Fallo(400, 'id no válido');
+      const r = await env.DB.prepare('SELECT id FROM ' + tabla + ' WHERE id = ?').bind(n).first();
+      if (!r) throw new Fallo(404, tabla === 'reuniones' ? 'no existe esa reunión' : 'no existe ese pendiente');
+      return n;
+    };
+    if (b.accion === 'subir') {
+      const f = fecha(b.fecha, 'la fecha', true), t = txt(b.titulo, 'el título', 200, true);
+      const tr = tratados(b.tratados), as = txt(b.asistentes, 'asistentes', 500);
+      const ps = b.pendientes == null ? [] : b.pendientes;
+      if (!Array.isArray(ps) || ps.length > 60) throw new Fallo(400, 'los pendientes tienen que ser una lista de 60 como mucho');
+      const ya = await env.DB.prepare('SELECT id FROM reuniones WHERE fecha = ? AND titulo = ?').bind(f, t).first();
+      if (ya) throw new Fallo(409, 'esa reunión ya está subida (id ' + ya.id + '): para corregirla, «reemplazar»');
+      ps.forEach(p => pend(p, null)); // valida todos antes de escribir nada
+      const r = await env.DB.prepare('INSERT INTO reuniones (fecha, titulo, asistentes, tratados, subida_por, creada) VALUES (?, ?, ?, ?, ?, ?) RETURNING id')
+        .bind(f, t, as, tr, quien, ahora).first();
+      id = r.id;
+      if (ps.length) await env.DB.batch(ps.map(p => pend(p, id)));
+    } else if (b.accion === 'reemplazar') {
+      id = await existe('reuniones', b.id);
+      const cambios = [], valores = [];
+      if (b.fecha !== undefined) { cambios.push('fecha = ?'); valores.push(fecha(b.fecha, 'la fecha', true)); }
+      if (b.titulo !== undefined) { cambios.push('titulo = ?'); valores.push(txt(b.titulo, 'el título', 200, true)); }
+      if (b.asistentes !== undefined) { cambios.push('asistentes = ?'); valores.push(txt(b.asistentes, 'asistentes', 500)); }
+      if (b.tratados !== undefined) { cambios.push('tratados = ?'); valores.push(tratados(b.tratados)); }
+      if (!cambios.length) throw new Fallo(400, 'nada que cambiar');
+      await env.DB.prepare('UPDATE reuniones SET ' + cambios.join(', ') + ' WHERE id = ?').bind(...valores, id).run();
+    } else if (b.accion === 'pendiente') {
+      const r = b.reunion == null ? null : await existe('reuniones', b.reunion);
+      await pend({ texto: b.texto, quien: b.quien, para: b.para }, r).run();
+    } else if (b.accion === 'resolver') {
+      const n = await existe('reuniones_pendientes', b.id);
+      await env.DB.prepare("UPDATE reuniones_pendientes SET estado = 'resuelto', resuelto_por = ?, resuelto_fecha = ?, nota = COALESCE(?, nota) WHERE id = ? AND estado = 'abierto'")
+        .bind(quien, ahora, txt(b.nota, 'la nota', 1000), n).run();
+    } else if (b.accion === 'reabrir') {
+      const n = await existe('reuniones_pendientes', b.id);
+      await env.DB.prepare("UPDATE reuniones_pendientes SET estado = 'abierto', resuelto_por = NULL, resuelto_fecha = NULL WHERE id = ?").bind(n).run();
+    } else throw new Fallo(400, 'acción no válida');
+  } else if (request.method !== 'GET') throw new Fallo(405, 'método no permitido');
+  const [r, p] = await Promise.all([
+    env.DB.prepare('SELECT id, fecha, titulo, asistentes, tratados, subida_por, creada FROM reuniones ORDER BY fecha DESC, id DESC').all(),
+    env.DB.prepare('SELECT id, reunion, texto, quien, para, estado, nota, creado_por, creado, resuelto_por, resuelto_fecha FROM reuniones_pendientes ORDER BY id').all(),
+  ]);
+  const salida = { reuniones: (r.results || []).map(x => ({ ...x, tratados: JSON.parse(x.tratados) })), pendientes: p.results || [] };
+  if (id) salida.id = id;
+  return json(salida, 200, { ...cors, 'Cache-Control': 'no-store' });
+}
+
 /* ============================== CSC ============================== */
 
 async function csc(request, ruta, env, datos, cors) {
@@ -741,9 +837,9 @@ async function csc(request, ruta, env, datos, cors) {
   throw new Fallo(404, 'no encontrado');
 }
 
-async function cuerpo(request) {
+async function cuerpo(request, maximo = 20000) {
   const largo = +(request.headers.get('Content-Length') || 0);
-  if (largo > 20000) throw new Fallo(413, 'petición demasiado grande');
+  if (largo > maximo) throw new Fallo(413, 'petición demasiado grande');
   let b;
   try { b = await request.json(); } catch (e) { throw new Fallo(400, 'el cuerpo no es JSON'); }
   if (!b || typeof b !== 'object') throw new Fallo(400, 'el cuerpo no es un objeto');

@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Apartado «Comité → Reuniones» en `app.html`: pendientes vivos de todas las reuniones arriba, lista de reuniones con su ficha (tratados, pendientes, transcripción plegada), todo en D1 y solo con clave del comité; y subir las reuniones del 2026-11-25 y del 2026-12-10.
+**Goal:** Apartado «Comité → Reuniones» en `app.html`: pendientes vivos de todas las reuniones arriba, lista de reuniones con su ficha (tratados con su conclusión y pendientes; **sin transcripción**, corrección de Álvaro del 2026-12-10), todo en D1 y solo con clave del comité; y subir las reuniones del 2026-11-25 y del 2026-12-10.
 
 **Architecture:** Igual que «Propuestas e ideas»: dos tablas en D1, una función `reuniones()` en `worker/worker.js` tras `/comite/reuniones`, y una vista en `app.html`. Las reuniones las sube el Claude de quien tenga la transcripción con `herramientas/subir_reunion.py`, que llama al Worker con la clave del comité.
 
@@ -12,10 +12,10 @@
 
 ## Global Constraints
 
-- Nada de esto al repo: resúmenes, transcripciones y la clave se preparan en `privado/` (ignorado por git). En el repo solo código, esquema y documentación sin datos.
+- Nada de esto al repo: resúmenes y la clave se preparan en `privado/` (ignorado por git). En el repo solo código, esquema y documentación sin datos.
 - Solo con clave del comité (`organizador(request, env)`); sin clave, 401.
 - Estados de un pendiente: `abierto` | `resuelto`.
-- Límites: texto de pendiente ≤ 1.000; transcripción ≤ 500.000 caracteres; título ≤ 200; tratados ≤ 50 puntos de ≤ 1.000.
+- Límites: texto de pendiente ≤ 1.000; título ≤ 200; tratados ≤ 30 puntos de ≤ 1.000; ≤ 60 pendientes por subida; cuerpo de la petición ≤ 100.000 bytes.
 - Fechas `AAAA-MM-DD`; `para` opcional.
 - Cifras que lea una persona con punto de miles (1.000) y fechas cortas con `fCorta()`.
 - Sin `prompt()`, `confirm()` ni `alert()` nuevos: lo que haya que confirmar, en la pantalla.
@@ -23,7 +23,7 @@
 
 ## Review Focus
 
-1. **Transcripción grande con tildes y saltos de línea** (la real son unos 80 KB): se guarda y vuelve intacta; una de más de 500.000 se rechaza con 400.
+1. **Resumen grande con tildes y saltos de línea** (30 puntos de 1.000 con «ñ»: más de 20.000 bytes, el límite general de `cuerpo()`): se guarda y vuelve intacto; uno de 31 puntos se rechaza con 400.
 2. **Textos con `<` o `&`** (en resúmenes y pendientes): la app los escapa con `esc()`, no los pinta como HTML.
 3. **Subir dos veces la misma reunión** (misma fecha y título): 409, para no duplicar; corregir es `reemplazar`.
 4. **Resolver un pendiente ya resuelto** (dos personas a la vez): 200 sin cambiar quién lo resolvió.
@@ -41,21 +41,20 @@
 
 **Interfaces:**
 - Produces (tablas):
-  - `reuniones(id INTEGER PK AUTOINCREMENT, fecha TEXT NOT NULL, titulo TEXT NOT NULL, asistentes TEXT, tratados TEXT NOT NULL /* JSON lista */, transcripcion TEXT, subida_por TEXT NOT NULL, creada TEXT NOT NULL)`
+  - `reuniones(id INTEGER PK AUTOINCREMENT, fecha TEXT NOT NULL, titulo TEXT NOT NULL, asistentes TEXT, tratados TEXT NOT NULL /* JSON lista */, subida_por TEXT NOT NULL, creada TEXT NOT NULL)`
   - `reuniones_pendientes(id INTEGER PK AUTOINCREMENT, reunion INTEGER REFERENCES reuniones(id), texto TEXT NOT NULL, quien TEXT, para TEXT, estado TEXT NOT NULL DEFAULT 'abierto', nota TEXT, creado_por TEXT NOT NULL, creado TEXT NOT NULL, resuelto_por TEXT, resuelto_fecha TEXT)`
 - Produces (API, todas con `Authorization: Bearer <clave>` y `Cache-Control: no-store`):
-  - `GET /comite/reuniones` → `{reuniones:[{id,fecha,titulo,asistentes,tratados:[str],subida_por,creada}] (fecha desc), pendientes:[{id,reunion,texto,quien,para,estado,nota,creado_por,creado,resuelto_por,resuelto_fecha}]}` (sin transcripción)
-  - `GET /comite/reuniones?id=n` → `{reunion:{…, transcripcion}}`; 404 si no existe
-  - `POST {accion:'subir', fecha, titulo, asistentes?, tratados:[str], transcripcion?, pendientes?:[{texto, quien?, para?, estado?, nota?}]}` → listado + `id`; 409 si ya hay una con la misma fecha y título; los pendientes con `estado:'resuelto'` quedan resueltos por quien sube
-  - `POST {accion:'reemplazar', id, fecha?, titulo?, asistentes?, tratados?, transcripcion?}` → no toca pendientes
+  - `GET /comite/reuniones` → `{reuniones:[{id,fecha,titulo,asistentes,tratados:[str],subida_por,creada}] (fecha desc), pendientes:[{id,reunion,texto,quien,para,estado,nota,creado_por,creado,resuelto_por,resuelto_fecha}]}`
+  - `POST {accion:'subir', fecha, titulo, asistentes?, tratados:[str], pendientes?:[{texto, quien?, para?, estado?, nota?}]}` → listado + `id`; 409 si ya hay una con la misma fecha y título; los pendientes con `estado:'resuelto'` quedan resueltos por quien sube
+  - `POST {accion:'reemplazar', id, fecha?, titulo?, asistentes?, tratados?}` → no toca pendientes
   - `POST {accion:'pendiente', texto, quien?, para?, reunion?}`
   - `POST {accion:'resolver', id, nota?}` (idempotente) y `{accion:'reabrir', id}`
 
 - [ ] **Step 1: Escribir `worker/probar-reuniones.ps1` con estos casos** (función `Comprobar` y `Pedir` como en propuestas; `Pedir` acepta además una query `?id=n`):
   - sin clave 401; vacía al empezar (`reuniones` y `pendientes` con 0)
-  - `subir` con tratados de 2, transcripción de 450.000 caracteres con `"ñandú`n<b>&"` dentro y 2 pendientes (uno `resuelto` con nota) → 200, `subida_por = 'alvaro'`, el resuelto con `resuelto_por = 'alvaro'`
-  - `GET ?id` devuelve la transcripción idéntica (longitud y contenido); el `GET` sin id no la trae
-  - misma fecha y título otra vez → 409; transcripción de 500.001 → 400; fecha `10/12/2026` → 400; `para` `mañana` → 400; pendiente de 1.001 → 400; tratados que no son lista → 400
+  - `subir` con 30 tratados de 1.000 caracteres (el último acaba en `"ñandú`n<b>&"`) y 2 pendientes (uno `resuelto` con nota) → 200, `subida_por = 'alvaro'`, el resuelto con `resuelto_por = 'alvaro'`
+  - el `GET` devuelve los tratados idénticos (longitud y final)
+  - misma fecha y título otra vez → 409; 31 tratados → 400; fecha `10/12/2026` → 400; `para` `mañana` → 400; pendiente de 1.001 → 400; tratados que no son lista → 400
   - `pendiente` suelto de Alfonso sin reunión → `creado_por = 'alfonso'`, `reunion` nulo
   - `resolver` por Alfonso → `resuelto`, `resuelto_por = 'alfonso'`; `resolver` otra vez por Álvaro → 200 y sigue `alfonso`; `reabrir` → `abierto` y `resuelto_por` nulo
   - `reemplazar` cambia el título y conserva los pendientes; id inexistente → 404; acción inventada → 400
@@ -89,7 +88,7 @@ Expected: `Todas las comprobaciones bien.`
   - arriba «Pendientes abiertos (2)»: el de fecha va primero y en rojo (vencido); el sin fecha, después
   - «Resuelto» en uno → baja la cuenta a 1 y la vista no sube arriba (`scrollY` igual)
   - «+ Añadir pendiente» con texto `Probar <b>negrita</b>`, quién y fecha → sale tal cual, sin negrita
-  - la ficha de la reunión enseña tratados y pendientes, con el resuelto y su «reabrir»; «Ver transcripción» la despliega y contiene `ñandú`
+  - la ficha de la reunión enseña tratados (uno con `ñandú`) y pendientes, con el resuelto y su «reabrir»
   - capturas `reuniones.png` y `reunion.png` en la carpeta de capturas
 
 - [ ] **Step 2: Ejecutar y ver que falla**
@@ -97,7 +96,7 @@ Expected: `Todas las comprobaciones bien.`
 Run: `pwsh -File worker/probar-reuniones.ps1 -Pantalla`
 Expected: la API bien; el recorrido falla en «la tarjeta Reuniones».
 
-- [ ] **Step 3: Implementar** en `app.html`, con el estilo de Premios: pendiente abierto con «Resuelto» como botón dorado; resuelto como etiqueta verde con «quién · fecha · nota» y «reabrir» como enlace pequeño. Orden y vencido según Review Focus 5. La transcripción se pide con `?id=` solo al abrir la ficha, dentro de `<details>` con `white-space:pre-wrap`. Todo texto pasa por `esc()`.
+- [ ] **Step 3: Implementar** en `app.html`, con el estilo de Premios: pendiente abierto con «Resuelto» como botón dorado; resuelto como etiqueta verde con «quién · fecha · nota» y «reabrir» como enlace pequeño. Orden y vencido según Review Focus 5. Los tratados, con `white-space:pre-wrap`. Todo texto pasa por `esc()`.
 
 - [ ] **Step 4: Ejecutar y ver que pasa; mirar las dos capturas**
 
@@ -114,9 +113,9 @@ Expected: `Todas las comprobaciones bien.` y capturas legibles a tamaño de móv
 - Create (fuera del repo): `privado/2026-11-25-reunion.json` y `privado/2026-12-10-reunion.json`
 
 **Interfaces:**
-- Produces: `python herramientas/subir_reunion.py --resumen <json> [--transcripcion <txt>] [--worker URL] [--clave-fichero privado/clave-comite.txt] [--simular]`. El JSON tiene `{fecha, titulo, asistentes, tratados:[str], pendientes:[{texto, quien?, para?, estado?, nota?}]}`. Por defecto `--worker https://cuartillos.cuartillos-golf.workers.dev`. `--simular` valida (mismos límites que el Worker) e imprime fecha, título, número de tratados, pendientes abiertos y resueltos, y tamaño de la transcripción con punto de miles, sin llamar a nadie. La clave se lee del fichero y nunca se imprime. Código de salida distinto de 0 si el Worker no devuelve 200, con su mensaje.
+- Produces: `python herramientas/subir_reunion.py --resumen <json> [--worker URL] [--clave-fichero privado/clave-comite.txt] [--simular]`. El JSON tiene `{fecha, titulo, asistentes, tratados:[str], pendientes:[{texto, quien?, para?, estado?, nota?}]}`. Por defecto `--worker https://cuartillos.cuartillos-golf.workers.dev`. `--simular` valida (mismos límites que el Worker) e imprime fecha, título, número de tratados, pendientes abiertos y resueltos, sin llamar a nadie. La clave se lee del fichero y nunca se imprime. Código de salida distinto de 0 si el Worker no devuelve 200, con su mensaje.
 
-- [ ] **Step 1: Añadir a `probar-reuniones.ps1`** un caso que escribe un JSON y un `.txt` de prueba en la carpeta temporal, lanza el guion con `--worker http://127.0.0.1:8789 --clave-fichero <tmp>\clave.txt`, y comprueba que el `GET` tiene esa reunión; y otro con `--simular` que no la sube.
+- [ ] **Step 1: Añadir a `probar-reuniones.ps1`** un caso que escribe un JSON de prueba en la carpeta temporal, lanza el guion con `--worker http://127.0.0.1:8789 --clave-fichero <tmp>\clave.txt`, y comprueba que el `GET` tiene esa reunión; y otro con `--simular` que no la sube.
 - [ ] **Step 2: Ejecutar y ver que falla** (`pwsh -File worker/probar-reuniones.ps1`: el guion no existe).
 - [ ] **Step 3: Implementar `herramientas/subir_reunion.py`** con `urllib.request` (sin dependencias).
 - [ ] **Step 4: Ejecutar y ver que pasa.**
