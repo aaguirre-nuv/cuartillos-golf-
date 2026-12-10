@@ -45,7 +45,7 @@ comentarios y estado (`abierta`, `aceptada`, `hecha`, `descartada`); el autor sa
 Pruebas en local: `worker/probar-propuestas.ps1` (API, 13 casos) y con `-Pantalla` también la app (6 casos).
 **Desplegado el 2026-12-10** con aprobación de Álvaro: migración aplicada en la D1 remota (comprobado que
 existen las dos tablas) y versión `3e14d1d7`, con el cron de lunes y viernes intacto. Comprobado sin clave:
-`/comite/propuestas` da 401 (una ruta inventada da 404). Con clave real no se ha probado desde aquí.
+`/comite/propuestas` da 401 (una ruta inventada da 404). Con clave real, probado por Álvaro en su móvil el mismo día: funciona.
 
 ### Inscripciones CSC (desde el 2026-12-05)
 
