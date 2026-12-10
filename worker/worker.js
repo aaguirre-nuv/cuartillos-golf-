@@ -17,6 +17,7 @@
  *    GET  /csc/org/quien, /comite/quien      con clave del comité (secretos CLAVE_<NOMBRE>)
  *    GET  | POST /comite/premios             entregas de premios y cajas de bolas (docs/premios.md)
  *    GET  /comite/ritmo?temporada=AAAA       tiempo que cada jugador pierde con la partida de delante
+ *    GET  | POST /comite/propuestas          ideas y propuestas del comité, con comentarios y estado
  *    POST /csc/org/apuntar | /csc/org/quitar | /csc/org/parejas
  *    El encuentro abierto y los elegibles salen de datos/csc2.json publicado, con la misma regla
  *    que la app: el primer encuentro de Cuartillos sin partidos de cada liga.
@@ -62,6 +63,7 @@ export default {
       }
       if (url.pathname === '/comite/campos') return await camposFicha(request, env, cors);
       if (url.pathname === '/comite/premios') return await premios(request, env, cors);
+      if (url.pathname === '/comite/propuestas') return await propuestas(request, env, cors);
       if (url.pathname === '/comite/ritmo' && request.method === 'GET') return await ritmoJugadores(request, env, datos, cors, ctx);
       const insc = url.pathname.match(/^\/comite\/inscritos\/([0-9a-f]{24})$/);
       if (insc && request.method === 'GET') {
@@ -637,6 +639,57 @@ async function premios(request, env, cors) {
     stock: { comprado, entregadas: entregas.length, quedan: comprado - entregas.length,
       custodio: conCustodio.length ? conCustodio[conCustodio.length - 1].custodio : null },
   }, 200, { ...cors, 'Cache-Control': 'no-store' });
+}
+
+/* ============================== propuestas (comité) ============================== */
+// Idea de Alfonso Hidalgo (2026-12-10): un cajón de sastre donde cualquiera del comité apunta una idea
+// o mejora para que los demás la comenten y se decida después. Privado: solo con clave del comité.
+// GET  /comite/propuestas
+// POST /comite/propuestas {accion:'nueva', texto}
+//                         {accion:'comentar', id, texto}
+//                         {accion:'estado', id, estado: 'abierta'|'aceptada'|'hecha'|'descartada'}
+const ESTADOS_PROPUESTA = ['abierta', 'aceptada', 'hecha', 'descartada'];
+async function propuestas(request, env, cors) {
+  if (!env.DB) throw new Fallo(503, 'base de datos no configurada');
+  const quien = organizador(request, env);
+  if (!quien) throw new Fallo(401, 'clave no válida');
+  if (request.method === 'POST') {
+    const b = await cuerpo(request);
+    const ahora = new Date().toISOString();
+    const texto = () => {
+      const t = b.texto == null ? '' : String(b.texto).trim();
+      if (!t) throw new Fallo(400, 'falta el texto');
+      if (t.length > 4000) throw new Fallo(400, 'texto demasiado largo (máximo 4.000 caracteres)');
+      return t;
+    };
+    const existente = async () => {
+      const id = Number(b.id);
+      if (!Number.isInteger(id) || id < 1) throw new Fallo(400, 'propuesta no válida');
+      const r = await env.DB.prepare('SELECT id FROM propuestas WHERE id = ?').bind(id).first();
+      if (!r) throw new Fallo(404, 'no existe esa propuesta');
+      return id;
+    };
+    if (b.accion === 'nueva') {
+      await env.DB.prepare('INSERT INTO propuestas (texto, autor, creada, estado) VALUES (?, ?, ?, ?)')
+        .bind(texto(), quien, ahora, 'abierta').run();
+    } else if (b.accion === 'comentar') {
+      const id = await existente();
+      await env.DB.prepare('INSERT INTO propuestas_comentarios (propuesta, texto, autor, creado) VALUES (?, ?, ?, ?)')
+        .bind(id, texto(), quien, ahora).run();
+    } else if (b.accion === 'estado') {
+      const id = await existente();
+      if (!ESTADOS_PROPUESTA.includes(b.estado)) throw new Fallo(400, 'estado no válido');
+      await env.DB.prepare('UPDATE propuestas SET estado = ?, estado_por = ?, estado_fecha = ? WHERE id = ?')
+        .bind(b.estado, quien, ahora, id).run();
+    } else throw new Fallo(400, 'acción no válida');
+  } else if (request.method !== 'GET') throw new Fallo(405, 'método no permitido');
+  const [p, c] = await Promise.all([
+    env.DB.prepare('SELECT id, texto, autor, creada, estado, estado_por, estado_fecha FROM propuestas ORDER BY id DESC').all(),
+    env.DB.prepare('SELECT id, propuesta, texto, autor, creado FROM propuestas_comentarios ORDER BY id').all(),
+  ]);
+  const com = {};
+  for (const x of c.results || []) (com[x.propuesta] = com[x.propuesta] || []).push({ id: x.id, texto: x.texto, autor: x.autor, creado: x.creado });
+  return json({ propuestas: (p.results || []).map(x => ({ ...x, comentarios: com[x.id] || [] })) }, 200, { ...cors, 'Cache-Control': 'no-store' });
 }
 
 /* ============================== CSC ============================== */

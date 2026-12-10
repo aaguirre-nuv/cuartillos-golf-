@@ -1,0 +1,40 @@
+// Recorrido de «Propuestas e ideas» del comité en app.html contra el Worker local (lo lanza
+// probar-propuestas.ps1 -Pantalla). Uso: node probar-app-propuestas.mjs <url de app.html> <clave> <carpeta capturas>
+// Necesita playwright-core (variable PLAYWRIGHT_CORE con su ruta) y Microsoft Edge instalado.
+import { createRequire } from 'node:module';
+const [, , APP, clave, capturas] = process.argv;
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE);
+
+const navegador = await chromium.launch({ channel: 'msedge', headless: true });
+const pag = await navegador.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+const errores = [];
+pag.on('console', m => { if (m.type() === 'error') errores.push(m.text()); });
+pag.on('pageerror', e => errores.push(String(e)));
+pag.on('dialog', d => d.accept(clave));
+let fallos = 0;
+const caso = async (nombre, fn) => {
+  try { await fn(); console.log('OK     ' + nombre); }
+  catch (e) { fallos++; console.log('FALLO  ' + nombre + ' → ' + String(e.message || e).split('\n')[0]); }
+};
+const ve = (txt) => pag.getByText(txt, { exact: false }).first().waitFor({ timeout: 8000 });
+
+await pag.goto(APP + '#/comite');
+await pag.getByRole('button', { name: 'Entrar con mi clave' }).click();
+await caso('entra al comité y está la tarjeta de propuestas', () => pag.getByRole('link', { name: /Propuestas e ideas/ }).waitFor({ timeout: 8000 }));
+await pag.getByRole('link', { name: /Propuestas e ideas/ }).click();
+await caso('vacía al empezar', () => ve('Todavía no hay ninguna'));
+await pag.locator('#prop-nueva').fill('Añadir una pestaña de sugerencias\npara no olvidar las ideas');
+await pag.getByRole('button', { name: 'Apuntar' }).click();
+await caso('la propuesta sale en «Por decidir» con su autor', async () => { await ve('para no olvidar las ideas'); await ve('Por decidir'); await ve('Álvaro'); });
+await pag.screenshot({ path: capturas + '/propuestas-nueva.png', fullPage: true });
+await pag.getByText('Comentar o cambiar el estado').first().click();
+await pag.locator('textarea[id^="prop-c-"]').first().fill('Me parece bien, la vemos en la próxima reunión');
+await pag.getByRole('button', { name: 'Comentar', exact: true }).click();
+await caso('el comentario sale debajo', () => ve('la vemos en la próxima reunión'));
+await pag.getByText('Comentar o cambiar el estado').first().click();
+await pag.getByRole('button', { name: 'Aceptada' }).click();
+await caso('pasa a «Aceptadas»', async () => { await pag.locator('h2', { hasText: 'Aceptadas' }).waitFor({ timeout: 8000 }); await ve('Aceptada por Álvaro'); });
+await pag.screenshot({ path: capturas + '/propuestas-aceptada.png', fullPage: true });
+await caso('sin errores en la consola', async () => { if (errores.length) throw new Error(errores.join(' | ')); });
+await navegador.close();
+process.exit(fallos ? 1 : 0);
