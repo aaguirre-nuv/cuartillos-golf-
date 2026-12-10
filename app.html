@@ -322,17 +322,24 @@ function ruta(){
   return {sec:h[0]||'inicio',arg:h[1]||null};
 }
 var VISTAS={};
-function render(){
+/* render(y): con y (número) repinta la misma pantalla sin esqueleto y deja la vista en y; sin él (al
+   cambiar de ruta, donde llega un evento) pinta desde arriba. Antes rerender volvía a y a los 60 ms,
+   pero en las vistas que piden datos al Worker la respuesta llegaba después y subía arriba del todo
+   (Álvaro, 2026-12-10: al marcar premios entregados). RENDER_N descarta la respuesta de un pintado
+   anterior que llegue tarde. */
+var RENDER_N=0;
+function render(y){
+  var mantener=typeof y==='number';
   cerrarSheet(true);
   var r=ruta(); var v=VISTAS[r.sec]||VISTAS.inicio;
   pintarNav(r.sec in VISTAS?r.sec:'inicio');
-  var app=document.getElementById('app');
-  app.innerHTML='<main><div class="wrap stack"><div class="skel"></div><div class="skel"></div></div></main>';
-  Promise.resolve(v(r.arg)).then(function(html){app.innerHTML=html+pie();window.scrollTo(0,0);})
-    .catch(function(e){console.error(e);app.innerHTML='<main><div class="wrap"><div class="card">No se ha podido cargar esta página. <a href="#/">Volver al inicio</a></div></div></main>';});
+  var app=document.getElementById('app'), n=++RENDER_N;
+  if(!mantener) app.innerHTML='<main><div class="wrap stack"><div class="skel"></div><div class="skel"></div></div></main>';
+  Promise.resolve(v(r.arg)).then(function(html){if(n!==RENDER_N)return;app.innerHTML=html+pie();window.scrollTo(0,mantener?y:0);})
+    .catch(function(e){if(n!==RENDER_N)return;console.error(e);app.innerHTML='<main><div class="wrap"><div class="card">No se ha podido cargar esta página. <a href="#/">Volver al inicio</a></div></div></main>';});
 }
 function pie(){return '<div class="foot">¿Echas algo de menos? <a href="microsite.html">Versión anterior del microsite</a></div>';}
-function rerender(){var y=window.scrollY;render();setTimeout(function(){window.scrollTo(0,y);},60);}
+function rerender(){render(window.scrollY);}
 
 /* ---------- datos comunes ---------- */
 // Equipo de cada jugador por temporada (jugadores.json), para poner su escudo en cualquier lista.
