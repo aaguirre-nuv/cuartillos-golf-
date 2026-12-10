@@ -41,6 +41,17 @@ el Worker con la clave del comité.
   «✓ Entregado» (no es botón), con fecha, quién y un enlace pequeño «deshacer». «Marcar todos como
   entregados», escondido en «Más opciones ▾». Probado con el Worker simulado: entregar, deshacer y
   desplegable, sin perder la posición.
+- **«Marcar todos como entregados» confirma en la pantalla**, no con `confirm()` (que no sale en los
+  navegadores dentro de WhatsApp o Teams). Probado con `confirm` anulado: cancelar y marcar los 20.
+  Siguen con `confirm()`: quitar inscripción CSC y quitar un correo de una ficha; los errores, con `alert()`.
+- **Correo del restaurante del campo de Santander (Final, 2026-12-19)**, recibido por Álvaro el
+  2026-12-10: tiene el menú; comida en **salón privado hacia las 17:30 o 18:00**, cuando terminen todos;
+  mientras, en la cafetería, bebidas pagadas al momento; **el restaurante cierra a las 18:30**; para
+  quedarse a tomar copas hace falta un camarero extra, con coste (el importe está en el correo, no en el
+  repo, que es público). Puesto en la ficha de la Final (`comida.cuando`), sin lo de las copas.
+  **Pendiente:** (1) el comité decide si se contrata el camarero de las copas; (2) **confirmar al
+  restaurante el número de asistentes la semana del 14** (la inscripción cierra el viernes 18 a las
+  16:00; la lista de quién come sale de «Inscritos para el campo»).
 - **La guía «Cómo empezar a colaborar», solo con clave** (Álvaro): ya no sale en la entrada del comité
   ni se abre por su enlace sin haber entrado. Probado en local a tamaño de iPhone con y sin clave.
 - El documento de Claude con la guía, que sobraba, lo borró Álvaro en Claude → Artifacts. Antes se

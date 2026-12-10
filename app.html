@@ -1949,6 +1949,9 @@ function campeones(t,cl,tj){
   }
   return {handicap:hcp,scratch:emp.map(function(r){return {jugador:nombreDe(r.idTempJugador),res:r.bruto};}),notaScratch:nota};
 }
+/* «Marcar todos» pide confirmación en la propia pantalla, no con confirm(): en los navegadores dentro
+   de WhatsApp o Teams confirm() no sale y el botón no hacía nada (Álvaro, 2026-12-10). */
+function premiosTodosBoton(){return '<button class="chip" data-act="premioTodos">Marcar todos como entregados</button>';}
 function comitePremios(){
   var T;
   return base().then(function(cal0){
@@ -1990,7 +1993,7 @@ function comitePremios(){
     if(pend.length){
       h+='<div class="warn"><b>'+pend.length+' premio'+(pend.length===1?'':'s')+' sin entregar:</b> '+pend.map(function(q){return esc(q.jugador)+' ('+(q.tipo==='handicap'?'hándicap':'scratch')+', T'+q.t.nTorneo+')';}).join(', ')+'.'+
         '<details style="margin-top:4px"><summary class="xs muted" style="cursor:pointer;min-height:32px;display:flex;align-items:center;gap:4px">Más opciones ▾</summary>'+
-          '<div style="margin-top:4px"><button class="chip" data-act="premioTodos">Marcar todos como entregados</button></div></details></div>';
+          '<div id="pr-todos" style="margin-top:4px">'+premiosTodosBoton()+'</div></details></div>';
     } else if(jug.length) h+='<div class="note">Todos los premios de '+T+' están entregados.</div>';
     S.premiosPend=pend;
     h+=filas.join('')+(jug.length?'':'<div class="card">No hay torneos jugados en '+T+'.</div>')+'</div></main>';
@@ -2323,11 +2326,17 @@ document.addEventListener('click',function(e){
     premiosFetch({accion:a==='premioEntregar'?'entregar':'deshacer',temporada:+t0.split(':')[0],torneo:t0,tipo:b.getAttribute('data-tipo'),jugador:b.getAttribute('data-n')}).then(rerender,function(er){b.disabled=false;cscError(er);});
   }
   else if(a==='premioTodos'){
-    var pp=S.premiosPend||[];
-    if(pp.length&&confirm('¿Marcar como entregados los '+pp.length+' premios pendientes de '+S.temp+'?')){
-      b.disabled=true;
-      pp.reduce(function(pr,q){return pr.then(function(){return premiosFetch({accion:'entregar',temporada:q.t.temporada,torneo:q.t.id,tipo:q.tipo,jugador:q.jugador,nota:'apuntado en bloque'});});},Promise.resolve()).then(rerender,function(er){b.disabled=false;cscError(er);rerender();});
-    }
+    var pp=S.premiosPend||[], cajaT=document.getElementById('pr-todos');
+    if(pp.length&&cajaT) cajaT.innerHTML='<div class="sm" style="font-weight:600;margin-bottom:8px">¿Marcar como entregados los '+pp.length+' premios pendientes de '+S.temp+'?</div>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="chip" data-act="premioTodosSi" style="border:0;background:var(--gold);color:var(--navy2);font-weight:700">Sí, marcar los '+pp.length+'</button><button class="chip" data-act="premioTodosNo">Cancelar</button></div>';
+  }
+  else if(a==='premioTodosNo'){var cajaN=document.getElementById('pr-todos');if(cajaN)cajaN.innerHTML=premiosTodosBoton();}
+  else if(a==='premioTodosSi'){
+    var pq=S.premiosPend||[], cajaS=document.getElementById('pr-todos');
+    if(!pq.length)return;
+    if(cajaS)cajaS.innerHTML='<div class="sm muted">Marcando '+pq.length+' premios…</div>';
+    pq.reduce(function(pr,q){return pr.then(function(){return premiosFetch({accion:'entregar',temporada:q.t.temporada,torneo:q.t.id,tipo:q.tipo,jugador:q.jugador,nota:'apuntado en bloque'});});},Promise.resolve())
+      .then(rerender,function(er){if(cajaS)cajaS.innerHTML='<div class="sm" style="color:var(--bad)">No se han podido marcar todos: '+esc((er&&er.message)||String(er))+'. Los que se marcaron ya salen como entregados.</div>';setTimeout(rerender,2500);});
   }
   else if(a==='premioStock'){
     var cj=parseInt((document.getElementById('pr-cajas')||{}).value,10);
