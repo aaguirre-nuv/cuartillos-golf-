@@ -61,6 +61,15 @@ Las reuniones se suben con `herramientas/subir_reunion.py --resumen privado/<fec
 **Desplegado el 2026-12-10** con aprobación de Álvaro: migración aplicada en la D1 remota y versión
 `7070f979`, con el cron de lunes y viernes intacto y los cinco secretos en su sitio. Comprobado sin clave:
 `/comite/reuniones` da 401.
+**Temas y `editar`** (2026-12-10, Álvaro: «así a lo bestia no hay forma de hacerse una idea»): cada
+pendiente lleva un `tema` de una lista fija (`final`, `premios`, `federacion`, `temporada`, `csc`, `app`;
+diseño en `docs/superpowers/specs/2026-12-10-reuniones-temas-design.md`) y la acción `editar` cambia tema,
+quién o fecha. La app agrupa los abiertos por responsable (por defecto), por tema o por fecha. Columna
+añadida con `migraciones/2026-12-10-reuniones-tema.sql` (**antes** del despliegue; comprobada con
+`PRAGMA table_info`). Cambios en bloque: `subir_reunion.py --editar <json>`. Desplegado el mismo día con
+aprobación de Álvaro: versión `ca876572`, cron y cinco secretos intactos; los 23 pendientes que había,
+con tema puesto por Claude (`privado/2026-12-10-temas.json`). Pruebas: `probar-reuniones.ps1 -Pantalla`,
+60 comprobaciones.
 
 ### Inscripciones CSC (desde el 2026-12-05)
 
