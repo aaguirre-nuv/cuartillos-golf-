@@ -312,7 +312,7 @@ function guardar(){try{localStorage.setItem('cuartillos-app',JSON.stringify({cal
 
 /* ---------- navegación ---------- */
 var NAV=[['#/','Inicio','home','inicio'],['#/calendario','Calendario','cal','calendario'],['#/clasificacion','Ranking','cup','clasificacion'],['#/estadisticas','Estadísticas','chart','estadisticas'],['#/mas','Más','more','mas']];
-var NAVTOP=[['#/','Inicio','inicio'],['#/calendario','Calendario','calendario'],['#/clasificacion','Clasificación','clasificacion'],['#/estadisticas','Estadísticas','estadisticas'],['#/csc','Ligas CSC','csc'],['#/etiqueta','Etiqueta','etiqueta']];
+var NAVTOP=[['#/','Inicio','inicio'],['#/calendario','Calendario','calendario'],['#/clasificacion','Clasificación','clasificacion'],['#/estadisticas','Estadísticas','estadisticas'],['#/csc','Ligas CSC','csc'],['#/etiqueta','Etiqueta','etiqueta'],['#/comite','Comité','comite']];
 function pintarNav(sec){
   document.getElementById('bnav').innerHTML=NAV.map(function(n){var on=n[3]===sec||(n[3]==='mas'&&(sec==='csc'||sec==='etiqueta'||sec==='comite'));return '<a href="'+n[0]+'"'+(on?' class="on" aria-current="page"':'')+'>'+ico(n[2])+n[1]+'</a>';}).join('');
   document.getElementById('topnav').innerHTML=NAVTOP.map(function(n){var on=n[2]===sec;return '<a href="'+n[0]+'"'+(on?' class="on" aria-current="page"':'')+'>'+n[1]+'</a>';}).join('');
