@@ -69,6 +69,10 @@ de pendiente ≤ 1.000; transcripción ≤ 500 KB).
 ## Lo que deja hecho la primera vez
 
 - La reunión del 2026-12-10 subida, con sus pendientes (la Final, premios, sesión con David, otra reunión).
+- **La reunión del 2026-11-25** (comida de trabajo de la junta; Álvaro dejó su acta en `.docx`), subida
+  igual: **el texto del acta hace de transcripción** (copia en `privado/2026-11-25-acta-junta.*`), los
+  tratados son sus ocho apartados y los pendientes, las 13 tareas de su tabla. Las que la reunión del
+  2026-12-10 ya cerró o sustituyó se suben resueltas, con nota, si Álvaro lo confirma.
 - `docs/reunion-2026-12-10-presentacion-app.md` se queda como está, con una línea que apunta a la app; a
   partir de ahí el resumen vive en la app y `ESTADO.md` solo recoge lo que afecta al desarrollo.
 
