@@ -32,6 +32,10 @@ el Worker con la clave del comité.
   (`wrangler secret list`). **Sin confirmar en el iPhone de David** que la causa era esa.
   Después, en el portátil a David le salía «clave no válida» (el Worker la rechazaba: comparación
   exacta y mínimo de 12 caracteres). **Resuelto** según Álvaro («ya está»); no se apuntó la causa.
+- **Marcar un premio entregado ya no sube la pantalla arriba del todo** (Álvaro: muy molesto). Al
+  repintar, la vuelta a la posición iba a los 60 ms y el Worker respondía después; ahora el repintado
+  no pone el esqueleto y deja la posición al llegar los datos (vale para todas las pantallas del comité
+  que guardan algo). Probado con el Worker simulado a 500 ms: antes 2.124 → 0, ahora se queda en 2.124.
 - **La guía «Cómo empezar a colaborar», solo con clave** (Álvaro): ya no sale en la entrada del comité
   ni se abre por su enlace sin haber entrado. Probado en local a tamaño de iPhone con y sin clave.
 - El documento de Claude con la guía, que sobraba, lo borró Álvaro en Claude → Artifacts. Antes se
