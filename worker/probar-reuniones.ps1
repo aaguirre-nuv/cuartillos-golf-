@@ -91,6 +91,8 @@ try {
   $r = Pedir $cA @{ accion = 'reemplazar'; id = $re.id; titulo = 'La app nueva y el comité' }
   Comprobar 'reemplazar: cambia el título y conserva los pendientes' ($r.Estado -eq 200 -and @($r.Json.reuniones)[0].titulo -eq 'La app nueva y el comité' -and @($r.Json.pendientes).Count -eq 3)
   Comprobar 'reemplazar una que no existe, 404' ((Pedir $cA @{ accion = 'reemplazar'; id = 999; titulo = 'x' }).Estado -eq 404)
+  $r = Pedir $cA @{ accion = 'subir'; fecha = '2026-12-10'; titulo = 'Segunda'; tratados = @('a') }
+  Comprobar 'reemplazar con fecha y título de otra reunión, 409' ((Pedir $cA @{ accion = 'reemplazar'; id = $r.Json.id; titulo = 'La app nueva y el comité' }).Estado -eq 409)
   Comprobar 'acción inventada, 400' ((Pedir $cA @{ accion = 'borrar'; id = $re.id }).Estado -eq 400)
 
   # Guion de subida (herramientas/subir_reunion.py) contra este Worker local.

@@ -2150,7 +2150,7 @@ function reunFetch(cuerpo){
   return fetch(WORKER.replace(/\/$/,'')+'/comite/reuniones',{method:cuerpo?'POST':'GET',headers:h,body:cuerpo?JSON.stringify(cuerpo):undefined,cache:'no-store'})
     .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok)throw new Error(j.error||('error '+r.status));return j;});});
 }
-function reunAviso(t){var m=document.getElementById('reun-aviso');if(m){m.textContent=t||'';m.style.display=t?'block':'none';}}
+function reunAviso(t,id){var m=document.getElementById(id||'reun-aviso');if(m){m.textContent=t||'';m.style.display=t?'block':'none';if(t&&m.scrollIntoView)m.scrollIntoView({block:'nearest'});}}
 function hoyISO(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
 // Abiertos: primero los que tienen fecha, por fecha; luego los sin fecha, por antigüedad.
 function reunOrden(a,b){if(a.para&&b.para)return a.para<b.para?-1:a.para>b.para?1:a.id-b.id;if(a.para)return -1;if(b.para)return 1;return a.id-b.id;}
@@ -2161,13 +2161,16 @@ function reunFila(p,reus,conReunion){
   if(p.quien)meta.push('<b style="color:var(--ink)">'+esc(p.quien)+'</b>');
   if(p.para)meta.push('<span'+(venc?' data-vencido style="color:var(--bad);font-weight:700"':'')+'>'+(venc?'vencido, ':'para el ')+fCorta(p.para)+'</span>');
   if(conReunion)meta.push(r?'reunión del '+fCorta(r.fecha):'apuntado por '+esc(quienBonito(p.creado_por)));
-  var estado=abierto?'<button class="chip" data-act="reunResolver" data-v="'+p.id+'" style="flex:none;border:0;background:var(--gold);color:var(--navy2);font-weight:700">Resuelto</button>'
+  var estado=abierto?'<button class="chip" data-act="reunNotaSi" data-v="'+p.id+'" style="flex:none;border:0;background:var(--gold);color:var(--navy2);font-weight:700">Resuelto</button>'
     :'<span style="flex:none;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border-radius:999px;background:var(--csc-bg);color:var(--csc);font-size:13px;font-weight:700">'+ico('check',14)+'Resuelto</span>';
   return '<div data-pend="'+p.id+'" style="display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--line2)">'+
     '<div style="flex:1;min-width:0"><div style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45">'+esc(p.texto)+'</div>'+
     (meta.length?'<div class="xs muted" style="margin-top:2px">'+meta.join(' · ')+'</div>':'')+
     (abierto?'':'<div class="xs muted" style="display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;margin-top:2px">'+esc(quienBonito(p.resuelto_por))+', '+fHora(p.resuelto_fecha)+(p.nota?' · '+esc(p.nota):'')+
       '<button data-act="reunReabrir" data-v="'+p.id+'" style="background:none;border:0;padding:8px 4px;margin:-8px 0;font:inherit;font-size:12px;color:var(--muted);text-decoration:underline">reabrir</button></div>')+
+    // Al pulsar «Resuelto» se abre esto: nota opcional y confirmar (evita resolver sin querer).
+    (abierto?'<div data-nota-de="'+p.id+'" class="stack" style="display:none;gap:6px;margin-top:8px"><input id="reun-nota-'+p.id+'" type="text" maxlength="1000" placeholder="Nota (opcional): cómo quedó" style="width:100%;min-height:44px;border:1px solid #C9D3E8;border-radius:10px;padding:0 10px;font:inherit;font-size:16px">'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="chip" data-act="reunResolver" data-v="'+p.id+'" style="border:0;background:var(--gold);color:var(--navy2);font-weight:700">Marcar resuelto</button><button class="chip" data-act="reunNotaNo" data-v="'+p.id+'">Cancelar</button></div></div>':'')+
     '</div>'+estado+'</div>';
 }
 function comiteReuniones(){
@@ -2180,9 +2183,10 @@ function comiteReuniones(){
     h+='<section class="card" style="padding:12px 14px"><div class="head" style="margin:0 0 4px"><h2>Pendientes abiertos ('+abiertos.length+')</h2></div>'+
       (abiertos.length?abiertos.map(function(p){return reunFila(p,reus,true);}).join(''):'<div class="sm muted" style="padding:6px 0">No hay nada pendiente.</div>')+
       '<details style="border-top:1px solid var(--line2);margin-top:4px"><summary class="sm" style="font-weight:600;color:var(--navy);min-height:44px;display:flex;align-items:center;cursor:pointer">+ Añadir pendiente</summary><div class="stack" style="gap:8px;margin-top:4px">'+
-        '<label class="xs" style="font-weight:600">Qué hay que hacer<textarea id="reun-texto" rows="2" style="'+inp+';padding:8px 10px"></textarea></label>'+
-        '<div class="grid2"><label class="xs" style="font-weight:600">Quién lo lleva<input id="reun-quien" type="text" style="'+inp+'"></label>'+
+        '<label class="xs" style="font-weight:600">Qué hay que hacer<textarea id="reun-texto" rows="2" maxlength="1000" style="'+inp+';padding:8px 10px"></textarea></label>'+
+        '<div class="grid2"><label class="xs" style="font-weight:600">Quién lo lleva<input id="reun-quien" type="text" maxlength="200" style="'+inp+'"></label>'+
         '<label class="xs" style="font-weight:600">Para cuándo (opcional)<input id="reun-para" type="date" style="'+inp+'"></label></div>'+
+        '<div id="reun-aviso-nuevo" class="xs" style="display:none;color:var(--bad)"></div>'+
         '<button class="btn gold" data-act="reunNuevo">Apuntar</button></div></details></section>';
     h+='<div class="head" style="margin:6px 0 0"><h2>Reuniones</h2><span class="xs muted">'+reus.length+'</span></div>';
     h+=reus.length?'<section class="card flush">'+reus.map(function(r,i){
@@ -2432,13 +2436,20 @@ document.addEventListener('click',function(e){
   else if(a==='propEstado'){
     b.disabled=true;propFetch({accion:'estado',id:+v,estado:b.getAttribute('data-e')}).then(rerender,function(er){b.disabled=false;cscError(er);});
   }
+  else if(a==='reunNotaSi'||a==='reunNotaNo'){
+    var cn=document.querySelector('[data-nota-de="'+v+'"]'), bn=document.querySelector('[data-act="reunNotaSi"][data-v="'+v+'"]');
+    if(cn)cn.style.display=a==='reunNotaSi'?'flex':'none'; if(bn)bn.style.display=a==='reunNotaSi'?'none':'';
+    var inN=document.getElementById('reun-nota-'+v); if(a==='reunNotaSi'&&inN)inN.focus();
+  }
   else if(a==='reunResolver'||a==='reunReabrir'){
-    b.disabled=true;reunFetch({accion:a==='reunResolver'?'resolver':'reabrir',id:+v}).then(rerender,function(er){b.disabled=false;reunAviso('No se ha podido: '+((er&&er.message)||er));});
+    var cu={accion:a==='reunResolver'?'resolver':'reabrir',id:+v};
+    if(a==='reunResolver'){var nt=((document.getElementById('reun-nota-'+v)||{}).value||'').trim();if(nt)cu.nota=nt;}
+    b.disabled=true;reunFetch(cu).then(rerender,function(er){b.disabled=false;reunAviso('No se ha podido: '+((er&&er.message)||er));});
   }
   else if(a==='reunNuevo'){
     var rt=(document.getElementById('reun-texto')||{}).value||'', rq=(document.getElementById('reun-quien')||{}).value||'', rp=(document.getElementById('reun-para')||{}).value||'';
-    if(!rt.trim()){reunAviso('Escribe qué hay que hacer.');return;}
-    b.disabled=true;reunFetch({accion:'pendiente',texto:rt.trim(),quien:rq.trim(),para:rp}).then(rerender,function(er){b.disabled=false;reunAviso('No se ha podido: '+((er&&er.message)||er));});
+    if(!rt.trim()){reunAviso('Escribe qué hay que hacer.','reun-aviso-nuevo');return;}
+    b.disabled=true;reunFetch({accion:'pendiente',texto:rt.trim(),quien:rq.trim(),para:rp}).then(rerender,function(er){b.disabled=false;reunAviso('No se ha podido: '+((er&&er.message)||er),'reun-aviso-nuevo');});
   }
   else if(a==='colabAsis'){try{localStorage.setItem('cuartillos_asistente',v);}catch(e){}rerender();}
   else if(a==='colabCopiar'&&S.colabMsg){if(navigator.clipboard)navigator.clipboard.writeText(S.colabMsg).then(function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar el mensaje';},1500);},cscError);}

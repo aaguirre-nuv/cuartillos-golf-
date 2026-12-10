@@ -42,6 +42,9 @@ await pag.locator('[data-pend]').nth(1).scrollIntoViewIfNeeded();
 await pag.evaluate(() => window.scrollBy(0, 150));
 const antes = await pag.evaluate(() => Math.round(window.scrollY));
 await pag.locator('[data-pend]').nth(1).getByRole('button', { name: 'Resuelto' }).click();
+await caso('«Resuelto» pide una nota opcional antes de marcar', () => pag.locator('[data-pend]').nth(1).locator('input[id^="reun-nota-"]').waitFor({ timeout: 8000 }));
+await pag.locator('[data-pend]').nth(1).locator('input[id^="reun-nota-"]').fill('hecha el día 12');
+await pag.locator('[data-pend]').nth(1).getByRole('button', { name: 'Marcar resuelto' }).click();
 await caso('«Resuelto» baja la cuenta a 1', () => ve('Pendientes abiertos (1)'));
 await caso('y la vista no sube arriba', async () => {
   const y = await pag.evaluate(() => Math.round(window.scrollY));
@@ -50,6 +53,14 @@ await caso('y la vista no sube arriba', async () => {
 
 // Añadir uno a mano, con HTML en el texto: tiene que salir tal cual.
 await pag.getByText('+ Añadir pendiente').click();
+await caso('el texto tiene un máximo de 1.000 caracteres', async () => { if (await pag.locator('#reun-texto').getAttribute('maxlength') !== '1000') throw new Error('sin maxlength'); });
+await pag.getByRole('button', { name: 'Apuntar' }).click();
+await caso('sin texto, el aviso sale junto al formulario y a la vista', async () => {
+  const av = pag.locator('#reun-aviso-nuevo');
+  await av.getByText('Escribe qué hay que hacer').waitFor({ timeout: 8000 });
+  const caja = await av.boundingBox(), alto = await pag.evaluate(() => window.innerHeight);
+  if (!caja || caja.y < 0 || caja.y > alto) throw new Error('fuera de la vista: ' + JSON.stringify(caja));
+});
 await pag.locator('#reun-texto').fill('Probar <b>negrita</b>');
 await pag.locator('#reun-quien').fill('David');
 await pag.locator('#reun-para').fill('2027-01-15');
@@ -64,6 +75,7 @@ await caso('el nuevo sale tal cual, sin negrita', async () => {
 await pag.getByRole('link', { name: /La app nueva/ }).click();
 await caso('la ficha enseña los temas tratados (con salto de línea y ñ)', async () => { await ve('Entrada al comité: David entra con su clave'); await ve('Decide el fin de semana; ñandú'); });
 await caso('y sus pendientes, el resuelto con «reabrir»', async () => { await ve('Preguntar en Las Huertas'); await ve('Sesión de GitHub con David'); await pag.getByRole('button', { name: /reabrir/ }).first().waitFor({ timeout: 8000 }); });
+await caso('el resuelto enseña su nota', () => ve('hecha el día 12'));
 await pag.screenshot({ path: capturas + '/reunion.png', fullPage: true });
 await pag.getByRole('button', { name: /reabrir/ }).first().click();
 await caso('«reabrir» lo devuelve a abierto', () => pag.locator('[data-pend]', { hasText: 'Sesión de GitHub' }).getByRole('button', { name: 'Resuelto' }).waitFor({ timeout: 8000 }));

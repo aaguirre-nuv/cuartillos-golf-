@@ -119,6 +119,7 @@ CREATE TABLE IF NOT EXISTS reuniones (
   subida_por  TEXT NOT NULL,             -- miembro del comité (alvaro, david, alfonso)
   creada      TEXT NOT NULL              -- ISO 8601 UTC
 );
+CREATE UNIQUE INDEX IF NOT EXISTS reuniones_fecha_titulo ON reuniones (fecha, titulo);
 CREATE TABLE IF NOT EXISTS reuniones_pendientes (
   id             INTEGER PRIMARY KEY AUTOINCREMENT,
   reunion        INTEGER REFERENCES reuniones (id),  -- nulo si se apunta suelto
