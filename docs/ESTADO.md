@@ -14,7 +14,9 @@ el Worker con la clave del comité.
 - «Propuestas e ideas» en el comité (idea de Alfonso): probado en local, desplegado con aprobación de
   Álvaro (tablas en D1 y Worker `3e14d1d7`) y probado por Álvaro con su clave en el móvil.
 - **La guía para empezar a colaborar, en la app** (Comité → Cómo empezar a colaborar; texto en
-  `datos/guias/colaborar.json`), para ellos y para futuras incorporaciones; no toca el Worker. Antes se
+  `datos/guias/colaborar.json`), para ellos y para futuras incorporaciones; no toca el Worker. Vista por Álvaro en su móvil: bien.
+- **«Comité» en la barra de arriba del portátil**: en pantalla ancha no había forma de llegar al comité
+  (lo vio Álvaro); arreglado y publicado. Antes se
   hizo un documento de Claude con la misma guía, que sobra: borrarlo si Álvaro lo confirma.
 
 Al terminar la reunión, apuntar aquí lo decidido.
