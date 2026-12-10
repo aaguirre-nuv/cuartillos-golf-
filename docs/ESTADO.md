@@ -21,6 +21,8 @@ el Worker con la clave del comité.
   su nota, «Hacer habitual», quitar con ✕, «+ Añadir correo», y lo escrito no se pierde al añadir o quitar
   filas (marca «sin guardar» hasta Guardar). Mismo formato en D1: no toca el Worker. Probado en local y
   por Álvaro en su móvil: bien.
+- **Variante ChatGPT de la guía** (por si Alfonso no tiene Claude): selector Claude o ChatGPT y `AGENTS.md`
+  para Codex, que remite a `CLAUDE.md`. Sin probar con una cuenta de ChatGPT real.
 - El documento de Claude con la guía, que sobraba, lo borró Álvaro en Claude → Artifacts. Antes se
   hizo un documento de Claude con la misma guía; ya está borrado.
 
