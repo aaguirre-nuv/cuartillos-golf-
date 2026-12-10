@@ -705,6 +705,9 @@ async function propuestas(request, env, cors) {
 //                        {accion:'pendiente', texto, quien?, para?, reunion?}
 //                        {accion:'resolver', id, nota?}   (si ya está resuelto, no cambia nada)
 //                        {accion:'reabrir', id}
+//                        {accion:'editar', id, tema?, quien?, para?}   (solo lo que llega; vacío lo quita)
+// tema: uno de TEMAS_REUNION (lista fija, decisión de Álvaro del 2026-12-10) o nada.
+const TEMAS_REUNION = ['final', 'premios', 'federacion', 'temporada', 'csc', 'app'];
 const FECHA_RE = /^\d{4}-\d{2}-\d{2}$/;
 async function reuniones(request, env, cors) {
   if (!env.DB) throw new Fallo(503, 'base de datos no configurada');
@@ -730,16 +733,21 @@ async function reuniones(request, env, cors) {
       if (v.length > 30) throw new Fallo(400, 'demasiados temas tratados (máximo 30)');
       return JSON.stringify(v.map(x => txt(x, 'un tema tratado', 1000, true)));
     };
-    // Valores de un pendiente, validados: texto, quien, para, estado, nota, creado_por, creado, resuelto_por, resuelto_fecha.
+    const tema = v => {
+      const t = v == null ? '' : String(v).trim();
+      if (t && !TEMAS_REUNION.includes(t)) throw new Fallo(400, 'tema no válido (' + TEMAS_REUNION.join(', ') + ')');
+      return t || null;
+    };
+    // Valores de un pendiente, validados: texto, quien, para, estado, nota, creado_por, creado, resuelto_por, resuelto_fecha, tema.
     const pend = p => {
       if (!p || typeof p !== 'object') throw new Fallo(400, 'pendiente no válido');
       const estado = p.estado == null ? 'abierto' : p.estado;
       if (!['abierto', 'resuelto'].includes(estado)) throw new Fallo(400, 'estado de pendiente no válido');
       const r = estado === 'resuelto';
       return [txt(p.texto, 'el texto del pendiente', 1000, true), txt(p.quien, 'quién', 200), fecha(p.para, 'la fecha del pendiente'),
-        estado, txt(p.nota, 'la nota', 1000), quien, ahora, r ? quien : null, r ? ahora : null];
+        estado, txt(p.nota, 'la nota', 1000), quien, ahora, r ? quien : null, r ? ahora : null, tema(p.tema)];
     };
-    const COLS_P = 'texto, quien, para, estado, nota, creado_por, creado, resuelto_por, resuelto_fecha';
+    const COLS_P = 'texto, quien, para, estado, nota, creado_por, creado, resuelto_por, resuelto_fecha, tema';
     // Fecha y título repetidos: el índice único reuniones_fecha_titulo lo frena también en una carrera.
     const repetida = e => { if (/UNIQUE constraint failed/i.test(String(e && e.message))) throw new Fallo(409, 'ya hay una reunión con esa fecha y ese título'); throw e; };
     const existe = async (tabla, v) => {
@@ -760,7 +768,7 @@ async function reuniones(request, env, cors) {
       // Todo en un batch, que D1 hace como una transacción: o entra la reunión con sus pendientes, o nada.
       const res = await env.DB.batch([
         env.DB.prepare('INSERT INTO reuniones (fecha, titulo, asistentes, tratados, subida_por, creada) VALUES (?, ?, ?, ?, ?, ?) RETURNING id').bind(f, t, as, tr, quien, ahora),
-        ...vals.map(v => env.DB.prepare('INSERT INTO reuniones_pendientes (reunion, ' + COLS_P + ') VALUES ((SELECT id FROM reuniones WHERE fecha = ? AND titulo = ?), ?, ?, ?, ?, ?, ?, ?, ?, ?)').bind(f, t, ...v)),
+        ...vals.map(v => env.DB.prepare('INSERT INTO reuniones_pendientes (reunion, ' + COLS_P + ') VALUES ((SELECT id FROM reuniones WHERE fecha = ? AND titulo = ?), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').bind(f, t, ...v)),
       ]).catch(repetida);
       id = res[0].results[0].id;
     } else if (b.accion === 'reemplazar') {
@@ -774,11 +782,19 @@ async function reuniones(request, env, cors) {
       await env.DB.prepare('UPDATE reuniones SET ' + cambios.join(', ') + ' WHERE id = ?').bind(...valores, id).run().catch(repetida);
     } else if (b.accion === 'pendiente') {
       const r = b.reunion == null ? null : await existe('reuniones', b.reunion);
-      await env.DB.prepare('INSERT INTO reuniones_pendientes (reunion, ' + COLS_P + ') VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').bind(r, ...pend({ texto: b.texto, quien: b.quien, para: b.para })).run();
+      await env.DB.prepare('INSERT INTO reuniones_pendientes (reunion, ' + COLS_P + ') VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').bind(r, ...pend({ texto: b.texto, quien: b.quien, para: b.para, tema: b.tema })).run();
     } else if (b.accion === 'resolver') {
       const n = await existe('reuniones_pendientes', b.id);
       await env.DB.prepare("UPDATE reuniones_pendientes SET estado = 'resuelto', resuelto_por = ?, resuelto_fecha = ?, nota = COALESCE(?, nota) WHERE id = ? AND estado = 'abierto'")
         .bind(quien, ahora, txt(b.nota, 'la nota', 1000), n).run();
+    } else if (b.accion === 'editar') {
+      const n = await existe('reuniones_pendientes', b.id);
+      const cambios = [], valores = [];
+      if (b.tema !== undefined) { cambios.push('tema = ?'); valores.push(tema(b.tema)); }
+      if (b.quien !== undefined) { cambios.push('quien = ?'); valores.push(txt(b.quien, 'quién', 200)); }
+      if (b.para !== undefined) { cambios.push('para = ?'); valores.push(fecha(b.para, 'la fecha del pendiente')); }
+      if (!cambios.length) throw new Fallo(400, 'nada que cambiar');
+      await env.DB.prepare('UPDATE reuniones_pendientes SET ' + cambios.join(', ') + ' WHERE id = ?').bind(...valores, n).run();
     } else if (b.accion === 'reabrir') {
       const n = await existe('reuniones_pendientes', b.id);
       await env.DB.prepare("UPDATE reuniones_pendientes SET estado = 'abierto', resuelto_por = NULL, resuelto_fecha = NULL WHERE id = ?").bind(n).run();
@@ -786,7 +802,7 @@ async function reuniones(request, env, cors) {
   } else if (request.method !== 'GET') throw new Fallo(405, 'método no permitido');
   const [r, p] = await Promise.all([
     env.DB.prepare('SELECT id, fecha, titulo, asistentes, tratados, subida_por, creada FROM reuniones ORDER BY fecha DESC, id DESC').all(),
-    env.DB.prepare('SELECT id, reunion, texto, quien, para, estado, nota, creado_por, creado, resuelto_por, resuelto_fecha FROM reuniones_pendientes ORDER BY id').all(),
+    env.DB.prepare('SELECT id, reunion, texto, quien, para, estado, nota, creado_por, creado, resuelto_por, resuelto_fecha, tema FROM reuniones_pendientes ORDER BY id').all(),
   ]);
   const salida = { reuniones: (r.results || []).map(x => ({ ...x, tratados: JSON.parse(x.tratados) })), pendientes: p.results || [] };
   if (id) salida.id = id;
