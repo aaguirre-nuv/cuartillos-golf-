@@ -24,6 +24,12 @@ el Worker con la clave del comité.
 - **Variante ChatGPT de la guía** (por si Alfonso no tiene Claude): selector Claude o ChatGPT y `AGENTS.md`
   para Codex, que remite a `CLAUDE.md`. Vista por Álvaro en su móvil: bien. Sin probar con una cuenta de
   ChatGPT real (si Codex clona solo y el nombre del botón de abrir carpeta).
+- **Entrada al comité con un campo en la página** (a David, en su iPhone, no le salía dónde poner la
+  clave): se pedía con `prompt()`, que los navegadores dentro de otras apps (WhatsApp, Teams…) no
+  enseñan, y el botón parecía no hacer nada. Ahora la clave se escribe en la propia pantalla y los
+  errores salen ahí, no en `alert()`. Probado en local con Edge emulando un iPhone, `prompt` y `alert`
+  anulados y el Worker simulado (vacía, mala y buena con «Intro»). `CLAVE_DAVID` existe en el Worker
+  (`wrangler secret list`). **Sin confirmar en el iPhone de David** que la causa era esa.
 - El documento de Claude con la guía, que sobraba, lo borró Álvaro en Claude → Artifacts. Antes se
   hizo un documento de Claude con la misma guía; ya está borrado.
 
