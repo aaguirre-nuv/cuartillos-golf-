@@ -16,8 +16,12 @@ el Worker con la clave del comité.
 - **La guía para empezar a colaborar, en la app** (Comité → Cómo empezar a colaborar; texto en
   `datos/guias/colaborar.json`), para ellos y para futuras incorporaciones; no toca el Worker. Vista por Álvaro en su móvil: bien.
 - **«Comité» en la barra de arriba del portátil**: en pantalla ancha no había forma de llegar al comité
-  (lo vio Álvaro); arreglado y publicado. Antes se
-  hizo un documento de Claude con la misma guía, que sobra: borrarlo si Álvaro lo confirma.
+  (lo vio Álvaro); arreglado y publicado.
+- **Fichas de los campos más cómodas** (Álvaro: meter los datos era molesto): cada correo en su fila con
+  su nota, «Hacer habitual», quitar con ✕, «+ Añadir correo», y lo escrito no se pierde al añadir o quitar
+  filas (marca «sin guardar» hasta Guardar). Mismo formato en D1: no toca el Worker. Probado en local.
+- El documento de Claude con la guía no se puede borrar desde aquí: lo borra Álvaro en Claude → Artifacts. Antes se
+  hizo un documento de Claude con la misma guía, que sobra (ver abajo).
 
 Al terminar la reunión, apuntar aquí lo decidido.
 
