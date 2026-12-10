@@ -95,6 +95,24 @@ try {
   Comprobar 'reemplazar con fecha y título de otra reunión, 409' ((Pedir $cA @{ accion = 'reemplazar'; id = $r.Json.id; titulo = 'La app nueva y el comité' }).Estado -eq 409)
   Comprobar 'acción inventada, 400' ((Pedir $cA @{ accion = 'borrar'; id = $re.id }).Estado -eq 400)
 
+  # Temas (lista fija) y «editar».
+  $r = Pedir $cA @{ accion = 'subir'; fecha = '2026-12-11'; titulo = 'Con temas'; tratados = @('a')
+    pendientes = @(@{ texto = 'Contestar al Santander'; quien = 'David'; tema = 'final' }) }
+  $ct = @($r.Json.pendientes) | Where-Object { $_.texto -eq 'Contestar al Santander' }
+  Comprobar 'subir con tema: vuelve con su tema' ($r.Estado -eq 200 -and $ct.tema -eq 'final')
+  Comprobar 'subir con tema desconocido, 400' ((Pedir $cA @{ accion = 'subir'; fecha = '2026-12-12'; titulo = 'Tema malo'; tratados = @('a'); pendientes = @(@{ texto = 'x'; tema = 'cena' }) }).Estado -eq 400)
+  $r = Pedir $cA @{ accion = 'pendiente'; texto = 'Cajas del coche'; tema = 'premios' }
+  Comprobar 'pendiente suelto con tema' ((@($r.Json.pendientes) | Where-Object { $_.texto -eq 'Cajas del coche' }).tema -eq 'premios')
+  Comprobar 'pendiente con tema desconocido, 400' ((Pedir $cA @{ accion = 'pendiente'; texto = 'x'; tema = 'cena' }).Estado -eq 400)
+  $r = Pedir $cF @{ accion = 'editar'; id = $ct.id; tema = 'federacion'; quien = 'Alfonso'; para = '2026-12-20' }
+  $e = @($r.Json.pendientes) | Where-Object { $_.id -eq $ct.id }
+  Comprobar 'editar: cambia tema, quién y fecha, y no estado ni texto' ($r.Estado -eq 200 -and $e.tema -eq 'federacion' -and $e.quien -eq 'Alfonso' -and $e.para -eq '2026-12-20' -and $e.estado -eq 'abierto' -and $e.texto -eq 'Contestar al Santander')
+  $r = Pedir $cA @{ accion = 'editar'; id = $ct.id; tema = '' }
+  Comprobar 'editar con tema vacío lo quita' ($null -eq (@($r.Json.pendientes) | Where-Object { $_.id -eq $ct.id }).tema)
+  Comprobar 'editar sin nada que cambiar, 400' ((Pedir $cA @{ accion = 'editar'; id = $ct.id }).Estado -eq 400)
+  Comprobar 'editar uno que no existe, 404' ((Pedir $cA @{ accion = 'editar'; id = 999; tema = 'final' }).Estado -eq 404)
+  Comprobar 'editar con tema desconocido, 400' ((Pedir $cA @{ accion = 'editar'; id = $ct.id; tema = 'cena' }).Estado -eq 400)
+
   # Guion de subida (herramientas/subir_reunion.py) contra este Worker local.
   $guion = Join-Path (Split-Path $PSScriptRoot -Parent) 'herramientas\subir_reunion.py'
   [System.IO.File]::WriteAllText("$tmp\clave.txt", "$cF`n")
@@ -116,6 +134,15 @@ try {
   [System.IO.File]::WriteAllText("$tmp\mal.json", ($res | ConvertTo-Json -Depth 5), [System.Text.UTF8Encoding]::new($false))
   $o = & python $guion --resumen "$tmp\mal.json" --worker "http://127.0.0.1:$puerto" --clave-fichero "$tmp\clave.txt" --simular 2>&1 | Out-String
   Comprobar 'guion --simular: 31 temas, falla sin llamar' ($LASTEXITCODE -ne 0 -and $o -match '30')
+  $cambios = @(@{ id = $ct.id; tema = 'final' }, @{ id = $g.id; quien = 'David'; tema = 'premios' })
+  [System.IO.File]::WriteAllText("$tmp\editar.json", (ConvertTo-Json -InputObject $cambios -Depth 5), [System.Text.UTF8Encoding]::new($false))
+  $o = & python $guion --editar "$tmp\editar.json" --worker "http://127.0.0.1:$puerto" --clave-fichero "$tmp\clave.txt" 2>&1 | Out-String
+  $r = Pedir $cA $null
+  $e1 = @($r.Json.pendientes) | Where-Object { $_.id -eq $ct.id }; $e2 = @($r.Json.pendientes) | Where-Object { $_.id -eq $g.id }
+  Comprobar 'guion --editar: aplica los dos cambios' ($LASTEXITCODE -eq 0 -and $e1.tema -eq 'final' -and $e2.quien -eq 'David' -and $e2.tema -eq 'premios')
+  [System.IO.File]::WriteAllText("$tmp\editar-mal.json", (ConvertTo-Json -InputObject @(@{ id = $ct.id; tema = 'cena' }) -Depth 5), [System.Text.UTF8Encoding]::new($false))
+  $o = & python $guion --editar "$tmp\editar-mal.json" --worker "http://127.0.0.1:$puerto" --clave-fichero "$tmp\clave.txt" --simular 2>&1 | Out-String
+  Comprobar 'guion --editar --simular: tema desconocido falla sin llamar' ($LASTEXITCODE -ne 0 -and $o -match 'cena' -and (@((Pedir $cA $null).Json.pendientes) | Where-Object { $_.id -eq $ct.id }).tema -eq 'final')
 
   if ($Pantalla) {
     if (-not $PlaywrightCore) { $PlaywrightCore = Get-ChildItem "$env:LOCALAPPDATA\npm-cache\_npx" -Recurse -Directory -Filter playwright-core -Depth 4 -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName }
@@ -123,8 +150,9 @@ try {
     & npx wrangler d1 execute cuartillos --local --persist-to "$tmp\estado" --command "DELETE FROM reuniones_pendientes; DELETE FROM reuniones;" 2>&1 | Out-Null
     $r = Pedir $cA @{ accion = 'subir'; fecha = '2026-12-10'; titulo = 'La app nueva'; asistentes = 'Álvaro, David y Alfonso'
       tratados = @('Entrada al comité: David entra con su clave', "La Final: Santander o Las Huertas`nDecide el fin de semana; ñandú")
-      pendientes = @(@{ texto = 'Preguntar en Las Huertas'; quien = 'Álvaro Nieto'; para = '2026-12-01' },
-                     @{ texto = 'Sesión de GitHub con David'; quien = 'Álvaro' }) }
+      pendientes = @(@{ texto = 'Preguntar en Las Huertas'; quien = 'Álvaro Nieto'; para = '2026-12-01'; tema = 'final' },
+                     @{ texto = 'Sesión de GitHub con David'; quien = 'Álvaro y David'; tema = 'app' },
+                     @{ texto = 'Revisar las cajas' }) }
     if ($r.Estado -ne 200) { throw "no se pudo subir la reunión de prueba: $($r.Estado)" }
     $repo = Split-Path $PSScriptRoot -Parent
     New-Item -ItemType Directory -Path "$tmp\sitio" | Out-Null

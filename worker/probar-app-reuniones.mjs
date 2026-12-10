@@ -25,7 +25,22 @@ await pag.getByRole('button', { name: 'Entrar con mi clave' }).click();
 await caso('la tarjeta «Reuniones» sale en el comité', () => pag.getByRole('link', { name: /Reuniones/ }).waitFor({ timeout: 8000 }));
 await pag.getByRole('link', { name: /Reuniones/ }).click();
 
-await caso('arriba, «Pendientes abiertos (2)»', () => ve('Pendientes abiertos (2)'));
+await caso('arriba, «Pendientes abiertos (3)»', () => ve('Pendientes abiertos (3)'));
+const grupo = (t) => pag.locator('[data-grupo]', { hasText: t });
+await caso('por defecto, por responsable: el compartido sale en los dos y los sin nadie en «Sin asignar»', async () => {
+  for (const t of ['Álvaro', 'David', 'Álvaro Nieto', 'Sin asignar']) await grupo(t).first().waitFor({ timeout: 8000 });
+  const n = await pag.locator('[data-pend]', { hasText: 'Sesión de GitHub' }).count();
+  if (n !== 2) throw new Error('el compartido sale ' + n + ' veces');
+});
+await pag.getByRole('button', { name: 'Por tema' }).click();
+await caso('por tema: «La Final y fin de año» con su pendiente y «Sin tema»', async () => {
+  await grupo('La Final y fin de año').waitFor({ timeout: 8000 }); await grupo('Sin tema').waitFor({ timeout: 8000 });
+  const t = await pag.locator('[data-pend]').first().innerText();
+  if (!t.includes('Preguntar en Las Huertas')) throw new Error('primero: ' + t.slice(0, 40));
+});
+await pag.reload();
+await caso('la agrupación elegida se recuerda al recargar', () => grupo('La Final y fin de año').waitFor({ timeout: 8000 }));
+await pag.getByRole('button', { name: 'Por fecha' }).click();
 await caso('el de fecha va primero y en rojo (vencido); el sin fecha, después', async () => {
   const filas = pag.locator('[data-pend]');
   const t0 = await filas.nth(0).innerText(), t1 = await filas.nth(1).innerText();
@@ -45,7 +60,7 @@ await pag.locator('[data-pend]').nth(1).getByRole('button', { name: 'Resuelto' }
 await caso('«Resuelto» pide una nota opcional antes de marcar', () => pag.locator('[data-pend]').nth(1).locator('input[id^="reun-nota-"]').waitFor({ timeout: 8000 }));
 await pag.locator('[data-pend]').nth(1).locator('input[id^="reun-nota-"]').fill('hecha el día 12');
 await pag.locator('[data-pend]').nth(1).getByRole('button', { name: 'Marcar resuelto' }).click();
-await caso('«Resuelto» baja la cuenta a 1', () => ve('Pendientes abiertos (1)'));
+await caso('«Resuelto» baja la cuenta a 2', () => ve('Pendientes abiertos (2)'));
 await caso('y la vista no sube arriba', async () => {
   const y = await pag.evaluate(() => Math.round(window.scrollY));
   if (antes < 100 || y < antes - 5) throw new Error('scroll ' + antes + ' → ' + y);
@@ -53,6 +68,7 @@ await caso('y la vista no sube arriba', async () => {
 
 // Añadir uno a mano, con HTML en el texto: tiene que salir tal cual.
 await pag.getByText('+ Añadir pendiente').click();
+await caso('el formulario de añadir tiene selector de tema', () => pag.locator('select#reun-tema').waitFor({ timeout: 8000 }));
 await caso('el texto tiene un máximo de 1.000 caracteres', async () => { if (await pag.locator('#reun-texto').getAttribute('maxlength') !== '1000') throw new Error('sin maxlength'); });
 await pag.getByRole('button', { name: 'Apuntar' }).click();
 await caso('sin texto, el aviso sale junto al formulario y a la vista', async () => {
@@ -68,8 +84,24 @@ await pag.getByRole('button', { name: 'Apuntar' }).click();
 await caso('el nuevo sale tal cual, sin negrita', async () => {
   await ve('Probar <b>negrita</b>');
   if (await pag.locator('[data-pend] b', { hasText: 'negrita' }).count()) throw new Error('lo pintó como HTML');
-  await ve('Pendientes abiertos (2)');
+  await ve('Pendientes abiertos (3)');
 });
+
+// Cambiar tema y responsable desde la fila.
+const cajas = pag.locator('[data-pend]', { hasText: 'Revisar las cajas' });
+await cajas.getByRole('button', { name: 'cambiar' }).click();
+await cajas.locator('select[id^="reun-e-tema-"]').selectOption('premios');
+await cajas.locator('input[id^="reun-e-quien-"]').fill('Alfonso');
+await cajas.getByRole('button', { name: 'Guardar' }).click();
+await pag.getByRole('button', { name: 'Por tema' }).click();
+await caso('«cambiar»: sale en «Premios y material» con Alfonso', async () => {
+  const g = pag.locator('[data-grupo-lista]', { has: grupo('Premios y material') });
+  await grupo('Premios y material').waitFor({ timeout: 8000 });
+  const t = await g.innerText();
+  if (!t.includes('Revisar las cajas') || !t.includes('Alfonso')) throw new Error(t.slice(0, 120));
+});
+await pag.screenshot({ path: capturas + '/reuniones-temas.png', fullPage: true });
+await pag.getByRole('button', { name: 'Por fecha' }).click();
 
 // Ficha de la reunión.
 await pag.getByRole('link', { name: /La app nueva/ }).click();
