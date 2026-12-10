@@ -1,0 +1,73 @@
+// Recorrido de «Comité → Reuniones» en app.html contra el Worker local (lo lanza
+// probar-reuniones.ps1 -Pantalla, que antes sube una reunión de prueba con dos pendientes: uno vencido
+// para Álvaro Nieto y otro sin fecha). Uso: node probar-app-reuniones.mjs <url de app.html> <clave> <carpeta capturas>
+// Necesita playwright-core (variable PLAYWRIGHT_CORE con su ruta) y Microsoft Edge instalado.
+import { createRequire } from 'node:module';
+const [, , APP, clave, capturas] = process.argv;
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE);
+
+const navegador = await chromium.launch({ channel: 'msedge', headless: true });
+const pag = await navegador.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+const errores = [];
+pag.on('console', m => { if (m.type() === 'error') errores.push(m.text()); });
+pag.on('pageerror', e => errores.push(String(e)));
+pag.on('dialog', d => { errores.push('ventanita del navegador: ' + d.message()); d.dismiss(); });
+let fallos = 0;
+const caso = async (nombre, fn) => {
+  try { await fn(); console.log('OK     ' + nombre); }
+  catch (e) { fallos++; console.log('FALLO  ' + nombre + ' → ' + String(e.message || e).split('\n')[0]); }
+};
+const ve = (txt) => pag.getByText(txt, { exact: false }).first().waitFor({ timeout: 8000 });
+
+await pag.goto(APP + '#/comite');
+await pag.locator('#clave-comite').fill(clave);
+await pag.getByRole('button', { name: 'Entrar con mi clave' }).click();
+await caso('la tarjeta «Reuniones» sale en el comité', () => pag.getByRole('link', { name: /Reuniones/ }).waitFor({ timeout: 8000 }));
+await pag.getByRole('link', { name: /Reuniones/ }).click();
+
+await caso('arriba, «Pendientes abiertos (2)»', () => ve('Pendientes abiertos (2)'));
+await caso('el de fecha va primero y en rojo (vencido); el sin fecha, después', async () => {
+  const filas = pag.locator('[data-pend]');
+  const t0 = await filas.nth(0).innerText(), t1 = await filas.nth(1).innerText();
+  if (!t0.includes('Preguntar en Las Huertas') || !t1.includes('Sesión de GitHub')) throw new Error('orden: ' + t0.slice(0, 40) + ' / ' + t1.slice(0, 40));
+  const color = await filas.nth(0).locator('[data-vencido]').evaluate(e => getComputedStyle(e).color);
+  if (color !== 'rgb(138, 15, 34)') throw new Error('color del vencido: ' + color);
+});
+await caso('sale de qué reunión viene y quién lo lleva', async () => { await ve('Álvaro Nieto'); await ve('reunión del 10 dic'); });
+await pag.screenshot({ path: capturas + '/reuniones.png', fullPage: true });
+
+// Resolver el segundo sin que la vista suba (página alargada para que haya desplazamiento).
+await pag.evaluate(() => { document.body.style.paddingBottom = '2000px'; });
+await pag.locator('[data-pend]').nth(1).scrollIntoViewIfNeeded();
+await pag.evaluate(() => window.scrollBy(0, 150));
+const antes = await pag.evaluate(() => Math.round(window.scrollY));
+await pag.locator('[data-pend]').nth(1).getByRole('button', { name: 'Resuelto' }).click();
+await caso('«Resuelto» baja la cuenta a 1', () => ve('Pendientes abiertos (1)'));
+await caso('y la vista no sube arriba', async () => {
+  const y = await pag.evaluate(() => Math.round(window.scrollY));
+  if (antes < 100 || y < antes - 5) throw new Error('scroll ' + antes + ' → ' + y);
+});
+
+// Añadir uno a mano, con HTML en el texto: tiene que salir tal cual.
+await pag.getByText('+ Añadir pendiente').click();
+await pag.locator('#reun-texto').fill('Probar <b>negrita</b>');
+await pag.locator('#reun-quien').fill('David');
+await pag.locator('#reun-para').fill('2027-01-15');
+await pag.getByRole('button', { name: 'Apuntar' }).click();
+await caso('el nuevo sale tal cual, sin negrita', async () => {
+  await ve('Probar <b>negrita</b>');
+  if (await pag.locator('[data-pend] b', { hasText: 'negrita' }).count()) throw new Error('lo pintó como HTML');
+  await ve('Pendientes abiertos (2)');
+});
+
+// Ficha de la reunión.
+await pag.getByRole('link', { name: /La app nueva/ }).click();
+await caso('la ficha enseña los temas tratados (con salto de línea y ñ)', async () => { await ve('Entrada al comité: David entra con su clave'); await ve('Decide el fin de semana; ñandú'); });
+await caso('y sus pendientes, el resuelto con «reabrir»', async () => { await ve('Preguntar en Las Huertas'); await ve('Sesión de GitHub con David'); await pag.getByRole('button', { name: /reabrir/ }).first().waitFor({ timeout: 8000 }); });
+await pag.screenshot({ path: capturas + '/reunion.png', fullPage: true });
+await pag.getByRole('button', { name: /reabrir/ }).first().click();
+await caso('«reabrir» lo devuelve a abierto', () => pag.locator('[data-pend]', { hasText: 'Sesión de GitHub' }).getByRole('button', { name: 'Resuelto' }).waitFor({ timeout: 8000 }));
+
+await caso('sin errores ni ventanitas del navegador', async () => { if (errores.length) throw new Error(errores.join(' | ')); });
+await navegador.close();
+process.exit(fallos ? 1 : 0);

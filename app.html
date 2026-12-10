@@ -2139,6 +2139,78 @@ function comitePropuestas(){
     return h+'</div></main>';
   });
 }
+/* Reuniones del comité (Álvaro, 2026-12-10; docs/superpowers/specs/2026-12-10-reuniones-design.md):
+   resumen de cada reunión (temas tratados con su conclusión) y pendientes vivos, que salen arriba hasta
+   que alguien los marca resueltos. Sin transcripción. Viven en D1 (/comite/reuniones), privadas. Las
+   reuniones las sube el Claude de quien tenga la transcripción (herramientas/subir_reunion.py); aquí se
+   apuntan pendientes sueltos, se resuelven y se reabren. Sin prompt/confirm/alert: avisos en la pantalla. */
+function reunFetch(cuerpo){
+  var org=cscOrg(), h={Authorization:'Bearer '+(org&&org.clave)};
+  if(cuerpo)h['Content-Type']='application/json';
+  return fetch(WORKER.replace(/\/$/,'')+'/comite/reuniones',{method:cuerpo?'POST':'GET',headers:h,body:cuerpo?JSON.stringify(cuerpo):undefined,cache:'no-store'})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok)throw new Error(j.error||('error '+r.status));return j;});});
+}
+function reunAviso(t){var m=document.getElementById('reun-aviso');if(m){m.textContent=t||'';m.style.display=t?'block':'none';}}
+function hoyISO(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+// Abiertos: primero los que tienen fecha, por fecha; luego los sin fecha, por antigüedad.
+function reunOrden(a,b){if(a.para&&b.para)return a.para<b.para?-1:a.para>b.para?1:a.id-b.id;if(a.para)return -1;if(b.para)return 1;return a.id-b.id;}
+function reunFila(p,reus,conReunion){
+  var r=null;for(var i=0;i<reus.length;i++)if(reus[i].id===p.reunion)r=reus[i];
+  var abierto=p.estado!=='resuelto', venc=abierto&&p.para&&p.para<hoyISO();
+  var meta=[];
+  if(p.quien)meta.push('<b style="color:var(--ink)">'+esc(p.quien)+'</b>');
+  if(p.para)meta.push('<span'+(venc?' data-vencido style="color:var(--bad);font-weight:700"':'')+'>'+(venc?'vencido, ':'para el ')+fCorta(p.para)+'</span>');
+  if(conReunion)meta.push(r?'reunión del '+fCorta(r.fecha):'apuntado por '+esc(quienBonito(p.creado_por)));
+  var estado=abierto?'<button class="chip" data-act="reunResolver" data-v="'+p.id+'" style="flex:none;border:0;background:var(--gold);color:var(--navy2);font-weight:700">Resuelto</button>'
+    :'<span style="flex:none;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border-radius:999px;background:var(--csc-bg);color:var(--csc);font-size:13px;font-weight:700">'+ico('check',14)+'Resuelto</span>';
+  return '<div data-pend="'+p.id+'" style="display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--line2)">'+
+    '<div style="flex:1;min-width:0"><div style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45">'+esc(p.texto)+'</div>'+
+    (meta.length?'<div class="xs muted" style="margin-top:2px">'+meta.join(' · ')+'</div>':'')+
+    (abierto?'':'<div class="xs muted" style="display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;margin-top:2px">'+esc(quienBonito(p.resuelto_por))+', '+fHora(p.resuelto_fecha)+(p.nota?' · '+esc(p.nota):'')+
+      '<button data-act="reunReabrir" data-v="'+p.id+'" style="background:none;border:0;padding:8px 4px;margin:-8px 0;font:inherit;font-size:12px;color:var(--muted);text-decoration:underline">reabrir</button></div>')+
+    '</div>'+estado+'</div>';
+}
+function comiteReuniones(){
+  return reunFetch().then(function(j){
+    var reus=j.reuniones||[], ps=j.pendientes||[];
+    var abiertos=ps.filter(function(p){return p.estado!=='resuelto';}).sort(reunOrden);
+    var inp='display:block;width:100%;min-height:44px;border:1px solid #C9D3E8;border-radius:10px;padding:0 10px;font:inherit;font-size:16px;margin-top:4px';
+    var h=cabComite('Reuniones','Lo que se habla en cada reunión del comité y lo que queda pendiente. Solo lo ve el comité.');
+    h+='<div id="reun-aviso" class="xs" style="display:none;color:var(--bad)"></div>';
+    h+='<section class="card" style="padding:12px 14px"><div class="head" style="margin:0 0 4px"><h2>Pendientes abiertos ('+abiertos.length+')</h2></div>'+
+      (abiertos.length?abiertos.map(function(p){return reunFila(p,reus,true);}).join(''):'<div class="sm muted" style="padding:6px 0">No hay nada pendiente.</div>')+
+      '<details style="border-top:1px solid var(--line2);margin-top:4px"><summary class="sm" style="font-weight:600;color:var(--navy);min-height:44px;display:flex;align-items:center;cursor:pointer">+ Añadir pendiente</summary><div class="stack" style="gap:8px;margin-top:4px">'+
+        '<label class="xs" style="font-weight:600">Qué hay que hacer<textarea id="reun-texto" rows="2" style="'+inp+';padding:8px 10px"></textarea></label>'+
+        '<div class="grid2"><label class="xs" style="font-weight:600">Quién lo lleva<input id="reun-quien" type="text" style="'+inp+'"></label>'+
+        '<label class="xs" style="font-weight:600">Para cuándo (opcional)<input id="reun-para" type="date" style="'+inp+'"></label></div>'+
+        '<button class="btn gold" data-act="reunNuevo">Apuntar</button></div></details></section>';
+    h+='<div class="head" style="margin:6px 0 0"><h2>Reuniones</h2><span class="xs muted">'+reus.length+'</span></div>';
+    h+=reus.length?'<section class="card flush">'+reus.map(function(r,i){
+      var n=ps.filter(function(p){return p.reunion===r.id&&p.estado!=='resuelto';}).length;
+      return '<a class="row" href="#/comite/reunion-'+r.id+'" style="text-decoration:none'+(i?'':';border-top:0')+'"><span style="color:var(--navy)">'+ico('team',24)+'</span><span class="grow"><span class="name" style="white-space:normal">'+esc(r.titulo)+'</span><span class="sub">'+fCorta(r.fecha)+' '+r.fecha.slice(0,4)+(n?' · '+n+' pendiente'+(n===1?'':'s'):'')+'</span></span><span class="chev">'+ico('chev',16)+'</span></a>';
+    }).join('')+'</section>':'<div class="note">Todavía no hay ninguna reunión subida.</div>';
+    var res=ps.filter(function(p){return p.estado==='resuelto';});
+    if(res.length)h+='<details><summary class="head" style="margin:6px 0 0;cursor:pointer;list-style:none"><h2>Resueltos</h2><span class="xs muted">'+res.length+' ›</span></summary><section class="card" style="padding:4px 14px">'+
+      res.sort(function(a,b){return (b.resuelto_fecha||'')<(a.resuelto_fecha||'')?-1:1;}).map(function(p){return reunFila(p,reus,true);}).join('')+'</section></details>';
+    return h+'</div></main>';
+  });
+}
+function comiteReunion(id){
+  return reunFetch().then(function(j){
+    var reus=j.reuniones||[], r=null;for(var i=0;i<reus.length;i++)if(reus[i].id===id)r=reus[i];
+    var h='<div class="pagehead"><div class="wrap">'+back('#/comite/reuniones','Reuniones');
+    if(!r)return h+'<h1>Reunión</h1></div></div><main><div class="wrap"><div class="card">No existe esa reunión.</div></div></main>';
+    var ps=(j.pendientes||[]).filter(function(p){return p.reunion===id;});
+    var ab=ps.filter(function(p){return p.estado!=='resuelto';}).sort(reunOrden), re=ps.filter(function(p){return p.estado==='resuelto';});
+    h+='<h1>'+esc(r.titulo)+'</h1><div class="sm" style="color:var(--on-navy)">'+fCorta(r.fecha)+' '+r.fecha.slice(0,4)+(r.asistentes?' · '+esc(r.asistentes):'')+'</div></div></div><main><div class="wrap stack" style="max-width:720px">';
+    h+='<div id="reun-aviso" class="xs" style="display:none;color:var(--bad)"></div>';
+    h+='<section class="card" style="padding:12px 14px"><div class="head" style="margin:0 0 4px"><h2>Temas tratados</h2></div>'+
+      (r.tratados||[]).map(function(t){return '<div style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;padding:8px 0;border-top:1px solid var(--line2)">'+esc(t)+'</div>';}).join('')+'</section>';
+    h+='<section class="card" style="padding:12px 14px"><div class="head" style="margin:0 0 4px"><h2>Pendientes</h2><span class="xs muted">'+ab.length+' abierto'+(ab.length===1?'':'s')+' · '+re.length+' resuelto'+(re.length===1?'':'s')+'</span></div>'+
+      (ps.length?ab.concat(re).map(function(p){return reunFila(p,reus,false);}).join(''):'<div class="sm muted" style="padding:6px 0">Esta reunión no dejó pendientes.</div>')+'</section>';
+    return h+'<div class="xs muted">Subida por '+esc(quienBonito(r.subida_por))+', '+fHora(r.creada)+'.</div></div></main>';
+  });
+}
 /* Cómo empezar a colaborar (Álvaro, 2026-12-10): la guía para quien se suma al comité, también para
    futuras incorporaciones. El texto vive en datos/guias/colaborar.json; lo marcado se recuerda en el
    dispositivo, y las dudas van a «Propuestas e ideas» con la clave. Solo con clave (Álvaro,
@@ -2209,6 +2281,8 @@ VISTAS.comite=function(arg){
   var org=cscOrg();
   if(org&&arg==='colaborar') return comiteColaborar();
   if(org&&WORKER&&arg==='propuestas') return comitePropuestas();
+  if(org&&WORKER&&arg==='reuniones') return comiteReuniones();
+  if(org&&WORKER&&/^reunion-\d+$/.test(arg||'')) return comiteReunion(+arg.slice(8));
   if(org&&WORKER&&arg==='premios') return comitePremios();
   if(org&&WORKER&&arg==='whatsapp') return comiteWhatsapp();
   if(org&&WORKER&&arg==='ritmo') return comiteRitmo();
@@ -2229,6 +2303,7 @@ VISTAS.comite=function(arg){
     ['mail','Inscritos para el campo','La lista de golfdirecto al momento: licencia, nombre federativo, hándicap, DNI si hace falta y quién se queda a comer; Excel para adjuntar y correo preparado.','#/comite/inscritos',null],
     ['cup','Premios','Campeones hándicap y scratch de cada torneo, quién tiene la caja de bolas pendiente y cuántas quedan.','#/comite/premios',null],
     ['idea','Propuestas e ideas','El cajón de sastre del comité: cualquiera apunta una idea o mejora, los demás la comentan y se decide.','#/comite/propuestas',null],
+    ['team','Reuniones','Lo que se habló en cada reunión y los pendientes, con quién los lleva y para cuándo, hasta que se resuelven.','#/comite/reuniones',null],
     ['clock','Ritmo de juego por jugador','Minutos que pierde con la partida de delante cada partida en la que juega cada uno; quién va en las partidas que se retrasan.','#/comite/ritmo',null],
     ['flag','Cómo empezar a colaborar','Para quien se suma al comité: lo que hay que instalar para añadir información a la app con su propio Claude.','#/comite/colaborar',null],
     ['euro','Saldos y cuotas','Saldo del banco y quién tiene pagadas las cuotas y las CSC.',null,'Por definir: cualquiera de los dos con acceso al banco (David o Alfonso) cargará el extracto con su Claude en la base privada, nunca en el repo. Cómo, en «Cómo empezar a colaborar»; falta ver el formato del extracto.']
@@ -2356,6 +2431,14 @@ document.addEventListener('click',function(e){
   }
   else if(a==='propEstado'){
     b.disabled=true;propFetch({accion:'estado',id:+v,estado:b.getAttribute('data-e')}).then(rerender,function(er){b.disabled=false;cscError(er);});
+  }
+  else if(a==='reunResolver'||a==='reunReabrir'){
+    b.disabled=true;reunFetch({accion:a==='reunResolver'?'resolver':'reabrir',id:+v}).then(rerender,function(er){b.disabled=false;reunAviso('No se ha podido: '+((er&&er.message)||er));});
+  }
+  else if(a==='reunNuevo'){
+    var rt=(document.getElementById('reun-texto')||{}).value||'', rq=(document.getElementById('reun-quien')||{}).value||'', rp=(document.getElementById('reun-para')||{}).value||'';
+    if(!rt.trim()){reunAviso('Escribe qué hay que hacer.');return;}
+    b.disabled=true;reunFetch({accion:'pendiente',texto:rt.trim(),quien:rq.trim(),para:rp}).then(rerender,function(er){b.disabled=false;reunAviso('No se ha podido: '+((er&&er.message)||er));});
   }
   else if(a==='colabAsis'){try{localStorage.setItem('cuartillos_asistente',v);}catch(e){}rerender();}
   else if(a==='colabCopiar'&&S.colabMsg){if(navigator.clipboard)navigator.clipboard.writeText(S.colabMsg).then(function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar el mensaje';},1500);},cscError);}
