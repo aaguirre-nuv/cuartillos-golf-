@@ -2150,6 +2150,30 @@ function reunFetch(cuerpo){
   return fetch(WORKER.replace(/\/$/,'')+'/comite/reuniones',{method:cuerpo?'POST':'GET',headers:h,body:cuerpo?JSON.stringify(cuerpo):undefined,cache:'no-store'})
     .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok)throw new Error(j.error||('error '+r.status));return j;});});
 }
+// Temas de los pendientes: lista fija (Álvaro, 2026-12-10), la misma que TEMAS_REUNION del Worker.
+var TEMAS_REUN=[['final','La Final y fin de año'],['premios','Premios y material'],['federacion','Federación'],['temporada','Temporada 2027'],['csc','Ligas CSC'],['app','App y organización']];
+function temaNombre(k){for(var i=0;i<TEMAS_REUN.length;i++)if(TEMAS_REUN[i][0]===k)return TEMAS_REUN[i][1];return '';}
+function temaOpciones(sel){return '<option value="">Sin tema</option>'+TEMAS_REUN.map(function(t){return '<option value="'+t[0]+'"'+(t[0]===sel?' selected':'')+'>'+t[1]+'</option>';}).join('');}
+function reunModo(){var m='';try{m=localStorage.getItem('cuartillos_reun_modo')||'';}catch(e){}return ['responsable','tema','fecha'].indexOf(m)>=0?m:'responsable';}
+// Grupos de los abiertos. Por responsable, «Álvaro y David» (o con comas) sale en los dos; vacío, «Sin asignar».
+function reunGrupos(ab,modo){
+  ab=ab.slice().sort(reunOrden);
+  if(modo==='fecha')return [{titulo:null,lista:ab}];
+  var g={},orden=[];
+  var meter=function(k,p){if(!g[k]){g[k]=[];orden.push(k);}g[k].push(p);};
+  ab.forEach(function(p){
+    if(modo==='tema'){meter(temaNombre(p.tema)||'Sin tema',p);return;}
+    var ns=String(p.quien||'').split(/\s*,\s*|\s+y\s+/).map(function(x){return x.trim();}).filter(Boolean);
+    if(!ns.length)ns=['Sin asignar'];
+    ns.forEach(function(n){meter(n,p);});
+  });
+  var peso=function(k){
+    if(modo==='tema'){for(var i=0;i<TEMAS_REUN.length;i++)if(TEMAS_REUN[i][1]===k)return i;return 99;}
+    return k==='Sin asignar'?2:k==='Comité'?1:0;
+  };
+  orden.sort(function(a,b){return peso(a)-peso(b)||a.localeCompare(b,'es');});
+  return orden.map(function(k){return {titulo:k,lista:g[k]};});
+}
 function reunAviso(t,id){var m=document.getElementById(id||'reun-aviso');if(m){m.textContent=t||'';m.style.display=t?'block':'none';if(t&&m.scrollIntoView)m.scrollIntoView({block:'nearest'});}}
 function hoyISO(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
 // Abiertos: primero los que tienen fecha, por fecha; luego los sin fecha, por antigüedad.
@@ -2160,7 +2184,9 @@ function reunFila(p,reus,conReunion){
   var meta=[];
   if(p.quien)meta.push('<b style="color:var(--ink)">'+esc(p.quien)+'</b>');
   if(p.para)meta.push('<span'+(venc?' data-vencido style="color:var(--bad);font-weight:700"':'')+'>'+(venc?'vencido, ':'para el ')+fCorta(p.para)+'</span>');
+  if(p.tema&&!(conReunion&&reunModo()==='tema'))meta.push(temaNombre(p.tema)); // en «Por tema» ya lo dice el grupo
   if(conReunion)meta.push(r?'reunión del '+fCorta(r.fecha):'apuntado por '+esc(quienBonito(p.creado_por)));
+  if(abierto)meta.push('<button data-act="reunEditarSi" data-v="'+p.id+'" style="background:none;border:0;padding:8px 4px;margin:-8px 0;font:inherit;font-size:12px;color:var(--muted);text-decoration:underline">cambiar</button>');
   var estado=abierto?'<button class="chip" data-act="reunNotaSi" data-v="'+p.id+'" style="flex:none;border:0;background:var(--gold);color:var(--navy2);font-weight:700">Resuelto</button>'
     :'<span style="flex:none;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border-radius:999px;background:var(--csc-bg);color:var(--csc);font-size:13px;font-weight:700">'+ico('check',14)+'Resuelto</span>';
   return '<div data-pend="'+p.id+'" style="display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--line2)">'+
@@ -2168,6 +2194,12 @@ function reunFila(p,reus,conReunion){
     (meta.length?'<div class="xs muted" style="margin-top:2px">'+meta.join(' · ')+'</div>':'')+
     (abierto?'':'<div class="xs muted" style="display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;margin-top:2px">'+esc(quienBonito(p.resuelto_por))+', '+fHora(p.resuelto_fecha)+(p.nota?' · '+esc(p.nota):'')+
       '<button data-act="reunReabrir" data-v="'+p.id+'" style="background:none;border:0;padding:8px 4px;margin:-8px 0;font:inherit;font-size:12px;color:var(--muted);text-decoration:underline">reabrir</button></div>')+
+    // «cambiar»: tema, responsable y fecha en la misma fila.
+    (abierto?'<div data-editar-de="'+p.id+'" class="stack" style="display:none;gap:6px;margin-top:8px">'+
+      '<label class="xs" style="font-weight:600">Tema<select id="reun-e-tema-'+p.id+'" class="sel" style="display:block;width:100%;min-height:44px;margin-top:4px">'+temaOpciones(p.tema)+'</select></label>'+
+      '<div class="grid2"><label class="xs" style="font-weight:600">Quién lo lleva<input id="reun-e-quien-'+p.id+'" type="text" maxlength="200" value="'+esc(p.quien||'')+'" style="display:block;width:100%;min-height:44px;border:1px solid #C9D3E8;border-radius:10px;padding:0 10px;font:inherit;font-size:16px;margin-top:4px"></label>'+
+      '<label class="xs" style="font-weight:600">Para cuándo<input id="reun-e-para-'+p.id+'" type="date" value="'+esc(p.para||'')+'" style="display:block;width:100%;min-height:44px;border:1px solid #C9D3E8;border-radius:10px;padding:0 10px;font:inherit;font-size:16px;margin-top:4px"></label></div>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="chip" data-act="reunGuardar" data-v="'+p.id+'" style="border:0;background:var(--gold);color:var(--navy2);font-weight:700">Guardar</button><button class="chip" data-act="reunEditarNo" data-v="'+p.id+'">Cancelar</button></div></div>':'')+
     // Al pulsar «Resuelto» se abre esto: nota opcional y confirmar (evita resolver sin querer).
     (abierto?'<div data-nota-de="'+p.id+'" class="stack" style="display:none;gap:6px;margin-top:8px"><input id="reun-nota-'+p.id+'" type="text" maxlength="1000" placeholder="Nota (opcional): cómo quedó" style="width:100%;min-height:44px;border:1px solid #C9D3E8;border-radius:10px;padding:0 10px;font:inherit;font-size:16px">'+
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="chip" data-act="reunResolver" data-v="'+p.id+'" style="border:0;background:var(--gold);color:var(--navy2);font-weight:700">Marcar resuelto</button><button class="chip" data-act="reunNotaNo" data-v="'+p.id+'">Cancelar</button></div></div>':'')+
@@ -2180,12 +2212,16 @@ function comiteReuniones(){
     var inp='display:block;width:100%;min-height:44px;border:1px solid #C9D3E8;border-radius:10px;padding:0 10px;font:inherit;font-size:16px;margin-top:4px';
     var h=cabComite('Reuniones','Lo que se habla en cada reunión del comité y lo que queda pendiente. Solo lo ve el comité.');
     h+='<div id="reun-aviso" class="xs" style="display:none;color:var(--bad)"></div>';
+    var modo=reunModo();
     h+='<section class="card" style="padding:12px 14px"><div class="head" style="margin:0 0 4px"><h2>Pendientes abiertos ('+abiertos.length+')</h2></div>'+
-      (abiertos.length?abiertos.map(function(p){return reunFila(p,reus,true);}).join(''):'<div class="sm muted" style="padding:6px 0">No hay nada pendiente.</div>')+
+      (abiertos.length?'<div style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px">'+[['responsable','Por responsable'],['tema','Por tema'],['fecha','Por fecha']].map(function(m){return '<button class="chip'+(m[0]===modo?' on':'')+'" data-act="reunModo" data-v="'+m[0]+'">'+m[1]+'</button>';}).join('')+'</div>'+
+        reunGrupos(abiertos,modo).map(function(gr){return '<div data-grupo-lista>'+(gr.titulo?'<div data-grupo class="xs" style="font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2px">'+esc(gr.titulo)+' <span class="muted" style="font-weight:600">· '+gr.lista.length+'</span></div>':'')+gr.lista.map(function(p){return reunFila(p,reus,true);}).join('')+'</div>';}).join('')
+        :'<div class="sm muted" style="padding:6px 0">No hay nada pendiente.</div>')+
       '<details style="border-top:1px solid var(--line2);margin-top:4px"><summary class="sm" style="font-weight:600;color:var(--navy);min-height:44px;display:flex;align-items:center;cursor:pointer">+ Añadir pendiente</summary><div class="stack" style="gap:8px;margin-top:4px">'+
         '<label class="xs" style="font-weight:600">Qué hay que hacer<textarea id="reun-texto" rows="2" maxlength="1000" style="'+inp+';padding:8px 10px"></textarea></label>'+
         '<div class="grid2"><label class="xs" style="font-weight:600">Quién lo lleva<input id="reun-quien" type="text" maxlength="200" style="'+inp+'"></label>'+
         '<label class="xs" style="font-weight:600">Para cuándo (opcional)<input id="reun-para" type="date" style="'+inp+'"></label></div>'+
+        '<label class="xs" style="font-weight:600">Tema<select id="reun-tema" class="sel" style="display:block;width:100%;min-height:44px;margin-top:4px">'+temaOpciones('')+'</select></label>'+
         '<div id="reun-aviso-nuevo" class="xs" style="display:none;color:var(--bad)"></div>'+
         '<button class="btn gold" data-act="reunNuevo">Apuntar</button></div></details></section>';
     h+='<div class="head" style="margin:6px 0 0"><h2>Reuniones</h2><span class="xs muted">'+reus.length+'</span></div>';
@@ -2436,6 +2472,12 @@ document.addEventListener('click',function(e){
   else if(a==='propEstado'){
     b.disabled=true;propFetch({accion:'estado',id:+v,estado:b.getAttribute('data-e')}).then(rerender,function(er){b.disabled=false;cscError(er);});
   }
+  else if(a==='reunModo'){try{localStorage.setItem('cuartillos_reun_modo',v);}catch(e){}rerender();}
+  else if(a==='reunEditarSi'||a==='reunEditarNo'){var ce=document.querySelector('[data-editar-de="'+v+'"]');if(ce)ce.style.display=a==='reunEditarSi'?'flex':'none';}
+  else if(a==='reunGuardar'){
+    var cg={accion:'editar',id:+v,tema:(document.getElementById('reun-e-tema-'+v)||{}).value||'',quien:((document.getElementById('reun-e-quien-'+v)||{}).value||'').trim(),para:(document.getElementById('reun-e-para-'+v)||{}).value||''};
+    b.disabled=true;reunFetch(cg).then(rerender,function(er){b.disabled=false;reunAviso('No se ha podido: '+((er&&er.message)||er));});
+  }
   else if(a==='reunNotaSi'||a==='reunNotaNo'){
     var cn=document.querySelector('[data-nota-de="'+v+'"]'), bn=document.querySelector('[data-act="reunNotaSi"][data-v="'+v+'"]');
     if(cn)cn.style.display=a==='reunNotaSi'?'flex':'none'; if(bn)bn.style.display=a==='reunNotaSi'?'none':'';
@@ -2449,7 +2491,7 @@ document.addEventListener('click',function(e){
   else if(a==='reunNuevo'){
     var rt=(document.getElementById('reun-texto')||{}).value||'', rq=(document.getElementById('reun-quien')||{}).value||'', rp=(document.getElementById('reun-para')||{}).value||'';
     if(!rt.trim()){reunAviso('Escribe qué hay que hacer.','reun-aviso-nuevo');return;}
-    b.disabled=true;reunFetch({accion:'pendiente',texto:rt.trim(),quien:rq.trim(),para:rp}).then(rerender,function(er){b.disabled=false;reunAviso('No se ha podido: '+((er&&er.message)||er),'reun-aviso-nuevo');});
+    b.disabled=true;reunFetch({accion:'pendiente',texto:rt.trim(),quien:rq.trim(),para:rp,tema:(document.getElementById('reun-tema')||{}).value||''}).then(rerender,function(er){b.disabled=false;reunAviso('No se ha podido: '+((er&&er.message)||er),'reun-aviso-nuevo');});
   }
   else if(a==='colabAsis'){try{localStorage.setItem('cuartillos_asistente',v);}catch(e){}rerender();}
   else if(a==='colabCopiar'&&S.colabMsg){if(navigator.clipboard)navigator.clipboard.writeText(S.colabMsg).then(function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar el mensaje';},1500);},cscError);}
