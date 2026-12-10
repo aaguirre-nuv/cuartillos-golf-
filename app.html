@@ -1683,6 +1683,22 @@ function pintarAsignar(){
   return h+'<button class="btn gold" data-act="cscGuardarAsig">Guardar</button></div></div></div>';
 }
 function cscError(e){alert('No se ha podido: '+((e&&e.message)||e));}
+/* Entrada al comité con un campo en la página, no con prompt(): los navegadores dentro de otras apps
+   (WhatsApp, Teams… en iPhone) no enseñan prompt() ni alert() y el botón parecía no hacer nada. */
+function cscEntrar(b){
+  var inp=document.getElementById('clave-comite'), msg=document.getElementById('clave-comite-msg');
+  var clave=((inp&&inp.value)||'').trim();
+  function aviso(t){if(msg){msg.textContent=t;msg.style.display=t?'block':'none';}}
+  if(!clave){aviso('Escribe tu clave.');if(inp)inp.focus();return;}
+  aviso('');if(b)b.disabled=true;
+  fetch(WORKER.replace(/\/$/,'')+'/comite/quien',{headers:{Authorization:'Bearer '+clave},cache:'no-store'})
+    .then(function(r){if(r.status===401||r.status===403)throw new Error('Esa clave no es válida. Revísala (mayúsculas, espacios) o pídesela a Álvaro.');if(!r.ok)throw new Error('No se ha podido comprobar la clave (error '+r.status+'). Prueba otra vez.');return r.json();})
+    .then(function(j){
+      try{localStorage.setItem('cuartillos_comite',JSON.stringify({clave:clave,quien:j.organizador}));}catch(e){}
+      if(!cscOrg()){aviso('Clave correcta, pero este navegador no deja guardarla. Ábrela en Safari (no dentro de WhatsApp o en modo privado).');if(b)b.disabled=false;return;}
+      rerender();
+    },function(er){aviso((er&&er.message&&er.message.indexOf('clave')>=0)?er.message:'No hay conexión con el servidor. Prueba otra vez.');if(b)b.disabled=false;});
+}
 VISTAS.csc=function(liga){
   if(liga==='ES'||liga==='FS') S.cscL=liga;
   return Promise.all([load('csc.json'),load('csc2.json'),cscIns()]).then(function(xx){
@@ -2189,7 +2205,10 @@ VISTAS.comite=function(arg){
     '<div class="sm" style="color:var(--on-navy)">'+(org?'Has entrado como <b style="color:#fff">'+esc(org.quien.charAt(0).toUpperCase()+org.quien.slice(1))+'</b>':'Organizadores y miembros del comité')+'</div></div></div><main><div class="wrap stack" style="max-width:720px">';
   if(!WORKER) return h+'<div class="card">El área del comité no está disponible ahora mismo.</div></div></main>';
   var guia='<section class="card flush"><a class="row" href="#/comite/colaborar" style="text-decoration:none;border-top:0"><span style="color:var(--navy)">'+ico('flag',24)+'</span><span class="grow"><span class="name" style="white-space:normal">Cómo empezar a colaborar</span><span class="sub" style="white-space:normal;line-height:1.4">Para quien se suma al comité: lo que hay que instalar para añadir información a la app.</span></span><span class="chev">'+ico('chev',16)+'</span></a></section>';
-  if(!org) return h+'<section class="card stack" style="gap:12px"><div class="sm" style="line-height:1.5">Cada miembro del comité tiene su propia clave. Se queda guardada en este dispositivo hasta que pulses «Salir».</div><button class="btn gold" data-act="cscEntrar">Entrar con mi clave</button></section>'+guia+'</div></main>';
+  if(!org) return h+'<section class="card stack" style="gap:12px"><div class="sm" style="line-height:1.5">Cada miembro del comité tiene su propia clave. Se queda guardada en este dispositivo hasta que pulses «Salir».</div>'+
+    '<label class="xs" style="font-weight:600">Tu clave del comité<input id="clave-comite" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" style="display:block;width:100%;min-height:44px;border:1px solid #C9D3E8;border-radius:10px;padding:0 10px;font:inherit;font-size:16px;margin-top:4px"></label>'+
+    '<div id="clave-comite-msg" class="xs" style="color:#B3261E;display:none"></div>'+
+    '<button class="btn gold" data-act="cscEntrar">Entrar con mi clave</button></section>'+guia+'</div></main>';
   var herr=[
     ['mail','Mensajes de WhatsApp','La convocatoria y el recordatorio de cada torneo de la Liga, con los datos, los inscritos y los enlaces, listos para enviar al grupo.','#/comite/whatsapp',null],
     ['mail','Petición de datos al campo','El correo estándar al campo con lo que hay que preguntar siempre, ya relleno con el torneo.','#/comite/peticion',null],
@@ -2287,9 +2306,7 @@ document.addEventListener('click',function(e){
     (comoOrg?cscPost('/csc/org/quitar',{liga:S.cscCtx.liga,encuentro:S.cscCtx.encuentro,jugador:v},org):cscPost('/csc/quitar',{liga:S.cscCtx.liga,encuentro:S.cscCtx.encuentro,jugador:v},null)).then(rerender,cscError);
   }
   else if(a==='cscEntrar'){
-    var clave=prompt('Tu clave del comité:'); if(!clave)return;
-    fetch(WORKER.replace(/\/$/,'')+'/comite/quien',{headers:{Authorization:'Bearer '+clave.trim()}}).then(function(r){return r.ok?r.json():Promise.reject(new Error('clave no válida'));})
-      .then(function(j){try{localStorage.setItem('cuartillos_comite',JSON.stringify({clave:clave.trim(),quien:j.organizador}));}catch(e){}rerender();},cscError);
+    cscEntrar(b);
   }
   else if(a==='premioEntregar'||a==='premioDeshacer'){
     var t0=b.getAttribute('data-t');b.disabled=true;
@@ -2384,6 +2401,7 @@ document.addEventListener('change',function(e){
   else if(a==='cscOrgApuntar'&&s.value&&S.cscCtx){cscPost('/csc/org/apuntar',{liga:S.cscCtx.liga,encuentro:S.cscCtx.encuentro,jugador:s.value},cscOrg()).then(rerender,cscError);}
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&S.sheet)cerrarSheet();});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='clave-comite'){e.preventDefault();cscEntrar(document.querySelector('[data-act="cscEntrar"]'));}});
 window.addEventListener('hashchange',render);
 render();
 </script>
