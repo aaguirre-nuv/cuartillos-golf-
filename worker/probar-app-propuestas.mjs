@@ -43,6 +43,7 @@ await pag.locator('input[data-k="github.cuenta"]').check();
 await caso('guía: marcar una tarea sube el progreso', () => ve('1/11'));
 await pag.reload();
 await caso('guía: lo marcado se recuerda al recargar', async () => { await ve('1/11'); if (!(await pag.locator('input[data-k="github.cuenta"]').isChecked())) throw new Error('no marcado'); });
+await caso('guía: sale cómo se cargará el extracto', () => ve('cualquiera de los dos con acceso al banco'));
 await pag.screenshot({ path: capturas + '/colaborar.png', fullPage: true });
 await pag.locator('#colab-duda').fill('No me llega la invitación de GitHub');
 await pag.getByRole('button', { name: 'Apuntar la duda' }).click();
