@@ -73,6 +73,10 @@ agrupación por responsable, tema o fecha, y «cambiar» tema, quién y fecha de
 aprobación (Worker `ca876572`) y temas puestos a los 23 pendientes (abiertos: 5 de la Final, 5 de app y
 organización, 4 de premios, 3 de temporada 2027, 2 de Federación y 1 de CSC). **6 abiertos sin
 responsable** (del acta del 25 de noviembre): que el comité se los reparta con «cambiar».
+**Visto por Álvaro en el ordenador al cerrar (2026-12-10):** «queda todo bastante regular… pensaba en
+**filtros** más que en ordenar». Lo agrupado sigue siendo una lista larga y densa. **Lo primero mañana:**
+replantear la pantalla con filtros (por responsable y por tema: ver solo lo de uno o lo de un tema) en
+vez de grupos, y aligerar cada fila. No tocar nada hasta hablarlo con él.
 
 **La reunión, hecha** (resultado en [`reunion-2026-12-10-presentacion-app.md`](reunion-2026-12-10-presentacion-app.md),
 «Resultado»). Lo que queda en marcha:
