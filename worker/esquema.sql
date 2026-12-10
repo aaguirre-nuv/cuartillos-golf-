@@ -131,5 +131,6 @@ CREATE TABLE IF NOT EXISTS reuniones_pendientes (
   creado_por     TEXT NOT NULL,
   creado         TEXT NOT NULL,
   resuelto_por   TEXT,
-  resuelto_fecha TEXT
+  resuelto_fecha TEXT,
+  tema           TEXT                    -- final | premios | federacion | temporada | csc | app (lista fija), o nulo
 );
