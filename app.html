@@ -1724,23 +1724,54 @@ function comiteFetch(metodo,cuerpo){
 function campoNorm(s){return norm(s).replace(/[^A-Z0-9]/g,'');}
 function fichaDe(fichas,campo){return (fichas||[]).filter(function(f){return campoNorm(f.campo)===campoNorm(campo);})[0]||null;}
 function cabComite(titulo,sub){return '<div class="pagehead"><div class="wrap">'+back('#/comite','Comité')+'<h1>'+titulo+'</h1>'+(sub?'<div class="sm" style="color:var(--on-navy)">'+sub+'</div>':'')+'</div></div><main><div class="wrap stack" style="max-width:720px">';}
-/* Fichas de los campos: correos, teléfono, web y notas. Viven en D1 (privadas), no en el repo. */
+/* Fichas de los campos: correos, teléfono, web y notas. Viven en D1 (privadas), no en el repo.
+   Rehecha el 2026-12-10 (Álvaro: meter los datos era molesto): cada correo en su fila, con su nota,
+   «Hacer habitual» para subirlo el primero y quitar con ×. Lo que se está escribiendo se guarda en
+   S.fichaBorr hasta «Guardar», para que añadir o quitar una fila no borre lo demás. */
+S.fichaBorr=S.fichaBorr||{};
+function fichaLeer(i){
+  // Lo que hay en pantalla de la ficha i → borrador.
+  var f=S.fichas&&S.fichas[i]; if(!f)return null;
+  var v=function(id){var el=document.getElementById(id);return el?el.value:'';};
+  var d={campo:f.campo,correos:f.correos.map(function(c,j){return {correo:v('ficha-ce-'+i+'-'+j).trim(),nota:v('ficha-cn-'+i+'-'+j).trim()};}),
+    telefono:v('ficha-t-'+i),web:v('ficha-w-'+i),notas:v('ficha-n-'+i)};
+  S.fichaBorr[campoNorm(f.campo)]=d; S.fichas[i]=Object.assign({},f,d); S.fichaAbierta=campoNorm(f.campo);
+  return d;
+}
 function comiteCampos(){
   return Promise.all([base(),comiteFetch()]).then(function(x){
     var cal=x[0], fichas=x[1].campos||[], nombres=[];
     cal.forEach(function(t){if(t.campo&&!nombres.some(function(n){return campoNorm(n)===campoNorm(t.campo);}))nombres.push(t.campo);});
     fichas.forEach(function(f){if(!nombres.some(function(n){return campoNorm(n)===campoNorm(f.campo);}))nombres.push(f.campo);});
     nombres.sort(function(a,b){return a.localeCompare(b,'es');});
-    S.fichas=nombres.map(function(n){return fichaDe(fichas,n)||{campo:n,correos:[]};});
+    S.fichas=nombres.map(function(n){
+      var f=fichaDe(fichas,n)||{campo:n,correos:[]}, b=S.fichaBorr[campoNorm(n)];
+      return b?Object.assign({},f,b,{borrador:true}):f;
+    });
+    var inp='width:100%;min-height:44px;border:1px solid #C9D3E8;border-radius:10px;padding:0 10px;font:inherit;font-size:15px;font-weight:400;color:var(--ink);background:#fff';
+    var lab='xs muted" style="font-weight:700;display:block';
     var h=cabComite('Fichas de los campos','Correos y datos de contacto. Solo los ve el comité.');
     h+='<section class="card flush">'+S.fichas.map(function(f,i){
-      return '<details style="border-top:1px solid var(--line2)"><summary style="list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 14px;cursor:pointer"><span class="grow" style="flex:1;min-width:0"><span style="display:block;font-weight:600">'+esc(f.campo)+'</span><span class="xs muted">'+(f.correos.length?esc(f.correos[0].correo)+(f.correos.length>1?' y '+(f.correos.length-1)+' más':''):'sin correos')+'</span></span><span class="chev">'+ico('chev',16)+'</span></summary>'+
-        '<div style="padding:4px 14px 16px;display:flex;flex-direction:column;gap:10px">'+
-        '<label class="xs muted" style="font-weight:700">CORREOS · uno por línea, el habitual primero; tras « · », una nota<textarea id="ficha-c-'+i+'" rows="4" style="width:100%;margin-top:4px;border:1px solid #C9D3E8;border-radius:10px;padding:8px;font:inherit;font-size:14px;color:var(--ink)">'+esc(f.correos.map(function(c){return c.correo+(c.nota?' · '+c.nota:'');}).join('\n'))+'</textarea></label>'+
-        '<div class="grid2"><label class="xs muted" style="font-weight:700">TELÉFONO<input id="ficha-t-'+i+'" class="sel full" style="margin-top:4px;font-weight:400" value="'+esc(f.telefono||'')+'"></label><label class="xs muted" style="font-weight:700">WEB<input id="ficha-w-'+i+'" class="sel full" style="margin-top:4px;font-weight:400" value="'+esc(f.web||'')+'"></label></div>'+
-        '<label class="xs muted" style="font-weight:700">NOTAS<textarea id="ficha-n-'+i+'" rows="2" style="width:100%;margin-top:4px;border:1px solid #C9D3E8;border-radius:10px;padding:8px;font:inherit;font-size:14px;color:var(--ink)">'+esc(f.notas||'')+'</textarea></label>'+
-        (f.actualizado?'<span class="xs muted">Última modificación: '+esc(f.por||'')+', '+fCorta(f.actualizado.slice(0,10))+'</span>':'')+
-        '<button class="btn gold" data-act="fichaGuardar" data-v="'+i+'">Guardar</button></div></details>';
+      var abierta=S.fichaAbierta===campoNorm(f.campo);
+      var correos=f.correos.length?f.correos:[];
+      return '<details'+(abierta?' open':'')+' style="border-top:1px solid var(--line2)"><summary style="list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 14px;cursor:pointer"><span class="grow" style="flex:1;min-width:0"><span style="display:block;font-weight:600">'+esc(f.campo)+(f.borrador?' <span class="xs" style="color:var(--brown);background:var(--cream);border-radius:999px;padding:1px 8px;font-weight:700">sin guardar</span>':'')+'</span><span class="xs muted">'+(f.correos.length&&f.correos[0].correo?esc(f.correos[0].correo)+(f.correos.length>1?' y '+(f.correos.length-1)+' más':''):'sin correos')+'</span></span><span class="chev">'+ico('chev',16)+'</span></summary>'+
+        '<div style="padding:4px 14px 16px;display:flex;flex-direction:column;gap:12px">'+
+        '<div><span class="'+lab+'">CORREOS</span><div class="stack" style="gap:8px;margin-top:6px">'+
+        correos.map(function(c,j){
+          return '<div style="border:1px solid '+(j===0?'var(--gold)':'var(--line)')+';background:'+(j===0?'var(--cream)':'#fff')+';border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px">'+
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">'+
+              (j===0?'<span class="xs" style="font-weight:700;color:var(--brown)">★ Habitual</span>':'<button class="chip" style="min-height:32px;font-size:13px" data-act="fichaHabitual" data-v="'+i+'" data-j="'+j+'">Hacer habitual</button>')+
+              '<button class="chip" style="min-height:32px;font-size:13px" data-act="fichaQuitarCorreo" data-v="'+i+'" data-j="'+j+'" aria-label="Quitar este correo">✕ Quitar</button></div>'+
+            '<input id="ficha-ce-'+i+'-'+j+'" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="correo@campo.es" value="'+esc(c.correo||'')+'" style="'+inp+'">'+
+            '<input id="ficha-cn-'+i+'-'+j+'" type="text" placeholder="Nota: quién es o para qué (restaurante, caddie master…)" value="'+esc(c.nota||'')+'" style="'+inp+';font-size:14px">'+
+          '</div>';
+        }).join('')+
+        '<button class="btn line" data-act="fichaMasCorreo" data-v="'+i+'">+ Añadir correo</button></div></div>'+
+        '<div class="grid2"><label><span class="'+lab+'">TELÉFONO</span><input id="ficha-t-'+i+'" type="tel" inputmode="tel" value="'+esc(f.telefono||'')+'" style="'+inp+';margin-top:4px"></label>'+
+          '<label><span class="'+lab+'">WEB</span><input id="ficha-w-'+i+'" type="url" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://" value="'+esc(f.web||'')+'" style="'+inp+';margin-top:4px"></label></div>'+
+        '<label><span class="'+lab+'">NOTAS</span><textarea id="ficha-n-'+i+'" rows="3" style="'+inp+';padding:8px 10px;margin-top:4px">'+esc(f.notas||'')+'</textarea></label>'+
+        (f.actualizado?'<span class="xs muted">Última modificación: '+esc(quienBonito(f.por||''))+', '+fCorta(f.actualizado.slice(0,10))+'</span>':'')+
+        '<div style="display:flex;gap:8px">'+(f.borrador?'<button class="btn line" style="flex:1" data-act="fichaDescartar" data-v="'+i+'">Descartar</button>':'')+'<button class="btn gold" style="flex:2" data-act="fichaGuardar" data-v="'+i+'">Guardar</button></div></div></details>';
     }).join('')+'</section></div></main>';
     return h;
   });
@@ -2300,10 +2331,18 @@ document.addEventListener('click',function(e){
   else if(a==='insCorreo'&&S.insMail){var ti=document.getElementById('ins-cuerpo');if(!paraElegidos('ins').length&&document.querySelector('input[data-para="ins"]')){alert('Marca al menos un destinatario.');return;}location.href='mailto:'+paraElegidos('ins').map(encodeURIComponent).join(',')+'?subject='+encodeURIComponent(S.insMail.asunto)+'&body='+encodeURIComponent(ti?ti.value:'');}
   else if(a==='petCopiar'){var tx=document.getElementById('pet-cuerpo');if(tx&&navigator.clipboard)navigator.clipboard.writeText('Asunto: '+S.petMail.asunto+'\n\n'+tx.value).then(function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar el texto';},1500);},cscError);}
   else if(a==='petCorreo'){var tc=document.getElementById('pet-cuerpo');if(!paraElegidos('pet').length&&document.querySelector('input[data-para="pet"]')){alert('Marca al menos un destinatario.');return;}location.href='mailto:'+paraElegidos('pet').map(encodeURIComponent).join(',')+'?subject='+encodeURIComponent(S.petMail.asunto)+'&body='+encodeURIComponent(tc?tc.value:'');}
+  else if(a==='fichaMasCorreo'&&S.fichas){var dm=fichaLeer(+v);if(dm){dm.correos.push({correo:'',nota:''});rerender();setTimeout(function(){var el=document.getElementById('ficha-ce-'+v+'-'+(dm.correos.length-1));if(el)el.focus();},120);}}
+  else if(a==='fichaQuitarCorreo'&&S.fichas){var dq=fichaLeer(+v),jq=+b.getAttribute('data-j');if(dq){var cq=dq.correos[jq];if(cq&&cq.correo&&!confirm('¿Quitar '+cq.correo+'?'))return;dq.correos.splice(jq,1);rerender();}}
+  else if(a==='fichaHabitual'&&S.fichas){var dh=fichaLeer(+v),jh=+b.getAttribute('data-j');if(dh){dh.correos.unshift(dh.correos.splice(jh,1)[0]);rerender();}}
+  else if(a==='fichaDescartar'&&S.fichas){var fd=S.fichas[+v];if(fd){delete S.fichaBorr[campoNorm(fd.campo)];rerender();}}
   else if(a==='fichaGuardar'&&S.fichas){
-    var k=+v, fi=S.fichas[k], g=function(p){var el=document.getElementById('ficha-'+p+'-'+k);return el?el.value:'';};
-    var correos=g('c').split('\n').map(function(l){return l.trim();}).filter(Boolean).map(function(l){var p=l.split(/\s+·\s+/);return {correo:p[0].trim(),nota:p.slice(1).join(' · ').trim()||null};});
-    b.disabled=true;comiteFetch('POST',{campo:fi.campo,correos:correos,telefono:g('t'),web:g('w'),notas:g('n')}).then(rerender,function(er){b.disabled=false;cscError(er);});
+    var dg=fichaLeer(+v); if(!dg)return;
+    var correos=dg.correos.filter(function(c){return c.correo;}).map(function(c){return {correo:c.correo,nota:c.nota||null};});
+    var malo=correos.filter(function(c){return !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.correo);})[0];
+    if(malo){alert('Este correo no parece válido: '+malo.correo);return;}
+    b.disabled=true;b.textContent='Guardando…';
+    comiteFetch('POST',{campo:dg.campo,correos:correos,telefono:dg.telefono,web:dg.web,notas:dg.notas})
+      .then(function(){delete S.fichaBorr[campoNorm(dg.campo)];rerender();},function(er){b.disabled=false;b.textContent='Guardar';cscError(er);});
   }
   else if(a==='cscGuardarAsig'&&S.cscCtx){
     var c=S.cscCtx, par=[], val=function(id){var x=document.getElementById(id);return x?x.value:'';};
