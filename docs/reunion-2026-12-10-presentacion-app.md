@@ -36,7 +36,7 @@ David en directo y un primer cambio suyo con rama y pull request. Era demasiado 
 - [x] Abrir «Propuestas e ideas» con tu clave en el móvil: **funciona** (Álvaro, 2026-12-10 por la mañana).
 - [ ] En tu móvil: la app carga, la ficha de la Final enseña los inscritos de golfdirecto «a la hora de
       ahora» (prueba de que el Worker responde) y entras al comité con tu clave.
-- [ ] Tener abierta la guía [`empezar-a-colaborar.md`](empezar-a-colaborar.md) en GitHub para compartir
+- [ ] Tener abierta la guía en la app («Comité → Cómo empezar a colaborar», [`empezar-a-colaborar.md`](empezar-a-colaborar.md)) para compartir
       pantalla.
 
 ## 1. Paseo por la app (30 min)

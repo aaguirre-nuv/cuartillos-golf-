@@ -146,8 +146,8 @@ va primero y sirve de modelo.
 
 ### Alta de David
 
-La guía paso a paso para ellos, escrita para quien no ha usado GitHub: [`empezar-a-colaborar.md`](empezar-a-colaborar.md)
-(2026-12-10). Lo de abajo es el resumen para Álvaro.
+La guía paso a paso para ellos, escrita para quien no ha usado GitHub, está en la app: «Comité → Cómo
+empezar a colaborar» (2026-12-10; texto en `datos/guias/colaborar.json`, ver [`empezar-a-colaborar.md`](empezar-a-colaborar.md)). Lo de abajo es el resumen para Álvaro.
 
 1. David crea su cuenta de GitHub.
 2. Álvaro le invita: *Settings → Collaborators → Add people*. David acepta desde el correo.
