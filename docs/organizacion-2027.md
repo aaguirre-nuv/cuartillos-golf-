@@ -101,6 +101,7 @@ Lo que necesita el comité (Álvaro, 2026-12-05):
 | 6 | **Ritmo de juego por jugador** | Minutos que pierde cada partida frente a la de delante (los negativos, 0), sumados a cada jugador de la partida, con su detalle ronda a ronda, un modelo que separa a cada uno de sus compañeros y las partidas que pasaron de 15 min. | **Hecho el 2026-12-06** (Álvaro). Datos: el ritmo de juego de golfdirecto, que el Worker ya lee (`/ritmo/<id>`); lo agrega `/comite/ritmo?temporada=AAAA`, solo con clave. Método y cautelas en `golfdirecto.md`, «Jugadores lentos». **No se publica fuera del comité.** |
 | 7 | **Mensajes de WhatsApp** | Convocatoria y recordatorio de cada torneo de la Liga: datos del calendario (fecha, hora, salidas, campo, barras, precio, comida, observaciones), cierre de inscripción, inscritos de golfdirecto y enlaces a golfdirecto y a la app. Copiar o abrir en WhatsApp. | **Hecho el 2026-12-06** (Álvaro). Plantillas en `datos/plantillas/whatsapp-convocatoria-liga.txt` y `whatsapp-recordatorio-liga.txt` (una línea cuya marca queda vacía se quita). Cierre: el viernes anterior, salvo `cierreInscripcion` en el calendario. **Los de las CSC, cuando esté definida su reforma.** |
 | 8 | **Propuestas e ideas** | Cajón de sastre del comité: cualquiera apunta una idea o mejora, los demás la comentan y se marca aceptada, hecha o descartada. | **Hecho el 2026-12-10** (idea de Alfonso Hidalgo, por WhatsApp a Álvaro ese día). En D1 (`/comite/propuestas`, `worker.md`), privado. Probado en local (API y pantalla). **Desplegado y publicado el mismo día** con aprobación de Álvaro (Worker `3e14d1d7`). |
+| 9 | **Reuniones** | Resumen de cada reunión del comité (temas tratados con su conclusión) y pendientes con quién y para cuándo, que salen arriba hasta que alguien los marca resueltos (con nota). Cualquiera añade pendientes desde el móvil. | **Hecho el 2026-12-10** (lo pidió Alfonso en la reunión de ese día). En D1 (`/comite/reuniones`, `worker.md`), privado. Las reuniones las sube el Claude de quien tenga la transcripción con `herramientas/subir_reunion.py`. Desplegado y publicado el mismo día con aprobación de Álvaro (Worker `7070f979`). |
 | 5 | **CSC: añadir o modificar a otro, emparejamientos y correo a la federación** | Lo que el comité necesita de las CSC (cada jugador se inscribe él mismo). | **Retirada del comité el 2026-12-05** hasta la reforma de las CSC; requisitos en [`rediseno-csc.md`](rediseno-csc.md). |
 
 **Correos**: ninguno sale solo. Las herramientas 1 y 2 preparan el texto (para copiar o abrir en el
@@ -212,7 +213,7 @@ que escribe la carga) a un fichero propio, para que el calendario solo lo toque 
 - ~~Quién lleva la economía~~ **Aclarado** (Álvaro, 2026-12-10): los dos tienen acceso al banco y cualquiera
   sube el extracto (herramienta 4).
 - Lista concreta de mejoras del microsite para 2027.
-- **Dónde queda lo decidido en las reuniones del comité** (lo pidió Alfonso, 2026-12-10). Las reuniones se
-  graban con transcripción y de ella sale el resultado en `docs/` (lo que no es privado). La transcripción
-  no va al repo: hoy está en `privado/` del ordenador de Álvaro, que **no ven David ni Alfonso**. Falta
-  decidir si va a la base del Worker o a otro sitio que vean los tres.
+- ~~Dónde queda lo decidido en las reuniones del comité~~ **Decidido** (Álvaro, 2026-12-10): en la app,
+  «Comité → Reuniones» (herramienta 9), con el resumen y los pendientes vivos, en la base privada. La
+  transcripción no se guarda: ya la tienen los tres en el chat de la reunión de Teams. Reconsiderar si un
+  día hace falta comprobar qué se dijo exactamente y Teams ya no la tiene.

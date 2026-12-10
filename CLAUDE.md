@@ -126,6 +126,12 @@ Worker). Las herramientas, lo hecho y lo que falta definir de cada una están en
 [`docs/organizacion-2027.md`](docs/organizacion-2027.md), «Área del comité». **No construir una sin
 haber definido de dónde salen sus datos.**
 
+**Reuniones del comité** (desde 2026-12-10): con la transcripción de Teams (o un acta), se compacta con
+`herramientas/vtt_a_texto.py` a `privado/`, se escribe el resumen en `privado/<fecha>-reunion.json` (temas
+tratados con su conclusión y pendientes con quién y para cuándo) y se sube con
+`herramientas/subir_reunion.py` (`--simular` primero). La transcripción no se guarda en la app ni en el
+repo. Detalle en [`docs/worker.md`](docs/worker.md).
+
 ## Datos privados: nunca al repo, que es público
 
 Movimientos del banco, cuotas, DNI, correos de personas, claves: **nunca en un commit** (el historial

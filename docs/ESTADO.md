@@ -59,6 +59,14 @@ el Worker con la clave del comité.
 - El documento de Claude con la guía, que sobraba, lo borró Álvaro en Claude → Artifacts. Antes se
   hizo un documento de Claude con la misma guía; ya está borrado.
 
+**«Comité → Reuniones», publicado** (2026-12-10 por la noche, con aprobación de Álvaro): resumen de
+cada reunión y pendientes vivos, en D1 (Worker `7070f979`, tablas nuevas en la D1 remota). Sin
+transcripción (decisión de Álvaro). Probado en local: 42 comprobaciones (API, guion y pantalla) y
+revisión independiente; corregido lo que encontró (subida atómica, nota al resolver, aviso a la vista).
+**Falta subir las dos primeras reuniones** (25 de noviembre y 10 de diciembre): los resúmenes están en
+`privado/` y pasan `--simular`; hace falta que Álvaro cree `privado/clave-comite.txt` con su clave.
+A partir de ahí, los pendientes de abajo se siguen en la app.
+
 **La reunión, hecha** (resultado en [`reunion-2026-12-10-presentacion-app.md`](reunion-2026-12-10-presentacion-app.md),
 «Resultado»). Lo que queda en marcha:
 
