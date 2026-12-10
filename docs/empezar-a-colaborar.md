@@ -1,8 +1,10 @@
 # Cómo empezar a colaborar · guía para quien se suma al comité
 
 **La guía está en la app**, en «Más → Comité de dirección → Cómo empezar a colaborar»
-(<https://aaguirre-nuv.github.io/cuartillos-golf-/app.html#/comite/colaborar>). Se ve también sin clave,
-porque no lleva nada privado, y el enlace está en la entrada del comité.
+(<https://aaguirre-nuv.github.io/cuartillos-golf-/app.html#/comite/colaborar>). **Solo se ve con la
+clave del comité** (Álvaro, 2026-12-10: es para el comité, no para el público); sin clave, ese enlace
+lleva a la entrada del comité. Hasta ese día se veía sin clave. El JSON sigue en el repo, que es público:
+no se le pone nada privado.
 
 - **El texto se edita en [`datos/guias/colaborar.json`](../datos/guias/colaborar.json)**, sin tocar código.
   Es la única fuente: aquí no se repite, para que no haya dos versiones.

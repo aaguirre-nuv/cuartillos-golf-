@@ -2128,7 +2128,8 @@ function comitePropuestas(){
 }
 /* Cómo empezar a colaborar (Álvaro, 2026-12-10): la guía para quien se suma al comité, también para
    futuras incorporaciones. El texto vive en datos/guias/colaborar.json; lo marcado se recuerda en el
-   dispositivo, y las dudas van a «Propuestas e ideas» con la clave. Sin clave también se ve: no hay nada privado. */
+   dispositivo, y las dudas van a «Propuestas e ideas» con la clave. Solo con clave (Álvaro,
+   2026-12-10): no es para el público; el JSON sigue en el repo, que es público. */
 var CARGO={Presidente:'presidente',Tesorero:'tesorero',Competiciones:'responsable de competiciones'};
 function colabEstado(){try{return JSON.parse(localStorage.getItem('cuartillos_colaborar')||'{}')||{};}catch(e){return {};}}
 function fmtGuia(t){
@@ -2193,7 +2194,7 @@ function comiteColaborar(){
 }
 VISTAS.comite=function(arg){
   var org=cscOrg();
-  if(arg==='colaborar') return comiteColaborar();
+  if(org&&arg==='colaborar') return comiteColaborar();
   if(org&&WORKER&&arg==='propuestas') return comitePropuestas();
   if(org&&WORKER&&arg==='premios') return comitePremios();
   if(org&&WORKER&&arg==='whatsapp') return comiteWhatsapp();
@@ -2204,11 +2205,10 @@ VISTAS.comite=function(arg){
   var h='<div class="pagehead"><div class="wrap">'+back('#/mas','Más')+'<h1>Comité de dirección</h1>'+
     '<div class="sm" style="color:var(--on-navy)">'+(org?'Has entrado como <b style="color:#fff">'+esc(org.quien.charAt(0).toUpperCase()+org.quien.slice(1))+'</b>':'Organizadores y miembros del comité')+'</div></div></div><main><div class="wrap stack" style="max-width:720px">';
   if(!WORKER) return h+'<div class="card">El área del comité no está disponible ahora mismo.</div></div></main>';
-  var guia='<section class="card flush"><a class="row" href="#/comite/colaborar" style="text-decoration:none;border-top:0"><span style="color:var(--navy)">'+ico('flag',24)+'</span><span class="grow"><span class="name" style="white-space:normal">Cómo empezar a colaborar</span><span class="sub" style="white-space:normal;line-height:1.4">Para quien se suma al comité: lo que hay que instalar para añadir información a la app.</span></span><span class="chev">'+ico('chev',16)+'</span></a></section>';
   if(!org) return h+'<section class="card stack" style="gap:12px"><div class="sm" style="line-height:1.5">Cada miembro del comité tiene su propia clave. Se queda guardada en este dispositivo hasta que pulses «Salir».</div>'+
     '<label class="xs" style="font-weight:600">Tu clave del comité<input id="clave-comite" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" style="display:block;width:100%;min-height:44px;border:1px solid #C9D3E8;border-radius:10px;padding:0 10px;font:inherit;font-size:16px;margin-top:4px"></label>'+
     '<div id="clave-comite-msg" class="xs" style="color:#B3261E;display:none"></div>'+
-    '<button class="btn gold" data-act="cscEntrar">Entrar con mi clave</button></section>'+guia+'</div></main>';
+    '<button class="btn gold" data-act="cscEntrar">Entrar con mi clave</button></section></div></main>';
   var herr=[
     ['mail','Mensajes de WhatsApp','La convocatoria y el recordatorio de cada torneo de la Liga, con los datos, los inscritos y los enlaces, listos para enviar al grupo.','#/comite/whatsapp',null],
     ['mail','Petición de datos al campo','El correo estándar al campo con lo que hay que preguntar siempre, ya relleno con el torneo.','#/comite/peticion',null],
