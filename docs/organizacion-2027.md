@@ -212,3 +212,7 @@ que escribe la carga) a un fichero propio, para que el calendario solo lo toque 
 - ~~Quién lleva la economía~~ **Aclarado** (Álvaro, 2026-12-10): los dos tienen acceso al banco y cualquiera
   sube el extracto (herramienta 4).
 - Lista concreta de mejoras del microsite para 2027.
+- **Dónde queda lo decidido en las reuniones del comité** (lo pidió Alfonso, 2026-12-10). Las reuniones se
+  graban con transcripción y de ella sale el resultado en `docs/` (lo que no es privado). La transcripción
+  no va al repo: hoy está en `privado/` del ordenador de Álvaro, que **no ven David ni Alfonso**. Falta
+  decidir si va a la base del Worker o a otro sitio que vean los tres.

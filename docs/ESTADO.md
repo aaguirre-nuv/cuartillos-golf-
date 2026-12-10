@@ -31,7 +31,9 @@ el Worker con la clave del comité.
   anulados y el Worker simulado (vacía, mala y buena con «Intro»). `CLAVE_DAVID` existe en el Worker
   (`wrangler secret list`). **Sin confirmar en el iPhone de David** que la causa era esa.
   Después, en el portátil a David le salía «clave no válida» (el Worker la rechazaba: comparación
-  exacta y mínimo de 12 caracteres). **Resuelto** según Álvaro («ya está»); no se apuntó la causa.
+  exacta y mínimo de 12 caracteres). **Resuelto**: Álvaro volvió a escribir `CLAVE_DAVID` en Cloudflare
+  durante la reunión y David entró (el valor guardado no era el que tenía; sacado de la transcripción).
+  **Recomendado cambiarla**: se dijo en voz alta en la reunión y es de patrón adivinable.
 - **Marcar un premio entregado ya no sube la pantalla arriba del todo** (Álvaro: muy molesto). Al
   repintar, la vuelta a la posición iba a los 60 ms y el Worker respondía después; ahora el repintado
   no pone el esqueleto y deja la posición al llegar los datos (vale para todas las pantallas del comité
@@ -57,7 +59,20 @@ el Worker con la clave del comité.
 - El documento de Claude con la guía, que sobraba, lo borró Álvaro en Claude → Artifacts. Antes se
   hizo un documento de Claude con la misma guía; ya está borrado.
 
-Al terminar la reunión, apuntar aquí lo decidido.
+**La reunión, hecha** (resultado en [`reunion-2026-12-10-presentacion-app.md`](reunion-2026-12-10-presentacion-app.md),
+«Resultado»). Lo que queda en marcha:
+
+1. **La Final: Santander o Las Huertas.** Álvaro Nieto pregunta en Las Huertas (salón, 18–23 personas,
+   merienda-cena hacia las 19:00, precio y cierre) y contesta el **sábado 12**; se decide ese fin de
+   semana. Al restaurante del Santander, **lunes 14 o martes 15**: número de personas o que no hay comida.
+   Antes, aclarar con ellos si el camarero de las copas se cobra por hora o en total (lo iba a preguntar
+   David). Si cambia, cambiar la ficha de la Final.
+2. **Premios pendientes de 2026**: José Antonio Santana y Ángel Santana (de Ángel, quizá dos); lo demás,
+   marcado como entregado por David. Cajas: 56, o 60 si David encuentra 2 en el coche.
+3. **Sesión de Álvaro con David** para darle de alta (GitHub y su Claude), sin fecha.
+4. **Otra reunión** para lo que no se trató: cuotas, banco y extracto, calendario de 2027, el albatros de
+   Alfonso y «las cuentas». Con el idioma de Teams en español y la transcripción a `privado/`.
+5. Sin decidir: el correo de inscritos al campo con la lista escrita en vez del Excel.
 
 **Nuevo del 2026-12-08 · hándicap de los socios.** El Worker guarda ya el hándicap de los 48 socios
 leyendo los **contactos del club en golfdirecto**, **lunes y viernes** (cron desplegado y aprobado por

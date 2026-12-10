@@ -99,4 +99,69 @@ Repasar lo decidido y quién hace qué. Lo apunta Álvaro (o su Claude) esa noch
 
 ## Resultado
 
-*(Se rellena al terminar la reunión.)*
+Sacado de la transcripción de Teams (18:30–19:40) el mismo día, a petición de Álvaro. La transcripción
+**no está en el repo**: es privada (se dijeron una clave y datos de la cuenta del club). Vive en
+`privado/2026-12-10-reunion-comite.vtt` y su versión compacta `.txt` (sacada con
+`herramientas/vtt_a_texto.py`), en el ordenador de Álvaro. Teams tenía el idioma de la reunión en
+inglés y los primeros minutos salieron mal: **en la próxima, idioma hablado español** desde el principio.
+
+Asistentes: Álvaro y David desde el principio; **Alfonso desde las 19:10** (en el coche, al salir de la
+Federación); a las 19:30, **llamada a Álvaro Nieto** por WhatsApp desde el teléfono de David (en la
+transcripción sale todo como «David Sequera»).
+
+### Lo que pasó con la entrada al comité
+
+- En el **iPhone**, «Entrar con mi clave» no hacía nada; en el **portátil**, «clave no válida». **Álvaro
+  volvió a escribir `CLAVE_DAVID` en Cloudflare durante la reunión y entonces entró** en los dos: el valor
+  guardado no era el que David tenía. Lo del iPhone era además la ventanita `prompt()`, que ya no se usa
+  (arreglado esa noche, ver `ESTADO.md`).
+- Para compartir pantalla en Teams hubo que hacer a David moderador.
+- **La clave de David se dijo en voz alta y queda en la transcripción**, y sigue un patrón fácil de
+  adivinar. Recomendado: cambiarla por una al azar (la pone Álvaro con `wrangler secret put CLAVE_DAVID`).
+
+### Paseo por la app (lo que dijeron)
+
+- **Mensajes de WhatsApp**: a David le vale; adaptará la introducción a su manera. Abrir en WhatsApp le
+  funcionó por WhatsApp Web tras dar permiso al navegador.
+- **Petición de datos al campo**: se le abrió en su Outlook con el campo de Santander; bien.
+- **Fichas de los campos**: se irán completando con los contactos nuevos; David quiere que su Claude se
+  los saque de su correo.
+- **Inscritos para el campo**: 14 en la comida en ese momento. Idea de Álvaro: que el correo lleve la lista
+  escrita en vez de un Excel adjunto (el enlace de correo no adjunta ficheros). **Sin decidir.**
+- **Premios**: David pulsó «Marcar todos como entregados» y desmarcó los que cree pendientes: **José
+  Antonio Santana y Ángel Santana** (de Ángel quizá dos). Lo demás de 2026 se da por entregado.
+  Alfonso le pidió a David 6 bolas (2 cajas) por un premio que la app no tiene pendiente; se las dio. Sin
+  aclarar de qué torneo. Cajas: David contó unas 14 cajas grandes en su despacho (de 4 cajas de 3 bolas)
+  y quizá una o dos en el coche; dejó el ajuste en **56 cajas de 3**, y si encuentra 2 en el coche, 60.
+  De aquí salió que entregar y deshacer confundían y que «Marcar todos» estaba demasiado a la vista
+  (arreglado esa noche).
+- **Propuestas e ideas**: David apuntó la primera, **premio a la bola más cercana en el último torneo**;
+  Álvaro la aceptó. Alfonso pide tener un sitio donde conste lo decidido en cada reunión.
+- **Ritmo de juego por jugador**: les gustó mucho a los dos (Alfonso lo comentó en la Federación). Se queda
+  en el comité: pocas vueltas todavía, medido desde el T4; útil a mitad de 2027. Pendiente comparar salir
+  por hándicap frente a por clasificación. Lo que no se mide: una partida lenta de fuera del club delante.
+- **Guía de etiqueta**: idea de Álvaro de mandar una regla por semana al grupo; les pareció bien.
+- **Cómo empezar a colaborar**: David quiere hacerlo **un día con Álvaro**, sin prisa (cuenta de GitHub,
+  conectar su Claude). No se habló de plan de pago de Claude ni del resto de preguntas del punto 3
+  (cuotas, banco, calendario de 2027, albatros): **quedan para otra reunión**, junto con «las cuentas».
+
+### La Final del 19 en Santander: comida o alternativa
+
+Leído en la reunión el correo del restaurante (ver `ESTADO.md`): comida sentados en salón privado hacia
+las 17:30–18:00, bebidas de antes pagadas en la cafetería, cierre a las 18:30 y camarero extra con coste
+para quedarse a las copas. A Alfonso le pareció «un poco encerrona» (beber antes y después a precio del
+club, más el camarero); a David, razonable por persona.
+
+- **Duda que hay que aclarar con el restaurante**: si el coste del camarero es **por hora o total**.
+  David iba a preguntarlo.
+- **Alternativa de Alfonso: Las Huertas.** Terminar en Santander, ducharse e ir a un salón de Las Huertas
+  a una **merienda-cena o cóctel hacia las 19:00–19:45**, con entrega de premios y amigo invisible; quien
+  quiera se va a casa. Se hizo así hace unos años.
+- **Álvaro Nieto** (llamado durante la reunión) **preguntará en Las Huertas**: un salón, para unas 18–23
+  personas, precio y hasta qué hora. Cree que se podrá. Él, Nacho y Paquito no podrán quedarse después:
+  tienen otra celebración ese día.
+- **Plazo**: respuesta de Nieto **el sábado 12**; se decide ese fin de semana. Al Santander se le contesta
+  **el lunes 14 o el martes 15** con el número de personas, o que al final solo se juega.
+- David y Álvaro ven la opción del Santander como la segura si lo de Las Huertas no está claro.
+- La ficha de la Final dice hoy lo del Santander (salón, hora, cafetería): **si se cambia, hay que
+  cambiarla**.
