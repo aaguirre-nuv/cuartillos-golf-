@@ -3,13 +3,21 @@
 **Al 2026-12-10.** Los estados anteriores están en el historial de git.
 
 **Hoy 2026-12-10, 18:30 · reunión por Teams con David y Alfonso** (Alfonso se une al salir de la
-Federación, a las 19:00): paseo por la app y qué tienen que instalar, que harán después con
-[`empezar-a-colaborar.md`](empezar-a-colaborar.md). Plan en [`reunion-2026-12-10-presentacion-app.md`](reunion-2026-12-10-presentacion-app.md).
+Federación, a las 19:00; convocatoria enviada por Álvaro): paseo por la app y qué tienen que instalar.
+Plan en [`reunion-2026-12-10-presentacion-app.md`](reunion-2026-12-10-presentacion-app.md).
 Medido por la mañana: **David aún no es colaborador**, no hay regla de rama en `main` y la economía no
 está construida. **Decidido por Álvaro:** sin regla de pull request por ahora, y la economía entrará por
-el Worker con la clave del comité. **Hecho:** «Propuestas e ideas» en el comité (idea de Alfonso), probado
-en local, **desplegado y publicado** con aprobación de Álvaro (tablas en D1 y Worker `3e14d1d7`); Álvaro lo
-ha probado con su clave en el móvil y funciona. Convocatoria de Teams enviada por Álvaro. Al terminar la reunión, apuntar aquí lo decidido.
+el Worker con la clave del comité.
+
+**Hecho hoy:**
+
+- «Propuestas e ideas» en el comité (idea de Alfonso): probado en local, desplegado con aprobación de
+  Álvaro (tablas en D1 y Worker `3e14d1d7`) y probado por Álvaro con su clave en el móvil.
+- **La guía para empezar a colaborar, en la app** (Comité → Cómo empezar a colaborar; texto en
+  `datos/guias/colaborar.json`), para ellos y para futuras incorporaciones; no toca el Worker. Antes se
+  hizo un documento de Claude con la misma guía, que sobra: borrarlo si Álvaro lo confirma.
+
+Al terminar la reunión, apuntar aquí lo decidido.
 
 **Nuevo del 2026-12-08 · hándicap de los socios.** El Worker guarda ya el hándicap de los 48 socios
 leyendo los **contactos del club en golfdirecto**, **lunes y viernes** (cron desplegado y aprobado por

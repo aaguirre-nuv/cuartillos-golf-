@@ -1,0 +1,74 @@
+{
+  "_nota": "Guía «Cómo empezar a colaborar» del área del comité de app.html (#/comite/colaborar). Se edita aquí, sin tocar código. En los textos valen **negrita**, `código` y [enlace](url). En «mensaje», {nombre} y {cargo} se rellenan con quien ha entrado con su clave. Creada el 2026-12-10 para David y Alfonso y para quien se incorpore después.",
+  "titulo": "Cómo empezar a colaborar",
+  "subtitulo": "Para quien se suma al comité: cuatro pasos, una sola vez, una media hora.",
+  "intro": "Con esto podrás pedirle a tu propio Claude que añada o cambie información de la app: fechas, precios, el calendario del año que viene y, cuando esté lista, la economía.",
+  "sinNada": "Para usar la app y esta área del comité (entrar con tu clave, apuntar una propuesta, preparar los correos al campo) no hace falta nada de esto: va en el móvil, como hasta ahora.",
+  "regla": {
+    "titulo": "La regla: todo lo que se sube es público",
+    "texto": "Lo que se sube al proyecto se puede leer en internet, para siempre. **Nunca** movimientos del banco, cuotas de cada uno, DNI, teléfonos, correos de personas ni claves. Lo privado va a esta área del comité, que solo se abre con clave. Tu Claude lo sabe y hay un freno automático, pero la regla es tuya."
+  },
+  "pasos": [
+    {
+      "id": "github",
+      "titulo": "Cuenta de GitHub",
+      "minutos": 5,
+      "icono": "team",
+      "texto": "GitHub es donde vive la app: hace falta una cuenta para poder cambiarla.",
+      "tareas": [
+        { "id": "cuenta", "texto": "Crea una cuenta gratis en [github.com/signup](https://github.com/signup). Te pedirá el móvil para la verificación en dos pasos." },
+        { "id": "usuario", "texto": "Pásale tu **nombre de usuario** a Álvaro: él te invita al proyecto." },
+        { "id": "invitacion", "texto": "Acepta la invitación que te llega por correo: botón **Accept invitation**." },
+        { "id": "correo", "texto": "En GitHub, *Settings → Emails*, marca **Keep my email addresses private** y copia la dirección que acaba en `@users.noreply.github.com`: firmará tus cambios sin que tu correo salga en internet." }
+      ]
+    },
+    {
+      "id": "claude",
+      "titulo": "Claude en el ordenador",
+      "minutos": 5,
+      "icono": "chat",
+      "texto": "Hace falta un **plan de pago de Claude** (Pro o superior): con el gratuito no se puede trabajar en el proyecto.",
+      "tareas": [
+        { "id": "plan", "texto": "Ten un plan de pago de Claude." },
+        { "id": "app", "texto": "Descarga la aplicación de Claude para el ordenador en [claude.ai/download](https://claude.ai/download) e inicia sesión." }
+      ]
+    },
+    {
+      "id": "git",
+      "titulo": "Git",
+      "minutos": 5,
+      "icono": "down",
+      "texto": "Git es el programa que baja la app a tu ordenador y sube tus cambios.",
+      "tareas": [
+        { "id": "instalar", "texto": "**Windows**: descárgalo de [git-scm.com](https://git-scm.com/download/win) e instálalo con las opciones por defecto. **Mac**: abre Terminal, escribe `git --version` y pulsa Intro; si no está, el Mac ofrece instalarlo." }
+      ]
+    },
+    {
+      "id": "proyecto",
+      "titulo": "Bajar el proyecto y presentarte a tu Claude",
+      "minutos": 10,
+      "icono": "flag",
+      "texto": "Está listo cuando tu Claude te cuenta qué te toca.",
+      "tareas": [
+        { "id": "carpeta", "texto": "Crea una carpeta para el club, por ejemplo `Documentos/Cuartillos`." },
+        { "id": "abrir", "texto": "Abre la aplicación de Claude, ve a la pestaña **Code** y elige esa carpeta." },
+        { "id": "mensaje", "texto": "Cópiale el mensaje de abajo, con tu correo de GitHub en su sitio." },
+        { "id": "login", "texto": "La primera vez que suba algo se abrirá el navegador: entra con tu cuenta de GitHub." }
+      ],
+      "mensaje": "Clona el repositorio https://github.com/aaguirre-nuv/cuartillos-golf- en esta carpeta y ábrelo.\nSoy {nombre}, {cargo} del club. Mi correo de GitHub para los commits es <el que acaba en @users.noreply.github.com>.\nConfigúralo en este repo, activa el gancho de datos privados y lee el CLAUDE.md y docs/organizacion-2027.md.\nLuego cuéntame qué me toca a mí."
+    }
+  ],
+  "trabajo": [
+    { "icono": "down", "titulo": "Empieza siempre con «trae lo último»", "texto": "Así trabajas sobre la versión de hoy, con lo que haya subido el otro." },
+    { "icono": "chat", "titulo": "Pide las cosas como a una persona", "texto": "«El torneo de marzo pasa a las 9:30», «añade el calendario de 2027 con estas fechas», «¿qué torneos quedan este año?»." },
+    { "icono": "check", "titulo": "Revisa antes de que lo suba", "texto": "Lo que se sube sale en la app en uno o dos minutos. Los cambios pequeños se suben directos; las mejoras de la app, en una rama aparte para que el otro las revise." },
+    { "icono": "cal", "titulo": "El día que se cargan resultados, el calendario no se toca", "texto": "O se avisa a Álvaro: los dos cambios van al mismo fichero y chocan." },
+    { "icono": "doc", "titulo": "Lo que no está escrito, el otro no lo sabe", "texto": "Si decidís algo, pídele a tu Claude que lo apunte en el proyecto." },
+    { "icono": "lock", "titulo": "Si salta el freno de datos privados, no se salta", "texto": "Se para y se le pregunta a Álvaro." }
+  ],
+  "despues": {
+    "titulo": "Lo que viene: la economía",
+    "texto": "Saldos y cuotas aún no están hechos. El extracto del banco se bajará a una carpeta privada de tu ordenador que nunca se sube, y un programa lo pasará a esta área con tu clave. Para diseñarlo hace falta saber qué banco es, si deja bajar los movimientos en Excel o CSV (bájalo, pero no se lo mandes a nadie) y qué cuotas hay en 2027."
+  },
+  "dudas": "¿Te has atascado o tienes una duda? Apúntala aquí: queda en «Propuestas e ideas» para que la vea el resto del comité."
+}
