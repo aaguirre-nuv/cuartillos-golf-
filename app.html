@@ -2473,19 +2473,22 @@ document.addEventListener('click',function(e){
     b.disabled=true;propFetch({accion:'estado',id:+v,estado:b.getAttribute('data-e')}).then(rerender,function(er){b.disabled=false;cscError(er);});
   }
   else if(a==='reunModo'){try{localStorage.setItem('cuartillos_reun_modo',v);}catch(e){}rerender();}
-  else if(a==='reunEditarSi'||a==='reunEditarNo'){var ce=document.querySelector('[data-editar-de="'+v+'"]');if(ce)ce.style.display=a==='reunEditarSi'?'flex':'none';}
+  // Todo dentro de la fila del botón: un pendiente de dos personas sale dos veces en «Por responsable»
+  // y document.getElementById/querySelector darían la primera copia (revisión del 2026-12-10).
+  else if(a==='reunEditarSi'||a==='reunEditarNo'){var fe=b.closest('[data-pend]'),ce=fe&&fe.querySelector('[data-editar-de]');if(ce)ce.style.display=a==='reunEditarSi'?'flex':'none';}
   else if(a==='reunGuardar'){
-    var cg={accion:'editar',id:+v,tema:(document.getElementById('reun-e-tema-'+v)||{}).value||'',quien:((document.getElementById('reun-e-quien-'+v)||{}).value||'').trim(),para:(document.getElementById('reun-e-para-'+v)||{}).value||''};
+    var fg=b.closest('[data-pend]'),campo=function(s){var x=fg&&fg.querySelector(s);return x?x.value:'';};
+    var cg={accion:'editar',id:+v,tema:campo('[id^="reun-e-tema-"]'),quien:campo('[id^="reun-e-quien-"]').trim(),para:campo('[id^="reun-e-para-"]')};
     b.disabled=true;reunFetch(cg).then(rerender,function(er){b.disabled=false;reunAviso('No se ha podido: '+((er&&er.message)||er));});
   }
   else if(a==='reunNotaSi'||a==='reunNotaNo'){
-    var cn=document.querySelector('[data-nota-de="'+v+'"]'), bn=document.querySelector('[data-act="reunNotaSi"][data-v="'+v+'"]');
+    var fn=b.closest('[data-pend]'), cn=fn&&fn.querySelector('[data-nota-de]'), bn=fn&&fn.querySelector('[data-act="reunNotaSi"]');
     if(cn)cn.style.display=a==='reunNotaSi'?'flex':'none'; if(bn)bn.style.display=a==='reunNotaSi'?'none':'';
-    var inN=document.getElementById('reun-nota-'+v); if(a==='reunNotaSi'&&inN)inN.focus();
+    var inN=fn&&fn.querySelector('[id^="reun-nota-"]'); if(a==='reunNotaSi'&&inN)inN.focus();
   }
   else if(a==='reunResolver'||a==='reunReabrir'){
     var cu={accion:a==='reunResolver'?'resolver':'reabrir',id:+v};
-    if(a==='reunResolver'){var nt=((document.getElementById('reun-nota-'+v)||{}).value||'').trim();if(nt)cu.nota=nt;}
+    if(a==='reunResolver'){var fr=b.closest('[data-pend]'),inR=fr&&fr.querySelector('[id^="reun-nota-"]'),nt=((inR&&inR.value)||'').trim();if(nt)cu.nota=nt;}
     b.disabled=true;reunFetch(cu).then(rerender,function(er){b.disabled=false;reunAviso('No se ha podido: '+((er&&er.message)||er));});
   }
   else if(a==='reunNuevo'){

@@ -32,6 +32,16 @@ await caso('por defecto, por responsable: el compartido sale en los dos y los si
   const n = await pag.locator('[data-pend]', { hasText: 'Sesión de GitHub' }).count();
   if (n !== 2) throw new Error('el compartido sale ' + n + ' veces');
 });
+// Los botones de la segunda copia de un pendiente compartido actúan en esa misma copia.
+const copias = pag.locator('[data-pend]', { hasText: 'Sesión de GitHub' });
+await copias.nth(1).getByRole('button', { name: 'cambiar' }).click();
+await caso('compartido: «cambiar» en la segunda copia abre su formulario ahí', async () => {
+  if (!(await copias.nth(1).locator('select[id^="reun-e-tema-"]').isVisible())) throw new Error('no se abre en la segunda copia');
+});
+await copias.nth(1).getByRole('button', { name: 'Resuelto' }).click();
+await caso('compartido: «Resuelto» en la segunda copia pide la nota ahí', async () => {
+  if (!(await copias.nth(1).locator('input[id^="reun-nota-"]').isVisible())) throw new Error('no se abre en la segunda copia');
+});
 await pag.getByRole('button', { name: 'Por tema' }).click();
 await caso('por tema: «La Final y fin de año» con su pendiente y «Sin tema»', async () => {
   await grupo('La Final y fin de año').waitFor({ timeout: 8000 }); await grupo('Sin tema').waitFor({ timeout: 8000 });
@@ -41,6 +51,9 @@ await caso('por tema: «La Final y fin de año» con su pendiente y «Sin tema»
 await pag.reload();
 await caso('la agrupación elegida se recuerda al recargar', () => grupo('La Final y fin de año').waitFor({ timeout: 8000 }));
 await pag.getByRole('button', { name: 'Por fecha' }).click();
+// Esperar a que se pinte «Por fecha» (sin grupos), para no leer filas de la vista anterior.
+await pag.locator('button.chip.on', { hasText: 'Por fecha' }).waitFor({ timeout: 8000 });
+await pag.waitForFunction(() => !document.querySelector('[data-grupo]'), null, { timeout: 8000 });
 await caso('el de fecha va primero y en rojo (vencido); el sin fecha, después', async () => {
   const filas = pag.locator('[data-pend]');
   const t0 = await filas.nth(0).innerText(), t1 = await filas.nth(1).innerText();
