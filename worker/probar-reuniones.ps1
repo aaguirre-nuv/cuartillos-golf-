@@ -93,6 +93,28 @@ try {
   Comprobar 'reemplazar una que no existe, 404' ((Pedir $cA @{ accion = 'reemplazar'; id = 999; titulo = 'x' }).Estado -eq 404)
   Comprobar 'acción inventada, 400' ((Pedir $cA @{ accion = 'borrar'; id = $re.id }).Estado -eq 400)
 
+  # Guion de subida (herramientas/subir_reunion.py) contra este Worker local.
+  $guion = Join-Path (Split-Path $PSScriptRoot -Parent) 'herramientas\subir_reunion.py'
+  [System.IO.File]::WriteAllText("$tmp\clave.txt", "$cF`n")
+  $res = @{ fecha = '2026-11-25'; titulo = 'Comida de la junta'; asistentes = 'Los tres'
+    tratados = @('Balance: ñandú', 'Material'); pendientes = @(@{ texto = 'Gorras'; quien = 'David'; para = '2026-12-19' },
+      @{ texto = 'Bolas'; estado = 'resuelto'; nota = 'hecho' }) }
+  [System.IO.File]::WriteAllText("$tmp\resumen.json", ($res | ConvertTo-Json -Depth 5), [System.Text.UTF8Encoding]::new($false))
+  $antes = @((Pedir $cA $null).Json.reuniones).Count
+  $o = & python $guion --resumen "$tmp\resumen.json" --worker "http://127.0.0.1:$puerto" --clave-fichero "$tmp\clave.txt" --simular 2>&1 | Out-String
+  Comprobar 'guion --simular: sale bien, resume y no sube' ($LASTEXITCODE -eq 0 -and $o -match 'Comida de la junta' -and $o -match '1 abierto' -and $o -match '1 resuelto' -and @((Pedir $cA $null).Json.reuniones).Count -eq $antes)
+  $o = & python $guion --resumen "$tmp\resumen.json" --worker "http://127.0.0.1:$puerto" --clave-fichero "$tmp\clave.txt" 2>&1 | Out-String
+  $r = Pedir $cA $null
+  $nueva = @($r.Json.reuniones) | Where-Object { $_.titulo -eq 'Comida de la junta' }
+  Comprobar 'guion: la sube, por Alfonso, con tildes y pendientes' ($LASTEXITCODE -eq 0 -and $nueva.subida_por -eq 'alfonso' -and $nueva.tratados[0] -eq 'Balance: ñandú' -and @(@($r.Json.pendientes) | Where-Object { $_.reunion -eq $nueva.id }).Count -eq 2)
+  Comprobar 'guion: no enseña la clave' ($o -notmatch [regex]::Escape($cF))
+  $o = & python $guion --resumen "$tmp\resumen.json" --worker "http://127.0.0.1:$puerto" --clave-fichero "$tmp\clave.txt" 2>&1 | Out-String
+  Comprobar 'guion: subirla otra vez falla y dice por qué' ($LASTEXITCODE -ne 0 -and $o -match 'ya est.{1,2} subida')
+  $res.titulo = 'Otra'; $res.tratados = @(1..31 | ForEach-Object { 'x' })
+  [System.IO.File]::WriteAllText("$tmp\mal.json", ($res | ConvertTo-Json -Depth 5), [System.Text.UTF8Encoding]::new($false))
+  $o = & python $guion --resumen "$tmp\mal.json" --worker "http://127.0.0.1:$puerto" --clave-fichero "$tmp\clave.txt" --simular 2>&1 | Out-String
+  Comprobar 'guion --simular: 31 temas, falla sin llamar' ($LASTEXITCODE -ne 0 -and $o -match '30')
+
   if ($Pantalla) {
     if (-not $PlaywrightCore) { $PlaywrightCore = Get-ChildItem "$env:LOCALAPPDATA\npm-cache\_npx" -Recurse -Directory -Filter playwright-core -Depth 4 -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName }
     if (-not $PlaywrightCore) { throw 'No encuentro playwright-core: pásalo con -PlaywrightCore' }
