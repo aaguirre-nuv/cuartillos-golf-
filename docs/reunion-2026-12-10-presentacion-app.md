@@ -29,11 +29,11 @@ David en directo y un primer cambio suyo con rama y pull request. Era demasiado 
 
 ## Antes de las 18:30 (Álvaro)
 
-- [ ] **Añadir a David y Alfonso a la reunión de Teams y enviarla** desde Outlook. Claude la dejó creada sin
+- [x] **Añadir a David y Alfonso a la reunión de Teams y enviarla** (enviada por Álvaro el 2026-12-10 por la mañana) desde Outlook. Claude la dejó creada sin
       invitados porque no envía correos (sus direcciones, sacadas de los correos del club en el Gmail de
       Álvaro: las de remitente que usan con el club).
 - [x] ~~Aprobar el despliegue de «Propuestas e ideas»~~ Aprobado, desplegado y publicado a las 11:12.
-- [ ] Abrir «Propuestas e ideas» con tu clave en el móvil: es lo único que no se ha probado con clave real.
+- [x] Abrir «Propuestas e ideas» con tu clave en el móvil: **funciona** (Álvaro, 2026-12-10 por la mañana).
 - [ ] En tu móvil: la app carga, la ficha de la Final enseña los inscritos de golfdirecto «a la hora de
       ahora» (prueba de que el Worker responde) y entras al comité con tu clave.
 - [ ] Tener abierta la guía [`empezar-a-colaborar.md`](empezar-a-colaborar.md) en GitHub para compartir
