@@ -30,6 +30,10 @@ el Worker con la clave del comité.
   errores salen ahí, no en `alert()`. Probado en local con Edge emulando un iPhone, `prompt` y `alert`
   anulados y el Worker simulado (vacía, mala y buena con «Intro»). `CLAVE_DAVID` existe en el Worker
   (`wrangler secret list`). **Sin confirmar en el iPhone de David** que la causa era esa.
+  **Abierto:** en el portátil a David le sale «clave no válida»: el Worker la rechaza (comparación
+  exacta, y un secreto de menos de 12 caracteres no vale nunca). Sin medir si el valor de
+  `CLAVE_DAVID` es el que se le envió: que Álvaro pruebe esa clave en su navegador; si falla, poner
+  otra con `wrangler secret put CLAVE_DAVID` (la escribe Álvaro, no pasa por Claude) y reenviársela.
 - El documento de Claude con la guía, que sobraba, lo borró Álvaro en Claude → Artifacts. Antes se
   hizo un documento de Claude con la misma guía; ya está borrado.
 
