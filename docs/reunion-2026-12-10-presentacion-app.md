@@ -74,10 +74,11 @@ Quedar en una fecha para que lo tengan hecho; si se atascan, una llamada corta c
 
 ## 3. Preguntas (15 min)
 
-1. **¿Quién lleva la economía, David o Alfonso?** Lo escrito (2026-12-03) dice David, pero el tesorero es
-   Alfonso. A quien la lleve le hace falta la instalación completa.
+1. ~~¿Quién lleva la economía?~~ **Aclarado por Álvaro antes de la reunión**: los dos tienen acceso a la
+   cuenta y cualquiera sube el extracto, que trata su Claude con el repo. Confirmar con ellos que les vale, y
+   que el extracto lo lee su Claude (pasa por su cuenta de Claude; nunca va al repo).
 2. **Cuotas de 2027**: qué cuotas hay (anual, CSC, otras), de cuánto y quién está exento.
-3. **Banco y extracto** (a quien lleve la economía): qué banco y si deja bajar los movimientos en Excel o
+3. **Banco y extracto**: qué banco y si deja bajar los movimientos en Excel o
    CSV. Que se lo baje a su ordenador y **no se lo mande a nadie**.
 4. **Calendario de 2027**: si hay fechas y campos, será lo primero que cargue David con su Claude.
 5. **A Alfonso, el albatros**: Olivar, hoyo 12 (par 5, 471 m) en 2 golpes, Final de 2022. Si es verdad se
