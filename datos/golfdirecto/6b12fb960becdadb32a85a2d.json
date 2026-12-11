@@ -2,7 +2,7 @@
  "game": "6b12fb960becdadb32a85a2d",
  "nombre": "CUARTILLOS LIGA 2026 - THE FINAL",
  "estado": "scheduled",
- "actualizado": "6/12 a las 14:21",
+ "actualizado": "11/12 a las 14:11",
  "jugadores": [
   {
    "nombre": "Alvaro Aguirre",
@@ -23,15 +23,51 @@
    "partida": null
   },
   {
+   "nombre": "Santi Diaz",
+   "hj": 17,
+   "equipo": "Me Alivio Golf Club",
+   "partida": null
+  },
+  {
+   "nombre": "Nacho Gonzalez",
+   "hj": 7,
+   "equipo": "Cerdos Arqueros",
+   "partida": null
+  },
+  {
    "nombre": "GLEZ JUAN JOSÉ",
    "hj": 24,
    "equipo": "Guardianes del Datáfono",
    "partida": null
   },
   {
+   "nombre": "J. Enrique Gonzalez",
+   "hj": 22,
+   "equipo": "La Amenaza Fantasma",
+   "partida": null
+  },
+  {
    "nombre": "Angel Hernandez",
    "hj": 8,
    "equipo": "Me Alivio Golf Club",
+   "partida": null
+  },
+  {
+   "nombre": "Alfonso Hidalgo",
+   "hj": 9,
+   "equipo": "Me Alivio Golf Club",
+   "partida": null
+  },
+  {
+   "nombre": "Ruslan Kochman",
+   "hj": 21,
+   "equipo": "La Orden del Swing Sagrado",
+   "partida": null
+  },
+  {
+   "nombre": "Miche Lopez",
+   "hj": 19,
+   "equipo": "No te la lleves Mamado",
    "partida": null
   },
   {
@@ -47,8 +83,20 @@
    "partida": null
   },
   {
+   "nombre": "Alvaro Nieto",
+   "hj": 17,
+   "equipo": "La Amenaza Fantasma",
+   "partida": null
+  },
+  {
    "nombre": "Angel Santana",
    "hj": 5,
+   "equipo": "Guardianes del Datáfono",
+   "partida": null
+  },
+  {
+   "nombre": "Jose Antonio Santana",
+   "hj": 24,
    "equipo": "Guardianes del Datáfono",
    "partida": null
   },

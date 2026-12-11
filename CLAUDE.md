@@ -29,7 +29,9 @@ página estática que se sirve tal cual y lee ficheros JSON de la carpeta `datos
   de Álvaro: hasta cerrar la inscripción nadie debe hacerse a la idea de una hora) según `ordenSalidas`
   (`clasificacion` o `handicap`), `tipoSalida` (`sucesivas` o `tiro`; si falta, se deduce de las
   observaciones) e `invitados` (`{"invitado": "anfitrión"}`: el invitado juega con quien le invita; un
-  inscrito que no es socio de la temporada cuenta como invitado). **Sucesivas**: partidas de 3 primero;
+  inscrito que no es socio de la temporada cuenta como invitado). `primeraPartida` (lista de nombres) sube a la primera
+  partida a quien lo pide (2026-12-11: Álvaro Nieto y Nacho González en la Final); cada partida pasa su
+  mejor clasificado a la siguiente hasta el hueco, así que no cambia el tamaño de ninguna. **Sucesivas**: partidas de 3 primero;
   por clasificación los líderes salen al final, por hándicap los bajos primero. **A tiro**: delante
   (hoyo más bajo) van los líderes o los hándicaps bajos, en una partida de 4, y las de 3 justo detrás
   (criterio provisional). Los invitados los dice Álvaro: golfdirecto no sabe quién invita a quién.
