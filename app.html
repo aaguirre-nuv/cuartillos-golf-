@@ -931,8 +931,27 @@ function ordenSalidas(t,inscritos,mx,socios){
     if(cur.length>=cap){grupos.push(cur);cur=[];gi++;}
   });
   if(cur.length)grupos.push(cur);
+  // Peticiones de salir en la primera partida (calendario.json → primeraPartida, Álvaro 2026-12-11: un
+  // compromiso por la tarde). Cada uno que no esté ya en la primera sube a ella, y cada partida, de la
+  // primera hacia abajo, pasa su mejor colocado según el criterio (en clasificación, el mejor puesto) a la
+  // siguiente, hasta llegar a la partida que dejó libre: así no cambia el tamaño de ninguna.
+  var piden=(t.primeraPartida||[]).map(norm), aplicadas=[];
+  piden.forEach(function(k){
+    if(!grupos.length) return;
+    var gO=-1,pos=-1;grupos.forEach(function(gr,i){gr.forEach(function(it,j){if(it.k===k&&!(huesped[k]||[]).length&&!it.invitadoDe){gO=i;pos=j;}});});
+    if(gO<0) return;
+    aplicadas.push(grupos[gO][pos].j.nombre);
+    if(gO===0) return;
+    var it=grupos[gO].splice(pos,1)[0]; grupos[0].push(it);
+    for(var i=0;i<gO;i++){
+      var cand=grupos[i].filter(function(x){return piden.indexOf(x.k)<0&&!x.invitadoDe&&!(huesped[x.k]||[]).length;}).sort(cmp);
+      var sale=cand[cand.length-1]; if(!sale) break;
+      grupos[i].splice(grupos[i].indexOf(sale),1); grupos[i+1].push(sale);
+    }
+  });
+  grupos.forEach(function(gr){gr.sort(cmp);});
   var m=String(t.hora||'').match(/(\d{1,2}):(\d{2})/), paso=t.intervaloSalidas||+((obs.match(/cada (\d+) minutos/)||[])[1])||10;
-  return {criterio:criterio,tiro:tiro,lista:lista,grupos:grupos.map(function(gr,i){
+  return {criterio:criterio,tiro:tiro,lista:lista,primera:aplicadas,grupos:grupos.map(function(gr,i){
     var hora=null;if(m){var min=(+m[1])*60+(+m[2])+i*paso;hora=Math.floor(min/60)+':'+String(min%60).padStart(2,'0');}
     return {n:i+1,hora:hora,items:gr};})};
 }
@@ -997,7 +1016,7 @@ function torneoPrevio(t){
           '<div class="sm muted" style="padding:0 14px 10px;line-height:1.45">'+
             (os.criterio==='clasificacion'?'Por <b style="color:var(--ink)">clasificación</b>: el número es el puesto en la general. '+(os.tiro?'Salida a tiro: los primeros van en la partida de delante.':'Los primeros salen al final.')
               :'Por <b style="color:var(--ink)">hándicap</b>: '+(os.tiro?'salida a tiro, los más bajos van en la partida de delante.':'los más bajos salen primero.'))+
-            ' Los invitados juegan con quien les invita.</div>'+
+            ' Los invitados juegan con quien les invita.'+(os.primera.length?' <b style="color:var(--ink)">'+os.primera.map(esc).join(' y ')+'</b> '+(os.primera.length>1?'salen':'sale')+' en la primera partida a petición propia; las demás se ajustan pasando a la siguiente al mejor clasificado de cada una.':'')+'</div>'+
           os.grupos.map(function(gr){return '<div style="padding:8px 14px 4px;background:var(--bg);border-top:1px solid var(--line2)"><span class="lbl">PARTIDA PROVISIONAL</span></div>'+gr.items.map(fila).join('');}).join('')+
           '</section><div class="note" style="line-height:1.5"><b>Es provisional.</b> Cambia con cada nueva inscripción: las partidas y las horas las publica el organizador al cerrar la inscripción. Inscritos según golfdirecto, '+esc(gd.actualizado||'')+'.</div>';
       } else {
