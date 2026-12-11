@@ -2,12 +2,18 @@
  "game": "6b12fb960becdadb32a85a2d",
  "nombre": "CUARTILLOS LIGA 2026 - THE FINAL",
  "estado": "scheduled",
- "actualizado": "11/12 a las 14:11",
+ "actualizado": "11/12 a las 21:09",
  "jugadores": [
   {
    "nombre": "Alvaro Aguirre",
    "hj": 8,
    "equipo": "La Orden del Swing Sagrado",
+   "partida": null
+  },
+  {
+   "nombre": "Francisco Alvarez",
+   "hj": 16,
+   "equipo": "La Amenaza Fantasma",
    "partida": null
   },
   {
@@ -17,9 +23,21 @@
    "partida": null
   },
   {
+   "nombre": "Ignacio Cadarso",
+   "hj": 8,
+   "equipo": "SIN EQUIPO",
+   "partida": null
+  },
+  {
    "nombre": "Nacho Casas",
    "hj": 6,
    "equipo": "La Orden del Swing Sagrado",
+   "partida": null
+  },
+  {
+   "nombre": "Javier Cervera",
+   "hj": 22,
+   "equipo": "No te la lleves Mamado",
    "partida": null
   },
   {
@@ -47,6 +65,12 @@
    "partida": null
   },
   {
+   "nombre": "José Pablo Guil",
+   "hj": 6,
+   "equipo": "Me Alivio Golf Club",
+   "partida": null
+  },
+  {
    "nombre": "Angel Hernandez",
    "hj": 8,
    "equipo": "Me Alivio Golf Club",
@@ -55,6 +79,12 @@
   {
    "nombre": "Alfonso Hidalgo",
    "hj": 9,
+   "equipo": "Me Alivio Golf Club",
+   "partida": null
+  },
+  {
+   "nombre": "Francisco Hidalgo",
+   "hj": 19,
    "equipo": "Me Alivio Golf Club",
    "partida": null
   },
