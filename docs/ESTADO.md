@@ -294,8 +294,8 @@ dos cosas: cada ronda tiene su configuración. Proceso, medidas y riesgos sin me
   confirmo». Amigo invisible: regalos que **ronden los 20 €**.
 - **Precio final de la cena (David, chat, 2026-12-11):** todo en el restaurante del Santander; el menú
   cuesta **40 €**, el club cubre **20 € por jugador** y quien se quede paga **20 €**. Cambiado en el
-  calendario el 2026-12-12 (antes 38,50 €). **Falta cambiarlo en el texto de golfdirecto**, que el 2026-12-12 aún dice «38,50 € … pagas 18,50 €» y «PRECIO
-  GF: 63 € (… pendiente de que lo confirme el campo)» (en el calendario y la app, 64 €).
+  calendario el 2026-12-12 (antes 38,50 €). Álvaro lo cambió en golfdirecto el mismo día (40 €, pagas 20 €; green fee 64 €). Solo queda
+  allí el paréntesis «(el precio de febrero, pendiente de que lo confirme el campo…)» detrás de los 64 €.
 - **Aplicado el mismo día** en golfdirecto (texto con el menú, la cena y el amigo invisible; pregunta
   obligatoria «¿Te quedas a la Cena de Navidad?», campo «Cena Navidad»; cabecera con los colores de la
   app) y en la app: `calendario.json` del T11 con precio 63, hora 11:00, `comida` y `secciones`
