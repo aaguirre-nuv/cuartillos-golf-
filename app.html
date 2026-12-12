@@ -297,6 +297,7 @@ var ICON={
   mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
   euro:'<path d="M17 6a7 7 0 100 12"/><path d="M4 10h9M4 14h9"/>',
   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 010-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 010 5"/>',
   idea:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z"/>',
   chat:'<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/>',
   down:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
@@ -979,7 +980,7 @@ function torneoPrevio(t){
     var cm=t.comida;
     if(cm){
       var paga=cm.precio!=null?cm.precio-(cm.subvencionClub||0):null;
-      extras.push({t:cm.nombre||'Comida',ico:'cal',html:
+      extras.push({t:cm.nombre||'Comida',ico:'cal',dest:true,res:[(cm.cuando||'').split(/[,:.]/)[0],cm.precio!=null?euros(cm.precio)+(cm.subvencionClub?' (pones '+euros(paga)+')':''):''].filter(Boolean).join(' · ')+(cm.menu&&cm.menu.length?' · menú':''),html:
         (cm.cuando?P+esc(cm.cuando)+'</p>':'')+
         (cm.menu&&cm.menu.length?'<ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.6">'+cm.menu.map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul>':'')+
         (cm.precio!=null?'<div class="grid2">'+
@@ -990,7 +991,7 @@ function torneoPrevio(t){
     }
     // Otras secciones del torneo (calendario.json → secciones): título y párrafos o pasos.
     (t.secciones||[]).forEach(function(s){
-      extras.push({t:s.titulo,ico:'flag',html:
+      extras.push({t:s.titulo,ico:/regalo|amigo/i.test(s.titulo+' '+(s.texto||[]).join(' '))?'gift':'flag',dest:true,res:(s.texto&&s.texto[0])||'',html:
         (s.texto||[]).map(function(p){return P+esc(p)+'</p>';}).join('')+
         (s.pasos&&s.pasos.length?'<ol style="margin:0;padding-left:22px;font-size:14px;line-height:1.6">'+s.pasos.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ol>':'')});
     });
@@ -1051,8 +1052,16 @@ function torneoPrevio(t){
         '<a href="#/estadisticas/'+encodeURIComponent(t.campo)+'" style="font-size:14px;font-weight:600">Todos los hoyos →</a>'});
     }
     INFO=extras;
-    var botones=extras.length?'<div><div class="lbl" style="margin:0 2px 8px">EN ESTE TORNEO</div><div class="chips" style="margin:0 -16px;padding:0 16px 2px">'+
-      extras.map(function(e,i){return '<button class="chip" data-act="info" data-v="'+i+'" style="display:inline-flex;align-items:center;gap:6px">'+ico(e.ico,16,'style="color:var(--navy)"')+esc(e.t)+'</button>';}).join('')+'</div></div>':'';
+    // Lo que hay que ver sí o sí (la comida o cena y las secciones, como el amigo invisible) va en tarjetas
+    // destacadas, no en el carrusel (Álvaro, 2026-12-12: en el carrusel no se veía); el resto, en botones
+    // que bajan de línea.
+    var dest=extras.map(function(e,i){return e.dest?'<button data-act="info" data-v="'+i+'" style="display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 14px;border:0;border-radius:14px;background:linear-gradient(135deg,#FFF6D6,#FCE7A2);color:var(--navy2);font:inherit;cursor:pointer">'+
+      '<span style="flex:none;width:40px;height:40px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--navy)">'+ico(e.ico,20)+'</span>'+
+      '<span style="flex:1;min-width:0"><b style="display:block;font-size:16px">'+esc(e.t)+'</b><span style="display:block;font-size:13px;line-height:1.4;opacity:.85">'+esc(e.res||'')+'</span></span>'+
+      '<span style="flex:none;font-size:13px;font-weight:700;color:var(--brown)">Ver más ›</span></button>':'';}).join('');
+    var resto=extras.map(function(e,i){return {e:e,i:i};}).filter(function(o){return !o.e.dest;});
+    var botones=(dest?'<div class="stack" style="gap:8px">'+dest+'</div>':'')+(resto.length?'<div><div class="lbl" style="margin:0 2px 8px">EN ESTE TORNEO</div><div style="display:flex;flex-wrap:wrap;gap:8px">'+
+      resto.map(function(o){var e=o.e,i=o.i;return '<button class="chip" data-act="info" data-v="'+i+'" style="display:inline-flex;align-items:center;gap:6px">'+ico(e.ico,16,'style="color:var(--navy)"')+esc(e.t)+'</button>';}).join('')+'</div></div>':'');
     return cabTorneo(t,TIPOS[t.tipoTorneo]==='The Final'?'medal play neto':'')+'<main><div class="wrap stack" style="max-width:720px">'+arriba+botones+h+'</div></main>';
   });
 }
