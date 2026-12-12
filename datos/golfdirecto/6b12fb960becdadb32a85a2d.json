@@ -2,7 +2,7 @@
  "game": "6b12fb960becdadb32a85a2d",
  "nombre": "CUARTILLOS LIGA 2026 - THE FINAL",
  "estado": "scheduled",
- "actualizado": "11/12 a las 21:09",
+ "actualizado": "12/12 a las 8:29",
  "jugadores": [
   {
    "nombre": "Alvaro Aguirre",
@@ -14,6 +14,18 @@
    "nombre": "Francisco Alvarez",
    "hj": 16,
    "equipo": "La Amenaza Fantasma",
+   "partida": null
+  },
+  {
+   "nombre": "Lucas Arcos",
+   "hj": 33,
+   "equipo": "Cerdos Arqueros",
+   "partida": null
+  },
+  {
+   "nombre": "Javier Arcos",
+   "hj": 13,
+   "equipo": "Cerdos Arqueros",
    "partida": null
   },
   {
@@ -115,6 +127,12 @@
   {
    "nombre": "Alvaro Nieto",
    "hj": 17,
+   "equipo": "La Amenaza Fantasma",
+   "partida": null
+  },
+  {
+   "nombre": "Jesus Touceda",
+   "hj": 25,
    "equipo": "La Amenaza Fantasma",
    "partida": null
   },

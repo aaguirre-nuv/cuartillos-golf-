@@ -949,7 +949,10 @@ function ordenSalidas(t,inscritos,mx,socios){
       grupos[i].splice(grupos[i].indexOf(sale),1); grupos[i+1].push(sale);
     }
   });
-  grupos.forEach(function(gr){gr.sort(cmp);});
+  // Dentro de cada partida, por el criterio, y cada invitado justo detrás de quien le invita.
+  grupos.forEach(function(gr,i){var base=gr.filter(function(x){return !(x.invitadoDe&&!x.sinAnfitrion);}).sort(cmp),out=[];
+    base.forEach(function(x){out.push(x);(huesped[x.k]||[]).forEach(function(h){if(gr.indexOf(h)>=0)out.push(h);});});
+    gr.forEach(function(x){if(out.indexOf(x)<0)out.push(x);});grupos[i]=out;});
   var m=String(t.hora||'').match(/(\d{1,2}):(\d{2})/), paso=t.intervaloSalidas||+((obs.match(/cada (\d+) minutos/)||[])[1])||10;
   return {criterio:criterio,tiro:tiro,lista:lista,primera:aplicadas,grupos:grupos.map(function(gr,i){
     var hora=null;if(m){var min=(+m[1])*60+(+m[2])+i*paso;hora=Math.floor(min/60)+':'+String(min%60).padStart(2,'0');}
