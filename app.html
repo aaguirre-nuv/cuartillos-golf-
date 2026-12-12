@@ -924,14 +924,20 @@ function ordenSalidas(t,inscritos,mx,socios){
   var n=lista.length, g=Math.max(1,Math.ceil(n/4)), trios=n<3?0:4*g-n, tam=[];
   for(var i=0;i<g;i++)tam.push(i<trios?3:4);
   if(tiro&&trios&&g>trios){tam=[4];for(i=0;i<trios;i++)tam.push(3);while(tam.length<g)tam.push(4);}
-  var grupos=[],cur=[],gi=0;
-  unidades.forEach(function(u){
-    var cap=tam[gi]||4;
-    if(cur.length&&cur.length+u.length>cap){grupos.push(cur);cur=[];gi++;cap=tam[gi]||4;}
-    cur=cur.concat(u);
-    if(cur.length>=cap){grupos.push(cur);cur=[];gi++;}
-  });
-  if(cur.length)grupos.push(cur);
+  // Se llena cada partida por orden; si la siguiente unidad (un anfitrión con su invitado) no cabe en el
+  // hueco que queda, lo ocupa la siguiente que sí quepa y la pareja entra entera en la partida de después
+  // (Álvaro, 2026-12-12: antes la partida se cerraba corta y la última se quedaba con un jugador).
+  var grupos=[],cola=unidades.slice(),gi=0;
+  while(cola.length){
+    var cap=tam[gi]||4,cur=[];
+    while(cola.length&&cur.length<cap){
+      var hueco=cap-cur.length,j=0;
+      while(j<cola.length&&cola[j].length>hueco)j++;
+      if(j===cola.length){if(!cur.length){cur=cola.shift();}break;}
+      cur=cur.concat(cola.splice(j,1)[0]);
+    }
+    grupos.push(cur);gi++;
+  }
   // Peticiones de salir en la primera partida (calendario.json → primeraPartida, Álvaro 2026-12-11: un
   // compromiso por la tarde). No se anuncian en la ficha (Álvaro, 2026-12-12: no incitar a pedir excepciones).
   // Cada uno que no esté ya en la primera sube a ella, y cada partida, de la

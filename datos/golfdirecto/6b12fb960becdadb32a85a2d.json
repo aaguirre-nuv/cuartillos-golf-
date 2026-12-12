@@ -2,7 +2,7 @@
  "game": "6b12fb960becdadb32a85a2d",
  "nombre": "CUARTILLOS LIGA 2026 - THE FINAL",
  "estado": "scheduled",
- "actualizado": "12/12 a las 8:29",
+ "actualizado": "12/12 a las 9:33",
  "jugadores": [
   {
    "nombre": "Alvaro Aguirre",
@@ -50,6 +50,12 @@
    "nombre": "Javier Cervera",
    "hj": 22,
    "equipo": "No te la lleves Mamado",
+   "partida": null
+  },
+  {
+   "nombre": "Javier Chiralt",
+   "hj": 10,
+   "equipo": "La Orden del Swing Sagrado",
    "partida": null
   },
   {
