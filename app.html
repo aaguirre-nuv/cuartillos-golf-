@@ -933,7 +933,8 @@ function ordenSalidas(t,inscritos,mx,socios){
   });
   if(cur.length)grupos.push(cur);
   // Peticiones de salir en la primera partida (calendario.json → primeraPartida, Álvaro 2026-12-11: un
-  // compromiso por la tarde). Cada uno que no esté ya en la primera sube a ella, y cada partida, de la
+  // compromiso por la tarde). No se anuncian en la ficha (Álvaro, 2026-12-12: no incitar a pedir excepciones).
+  // Cada uno que no esté ya en la primera sube a ella, y cada partida, de la
   // primera hacia abajo, pasa su mejor colocado según el criterio (en clasificación, el mejor puesto) a la
   // siguiente, hasta llegar a la partida que dejó libre: así no cambia el tamaño de ninguna.
   var piden=(t.primeraPartida||[]).map(norm), aplicadas=[];
@@ -1020,7 +1021,7 @@ function torneoPrevio(t){
           '<div class="sm muted" style="padding:0 14px 10px;line-height:1.45">'+
             (os.criterio==='clasificacion'?'Por <b style="color:var(--ink)">clasificación</b>: el número es el puesto en la general. '+(os.tiro?'Salida a tiro: los primeros van en la partida de delante.':'Los primeros salen al final.')
               :'Por <b style="color:var(--ink)">hándicap</b>: '+(os.tiro?'salida a tiro, los más bajos van en la partida de delante.':'los más bajos salen primero.'))+
-            ' Los invitados juegan con quien les invita.'+(os.primera.length?' <b style="color:var(--ink)">'+(function(a){return a.length>1?a.slice(0,-1).join(', ')+' y '+a[a.length-1]:a[0];})(os.primera.map(esc))+'</b> '+(os.primera.length>1?'salen':'sale')+' en la primera partida a petición propia; las demás se ajustan pasando a la siguiente al mejor clasificado de cada una.':'')+'</div>'+
+            ' Los invitados juegan con quien les invita.'+'</div>'+
           os.grupos.map(function(gr){return '<div style="padding:8px 14px 4px;background:var(--bg);border-top:1px solid var(--line2)"><span class="lbl">PARTIDA PROVISIONAL</span></div>'+gr.items.map(fila).join('');}).join('')+
           '</section><div class="note" style="line-height:1.5"><b>Es provisional.</b> Cambia con cada nueva inscripción: las partidas y las horas las publica el organizador al cerrar la inscripción. Inscritos según golfdirecto, '+esc(gd.actualizado||'')+'.</div>';
       } else {
