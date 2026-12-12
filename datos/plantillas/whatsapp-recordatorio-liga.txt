@@ -2,7 +2,8 @@
 La inscripción cierra el *{{cierre}}*.
 
 📅 {{fecha}} · {{campo}}
-👥 Ya somos {{inscritos}}: {{nombres}}
+👥 Ya somos {{inscritos}}
+🍽 {{cena}} se quedan a la {{comida_nombre}}
 
 ¿Te apuntas? {{golfdirecto}}
 Partidas provisionales y detalles en la app: {{app}}

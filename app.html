@@ -2109,15 +2109,20 @@ function comiteWhatsapp(){
     var t=prox.filter(function(c){return c.id===S.waT;})[0]||prox[0];
     if(!t) return cabComite('Mensajes de WhatsApp','')+'<div class="card">No hay torneos por jugar en el calendario.</div></div></main>';
     S.waT=t.id;
-    return golfdirecto(gameDe(t)).then(function(gd){
-      var js=(gd&&gd.jugadores)||[];
+    // La cena: la respuesta de cada uno a la pregunta de la comida en golfdirecto (la misma lectura que
+    // «Inscritos para el campo», con la clave del comité). Si falla, el mensaje sale sin esa línea.
+    var og=cscOrg(), gidW=gameDe(t);
+    var cenaP=gidW&&og?fetch(WORKER.replace(/\/$/,'')+'/comite/inscritos/'+gidW,{headers:{Authorization:'Bearer '+og.clave},cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}):Promise.resolve(null);
+    return Promise.all([golfdirecto(gidW),cenaP]).then(function(yy){
+      var gd=yy[0], ci=yy[1], js=(gd&&gd.jugadores)||[];
+      var qC=ci&&preguntaComida(ci), comen=qC?(ci.jugadores||[]).filter(function(j){return siComida(j.respuestas[qC]);}).length:null;
       var tipo=t.tipoSalida||(/tiro/i.test(t.observaciones||'')?'tiro':/sucesiv|consecutiv/i.test(t.observaciones||'')?'sucesivas':'');
       var eur=function(n){return String(n).replace('.',',')+' €';}, com=t.comida?[t.comida.nombre||'Comida',t.comida.precio!=null?eur(t.comida.precio)+(t.comida.subvencionClub?' (el club pone '+eur(t.comida.subvencionClub)+')':''):''].filter(Boolean).join(' · ')+' · dilo al inscribirte':'';
       var v={torneo:t.tipoTorneo===1?'The Final · '+t.campo:'Liga '+t.temporada+' · T'+t.nTorneo+' · '+t.campo,
         fecha:fLarga(t.fecha).replace(/^./,function(c){return c.toUpperCase();}),hora:t.hora||'',salidas:tipo==='tiro'?'a tiro':tipo==='sucesivas'?'sucesivas':'',
         campo:t.campo,barras:(t.barras||'').toLowerCase(),precio:t.precio!=null?t.precio+' €':'',comida:com,observaciones:(t.observaciones||'').replace(/\s+/g,' ').trim(),
         cierre:cierreInscripcion(t),golfdirecto:t.urlGolfDirecto||'',app:APP_URL+'#/torneo/'+t.id,
-        inscritos:js.length?String(js.length):'',nombres:js.map(function(j){return j.nombre;}).join(', ')};
+        inscritos:js.length?String(js.length):'',cena:comen!=null&&t.comida?String(comen):'',comida_nombre:t.comida?(t.comida.nombre||'comida'):''};
       var conv=rellenaWa(x[1],v), rec=rellenaWa(x[2],v);
       S.waTxt={conv:conv,rec:rec};
       var caja=function(id,titulo,txt,nota){return '<section class="card stack" style="gap:10px"><div class="head" style="margin:0"><h2>'+titulo+'</h2></div>'+

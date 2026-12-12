@@ -52,8 +52,8 @@ el Worker con la clave del comité.
   quedarse a tomar copas hace falta un camarero extra, con coste (el importe está en el correo, no en el
   repo, que es público). Puesto en la ficha de la Final (`comida.cuando`), sin lo de las copas.
   **Pendiente:** (1) el comité decide si se contrata el camarero de las copas; (2) **confirmar al
-  restaurante el número de asistentes la semana del 14** (la inscripción cierra el viernes 18 a las
-  16:00; la lista de quién come sale de «Inscritos para el campo»).
+  restaurante el número de asistentes la semana del 14** (la inscripción cierra el **miércoles 16 a las
+  16:00**, Álvaro 2026-12-12; antes el viernes 18; la lista de quién come sale de «Inscritos para el campo»).
 - **La guía «Cómo empezar a colaborar», solo con clave** (Álvaro): ya no sale en la entrada del comité
   ni se abre por su enlace sin haber entrado. Probado en local a tamaño de iPhone con y sin clave.
 - El documento de Claude con la guía, que sobraba, lo borró Álvaro en Claude → Artifacts. Antes se
