@@ -23,8 +23,9 @@ página estática que se sirve tal cual y lee ficheros JSON de la carpeta `datos
   **`microsite.html` se abandona** (2026-12-05): no se le hacen más cambios. Un torneo de `calendario.json` puede llevar `comida`
   (nombre, cuándo, menú, precio y `subvencionClub`) y `secciones` (título, párrafos y pasos), que la
   ficha del torneo sin jugar enseña tal cual (desde 2026-12-04, para la Final). **En esa ficha lo primero
-  son los jugadores**: comida, secciones, observaciones, «cómo funciona la Final» y el campo van en
-  botones «En este torneo» que abren cada texto en una ventana (decisión de Álvaro, 2026-12-05). Con inscritos de
+  son los jugadores**, salvo la comida y las secciones (como el amigo invisible), que van en tarjetas
+  destacadas justo encima (Álvaro, 2026-12-12: en el carrusel no se veían); observaciones, «cómo funciona
+  la Final» y el campo van en botones «En este torneo» que abren cada texto en una ventana (2026-12-05). Con inscritos de
   golfdirecto, la ficha enseña **partidas provisionales, sin horas ni números de partida** (decisión
   de Álvaro: hasta cerrar la inscripción nadie debe hacerse a la idea de una hora) según `ordenSalidas`
   (`clasificacion` o `handicap`), `tipoSalida` (`sucesivas` o `tiro`; si falta, se deduce de las
