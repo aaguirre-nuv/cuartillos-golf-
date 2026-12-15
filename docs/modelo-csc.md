@@ -183,10 +183,10 @@ Con licencia, nombre y hándicap basta para casi todo, **salvo la plantilla de e
   su teléfono.
 - **Hasta 30 filas:** licencia, nombre y dos apellidos, **teléfono y DNI**.
 
-DNI y teléfono **no van al repo nunca**. Se rellena una vez al año, más algún alta suelta. Dos opciones:
-1. **La app rellena licencia y nombre, y DNI y teléfono se ponen a mano.** Recomendada: no se guarda en
-   ningún sitio un dato que se usa una vez al año.
-2. **Se guardan en D1**, solo visibles con clave del comité, y la plantilla sale completa.
+**Decidido (Álvaro, 2026-12-15): DNI y teléfono se ponen a mano.** La app genera la plantilla con club,
+liga, licencia y nombre, y deja vacías las columnas de teléfono y DNI. Quien la mande las rellena antes
+de enviarla. **Esos datos no se guardan en ningún sitio**: ni en el repo ni en D1. Se rellena una vez al
+año, más alguna alta suelta.
 
 **El dinero.** Una convocatoria cerrada dice quién juega cada encuentro, que es lo que necesita
 [`tesoreria.md`](tesoreria.md) para saber quién debe su green fee. La convocatoria no guarda importes: los
@@ -228,5 +228,4 @@ lleva la tesorería.
 5. **Alcance de cada temporada**: solo nuestros encuentros, o todos los de las dos ligas. El modelo admite
    las dos cosas, y para 2026 ya están todos. Recomiendo todos en adelante y, en 2022–2025, nuestros
    encuentros más las tablas que publica la federación.
-6. **DNI y teléfono**, que la plantilla de elegibles sí pide: ponerlos a mano cada año (recomendado) o
-   guardarlos en D1 solo para el comité (§5).
+6. ~~**DNI y teléfono**~~ **Decidido el 2026-12-15**: a mano en la plantilla y sin guardarlos (§5).
