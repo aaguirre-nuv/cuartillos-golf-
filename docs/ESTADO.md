@@ -122,8 +122,14 @@ socios; en 2026, mediana de 5 registros por socio). Detalle en
 
 - **`TodasDimensiones.xlsx` fuera del repo (2026-12-15).** El Excel maestro estaba publicado en `datos/` desde el
   10/09/2026 con móviles (10) y correos (11) de socios en su hoja «Jugadores». Se quitó del repo, del gancho
-  de permitidos y se añadió a `.gitignore`; lo guarda Álvaro. **Sigue en el historial de git** (4 versiones):
-  borrarlo de ahí exige reescribir el historial de `main` y forzar la subida. Pendiente de que Álvaro decida.
+  de permitidos y se añadió a `.gitignore`; lo guarda Álvaro. **Historial reescrito el mismo día** (Álvaro): con
+  `git filter-repo` se quitó el Excel de todo el historial y se forzó la subida de las cuatro ramas
+  (`main`, `reuniones`, `claude/amazing-thompson-2fw5dk`, `claude/cuartillos-torneo-posicion-4yu2yc`), todas ya
+  integradas en `main`; el contenido de cada rama es idéntico salvo el Excel. **Quien tenga una copia anterior
+  del repo** (David, la sesión de Reuniones, un portátil) **no debe hacer `git pull` ni subir nada desde ella**:
+  `git fetch origin` y `git reset --hard origin/<rama>` (perdiendo lo no subido), o clonar de nuevo. Si alguien
+  sube la historia vieja, el Excel vuelve. GitHub puede seguir sirviendo unos días los commits antiguos a quien
+  tenga su identificador exacto; para borrarlos del todo hay que pedírselo a su soporte.
 - **Propuesta de modelo de datos para la reforma de las CSC (2026-12-15)** en [`modelo-csc.md`](modelo-csc.md): temporada por año en `datos/csc/`, jugadores por licencia, D1 para lo operativo. Pendiente de aprobar (seis decisiones al final).
 - **Histórico de las CSC 2022 a 2026 recuperado (2026-12-15), partido a partido** en `fuentes/csc-cuartillos-2022-2026.json`: de NextCaddy, del Gmail de Álvaro y de
   la web de la Federación de Madrid (comité de Clubes sin Campo: circulares de 2015 a 2026, rankings y
