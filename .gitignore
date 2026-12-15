@@ -16,3 +16,6 @@ docs/Untitled-2.txt
 # Datos privados (banco, cuotas, listas con DNI): nunca al repo, que es público.
 # Se dejan aquí y se suben a la base del Worker por guion (docs/organizacion-2027.md).
 privado/
+
+# Maestro de jugadores (Excel con móviles y correos): vive fuera del repo desde el 2026-12-15
+datos/TodasDimensiones.xlsx

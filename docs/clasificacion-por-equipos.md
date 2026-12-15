@@ -31,7 +31,7 @@ en tres filas.
 
 `puntosTotales` = `puntosEquipos` + `puntosAsistencia`.
 
-**`puntosEquipos` por `ranking`**, de la hoja `Puntos Equipos` de `datos/TodasDimensiones.xlsx`:
+**`puntosEquipos` por `ranking`**, de la hoja `Puntos Equipos` del Excel maestro `TodasDimensiones.xlsx` (fuera del repo desde el 2026-12-15):
 
 | Puesto | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|---|---|---|---|---|

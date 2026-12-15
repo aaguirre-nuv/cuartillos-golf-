@@ -120,6 +120,10 @@ socios; en 2026, mediana de 5 registros por socio). Detalle en
 
 ## Lo siguiente (al cerrar el 2026-12-05)
 
+- **`TodasDimensiones.xlsx` fuera del repo (2026-12-15).** El Excel maestro estaba publicado en `datos/` desde el
+  10/09/2026 con móviles (10) y correos (11) de socios en su hoja «Jugadores». Se quitó del repo, del gancho
+  de permitidos y se añadió a `.gitignore`; lo guarda Álvaro. **Sigue en el historial de git** (4 versiones):
+  borrarlo de ahí exige reescribir el historial de `main` y forzar la subida. Pendiente de que Álvaro decida.
 - **Propuesta de modelo de datos para la reforma de las CSC (2026-12-15)** en [`modelo-csc.md`](modelo-csc.md): temporada por año en `datos/csc/`, jugadores por licencia, D1 para lo operativo. Pendiente de aprobar (seis decisiones al final).
 - **Histórico de las CSC 2022 a 2026 recuperado (2026-12-15), partido a partido** en `fuentes/csc-cuartillos-2022-2026.json`: de NextCaddy, del Gmail de Álvaro y de
   la web de la Federación de Madrid (comité de Clubes sin Campo: circulares de 2015 a 2026, rankings y

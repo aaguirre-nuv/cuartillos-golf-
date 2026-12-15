@@ -13,7 +13,7 @@
 #   4. añade alguna línea con un IBAN, un DNI/NIE o una clave (JSONBin, claves privadas, tokens).
 # Si salta y de verdad es correcto, se habla con Álvaro antes; no se usa --no-verify.
 
-PERMITIDOS="datos/TodasDimensiones.xlsx"
+PERMITIDOS=""
 
 fallo=0
 avisa() { echo "  ✗ $1"; fallo=1; }

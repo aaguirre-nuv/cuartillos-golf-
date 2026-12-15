@@ -119,7 +119,8 @@ fichero bueno, y eliminado el duplicado.
 en 2025 y no tiene ninguna fila de 2026.
 
 **Pero los tres sitios de arriba son la salida, no el origen.** La fuente de verdad es el Excel
-`datos/TodasDimensiones.xlsx`: la hoja **`Jugadores`** es el maestro de personas y la hoja
+`TodasDimensiones.xlsx` (**fuera del repo desde el 2026-12-15**: lleva móviles y correos de socios. Lo
+guarda Álvaro; para trabajar con él en una sesión se pone en `privado/maestro/`): la hoja **`Jugadores`** es el maestro de personas y la hoja
 **`Jugadores por EquipoAño`** es la tabla de miembros de cada equipo por temporada. **Un alta que solo
 se hace en los JSON deja el origen mal**, y la próxima regeneración se lleva la corrección por
 delante. Dar de alta a alguien de verdad es meterlo en el Excel y regenerar.
