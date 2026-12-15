@@ -120,6 +120,8 @@ socios; en 2026, mediana de 5 registros por socio). Detalle en
 
 ## Lo siguiente (al cerrar el 2026-12-05)
 
+- **Tesorería (diseño, 2026-12-15):** cómo funciona el dinero del club y cómo montarlo con David en
+  [`tesoreria.md`](tesoreria.md). Falta un extracto real y decidir lo de su apartado «Lo que hay que decidir».
 - **La Final se carga sin portátil (2026-12-15).** El Worker baja los Excel de resultados de golfdirecto
   (`/comite/resultados/<id>`) y `herramientas/bajar_resultados.py` los deja para `cargar_torneo.py`, que ya
   sabe cargar la Final (decisiones de Álvaro: tarjeta = ronda 2; resultado = neto − golpes de ventaja, que
