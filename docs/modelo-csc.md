@@ -122,7 +122,7 @@ Tres tipos. Con ellos se describen todos los años, de 2022 a 2026.
   "jornadas": [ {
       "fecha": "2026-03-11", "campo": "El Encín",
       "clasificacion": [ { "club": "cuartillos", "puesto": 10, "puntos": 125 }, … ],   // tal cual la publica la federación
-      "nuestros": [ { "lic": "CME6308858", "puntos": 31 }, … ]                          // si se sabe
+      "nuestros": [ { "j": "J004", "puntos": 31 }, … ]                          // si se sabe
   } ] }
 
 { "id": "grupos", "tipo": "grupos", "pasan": "primero de grupo y mejores segundos",
