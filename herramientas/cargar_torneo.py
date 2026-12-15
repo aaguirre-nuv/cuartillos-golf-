@@ -34,6 +34,15 @@ Reglas que aplica, cada una con su documento:
   * Equipo con un solo resultado: ``valid: false`` y por detras de los validos, como en 2026:2 y
     2026:4 (en 2026:6 se hizo al reves; criterio revisable, ver docs/clasificacion-por-equipos.md).
 
+La Final (tipoTorneo 1, Álvaro 2026-12-15): en golfdirecto va en dos rondas, la 1ª ficticia con los
+golpes de ventaja y la 2ª la vuelta real. Se cargan los Excel de la ronda 2 (herramientas/bajar_resultados.py
+los baja por el Worker): la tarjeta es la de ese día. Golpes de ventaja: 1 por cada 100 puntos de la
+general antes de la Final (redondeo al más cercano, como la app). Resultado de la Final = neto real menos
+golpes de ventaja, con el mismo desempate (``netoFinal``, ``golpesVentaja``); ese orden es la
+clasificación final de la liga (``posicionTorneo``, ``rankingSocios`` y ``clasificacionGeneral``, como en
+2024) y se contrasta con el acumulado de golfdirecto (``Resultados HANDICAP ACUMULADO``, si está).
+Puntos individuales 0; los equipos puntúan como en cualquier torneo, con el neto real.
+
 Antes de calcular, recalcula lo ya publicado con las mismas reglas y para si no cuadra: asi un
 cambio de formato o de regla no pasa desapercibido.
 """
@@ -93,8 +102,11 @@ def leer_crudo(nombre):
         return f.read()
 
 
-def excel(carpeta, torneo, patron):
-    fs = glob.glob(os.path.join(carpeta, f'*TORNEO {torneo} - {patron}*.xlsx'))
+def excel(carpeta, torneo, patron, opcional=False):
+    fs = glob.glob(os.path.join(carpeta, f'*TORNEO {torneo} - {patron}.xlsx')) or \
+        glob.glob(os.path.join(carpeta, f'*TORNEO {torneo} - {patron}*.xlsx'))
+    if not fs and opcional:
+        return None
     if not fs:
         sys.exit(f'No encuentro el Excel «{patron}» del torneo {torneo} en {carpeta}')
     f = max(fs, key=os.path.getmtime)
@@ -230,7 +242,10 @@ def main():
         sys.exit(f'El torneo {tid} ya esta cargado')
     torneo = next(c for c in cal if c['id'] == tid)
     campo, fecha, par_total = torneo['campo'], torneo['fecha'], torneo['parTotal']
-    escala, ntp = ESCALA[torneo['tipoTorneo']], torneo['nTornPunt']
+    final = torneo['tipoTorneo'] == 1
+    escala, ntp = ([0] * 200 if final else ESCALA[torneo['tipoTorneo']]), torneo['nTornPunt']
+    # Golpes de ventaja de la Final: de la general antes de cargarla (app.html, golpesDe).
+    ventaja = {r['jugador']: (0 if r.get('sinEquipo') else int(r['total'] / 100 + 0.5)) for r in matriz} if final else {}
     print(f'Torneo {tid}: {campo} {fecha}, par {par_total}, tipo {torneo["tipoTorneo"]}, cuentan {ntp}')
 
     # ---- 1. Excel
@@ -289,15 +304,32 @@ def main():
             sys.exit(f"{f['m']['nombre']}: bruto {d['total']}/{f['s']['Bruto Total']} neto {d['netoTotal']}/{f['h']['Neto Total']}")
         f['d'] = d
         f['clave'] = clave_desempate(d['netoTotal'], f['h']['HCPG'], {int(k): v['n'] for k, v in f['hoyos'].items()})
-    clas.sort(key=lambda f: f['clave'])
+        # En la Final ordena el neto menos los golpes de ventaja (invitados, sin ventaja); el resto del
+        # desempate, igual. f['clave'] (neto real) sigue sirviendo para los equipos.
+        f['gv'] = 0 if (not final or f['inv']) else ventaja.get(f['m']['nombre'], 0)
+        f['orden'] = (d['netoTotal'] - f['gv'],) + f['clave'][1:] if final else f['clave']
+    clas.sort(key=lambda f: f['orden'])
     for a_, b_ in zip(clas, clas[1:]):
-        if a_['clave'] == b_['clave']:
+        if a_['orden'] == b_['orden']:
             sys.exit(f"Empate total entre {a_['m']['nombre']} y {b_['m']['nombre']}: sorteo, preguntar")
 
-    # contraste con el orden del Excel de handicap
-    orden_xl = [f['m']['nombre'] for f in sorted(clas, key=lambda f: f['h']['Pos'])]
+    # contraste con el orden del Excel de handicap (en la Final, el acumulado de golfdirecto si está)
+    if final:
+        acu = excel(a.carpeta, N, 'Resultados HANDICAP ACUMULADO', opcional=True)
+        acu = {lic(x['Licencia']): x for x in acu} if acu else None
+        if acu:
+            for f in clas:
+                f['h'] = dict(f['h'], Pos=(acu.get(f['lic']) or {}).get('Pos'))
+        else:
+            print('  (sin «Resultados HANDICAP ACUMULADO»: no se contrasta con el orden final de golfdirecto)')
+    def posnum(v):
+        try:
+            return int(str(v).strip().rstrip('ºT'))
+        except (TypeError, ValueError):
+            return 999
+    orden_xl = [f['m']['nombre'] for f in sorted(clas, key=lambda f: posnum(f['h']['Pos']))]
     orden_yo = [f['m']['nombre'] for f in clas]
-    print('  Orden del Excel de handicap ' + ('IGUAL' if orden_xl == orden_yo else 'DISTINTO') + ' al del criterio RFEG')
+    print('  Orden del Excel de handicap' + (' acumulado (Final)' if final else '') + ' ' + ('IGUAL' if orden_xl == orden_yo else 'DISTINTO') + ' al del criterio RFEG')
     if orden_xl != orden_yo:
         for i, (x, y) in enumerate(zip(orden_xl, orden_yo), 1):
             if x != y:
@@ -337,6 +369,8 @@ def main():
                   'difVta', 'eagle', 'birdie', 'par', 'bogey', 'dbogey', 'tbogey', 'p3', 'p4', 'p5'):
             t[k] = d[k]
         t['rk'], t['pts'] = f['rkS'], f['pts']
+        if final:
+            t['golpesVentaja'], t['netoFinal'] = f['gv'], d['netoTotal'] - f['gv']
         t['equipo'] = m.get('equipo') if not f['inv'] else None
         t['nombreEq'] = m.get('nombreEquipo') if not f['inv'] else None
         t['hoyos'] = f['hoyos']
@@ -357,6 +391,9 @@ def main():
              'posicionScratch': f.get('posS'), 'rankingScratch': f.get('rkScr', 0),
              'idTempEquipo': m.get('idTempEquipo') if not f['inv'] else None,
              'tipoParticipacion': m['tipoParticipacion']}
+        if final and d:
+            c['golpesVentaja'], c['netoFinal'] = f['gv'], d['netoTotal'] - f['gv']
+            c['clasificacionGeneral'] = f.get('rkS') or None
         if f['nc']:
             c['noClasificado'] = True
             c['hoyosJugados'] = len(f['hoyos'])
@@ -410,10 +447,14 @@ def main():
     print(f'\nSin tarjeta (baja): {sin_tarjeta or "nadie"}')
     for v in avisos:
         print('AVISO:', v)
-    print(f'\n{"pos":>3} {"rkS":>3} {"pts":>4}  {"jugador":<32} neto hcpJ  equipo')
+    print(f'\n{"pos":>3} {"rkS":>3} {"pts":>4}  {"jugador":<32} neto hcpJ' + ('  vent final' if final else '') + '  equipo')
     for f in clas:
         print(f"{f['pos']:>3} {f['rkS']:>3} {f['pts']:>4}  {f['m']['nombre']:<32} {f['d']['netoTotal']:>4} {f['h']['HCPG']:>4}  "
-              f"{'invitado' if f['inv'] else f['m'].get('nombreEquipo')}")
+              + (f"{f['gv']:>4} {f['d']['netoTotal'] - f['gv']:>5}  " if final else '')
+              + f"{'invitado' if f['inv'] else f['m'].get('nombreEquipo')}")
+    if final and clas:
+        socios = [f for f in clas if not f['inv']]
+        print(f"\nCAMPEÓN DE LA LIGA {T}: {socios[0]['m']['nombre']} (neto {socios[0]['d']['netoTotal']} - {socios[0]['gv']} = {socios[0]['d']['netoTotal'] - socios[0]['gv']})" if socios else '')
     for f in filas:
         if f['nc']:
             print(f"  -   -    -  {f['m']['nombre']:<32} no clasificado ({len(f['hoyos'])} hoyos, {f['h']['Estado']})  {f['m'].get('nombreEquipo')}")

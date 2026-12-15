@@ -17,6 +17,7 @@
  *    GET  /csc/org/quien, /comite/quien      con clave del comité (secretos CLAVE_<NOMBRE>)
  *    GET  | POST /comite/premios             entregas de premios y cajas de bolas (docs/premios.md)
  *    GET  /comite/ritmo?temporada=AAAA       tiempo que cada jugador pierde con la partida de delante
+ *    GET  /comite/resultados/<id>?que=&vista= los Excel de resultados de golfdirecto (jugadores, handicap, scratch)
  *    GET  | POST /comite/propuestas          ideas y propuestas del comité, con comentarios y estado
  *    GET  | POST /comite/reuniones           resumen de cada reunión del comité y pendientes vivos
  *    POST /csc/org/apuntar | /csc/org/quitar | /csc/org/parejas
@@ -66,6 +67,8 @@ export default {
       if (url.pathname === '/comite/premios') return await premios(request, env, cors);
       if (url.pathname === '/comite/propuestas') return await propuestas(request, env, cors);
       if (url.pathname === '/comite/reuniones') return await reuniones(request, env, cors);
+      const res = url.pathname.match(/^\/comite\/resultados\/([0-9a-f]{24})$/);
+      if (res && request.method === 'GET') return await resultadosGd(request, env, datos, cors, res[1], url.searchParams);
       if (url.pathname === '/comite/ritmo' && request.method === 'GET') return await ritmoJugadores(request, env, datos, cors, ctx);
       const insc = url.pathname.match(/^\/comite\/inscritos\/([0-9a-f]{24})$/);
       if (insc && request.method === 'GET') {
@@ -931,6 +934,47 @@ async function listado(db, temporada) {
   (ins.results || []).forEach(r => hueco(r.liga, r.encuentro).inscritos.push({ nombre: r.jugador, alta: r.alta }));
   (conv.results || []).forEach(r => { const h = hueco(r.liga, r.encuentro); h.parejas = JSON.parse(r.parejas); h.parejasPor = r.por; h.parejasFecha = r.actualizado; });
   return out;
+}
+
+// GET /comite/resultados/<id>?que=jugadores|handicap|scratch&vista=day|acc&formato=jugador|clasificacion|partidas
+// Los tres Excel de resultados de un torneo del calendario, tal cual los da golfdirecto al organizador,
+// para cargarlos con herramientas/cargar_torneo.py sin tener que descargarlos a mano (Álvaro,
+// 2026-12-15, para la Final). Llamadas leídas del código de la web de golfdirecto (pantalla de
+// clasificación del organizador): /consumer/export/score/ranking/entry/xlsx?game=&category=&view=
+// (la clasificación de una categoría; view 'day' la ronda, 'acc' acumulada) y
+// /consumer/export/player/xlsx?game=&day= (jugadores con la tarjeta hoyo a hoyo).
+// La categoría scratch es la de scoreMode 'gross'; la de hándicap, la otra (la de nombre HANDICAP si la hay).
+async function resultadosGd(request, env, datos, cors, game, q) {
+  if (!organizador(request, env)) throw new Fallo(401, 'clave no válida');
+  const cal = await leerDatos(datos + 'calendario.json');
+  const enUrl = u => String(u || '').includes('/game/' + game);
+  if (!cal.find(t => enUrl(t.urlGolfDirecto) || enUrl(t.urlGolfDirectoR1) || enUrl(t.urlGolfDirectoR2) || enUrl(t.urlGolfDirectoFinalR2)))
+    return json({ error: 'torneo no publicado en el calendario del club' }, 404, cors);
+  const que = q.get('que') || 'handicap', vista = q.get('vista') === 'acc' ? 'acc' : 'day';
+  const s = await gdSesion(env);
+  if (!s.cookie) throw new Fallo(502, 'sin sesión en golfdirecto');
+  const cl = await gdCliente(s.cookie), cliente = cl.clubes[0] && cl.clubes[0].id;
+  const act = await gdLeer(s.cookie, '/public/game/' + game + '/active');
+  const juego = act.json && act.json.data;
+  if (!juego) return json({ error: 'golfdirecto no da el torneo' }, 502, cors);
+  let ruta;
+  if (que === 'jugadores') ruta = '/consumer/export/player/xlsx?game=' + game + '&day=';
+  else {
+    const cats = juego.categories || [];
+    const cat = que === 'scratch' ? cats.find(c => c.scoreMode === 'gross')
+      : (cats.find(c => /handicap|h[aá]ndicap/i.test(c.name || '') && c.scoreMode !== 'gross') || cats.find(c => c.scoreMode !== 'gross'));
+    if (!cat) return json({ error: 'sin categoría ' + que, categorias: cats.map(c => ({ nombre: c.name, modo: c.scoreMode })) }, 404, cors);
+    // formato 'jugador' (por defecto): /export/score/player/xlsx, una fila por jugador con HCPE, HCPG,
+    // Estado y los hoyos, que es el «Resultados HANDICAP/SCRATCH» que lee cargar_torneo.py; 'clasificacion':
+    // la tabla de la clasificación (Pos, Total, HCE, HCJ, rondas); 'partidas': por partida.
+    const fmt = { clasificacion: 'ranking/entry', partidas: 'group' }[q.get('formato')] || 'player';
+    ruta = '/consumer/export/score/' + fmt + '/xlsx?game=' + game + '&category=' + cat._id + '&view=' + vista;
+  }
+  const x = await fetch(GD + '/api/v2' + ruta, { headers: { ...GD_CAB, Accept: '*/*', Cookie: s.cookie, ...(cliente ? { client: cliente } : {}) } });
+  const nombre = (juego.name || 'torneo') + ' - ' + (que === 'jugadores' ? 'Jugadores' : 'Resultados ' + que.toUpperCase()) + '.xlsx';
+  if (!x.ok) return json({ error: 'golfdirecto respondió ' + x.status, ruta: ruta.replace(/game=[0-9a-f]+/, 'game=…') }, 502, cors);
+  return new Response(await x.arrayBuffer(), { status: 200, headers: { ...cors, 'Content-Type': x.headers.get('Content-Type') || 'application/octet-stream',
+    'Content-Disposition': 'attachment; filename="' + nombre.replace(/[^\w .()-]/g, '_') + '"', 'Cache-Control': 'no-store' } });
 }
 
 // GET /comite/ritmo?temporada=AAAA (con clave del comité). Minutos que pierde cada partida frente a la

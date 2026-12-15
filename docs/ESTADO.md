@@ -120,6 +120,15 @@ socios; en 2026, mediana de 5 registros por socio). Detalle en
 
 ## Lo siguiente (al cerrar el 2026-12-05)
 
+- **La Final se carga sin portátil (2026-12-15).** El Worker baja los Excel de resultados de golfdirecto
+  (`/comite/resultados/<id>`) y `herramientas/bajar_resultados.py` los deja para `cargar_torneo.py`, que ya
+  sabe cargar la Final (decisiones de Álvaro: tarjeta = ronda 2; resultado = neto − golpes de ventaja, que
+  es la clasificación final de la liga; equipos como un torneo más; Ranking con la clasificación final
+  arriba). Probado con el T10 haciendo de Final en una copia del repo. **Pasos:** (1) al crear la ronda 2
+  en golfdirecto (tras el cierre del miércoles 16), poner su enlace en `urlGolfDirectoFinalR2` del T11;
+  (2) el sábado, «carga la Final»: `bajar_resultados.py --temp 2026 --torneo 11 --carpeta privado/T11`,
+  `cargar_torneo.py` en simulación (contrasta con el acumulado de golfdirecto) y con `--aplicar`.
+  Credencial: la clave de Álvaro está guardada en el entorno de la nube para el host del Worker.
 - **«Liga» en vez de «Circuito» (Álvaro, 2026-12-06)** en la app: subtítulo, etiqueta de los torneos,
   filtro del calendario, pestaña de Estadísticas y récords. En los documentos sigue «circuito interno».
 - **Mensajes de WhatsApp de la Liga (2026-12-06):** Comité → Mensajes de WhatsApp (convocatoria y

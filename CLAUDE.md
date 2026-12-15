@@ -79,7 +79,16 @@ también el **orden scratch de golfdirecto** (`posicionScratch`, `rankingScratch
 scratch ([`docs/premios.md`](docs/premios.md)); para torneos ya cargados, `herramientas/orden_scratch.py`. Al final rehace
 `estadisticas.json` (hoyos por campo y asistencia) con `herramientas/estadisticas.py`, que también se puede
 lanzar suelto (hasta el 2026-12-06 nadie lo regeneraba y se quedó en el T3 de 2026). Antes de escribir
-avisa de los récords e hitos que bate o iguala el torneo (`herramientas/records.py`), para contarlo. Los
+avisa de los récords e hitos que bate o iguala el torneo (`herramientas/records.py`), para contarlo.
+
+**Sin descargar los Excel a mano** (desde 2026-12-15): `python herramientas/bajar_resultados.py --temp <año>
+--torneo <n> --carpeta privado/T<n>` los baja por el Worker (`/comite/resultados/<id>`, con clave del comité:
+en la sesión de Claude en la nube la pone el proxy, credencial del entorno con la clave de Álvaro; en un
+ordenador, variable `CLAVE_COMITE`). Siempre a `privado/`: el Excel de jugadores trae correos y teléfonos.
+Comprobado con el T10: reproduce exactamente lo publicado. **La Final** (tipoTorneo 1) va en dos rondas en
+golfdirecto; se carga la ronda 2 (`urlGolfDirectoFinalR2` en el calendario): tarjeta del día, resultado =
+neto menos golpes de ventaja (`netoFinal`, `golpesVentaja`, `clasificacionGeneral`), 0 puntos individuales
+y equipos como un torneo más. En la app, la ficha enseña el campeón y Ranking la clasificación final arriba. Los
 guiones del repo van en `herramientas/`.
 
 ## golfdirecto: inscritos y salidas

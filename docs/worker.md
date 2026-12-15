@@ -171,3 +171,12 @@ una llamada cada 5 minutos por torneo, aunque entren todos los socios a la vez.
   como respaldo si el Worker falla, así que conviene relanzarlo al cerrar la inscripción de cada torneo.
 - Siguientes operaciones: inscripciones CSC y área de organizadores
   ([`organizacion-2027.md`](organizacion-2027.md)).
+
+
+## Resultados de golfdirecto para cargar torneos (2026-12-15)
+
+`GET /comite/resultados/<id>?que=jugadores|handicap|scratch&vista=day|acc&formato=jugador|clasificacion`,
+con clave del comité: los Excel de resultados de un torneo del calendario (también la ronda 2 de la Final,
+`urlGolfDirectoFinalR2`). Llamadas y columnas en `golfdirecto.md`, «Exportar resultados». Las sesiones de
+Claude en la nube llaman con la clave de Álvaro, guardada como credencial del entorno para este host (el
+proxy la pone; no está en el repo ni en variables).

@@ -347,3 +347,22 @@ Worker en `GET /comite/ritmo?temporada=AAAA` (con clave) y lo enseña «Comité 
 jugador», con la media y la media **sin su peor vuelta** (sensibilidad: si baja mucho, está arriba por una
 sola partida). Con 2026 (33 partidas medibles, 3 a 7 por jugador) se ve una señal en los dos primeros y
 poco más: es indicio de quién va en las partidas que se retrasan, no prueba de quién es el lento.
+
+
+## Exportar resultados (desde 2026-12-15)
+
+Leído del código de la web de golfdirecto (pantalla «Clasificación» del organizador, `GameRankingEntry`):
+con la sesión de organizador y la cabecera `client`,
+
+| Llamada | Qué da |
+|---|---|
+| `GET /api/v2/consumer/export/score/player/xlsx?game=&category=&view=` | Una fila por jugador: `Pos`, `Licencia`, `HCPE`, `HCPG`, `Estado`, `Res. Total`… y cada hoyo. Es el **«Resultados HANDICAP/SCRATCH»** que lee `cargar_torneo.py` |
+| `GET /api/v2/consumer/export/score/ranking/entry/xlsx?…` | La tabla de la clasificación (`Pos`, `Total`, `HCE`, `HCJ`, rondas) |
+| `GET /api/v2/consumer/export/score/group/xlsx?…` | Por partida (al T10 le dio 500) |
+| `GET /api/v2/consumer/export/player/xlsx?game=&day=` | **«Jugadores»**: tarjeta hoyo a hoyo, licencia, equipo (y correo y teléfono: a `privado/`) |
+
+`category` es el `_id` de una categoría del torneo (en `public/game/<id>/active` → `categories`; scratch es
+la de `scoreMode: 'gross'`). `view`: `day` (la ronda) o `acc` (acumulado de rondas, el de la Final).
+El Worker lo sirve en `/comite/resultados/<id>?que=jugadores|handicap|scratch&vista=day|acc`
+(`formato=clasificacion` para la tabla). `herramientas/bajar_resultados.py` deja los Excel con los
+nombres que busca `cargar_torneo.py`.
