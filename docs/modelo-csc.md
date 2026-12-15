@@ -221,6 +221,17 @@ Falta medir dos cosas, sin leer ningún valor, solo qué campos existen:
 
 **Si la ficha no tiene DNI**, la alternativa es guardarlo en D1, cifrado y solo para el comité.
 
+**Cómo medirlo**: ruta `/diag/fichas` del Worker. Solo existe con `DIAGNOSTICO=1` y devuelve:
+- los campos de la ficha, con su tipo y sin valores;
+- cuántas fichas tienen relleno un campo con pinta de documento;
+- los nombres de las listas o etiquetas, con cuántos contactos hay en cada una.
+
+Desde la nube de Claude no se puede lanzar: la vista previa de `wrangler dev --remote` usa un subdominio
+aleatorio que la red no permite. Se lanza desde un ordenador:
+
+1. En `worker/`, ejecutar `npx wrangler dev --remote --var DIAGNOSTICO:1`.
+2. Abrir `http://localhost:8787/diag/fichas` y pegar el resultado.
+
 **El dinero.** Una convocatoria cerrada dice quién juega cada encuentro, que es lo que necesita
 [`tesoreria.md`](tesoreria.md) para saber quién debe su green fee. La convocatoria no guarda importes: los
 lleva la tesorería.

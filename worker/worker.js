@@ -83,6 +83,7 @@ export default {
       const diag = url.pathname.match(/^\/diag\/golfdirecto\/([0-9a-f]{24})$/);
       if (diag && env.DIAGNOSTICO === '1') return json(await diagGolfdirecto(env, diag[1]), 200, cors);
       if (url.pathname === '/diag/contactos' && env.DIAGNOSTICO === '1') return json(await diagContactos(env), 200, cors);
+      if (url.pathname === '/diag/fichas' && env.DIAGNOSTICO === '1') return json(await diagFichas(env), 200, cors);
       // Lectura de hándicaps fuera del cron (la primera, o tras refrescarlos): con el secreto temporal DIAG_TOKEN.
       if (url.pathname === '/diag/handicaps/leer' && request.method === 'POST' && env.DIAG_TOKEN && env.DIAG_TOKEN.length >= 24
           && iguales(request.headers.get('X-Diag') || '', env.DIAG_TOKEN))
@@ -530,6 +531,68 @@ async function diagContactos(env) {
   if (docs[0]) {
     const h = await gdLeer(s.cookie, '/consumer/contact/' + docs[0]._id + '/history', cliente);
     out.historialPrimero = { status: h.status, forma: forma(h.json && h.json.data, 0), valores: soloHcp(h.json && h.json.data) };
+  }
+  return out;
+}
+// Diagnóstico para el modelo de las CSC (2026-12-15): ¿tiene la ficha de contacto campo de DNI, y cómo se sabe
+// en qué lista anual («Cuartillos 2026») está cada contacto? Devuelve SOLO nombres de campos y tipos, cuántas
+// fichas tienen relleno un campo con pinta de documento, y los nombres de listas o etiquetas con su recuento.
+// Ningún valor personal. Solo con DIAGNOSTICO=1 en local.
+const PARECE_DOC = /dni|nif|nie|document|identity|idcard|passport/i;
+const PARECE_LISTA = /tag|list|group|segment|label/i;
+function camposDoc(v, ruta = '', out = {}) {
+  if (v === null || typeof v !== 'object') return out;
+  for (const [k, x] of Object.entries(v)) {
+    const r = ruta ? ruta + '.' + k : k;
+    if (PARECE_DOC.test(k)) out[r] = (out[r] || 0) + (x !== null && x !== '' && !(Array.isArray(x) && !x.length) ? 1 : 0);
+    if (x && typeof x === 'object' && !Array.isArray(x)) camposDoc(x, r, out);
+  }
+  return out;
+}
+function nombresLista(v, out = {}) {
+  // Valores de campos tipo lista/etiqueta: nombres de listas (no son datos personales) o ids.
+  if (v === null || typeof v !== 'object') return out;
+  for (const [k, x] of Object.entries(v)) {
+    if (PARECE_LISTA.test(k)) {
+      const items = Array.isArray(x) ? x : [x];
+      for (const it of items) {
+        const n = it && typeof it === 'object' ? (it.name || it.title || it.label || it._id || '(objeto)') : String(it);
+        const c = k + ': ' + n; out[c] = (out[c] || 0) + 1;
+      }
+    } else if (x && typeof x === 'object' && !Array.isArray(x)) nombresLista(x, out);
+  }
+  return out;
+}
+async function diagFichas(env) {
+  const s = await gdSesion(env); const cl = await gdCliente(s.cookie); const cliente = cl.clubes[0].id;
+  const docs = [];
+  for (let pag = 1; pag <= 5; pag++) {
+    const l = await gdLeer(s.cookie, '/consumer/contact?page=' + pag + '&limit=100&sort=-updatedAt', cliente);
+    const d = l.json && l.json.data; if (!d || !Array.isArray(d.docs)) break;
+    docs.push(...d.docs); if (docs.length >= (d.totalDocs || 0)) break;
+  }
+  const out = { contactos: docs.length, formaLista: forma(docs[0], 0) };
+  const docLista = {}, listas = {};
+  docs.forEach(x => { camposDoc(x, '', docLista); nombresLista(x, listas); });
+  out.camposDocumentoEnLista = docLista; out.listasEnLista = listas;
+  if (docs[0]) {
+    const f = await gdLeer(s.cookie, '/consumer/contact/' + docs[0]._id, cliente);
+    const fd = f.json && f.json.data;
+    out.ficha = { status: f.status, forma: forma(fd, 0) };
+    // Fichas completas: solo recuentos de campos de documento y listas.
+    const docFicha = {}, listasFicha = {};
+    for (const x of docs) {
+      const g = await gdLeer(s.cookie, '/consumer/contact/' + x._id, cliente);
+      const gd = g.json && g.json.data; camposDoc(gd, '', docFicha); nombresLista(gd, listasFicha);
+    }
+    out.camposDocumentoEnFicha = docFicha; out.listasEnFicha = listasFicha;
+  }
+  // Posibles llamadas de listas/etiquetas del club: estado y nombres.
+  out.rutasListas = {};
+  for (const r of ['/consumer/contact/tag', '/consumer/contact-tag', '/consumer/tag', '/consumer/contact/list', '/consumer/contact-list']) {
+    const t = await gdLeer(s.cookie, r + '?limit=50', cliente);
+    const td = t.json && t.json.data; const arr = Array.isArray(td) ? td : (td && td.docs) || [];
+    out.rutasListas[r] = { status: t.status, nombres: arr.slice(0, 20).map(i => i && (i.name || i.title || i.label)), forma: forma(arr[0], 0) };
   }
   return out;
 }
