@@ -89,7 +89,7 @@ def clasificacion(cid):
     # Algunas jornadas no publican tabla sino un PDF (actas de enfrentamientos o clasificación escaneada).
     pdf = re.search(r'data="(/uploads/competiciones/pdf/[^"#]+\.pdf)', h)
     if pdf:
-        res['pdf'] = NC + pdf.group(1)
+        res['pdf'] = NC + urllib.parse.quote(pdf.group(1))
     t1 = re.search(r'id="clasif_1_frontend">(.*?)</table>', h, re.S)
     t2 = re.search(r'id="clasif_2_frontend">(.*?)</table>', h, re.S)
     if t1:
@@ -129,7 +129,7 @@ def main():
         if r['pdf']:
             import os
             os.makedirs(f'docs/fuentes/csc-{anio}', exist_ok=True)
-            destino = f"docs/fuentes/csc-{anio}/{c['id']}-{r['pdf'].rsplit('/', 1)[1].split('_', 1)[-1]}"
+            destino = f"docs/fuentes/csc-{anio}/{c['id']}-{urllib.parse.unquote(r['pdf'].rsplit('/', 1)[1]).split('_', 1)[-1]}"
             if not os.path.exists(destino):
                 with op.open(urllib.request.Request(r['pdf'], headers={'User-Agent': 'Mozilla/5.0'}), timeout=60) as rr, open(destino, 'wb') as f:
                     f.write(rr.read())

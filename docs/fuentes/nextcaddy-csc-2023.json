@@ -1,0 +1,3181 @@
+{
+ "temporada": 2023,
+ "fuente": "NextCaddy, comité de Clubes sin Campo de la FGM (comité 12)",
+ "bajado": "2026-12-15",
+ "competiciones": [
+  {
+   "id": 48473,
+   "nombre": "Liga de Clubes sin Campo (Entre Semana) - Montealvar",
+   "campo": "Montealvar Golf Club",
+   "fecha": "2023-03-08",
+   "equipos": [
+    {
+     "puesto": 1,
+     "equipo": "TRES CANTOS GOLF",
+     "total": 161,
+     "jugadores": [
+      {
+       "nombre": "Eduardo Galban Dios",
+       "hcp": 11.9
+      },
+      {
+       "nombre": "Chuan Cen",
+       "hcp": 13.5
+      },
+      {
+       "nombre": "Alejandro Gallego Garcia",
+       "hcp": 9.5
+      },
+      {
+       "nombre": "Ignacio Martin Garcia",
+       "hcp": 14.2
+      },
+      {
+       "nombre": "Manuel Arroyo Naranjo",
+       "hcp": 23.6
+      },
+      {
+       "nombre": "Ricardo Estevez Torres",
+       "hcp": 21.2
+      }
+     ]
+    },
+    {
+     "puesto": 2,
+     "equipo": "SIERRA NORTE",
+     "total": 152,
+     "jugadores": [
+      {
+       "nombre": "Antonio Moya Catena",
+       "hcp": 23.3
+      },
+      {
+       "nombre": "Arturo Hernandez Navarro",
+       "hcp": 10.4
+      },
+      {
+       "nombre": "Angel Diego Hernandez Mula",
+       "hcp": 14.8
+      },
+      {
+       "nombre": "Raúl Moreno Artalejo",
+       "hcp": 15.5
+      },
+      {
+       "nombre": "Rodolfo Primo Garcia",
+       "hcp": 18.6
+      },
+      {
+       "nombre": "Jose Miguel Sanchez Mayoral",
+       "hcp": 20.4
+      }
+     ]
+    },
+    {
+     "puesto": 3,
+     "equipo": "GENTLEMENS",
+     "total": 149,
+     "jugadores": [
+      {
+       "nombre": "Adolfo Ramirez Uzcategui",
+       "hcp": 5.7
+      },
+      {
+       "nombre": "Eduardo Ramirez Cegarra",
+       "hcp": 5.7
+      },
+      {
+       "nombre": "Juan Guillermo Alamo",
+       "hcp": 13.8
+      },
+      {
+       "nombre": "Guillermo Belloso Conde",
+       "hcp": 7.8
+      },
+      {
+       "nombre": "Armando Delgado Rodriguez",
+       "hcp": 18.9
+      },
+      {
+       "nombre": "Juan Carlos Dominguez Rodriguez-Madridejos",
+       "hcp": 7.8
+      }
+     ]
+    },
+    {
+     "puesto": 4,
+     "equipo": "FORO 2000",
+     "total": 148,
+     "jugadores": [
+      {
+       "nombre": "Antonio Linares Rodriguez",
+       "hcp": 17.0
+      },
+      {
+       "nombre": "Jose Manuel Garcia Bellido",
+       "hcp": 20.5
+      },
+      {
+       "nombre": "Fco. Javier Garcia-Quijada Luaces",
+       "hcp": 9.4
+      },
+      {
+       "nombre": "Ruben Alvarez Fernandez",
+       "hcp": 13.0
+      },
+      {
+       "nombre": "Laura Schack San Pio",
+       "hcp": 21.6
+      },
+      {
+       "nombre": "Alfonso Hernando Jimeno",
+       "hcp": 26.5
+      }
+     ]
+    },
+    {
+     "puesto": 5,
+     "equipo": "LOS LUNES AL GOLF",
+     "total": 146,
+     "jugadores": [
+      {
+       "nombre": "Luis Fernando Palacios Page",
+       "hcp": 23.4
+      },
+      {
+       "nombre": "Luis Narvaez Villa",
+       "hcp": 13.6
+      },
+      {
+       "nombre": "Jose Luis Bejar Gutierrez",
+       "hcp": 17.6
+      },
+      {
+       "nombre": "Jose Blanco Alonso",
+       "hcp": 18.0
+      },
+      {
+       "nombre": "Ricardo Calviño Tilves",
+       "hcp": 12.2
+      },
+      {
+       "nombre": "Michael Retzler Loeffler",
+       "hcp": 20.1
+      }
+     ]
+    },
+    {
+     "puesto": 6,
+     "equipo": "COLMENAR VIEJO",
+     "total": 145,
+     "jugadores": [
+      {
+       "nombre": "Daniel Ferreras Navarro",
+       "hcp": 19.5
+      },
+      {
+       "nombre": "Jose Cañas Vassallo",
+       "hcp": 22.2
+      },
+      {
+       "nombre": "Javier Jacinto Martinez Martinez",
+       "hcp": 20.5
+      },
+      {
+       "nombre": "Juan Millan Navio",
+       "hcp": 18.6
+      },
+      {
+       "nombre": "Eusebio Sanz Martin",
+       "hcp": 8.6
+      },
+      {
+       "nombre": "Miguel Angel Valdes Fernandez",
+       "hcp": 17.9
+      }
+     ]
+    },
+    {
+     "puesto": 7,
+     "equipo": "PUTT&DRIVE",
+     "total": 140,
+     "jugadores": [
+      {
+       "nombre": "Antonio Canton Rubio",
+       "hcp": 8.7
+      },
+      {
+       "nombre": "Javier Romo Martinez",
+       "hcp": 18.1
+      },
+      {
+       "nombre": "Victor Villas Torrubia",
+       "hcp": 15.4
+      },
+      {
+       "nombre": "Rosa Caja Santiago",
+       "hcp": 15.1
+      },
+      {
+       "nombre": "Luis Calvo Lopez",
+       "hcp": 27.8
+      },
+      {
+       "nombre": "Francisco Javier Bullon De Diego",
+       "hcp": 17.1
+      }
+     ]
+    },
+    {
+     "puesto": 8,
+     "equipo": "SULTANES DEL SWING",
+     "total": 139,
+     "jugadores": [
+      {
+       "nombre": "Ignacio Samaniego Centenera",
+       "hcp": 14.5
+      },
+      {
+       "nombre": "Pablo Lario Gomez",
+       "hcp": 14.0
+      },
+      {
+       "nombre": "Juan Luis Salom Moreno",
+       "hcp": 16.2
+      },
+      {
+       "nombre": "Emiliano Palomar Gonzalez",
+       "hcp": 18.7
+      },
+      {
+       "nombre": "Indalecio Muñoz Pardo",
+       "hcp": 19.9
+      },
+      {
+       "nombre": "Jose Luis Rodriguez Pascual",
+       "hcp": 21.3
+      }
+     ]
+    },
+    {
+     "puesto": 9,
+     "equipo": "AEPJG",
+     "total": 139,
+     "jugadores": [
+      {
+       "nombre": "Francisco Javier Hernandez Mateos",
+       "hcp": 18.9
+      },
+      {
+       "nombre": "Miguel Carnero Meco",
+       "hcp": 17.7
+      },
+      {
+       "nombre": "Carlos Lopez Portaña",
+       "hcp": 26.1
+      },
+      {
+       "nombre": "Jose Gonzalez Moreno",
+       "hcp": 10.2
+      },
+      {
+       "nombre": "Fernando Herranz Sanchez",
+       "hcp": 23.5
+      },
+      {
+       "nombre": "Antonio Lopez Perez",
+       "hcp": 20.5
+      }
+     ]
+    },
+    {
+     "puesto": 10,
+     "equipo": "INGENIEROS DE CAMINOS",
+     "total": 136,
+     "jugadores": [
+      {
+       "nombre": "Alberto Viana Lopez",
+       "hcp": 12.4
+      },
+      {
+       "nombre": "Juan Manuel Fernandez Rubio",
+       "hcp": 26.5
+      },
+      {
+       "nombre": "Jose Javier Garces Catalan",
+       "hcp": 24.0
+      },
+      {
+       "nombre": "Julio Gomez Laguna",
+       "hcp": 17.7
+      },
+      {
+       "nombre": "Jose Luis Garcia Segura",
+       "hcp": 26.7
+      },
+      {
+       "nombre": "Jose Luis Lopez Regueiro",
+       "hcp": 20.5
+      }
+     ]
+    },
+    {
+     "puesto": 11,
+     "equipo": "AUPA GOLF",
+     "total": 136,
+     "jugadores": [
+      {
+       "nombre": "Andres Sierra Bustos",
+       "hcp": 19.1
+      },
+      {
+       "nombre": "Luis Martinez Briones",
+       "hcp": 20.7
+      },
+      {
+       "nombre": "Luis Perez Rodriguez",
+       "hcp": 24.2
+      },
+      {
+       "nombre": "Carlos Cano Marfil",
+       "hcp": 29.0
+      },
+      {
+       "nombre": "Jose Maria Yoldi Lafuente",
+       "hcp": 24.1
+      },
+      {
+       "nombre": "Jaime Bernabeu Abad",
+       "hcp": 26.5
+      }
+     ]
+    },
+    {
+     "puesto": 12,
+     "equipo": "INGENIEROS INDUSTRIALES",
+     "total": 134,
+     "jugadores": [
+      {
+       "nombre": "Emilio Alberto Bachiller Sanchez",
+       "hcp": 13.0
+      },
+      {
+       "nombre": "Ignacio Loredo Groizard",
+       "hcp": 10.7
+      },
+      {
+       "nombre": "Carlos Olalla Hevia",
+       "hcp": 12.8
+      },
+      {
+       "nombre": "Eduardo Fernandez Roldan",
+       "hcp": 14.4
+      },
+      {
+       "nombre": "Jaime Sabau Graziati",
+       "hcp": 20.0
+      },
+      {
+       "nombre": "Francisco Javier Yañez Garcia",
+       "hcp": 11.6
+      }
+     ]
+    },
+    {
+     "puesto": 13,
+     "equipo": "GOLF DE GOLFOS",
+     "total": 127,
+     "jugadores": [
+      {
+       "nombre": "Raul De La Flor Contreras",
+       "hcp": 14.0
+      },
+      {
+       "nombre": "Maximo Perez Duran",
+       "hcp": 18.9
+      },
+      {
+       "nombre": "Jose Maria Carreño Parisi",
+       "hcp": 20.3
+      },
+      {
+       "nombre": "Alfredo Fernandez Hidalgo",
+       "hcp": 14.1
+      },
+      {
+       "nombre": "Oscar Gonzalez Lopez",
+       "hcp": 11.6
+      },
+      {
+       "nombre": "Juan Pedro Blazquez Barrio",
+       "hcp": 21.6
+      }
+     ]
+    }
+   ],
+   "individual": [
+    {
+     "puesto": 1,
+     "nombre": "Luis Martinez Briones",
+     "hcp": 20.7,
+     "hcpJuego": 19,
+     "puntos": 39,
+     "equipo": "AUPA GOLF"
+    },
+    {
+     "puesto": 2,
+     "nombre": "Ignacio Martin Garcia",
+     "hcp": 14.2,
+     "hcpJuego": 12,
+     "puntos": 37,
+     "equipo": "TRES CANTOS GOLF"
+    },
+    {
+     "puesto": 3,
+     "nombre": "Miguel Angel Valdes Fernandez",
+     "hcp": 17.9,
+     "hcpJuego": 16,
+     "puntos": 36,
+     "equipo": "COLMENAR VIEJO"
+    },
+    {
+     "puesto": 4,
+     "nombre": "Ricardo Estevez Torres",
+     "hcp": 21.2,
+     "hcpJuego": 19,
+     "puntos": 36,
+     "equipo": "TRES CANTOS GOLF"
+    },
+    {
+     "puesto": 5,
+     "nombre": "Eduardo Galban Dios",
+     "hcp": 11.9,
+     "hcpJuego": 9,
+     "puntos": 35,
+     "equipo": "TRES CANTOS GOLF"
+    },
+    {
+     "puesto": 6,
+     "nombre": "Armando Delgado Rodriguez",
+     "hcp": 18.9,
+     "hcpJuego": 17,
+     "puntos": 35,
+     "equipo": "GENTLEMENS"
+    },
+    {
+     "puesto": 7,
+     "nombre": "Raúl Moreno Artalejo",
+     "hcp": 15.5,
+     "hcpJuego": 13,
+     "puntos": 34,
+     "equipo": "SIERRA NORTE"
+    },
+    {
+     "puesto": 8,
+     "nombre": "Jose Gonzalez Moreno",
+     "hcp": 10.2,
+     "hcpJuego": 8,
+     "puntos": 33,
+     "equipo": "AEPJG"
+    },
+    {
+     "puesto": 9,
+     "nombre": "Ignacio Samaniego Centenera",
+     "hcp": 14.5,
+     "hcpJuego": 12,
+     "puntos": 33,
+     "equipo": "SULTANES DEL SWING"
+    },
+    {
+     "puesto": 10,
+     "nombre": "Michael Retzler Loeffler",
+     "hcp": 20.1,
+     "hcpJuego": 18,
+     "puntos": 33,
+     "equipo": "LOS LUNES AL GOLF"
+    },
+    {
+     "puesto": 11,
+     "nombre": "Juan Pedro Blazquez Barrio",
+     "hcp": 21.6,
+     "hcpJuego": 20,
+     "puntos": 33,
+     "equipo": "GOLF DE GOLFOS"
+    },
+    {
+     "puesto": 12,
+     "nombre": "Guillermo Belloso Conde",
+     "hcp": 7.8,
+     "hcpJuego": 5,
+     "puntos": 32,
+     "equipo": "GENTLEMENS"
+    },
+    {
+     "puesto": 13,
+     "nombre": "Ruben Alvarez Fernandez",
+     "hcp": 13.0,
+     "hcpJuego": 11,
+     "puntos": 32,
+     "equipo": "FORO 2000"
+    },
+    {
+     "puesto": 14,
+     "nombre": "Luis Fernando Palacios Page",
+     "hcp": 23.4,
+     "hcpJuego": 21,
+     "puntos": 32,
+     "equipo": "LOS LUNES AL GOLF"
+    },
+    {
+     "puesto": 15,
+     "nombre": "Alfonso Hernando Jimeno",
+     "hcp": 26.5,
+     "hcpJuego": 25,
+     "puntos": 32,
+     "equipo": "FORO 2000"
+    },
+    {
+     "puesto": 16,
+     "nombre": "Angel Diego Hernandez Mula",
+     "hcp": 14.8,
+     "hcpJuego": 12,
+     "puntos": 31,
+     "equipo": "SIERRA NORTE"
+    },
+    {
+     "puesto": 17,
+     "nombre": "Francisco Javier Bullon De Diego",
+     "hcp": 17.1,
+     "hcpJuego": 15,
+     "puntos": 31,
+     "equipo": "PUTT&DRIVE"
+    },
+    {
+     "puesto": 18,
+     "nombre": "Julio Gomez Laguna",
+     "hcp": 17.7,
+     "hcpJuego": 15,
+     "puntos": 31,
+     "equipo": "INGENIEROS DE CAMINOS"
+    },
+    {
+     "puesto": 19,
+     "nombre": "Fco. Javier Garcia-Quijada Luaces",
+     "hcp": 9.4,
+     "hcpJuego": 7,
+     "puntos": 30,
+     "equipo": "FORO 2000"
+    },
+    {
+     "puesto": 20,
+     "nombre": "Juan Guillermo Alamo",
+     "hcp": 13.8,
+     "hcpJuego": 11,
+     "puntos": 30,
+     "equipo": "GENTLEMENS"
+    },
+    {
+     "puesto": 21,
+     "nombre": "Daniel Ferreras Navarro",
+     "hcp": 19.5,
+     "hcpJuego": 17,
+     "puntos": 30,
+     "equipo": "COLMENAR VIEJO"
+    },
+    {
+     "puesto": 22,
+     "nombre": "Jose Manuel Garcia Bellido",
+     "hcp": 20.5,
+     "hcpJuego": 18,
+     "puntos": 30,
+     "equipo": "FORO 2000"
+    },
+    {
+     "puesto": 23,
+     "nombre": "Jose Miguel Sanchez Mayoral",
+     "hcp": 20.4,
+     "hcpJuego": 18,
+     "puntos": 30,
+     "equipo": "SIERRA NORTE"
+    },
+    {
+     "puesto": 24,
+     "nombre": "Antonio Moya Catena",
+     "hcp": 23.3,
+     "hcpJuego": 21,
+     "puntos": 30,
+     "equipo": "SIERRA NORTE"
+    },
+    {
+     "puesto": 25,
+     "nombre": "Carlos Lopez Portaña",
+     "hcp": 26.1,
+     "hcpJuego": 24,
+     "puntos": 30,
+     "equipo": "AEPJG"
+    },
+    {
+     "puesto": 26,
+     "nombre": "Jaime Bernabeu Abad",
+     "hcp": 26.5,
+     "hcpJuego": 25,
+     "puntos": 30,
+     "equipo": "AUPA GOLF"
+    },
+    {
+     "puesto": 27,
+     "nombre": "Francisco Javier Yañez Garcia",
+     "hcp": 11.6,
+     "hcpJuego": 9,
+     "puntos": 29,
+     "equipo": "INGENIEROS INDUSTRIALES"
+    },
+    {
+     "puesto": 28,
+     "nombre": "Alberto Viana Lopez",
+     "hcp": 12.4,
+     "hcpJuego": 10,
+     "puntos": 29,
+     "equipo": "INGENIEROS DE CAMINOS"
+    },
+    {
+     "puesto": 29,
+     "nombre": "Indalecio Muñoz Pardo",
+     "hcp": 19.9,
+     "hcpJuego": 18,
+     "puntos": 29,
+     "equipo": "SULTANES DEL SWING"
+    },
+    {
+     "puesto": 30,
+     "nombre": "Eusebio Sanz Martin",
+     "hcp": 8.6,
+     "hcpJuego": 6,
+     "puntos": 28,
+     "equipo": "COLMENAR VIEJO"
+    },
+    {
+     "puesto": 31,
+     "nombre": "Antonio Canton Rubio",
+     "hcp": 8.7,
+     "hcpJuego": 6,
+     "puntos": 28,
+     "equipo": "PUTT&DRIVE"
+    },
+    {
+     "puesto": 32,
+     "nombre": "Chuan Cen",
+     "hcp": 13.5,
+     "hcpJuego": 11,
+     "puntos": 28,
+     "equipo": "TRES CANTOS GOLF"
+    },
+    {
+     "puesto": 33,
+     "nombre": "Pablo Lario Gomez",
+     "hcp": 14.0,
+     "hcpJuego": 12,
+     "puntos": 28,
+     "equipo": "SULTANES DEL SWING"
+    },
+    {
+     "puesto": 34,
+     "nombre": "Jose Luis Bejar Gutierrez",
+     "hcp": 17.6,
+     "hcpJuego": 15,
+     "puntos": 28,
+     "equipo": "LOS LUNES AL GOLF"
+    },
+    {
+     "puesto": 35,
+     "nombre": "Javier Romo Martinez",
+     "hcp": 18.1,
+     "hcpJuego": 16,
+     "puntos": 28,
+     "equipo": "PUTT&DRIVE"
+    },
+    {
+     "puesto": 36,
+     "nombre": "Jose Javier Garces Catalan",
+     "hcp": 24.0,
+     "hcpJuego": 22,
+     "puntos": 26,
+     "equipo": "INGENIEROS DE CAMINOS"
+    },
+    {
+     "puesto": 37,
+     "nombre": "Luis Calvo Lopez",
+     "hcp": 27.8,
+     "hcpJuego": 25,
+     "puntos": 28,
+     "equipo": "PUTT&DRIVE"
+    },
+    {
+     "puesto": 38,
+     "nombre": "Eduardo Ramirez Cegarra",
+     "hcp": 5.7,
+     "hcpJuego": 3,
+     "puntos": 27,
+     "equipo": "GENTLEMENS"
+    },
+    {
+     "puesto": 39,
+     "nombre": "Carlos Olalla Hevia",
+     "hcp": 12.8,
+     "hcpJuego": 10,
+     "puntos": 27,
+     "equipo": "INGENIEROS INDUSTRIALES"
+    },
+    {
+     "puesto": 40,
+     "nombre": "Eduardo Fernandez Roldan",
+     "hcp": 14.4,
+     "hcpJuego": 12,
+     "puntos": 27,
+     "equipo": "INGENIEROS INDUSTRIALES"
+    },
+    {
+     "puesto": 41,
+     "nombre": "Jose Blanco Alonso",
+     "hcp": 18.0,
+     "hcpJuego": 16,
+     "puntos": 27,
+     "equipo": "LOS LUNES AL GOLF"
+    },
+    {
+     "puesto": 42,
+     "nombre": "Rodolfo Primo Garcia",
+     "hcp": 18.6,
+     "hcpJuego": 16,
+     "puntos": 27,
+     "equipo": "SIERRA NORTE"
+    },
+    {
+     "puesto": 43,
+     "nombre": "Maximo Perez Duran",
+     "hcp": 18.9,
+     "hcpJuego": 17,
+     "puntos": 27,
+     "equipo": "GOLF DE GOLFOS"
+    },
+    {
+     "puesto": 44,
+     "nombre": "Ignacio Loredo Groizard",
+     "hcp": 10.7,
+     "hcpJuego": 8,
+     "puntos": 26,
+     "equipo": "INGENIEROS INDUSTRIALES"
+    },
+    {
+     "puesto": 45,
+     "nombre": "Arturo Hernandez Navarro",
+     "hcp": 10.4,
+     "hcpJuego": 8,
+     "puntos": 26,
+     "equipo": "SIERRA NORTE"
+    },
+    {
+     "puesto": 46,
+     "nombre": "Ricardo Calviño Tilves",
+     "hcp": 12.2,
+     "hcpJuego": 10,
+     "puntos": 26,
+     "equipo": "LOS LUNES AL GOLF"
+    },
+    {
+     "puesto": 47,
+     "nombre": "Jose Maria Carreño Parisi",
+     "hcp": 20.3,
+     "hcpJuego": 18,
+     "puntos": 26,
+     "equipo": "GOLF DE GOLFOS"
+    },
+    {
+     "puesto": 48,
+     "nombre": "Javier Jacinto Martinez Martinez",
+     "hcp": 20.5,
+     "hcpJuego": 18,
+     "puntos": 26,
+     "equipo": "COLMENAR VIEJO"
+    },
+    {
+     "puesto": 49,
+     "nombre": "Antonio Lopez Perez",
+     "hcp": 20.5,
+     "hcpJuego": 18,
+     "puntos": 26,
+     "equipo": "AEPJG"
+    },
+    {
+     "puesto": 50,
+     "nombre": "Jose Luis Rodriguez Pascual",
+     "hcp": 21.3,
+     "hcpJuego": 19,
+     "puntos": 26,
+     "equipo": "SULTANES DEL SWING"
+    },
+    {
+     "puesto": 51,
+     "nombre": "Jose Luis Garcia Segura",
+     "hcp": 26.7,
+     "hcpJuego": 25,
+     "puntos": 26,
+     "equipo": "INGENIEROS DE CAMINOS"
+    },
+    {
+     "puesto": 52,
+     "nombre": "Adolfo Ramirez Uzcategui",
+     "hcp": 5.7,
+     "hcpJuego": 3,
+     "puntos": 25,
+     "equipo": "GENTLEMENS"
+    },
+    {
+     "puesto": 53,
+     "nombre": "Alejandro Gallego Garcia",
+     "hcp": 9.5,
+     "hcpJuego": 7,
+     "puntos": 25,
+     "equipo": "TRES CANTOS GOLF"
+    },
+    {
+     "puesto": 54,
+     "nombre": "Emilio Alberto Bachiller Sanchez",
+     "hcp": 13.0,
+     "hcpJuego": 11,
+     "puntos": 25,
+     "equipo": "INGENIEROS INDUSTRIALES"
+    },
+    {
+     "puesto": 55,
+     "nombre": "Victor Villas Torrubia",
+     "hcp": 15.4,
+     "hcpJuego": 13,
+     "puntos": 25,
+     "equipo": "PUTT&DRIVE"
+    },
+    {
+     "puesto": 56,
+     "nombre": "Andres Sierra Bustos",
+     "hcp": 19.1,
+     "hcpJuego": 17,
+     "puntos": 25,
+     "equipo": "AUPA GOLF"
+    },
+    {
+     "puesto": 57,
+     "nombre": "Francisco Javier Hernandez Mateos",
+     "hcp": 18.9,
+     "hcpJuego": 17,
+     "puntos": 25,
+     "equipo": "AEPJG"
+    },
+    {
+     "puesto": 58,
+     "nombre": "Jose Cañas Vassallo",
+     "hcp": 22.2,
+     "hcpJuego": 20,
+     "puntos": 25,
+     "equipo": "COLMENAR VIEJO"
+    },
+    {
+     "puesto": 59,
+     "nombre": "Fernando Herranz Sanchez",
+     "hcp": 23.5,
+     "hcpJuego": 22,
+     "puntos": 25,
+     "equipo": "AEPJG"
+    },
+    {
+     "puesto": 60,
+     "nombre": "Juan Carlos Dominguez Rodriguez-Madridejos",
+     "hcp": 7.8,
+     "hcpJuego": 5,
+     "puntos": 24,
+     "equipo": "GENTLEMENS"
+    },
+    {
+     "puesto": 61,
+     "nombre": "Luis Narvaez Villa",
+     "hcp": 13.6,
+     "hcpJuego": 11,
+     "puntos": 24,
+     "equipo": "LOS LUNES AL GOLF"
+    },
+    {
+     "puesto": 62,
+     "nombre": "Miguel Carnero Meco",
+     "hcp": 17.7,
+     "hcpJuego": 15,
+     "puntos": 24,
+     "equipo": "AEPJG"
+    },
+    {
+     "puesto": 63,
+     "nombre": "Antonio Linares Rodriguez",
+     "hcp": 17.0,
+     "hcpJuego": 15,
+     "puntos": 24,
+     "equipo": "FORO 2000"
+    },
+    {
+     "puesto": 64,
+     "nombre": "Jose Luis Lopez Regueiro",
+     "hcp": 20.5,
+     "hcpJuego": 18,
+     "puntos": 24,
+     "equipo": "INGENIEROS DE CAMINOS"
+    },
+    {
+     "puesto": 65,
+     "nombre": "Juan Manuel Fernandez Rubio",
+     "hcp": 26.5,
+     "hcpJuego": 25,
+     "puntos": 24,
+     "equipo": "INGENIEROS DE CAMINOS"
+    },
+    {
+     "puesto": 66,
+     "nombre": "Emiliano Palomar Gonzalez",
+     "hcp": 18.7,
+     "hcpJuego": 17,
+     "puntos": 23,
+     "equipo": "SULTANES DEL SWING"
+    },
+    {
+     "puesto": 67,
+     "nombre": "Jaime Sabau Graziati",
+     "hcp": 20.0,
+     "hcpJuego": 18,
+     "puntos": 23,
+     "equipo": "INGENIEROS INDUSTRIALES"
+    },
+    {
+     "puesto": 68,
+     "nombre": "Laura Schack San Pio",
+     "hcp": 21.6,
+     "hcpJuego": 22,
+     "puntos": 23,
+     "equipo": "FORO 2000"
+    },
+    {
+     "puesto": 69,
+     "nombre": "Luis Perez Rodriguez",
+     "hcp": 24.2,
+     "hcpJuego": 22,
+     "puntos": 23,
+     "equipo": "AUPA GOLF"
+    },
+    {
+     "puesto": 70,
+     "nombre": "Juan Luis Salom Moreno",
+     "hcp": 16.2,
+     "hcpJuego": 14,
+     "puntos": 22,
+     "equipo": "SULTANES DEL SWING"
+    },
+    {
+     "puesto": 71,
+     "nombre": "Oscar Gonzalez Lopez",
+     "hcp": 11.6,
+     "hcpJuego": 9,
+     "puntos": 21,
+     "equipo": "GOLF DE GOLFOS"
+    },
+    {
+     "puesto": 72,
+     "nombre": "Alfredo Fernandez Hidalgo",
+     "hcp": 14.1,
+     "hcpJuego": 12,
+     "puntos": 20,
+     "equipo": "GOLF DE GOLFOS"
+    },
+    {
+     "puesto": 73,
+     "nombre": "Rosa Caja Santiago",
+     "hcp": 15.1,
+     "hcpJuego": 15,
+     "puntos": 20,
+     "equipo": "PUTT&DRIVE"
+    },
+    {
+     "puesto": 74,
+     "nombre": "Jose Maria Yoldi Lafuente",
+     "hcp": 24.1,
+     "hcpJuego": 22,
+     "puntos": 19,
+     "equipo": "AUPA GOLF"
+    },
+    {
+     "puesto": 75,
+     "nombre": "Manuel Arroyo Naranjo",
+     "hcp": 23.6,
+     "hcpJuego": 22,
+     "puntos": 19,
+     "equipo": "TRES CANTOS GOLF"
+    },
+    {
+     "puesto": 76,
+     "nombre": "Raul De La Flor Contreras",
+     "hcp": 14.0,
+     "hcpJuego": 12,
+     "puntos": 15,
+     "equipo": "GOLF DE GOLFOS"
+    },
+    {
+     "puesto": 77,
+     "nombre": "Carlos Cano Marfil",
+     "hcp": 29.0,
+     "hcpJuego": 25,
+     "puntos": 15,
+     "equipo": "AUPA GOLF"
+    },
+    {
+     "puesto": 78,
+     "nombre": "Juan Millan Navio",
+     "hcp": 18.6,
+     "hcpJuego": 16,
+     "puntos": 14,
+     "equipo": "COLMENAR VIEJO"
+    }
+   ],
+   "pdf": null,
+   "sinDatos": false
+  },
+  {
+   "id": 48661,
+   "nombre": "Liga de Clubes sin Campo (Fin de Semana) - Montealvar",
+   "campo": "Montealvar Golf Club",
+   "fecha": "2023-03-19",
+   "equipos": [],
+   "individual": [],
+   "pdf": null,
+   "sinDatos": true
+  },
+  {
+   "id": 47688,
+   "nombre": "Liga de Clubes sin Campo (Entre Semana) - El Encín",
+   "campo": "el Encin Golf",
+   "fecha": "2023-04-13",
+   "equipos": [],
+   "individual": [],
+   "pdf": null,
+   "sinDatos": true
+  },
+  {
+   "id": 49195,
+   "nombre": "Liga de Clubes sin Campo (Fin de Semana) - La Faisanera",
+   "campo": "C D la Faisanera Golf Segovia",
+   "fecha": "2023-04-23",
+   "equipos": [],
+   "individual": [],
+   "pdf": null,
+   "sinDatos": true
+  },
+  {
+   "id": 49464,
+   "nombre": "Torneo de Clubes sin Campo (entre semana) - \"El Encín\"",
+   "campo": "el Encin Golf",
+   "fecha": "2023-05-10",
+   "equipos": [],
+   "individual": [],
+   "pdf": null,
+   "sinDatos": true
+  },
+  {
+   "id": 47696,
+   "nombre": "Liga de Clubes sin Campo (Fin de Semana) -El Robledal",
+   "campo": "el Robledal Golf",
+   "fecha": "2023-05-20",
+   "equipos": [],
+   "individual": [],
+   "pdf": null,
+   "sinDatos": true
+  },
+  {
+   "id": 49756,
+   "nombre": "Liga de Clubes sin Campo (entre semana) - \"El Fresnillo\"",
+   "campo": "Club Deportivo el Fresnillo",
+   "fecha": "2023-05-24",
+   "equipos": [],
+   "individual": [],
+   "pdf": null,
+   "sinDatos": true
+  },
+  {
+   "id": 50209,
+   "nombre": "Liga de Clubes sin Campo (Fin de Semana) - El Fresnillo",
+   "campo": "Club Deportivo el Fresnillo",
+   "fecha": "2023-06-04",
+   "equipos": [
+    {
+     "puesto": 1,
+     "equipo": "INGENIEROS DE CAMINOS",
+     "total": 168,
+     "jugadores": [
+      {
+       "nombre": "Manuel Muelas Peña",
+       "hcp": 5.6
+      },
+      {
+       "nombre": "Felix Sancho Colmenarejo",
+       "hcp": 9.7
+      },
+      {
+       "nombre": "Miguel Torres Paredes",
+       "hcp": 13.8
+      },
+      {
+       "nombre": "Ignacio Marti De Claver",
+       "hcp": 14.9
+      },
+      {
+       "nombre": "Gregorio Ortega Castro",
+       "hcp": 16.7
+      },
+      {
+       "nombre": "Fernando Alvarez Bermejo",
+       "hcp": 16.9
+      }
+     ]
+    },
+    {
+     "puesto": 2,
+     "equipo": "TRES CANTOS GOLF",
+     "total": 161,
+     "jugadores": [
+      {
+       "nombre": "Alfonso Lopez Del Pozo",
+       "hcp": 15.0
+      },
+      {
+       "nombre": "Carlos Gomez Barrero",
+       "hcp": 17.2
+      },
+      {
+       "nombre": "Manuel Diaz Vega",
+       "hcp": 19.7
+      },
+      {
+       "nombre": "Alvaro Aspas Moreno",
+       "hcp": 16.2
+      },
+      {
+       "nombre": "Jose Jaime Ruz Martinez",
+       "hcp": 12.7
+      },
+      {
+       "nombre": "Fernando Vila De Muñoa",
+       "hcp": 15.3
+      }
+     ]
+    },
+    {
+     "puesto": 3,
+     "equipo": "AEPJG",
+     "total": 160,
+     "jugadores": [
+      {
+       "nombre": "Tomas Muñoz Montijano",
+       "hcp": 8.3
+      },
+      {
+       "nombre": "Alfonso Gutierrez De Teran Gonzalez",
+       "hcp": 24.1
+      },
+      {
+       "nombre": "Oscar Carreira Perez",
+       "hcp": 18.4
+      },
+      {
+       "nombre": "Jesus Pastor Camacho",
+       "hcp": 13.7
+      },
+      {
+       "nombre": "Jose Maria Sanjurjo Rubio",
+       "hcp": 23.5
+      },
+      {
+       "nombre": "Ignacio Visiers Echeveste",
+       "hcp": 12.2
+      }
+     ]
+    },
+    {
+     "puesto": 4,
+     "equipo": "SULTANES DEL SWING",
+     "total": 158,
+     "jugadores": [
+      {
+       "nombre": "Borja Lopez Fondevila",
+       "hcp": 8.6
+      },
+      {
+       "nombre": "Miguel Angel Aguilera Rivas",
+       "hcp": 6.3
+      },
+      {
+       "nombre": "Mark Andrew Sefton",
+       "hcp": 6.5
+      },
+      {
+       "nombre": "Fernando Ruiz Morales",
+       "hcp": 12.6
+      },
+      {
+       "nombre": "Andres Daganzo Adan",
+       "hcp": 21.6
+      },
+      {
+       "nombre": "David Pozo Ortega",
+       "hcp": 9.8
+      }
+     ]
+    },
+    {
+     "puesto": 5,
+     "equipo": "CUARTILLOS",
+     "total": 157,
+     "jugadores": [
+      {
+       "nombre": "Alvaro Aguirre Rodriguez",
+       "hcp": 6.4
+      },
+      {
+       "nombre": "Jesus Rodriguez Touceda",
+       "hcp": 23.2
+      },
+      {
+       "nombre": "Ignacio Gonzalez Salvador",
+       "hcp": 6.3
+      },
+      {
+       "nombre": "David Sequera Merino",
+       "hcp": 11.4
+      },
+      {
+       "nombre": "Francisco Alvarez Oliva",
+       "hcp": 14.6
+      },
+      {
+       "nombre": "Julio Enrique Gonzalez Salvador",
+       "hcp": 17.9
+      }
+     ]
+    },
+    {
+     "puesto": 6,
+     "equipo": "FORO 2000",
+     "total": 155,
+     "jugadores": [
+      {
+       "nombre": "Antonio Aboy Sáez",
+       "hcp": 6.3
+      },
+      {
+       "nombre": "Julian De Lago Lopez",
+       "hcp": 9.9
+      },
+      {
+       "nombre": "David De Mingo De Miguel",
+       "hcp": 15.2
+      },
+      {
+       "nombre": "Cristian Camiña Montes",
+       "hcp": 6.6
+      },
+      {
+       "nombre": "Daniel Hernan Cristobal",
+       "hcp": 9.3
+      },
+      {
+       "nombre": "Antonio Saguar Fernandez",
+       "hcp": 12.8
+      }
+     ]
+    },
+    {
+     "puesto": 7,
+     "equipo": "GOLF GETAFE",
+     "total": 154,
+     "jugadores": [
+      {
+       "nombre": "Jose Angel Rubio Ramiro",
+       "hcp": 10.2
+      },
+      {
+       "nombre": "Jose Manuel Gonzalez Civicos",
+       "hcp": 13.0
+      },
+      {
+       "nombre": "Jose Antonio Cordoba Simon",
+       "hcp": 14.4
+      },
+      {
+       "nombre": "Javier Lopez Garcia",
+       "hcp": 18.0
+      },
+      {
+       "nombre": "Sergio Celada Elorz",
+       "hcp": 19.4
+      },
+      {
+       "nombre": "Jose David Rodriguez Diaz",
+       "hcp": 22.1
+      }
+     ]
+    },
+    {
+     "puesto": 8,
+     "equipo": "TEAM&FRIENDS",
+     "total": 153,
+     "jugadores": [
+      {
+       "nombre": "Jorge Barrera Cordero",
+       "hcp": 19.7
+      },
+      {
+       "nombre": "Victor Manuel Moreno Perez",
+       "hcp": 11.2
+      },
+      {
+       "nombre": "Juan Sanagustin Rapun",
+       "hcp": 15.1
+      },
+      {
+       "nombre": "Jose Ramon Laorden Pacheco",
+       "hcp": 14.4
+      },
+      {
+       "nombre": "Ignacio Oviedo Delgado",
+       "hcp": 14.4
+      },
+      {
+       "nombre": "Fernando Manuel Falero Mendez",
+       "hcp": 23.5
+      }
+     ]
+    },
+    {
+     "puesto": 9,
+     "equipo": "BANCO DE ESPAÑA",
+     "total": 153,
+     "jugadores": [
+      {
+       "nombre": "Javier Cavanillas Fernandez",
+       "hcp": 18.3
+      },
+      {
+       "nombre": "Javier De La Mata Peña",
+       "hcp": 18.0
+      },
+      {
+       "nombre": "Lucas Garcia Calvo",
+       "hcp": 27.0
+      },
+      {
+       "nombre": "David Barra Rodriguez",
+       "hcp": 14.4
+      },
+      {
+       "nombre": "Alex Barra Morris",
+       "hcp": 6.8
+      },
+      {
+       "nombre": "David Del Vado Cerrillo",
+       "hcp": 26.6
+      }
+     ]
+    },
+    {
+     "puesto": 10,
+     "equipo": "APPROACH Y PUTT",
+     "total": 152,
+     "jugadores": [
+      {
+       "nombre": "David Duran Perez",
+       "hcp": 12.6
+      },
+      {
+       "nombre": "Luis Miguel Castaño Nuñez",
+       "hcp": 14.8
+      },
+      {
+       "nombre": "Alvaro Sanz Alvarez",
+       "hcp": 11.4
+      },
+      {
+       "nombre": "Antonio De Andres Labrandero",
+       "hcp": 7.3
+      },
+      {
+       "nombre": "Oscar Diaz Garcia",
+       "hcp": 24.7
+      },
+      {
+       "nombre": "Francisco Jose Sastre Gutierrez",
+       "hcp": 13.3
+      }
+     ]
+    },
+    {
+     "puesto": 11,
+     "equipo": "OCTOPUS GOLF",
+     "total": 143,
+     "jugadores": [
+      {
+       "nombre": "Juan Gallardo Vila",
+       "hcp": 18.4
+      },
+      {
+       "nombre": "David Sancha Ramirez",
+       "hcp": 18.9
+      },
+      {
+       "nombre": "Santiago Morales Portillo",
+       "hcp": 17.0
+      },
+      {
+       "nombre": "Jose Asensio Estevez",
+       "hcp": 26.0
+      },
+      {
+       "nombre": "Manuel Salas Serna",
+       "hcp": 27.1
+      },
+      {
+       "nombre": "Jaime Arribas Gomez",
+       "hcp": 23.6
+      }
+     ]
+    },
+    {
+     "puesto": 12,
+     "equipo": "PUTT&DRIVE",
+     "total": 142,
+     "jugadores": [
+      {
+       "nombre": "Manuel Rodriguez Nuñez",
+       "hcp": 11.2
+      },
+      {
+       "nombre": "Ignacio Yaguez Perez",
+       "hcp": 27.8
+      },
+      {
+       "nombre": "Francisco Herencias Lopez",
+       "hcp": 20.0
+      },
+      {
+       "nombre": "Alvaro Santacruz Sanchez",
+       "hcp": 24.2
+      },
+      {
+       "nombre": "David Escudero Carmona",
+       "hcp": 22.6
+      },
+      {
+       "nombre": "Fernando Chaparro Reboredo",
+       "hcp": 9.6
+      }
+     ]
+    },
+    {
+     "puesto": 13,
+     "equipo": "INGENIEROS INDUSTRIALES",
+     "total": 142,
+     "jugadores": [
+      {
+       "nombre": "Leyre Peñalba Balbontin",
+       "hcp": 22.7
+      },
+      {
+       "nombre": "Pablo Andina De La Fuente",
+       "hcp": 30.8
+      },
+      {
+       "nombre": "Javier Duran Barieraud",
+       "hcp": 21.1
+      },
+      {
+       "nombre": "Pablo Garayalde Lopez",
+       "hcp": 29.0
+      },
+      {
+       "nombre": "Enrique Lorente Ramos",
+       "hcp": 20.3
+      },
+      {
+       "nombre": "Luis Alberto Dominguez Escauriaza",
+       "hcp": 26.5
+      }
+     ]
+    },
+    {
+     "puesto": 14,
+     "equipo": "COLMENAR VIEJO",
+     "total": 140,
+     "jugadores": [
+      {
+       "nombre": "Javier Perez Garcia",
+       "hcp": 18.8
+      },
+      {
+       "nombre": "Victor Garcia Boza",
+       "hcp": 14.4
+      },
+      {
+       "nombre": "Pedro Garcia Comendador",
+       "hcp": 29.8
+      },
+      {
+       "nombre": "Pawel Zygmunt Orlowski Orlowski",
+       "hcp": 14.9
+      },
+      {
+       "nombre": "Arturo Alonso Moreno",
+       "hcp": 20.9
+      },
+      {
+       "nombre": "Alberto Llorente Carabaño",
+       "hcp": 32.1
+      }
+     ]
+    },
+    {
+     "puesto": 15,
+     "equipo": "GALAXIA GOLF",
+     "total": 138,
+     "jugadores": [
+      {
+       "nombre": "Daniel Perez Lopez-Brea",
+       "hcp": 5.8
+      },
+      {
+       "nombre": "Daniel Oroz Suarez",
+       "hcp": 12.0
+      },
+      {
+       "nombre": "Guillermo Uribe Pons",
+       "hcp": 14.3
+      },
+      {
+       "nombre": "Macarena Garcia De Castro Ruiz De Velasco",
+       "hcp": 18.2
+      },
+      {
+       "nombre": "Angel Luis Jimeno Zaragoza",
+       "hcp": 10.4
+      },
+      {
+       "nombre": "David Crego Garrido",
+       "hcp": 9.2
+      }
+     ]
+    },
+    {
+     "puesto": 16,
+     "equipo": "GOLF DE GOLFOS",
+     "total": 131,
+     "jugadores": [
+      {
+       "nombre": "Julian Morcillo Moreno",
+       "hcp": 24.2
+      },
+      {
+       "nombre": "Gabriel Garcia Lopez",
+       "hcp": 16.0
+      },
+      {
+       "nombre": "Mariano Velasco Fernandez",
+       "hcp": 13.2
+      },
+      {
+       "nombre": "Oscar Lopez De Pablos",
+       "hcp": 19.2
+      },
+      {
+       "nombre": "Alfonso Jose Piña Huidobro",
+       "hcp": 20.4
+      },
+      {
+       "nombre": "Alvaro Marina Escudero",
+       "hcp": 14.0
+      }
+     ]
+    }
+   ],
+   "individual": [
+    {
+     "puesto": 1,
+     "nombre": "Ignacio Marti De Claver",
+     "hcp": 14.9,
+     "hcpJuego": 16,
+     "puntos": 41,
+     "equipo": "INGENIEROS DE CAMINOS"
+    },
+    {
+     "puesto": 2,
+     "nombre": "Alvaro Aspas Moreno",
+     "hcp": 16.2,
+     "hcpJuego": 18,
+     "puntos": 40,
+     "equipo": "TRES CANTOS GOLF"
+    },
+    {
+     "puesto": 3,
+     "nombre": "Alvaro Aguirre Rodriguez",
+     "hcp": 6.4,
+     "hcpJuego": 7,
+     "puntos": 38,
+     "equipo": "CUARTILLOS"
+    },
+    {
+     "puesto": 4,
+     "nombre": "Alberto Llorente Carabaño",
+     "hcp": 32.1,
+     "hcpJuego": 29,
+     "puntos": 38,
+     "equipo": "COLMENAR VIEJO"
+    },
+    {
+     "puesto": 5,
+     "nombre": "Santiago Morales Portillo",
+     "hcp": 17.0,
+     "hcpJuego": 19,
+     "puntos": 37,
+     "equipo": "OCTOPUS GOLF"
+    },
+    {
+     "puesto": 6,
+     "nombre": "Sergio Celada Elorz",
+     "hcp": 19.4,
+     "hcpJuego": 21,
+     "puntos": 37,
+     "equipo": "GOLF GETAFE"
+    },
+    {
+     "puesto": 7,
+     "nombre": "Ignacio Visiers Echeveste",
+     "hcp": 12.2,
+     "hcpJuego": 13,
+     "puntos": 36,
+     "equipo": "AEPJG"
+    },
+    {
+     "puesto": 8,
+     "nombre": "Fernando Ruiz Morales",
+     "hcp": 12.6,
+     "hcpJuego": 14,
+     "puntos": 36,
+     "equipo": "SULTANES DEL SWING"
+    },
+    {
+     "puesto": 9,
+     "nombre": "Fernando Vila De Muñoa",
+     "hcp": 15.3,
+     "hcpJuego": 17,
+     "puntos": 36,
+     "equipo": "TRES CANTOS GOLF"
+    },
+    {
+     "puesto": 10,
+     "nombre": "Julio Enrique Gonzalez Salvador",
+     "hcp": 17.9,
+     "hcpJuego": 20,
+     "puntos": 36,
+     "equipo": "CUARTILLOS"
+    },
+    {
+     "puesto": 11,
+     "nombre": "Oscar Carreira Perez",
+     "hcp": 18.4,
+     "hcpJuego": 20,
+     "puntos": 36,
+     "equipo": "AEPJG"
+    },
+    {
+     "puesto": 12,
+     "nombre": "Felix Sancho Colmenarejo",
+     "hcp": 9.7,
+     "hcpJuego": 10,
+     "puntos": 35,
+     "equipo": "INGENIEROS DE CAMINOS"
+    },
+    {
+     "puesto": 13,
+     "nombre": "Jose Angel Rubio Ramiro",
+     "hcp": 10.2,
+     "hcpJuego": 11,
+     "puntos": 35,
+     "equipo": "GOLF GETAFE"
+    },
+    {
+     "puesto": 14,
+     "nombre": "Ignacio Gonzalez Salvador",
+     "hcp": 6.3,
+     "hcpJuego": 6,
+     "puntos": 34,
+     "equipo": "CUARTILLOS"
+    },
+    {
+     "puesto": 15,
+     "nombre": "Manuel Muelas Peña",
+     "hcp": 5.6,
+     "hcpJuego": 6,
+     "puntos": 34,
+     "equipo": "INGENIEROS DE CAMINOS"
+    },
+    {
+     "puesto": 16,
+     "nombre": "Mark Andrew Sefton",
+     "hcp": 6.5,
+     "hcpJuego": 7,
+     "puntos": 34,
+     "equipo": "SULTANES DEL SWING"
+    },
+    {
+     "puesto": 17,
+     "nombre": "Alex Barra Morris",
+     "hcp": 6.8,
+     "hcpJuego": 7,
+     "puntos": 34,
+     "equipo": "BANCO DE ESPAÑA"
+    },
+    {
+     "puesto": 19,
+     "nombre": "David Barra Rodriguez",
+     "hcp": 14.4,
+     "hcpJuego": 16,
+     "puntos": 33,
+     "equipo": "BANCO DE ESPAÑA"
+    },
+    {
+     "puesto": 20,
+     "nombre": "Enrique Lorente Ramos",
+     "hcp": 20.3,
+     "hcpJuego": 22,
+     "puntos": 33,
+     "equipo": "INGENIEROS INDUSTRIALES"
+    },
+    {
+     "puesto": 21,
+     "nombre": "Leyre Peñalba Balbontin",
+     "hcp": 22.7,
+     "hcpJuego": 26,
+     "puntos": 33,
+     "equipo": "INGENIEROS INDUSTRIALES"
+    },
+    {
+     "puesto": 22,
+     "nombre": "Jaime Arribas Gomez",
+     "hcp": 23.6,
+     "hcpJuego": 26,
+     "puntos": 33,
+     "equipo": "OCTOPUS GOLF"
+    },
+    {
+     "puesto": 23,
+     "nombre": "Alfonso Gutierrez De Teran Gonzalez",
+     "hcp": 24.1,
+     "hcpJuego": 27,
+     "puntos": 33,
+     "equipo": "AEPJG"
+    },
+    {
+     "puesto": 24,
+     "nombre": "Miguel Angel Aguilera Rivas",
+     "hcp": 6.3,
+     "hcpJuego": 6,
+     "puntos": 32,
+     "equipo": "SULTANES DEL SWING"
+    },
+    {
+     "puesto": 25,
+     "nombre": "Antonio Aboy Sáez",
+     "hcp": 6.3,
+     "hcpJuego": 6,
+     "puntos": 32,
+     "equipo": "FORO 2000"
+    },
+    {
+     "puesto": 26,
+     "nombre": "David Crego Garrido",
+     "hcp": 9.2,
+     "hcpJuego": 10,
+     "puntos": 32,
+     "equipo": "GALAXIA GOLF"
+    },
+    {
+     "puesto": 27,
+     "nombre": "Daniel Hernan Cristobal",
+     "hcp": 9.3,
+     "hcpJuego": 10,
+     "puntos": 32,
+     "equipo": "FORO 2000"
+    },
+    {
+     "puesto": 28,
+     "nombre": "David Duran Perez",
+     "hcp": 12.6,
+     "hcpJuego": 14,
+     "puntos": 32,
+     "equipo": "APPROACH Y PUTT"
+    },
+    {
+     "puesto": 29,
+     "nombre": "Jose Ramon Laorden Pacheco",
+     "hcp": 14.4,
+     "hcpJuego": 16,
+     "puntos": 32,
+     "equipo": "TEAM&FRIENDS"
+    },
+    {
+     "puesto": 30,
+     "nombre": "Jorge Barrera Cordero",
+     "hcp": 19.7,
+     "hcpJuego": 22,
+     "puntos": 32,
+     "equipo": "TEAM&FRIENDS"
+    },
+    {
+     "puesto": 31,
+     "nombre": "Jose David Rodriguez Diaz",
+     "hcp": 22.1,
+     "hcpJuego": 24,
+     "puntos": 32,
+     "equipo": "GOLF GETAFE"
+    },
+    {
+     "puesto": 32,
+     "nombre": "Jose Maria Sanjurjo Rubio",
+     "hcp": 23.5,
+     "hcpJuego": 26,
+     "puntos": 32,
+     "equipo": "AEPJG"
+    },
+    {
+     "puesto": 33,
+     "nombre": "Alvaro Santacruz Sanchez",
+     "hcp": 24.2,
+     "hcpJuego": 27,
+     "puntos": 32,
+     "equipo": "PUTT&DRIVE"
+    },
+    {
+     "puesto": 34,
+     "nombre": "Julian De Lago Lopez",
+     "hcp": 9.9,
+     "hcpJuego": 10,
+     "puntos": 31,
+     "equipo": "FORO 2000"
+    },
+    {
+     "puesto": 35,
+     "nombre": "Miguel Torres Paredes",
+     "hcp": 13.8,
+     "hcpJuego": 15,
+     "puntos": 31,
+     "equipo": "INGENIEROS DE CAMINOS"
+    },
+    {
+     "puesto": 36,
+     "nombre": "Juan Carlos Ruiz Morales",
+     "hcp": 17.1,
+     "hcpJuego": 19,
+     "puntos": 31,
+     "equipo": null
+    },
+    {
+     "puesto": 37,
+     "nombre": "Juan Carlos Fraile Neira",
+     "hcp": 19.1,
+     "hcpJuego": 21,
+     "puntos": 31,
+     "equipo": null
+    },
+    {
+     "puesto": 38,
+     "nombre": "Oscar Diaz Garcia",
+     "hcp": 24.7,
+     "hcpJuego": 27,
+     "puntos": 31,
+     "equipo": "APPROACH Y PUTT"
+    },
+    {
+     "puesto": 39,
+     "nombre": "Cristian Camiña Montes",
+     "hcp": 6.6,
+     "hcpJuego": 7,
+     "puntos": 30,
+     "equipo": "FORO 2000"
+    },
+    {
+     "puesto": 40,
+     "nombre": "Antonio De Andres Labrandero",
+     "hcp": 7.3,
+     "hcpJuego": 8,
+     "puntos": 30,
+     "equipo": "APPROACH Y PUTT"
+    },
+    {
+     "puesto": 41,
+     "nombre": "Francisco Jose Sastre Gutierrez",
+     "hcp": 13.3,
+     "hcpJuego": 14,
+     "puntos": 30,
+     "equipo": "APPROACH Y PUTT"
+    },
+    {
+     "puesto": 42,
+     "nombre": "David De Mingo De Miguel",
+     "hcp": 15.2,
+     "hcpJuego": 16,
+     "puntos": 30,
+     "equipo": "FORO 2000"
+    },
+    {
+     "puesto": 43,
+     "nombre": "Ignacio Oviedo Delgado",
+     "hcp": 14.4,
+     "hcpJuego": 16,
+     "puntos": 30,
+     "equipo": "TEAM&FRIENDS"
+    },
+    {
+     "puesto": 44,
+     "nombre": "Juan Sanagustin Rapun",
+     "hcp": 15.1,
+     "hcpJuego": 16,
+     "puntos": 30,
+     "equipo": "TEAM&FRIENDS"
+    },
+    {
+     "puesto": 45,
+     "nombre": "Lucas Garcia Calvo",
+     "hcp": 27.0,
+     "hcpJuego": 29,
+     "puntos": 30,
+     "equipo": "BANCO DE ESPAÑA"
+    },
+    {
+     "puesto": 46,
+     "nombre": "Alvaro Sanz Alvarez",
+     "hcp": 11.4,
+     "hcpJuego": 12,
+     "puntos": 29,
+     "equipo": "APPROACH Y PUTT"
+    },
+    {
+     "puesto": 47,
+     "nombre": "Victor Manuel Moreno Perez",
+     "hcp": 11.2,
+     "hcpJuego": 12,
+     "puntos": 29,
+     "equipo": "TEAM&FRIENDS"
+    },
+    {
+     "puesto": 48,
+     "nombre": "Carlos Gomez Barrero",
+     "hcp": 17.2,
+     "hcpJuego": 19,
+     "puntos": 29,
+     "equipo": "TRES CANTOS GOLF"
+    },
+    {
+     "puesto": 49,
+     "nombre": "Francisco Herencias Lopez",
+     "hcp": 20.0,
+     "hcpJuego": 22,
+     "puntos": 29,
+     "equipo": "PUTT&DRIVE"
+    },
+    {
+     "puesto": 50,
+     "nombre": "Andres Daganzo Adan",
+     "hcp": 21.6,
+     "hcpJuego": 24,
+     "puntos": 29,
+     "equipo": "SULTANES DEL SWING"
+    },
+    {
+     "puesto": 51,
+     "nombre": "Jose Jaime Ruz Martinez",
+     "hcp": 12.7,
+     "hcpJuego": 14,
+     "puntos": 28,
+     "equipo": "TRES CANTOS GOLF"
+    },
+    {
+     "puesto": 52,
+     "nombre": "Antonio Saguar Fernandez",
+     "hcp": 12.8,
+     "hcpJuego": 14,
+     "puntos": 28,
+     "equipo": "FORO 2000"
+    },
+    {
+     "puesto": 53,
+     "nombre": "Jose Ignacio Alonso Calzada",
+     "hcp": 13.5,
+     "hcpJuego": 15,
+     "puntos": 28,
+     "equipo": null
+    },
+    {
+     "puesto": 54,
+     "nombre": "Gabriel Garcia Lopez",
+     "hcp": 16.0,
+     "hcpJuego": 17,
+     "puntos": 28,
+     "equipo": "GOLF DE GOLFOS"
+    },
+    {
+     "puesto": 55,
+     "nombre": "Javier De La Mata Peña",
+     "hcp": 18.0,
+     "hcpJuego": 20,
+     "puntos": 28,
+     "equipo": "BANCO DE ESPAÑA"
+    },
+    {
+     "puesto": 56,
+     "nombre": "Javier Cavanillas Fernandez",
+     "hcp": 18.3,
+     "hcpJuego": 20,
+     "puntos": 28,
+     "equipo": "BANCO DE ESPAÑA"
+    },
+    {
+     "puesto": 57,
+     "nombre": "Manuel Diaz Vega",
+     "hcp": 19.7,
+     "hcpJuego": 22,
+     "puntos": 28,
+     "equipo": "TRES CANTOS GOLF"
+    },
+    {
+     "puesto": 58,
+     "nombre": "David Escudero Carmona",
+     "hcp": 22.6,
+     "hcpJuego": 25,
+     "puntos": 28,
+     "equipo": "PUTT&DRIVE"
+    },
+    {
+     "puesto": 59,
+     "nombre": "Jesus Rodriguez Touceda",
+     "hcp": 23.2,
+     "hcpJuego": 26,
+     "puntos": 28,
+     "equipo": "CUARTILLOS"
+    },
+    {
+     "puesto": 60,
+     "nombre": "Manuel Salas Serna",
+     "hcp": 27.1,
+     "hcpJuego": 29,
+     "puntos": 28,
+     "equipo": "OCTOPUS GOLF"
+    },
+    {
+     "puesto": 61,
+     "nombre": "Daniel Perez Lopez-Brea",
+     "hcp": 5.8,
+     "hcpJuego": 6,
+     "puntos": 27,
+     "equipo": "GALAXIA GOLF"
+    },
+    {
+     "puesto": 62,
+     "nombre": "Borja Lopez Fondevila",
+     "hcp": 8.6,
+     "hcpJuego": 9,
+     "puntos": 27,
+     "equipo": "SULTANES DEL SWING"
+    },
+    {
+     "puesto": 63,
+     "nombre": "Angel Luis Jimeno Zaragoza",
+     "hcp": 10.4,
+     "hcpJuego": 11,
+     "puntos": 27,
+     "equipo": "GALAXIA GOLF"
+    },
+    {
+     "puesto": 64,
+     "nombre": "Mariano Velasco Fernandez",
+     "hcp": 13.2,
+     "hcpJuego": 14,
+     "puntos": 27,
+     "equipo": "GOLF DE GOLFOS"
+    },
+    {
+     "puesto": 65,
+     "nombre": "Alfonso Lopez Del Pozo",
+     "hcp": 15.0,
+     "hcpJuego": 16,
+     "puntos": 27,
+     "equipo": "TRES CANTOS GOLF"
+    },
+    {
+     "puesto": 66,
+     "nombre": "Fernando Alvarez Bermejo",
+     "hcp": 16.9,
+     "hcpJuego": 18,
+     "puntos": 27,
+     "equipo": "INGENIEROS DE CAMINOS"
+    },
+    {
+     "puesto": 67,
+     "nombre": "Oscar Lopez De Pablos",
+     "hcp": 19.2,
+     "hcpJuego": 21,
+     "puntos": 27,
+     "equipo": "GOLF DE GOLFOS"
+    },
+    {
+     "puesto": 68,
+     "nombre": "Pedro Pablo Osuna Jimenez",
+     "hcp": 22.5,
+     "hcpJuego": 25,
+     "puntos": 27,
+     "equipo": null
+    },
+    {
+     "puesto": 69,
+     "nombre": "Ignacio Yaguez Perez",
+     "hcp": 27.8,
+     "hcpJuego": 29,
+     "puntos": 27,
+     "equipo": "PUTT&DRIVE"
+    },
+    {
+     "puesto": 70,
+     "nombre": "Luis Alberto Dominguez Escauriaza",
+     "hcp": 26.5,
+     "hcpJuego": 29,
+     "puntos": 27,
+     "equipo": "INGENIEROS INDUSTRIALES"
+    },
+    {
+     "puesto": 71,
+     "nombre": "Pedro Garcia Comendador",
+     "hcp": 29.8,
+     "hcpJuego": 29,
+     "puntos": 27,
+     "equipo": "COLMENAR VIEJO"
+    },
+    {
+     "puesto": 72,
+     "nombre": "Pablo Garayalde Lopez",
+     "hcp": 29.0,
+     "hcpJuego": 29,
+     "puntos": 27,
+     "equipo": "INGENIEROS INDUSTRIALES"
+    },
+    {
+     "puesto": 73,
+     "nombre": "Silvia Calvo Entio",
+     "hcp": 29.2,
+     "hcpJuego": 33,
+     "puntos": 27,
+     "equipo": null
+    },
+    {
+     "puesto": 74,
+     "nombre": "Fernando Chaparro Reboredo",
+     "hcp": 9.6,
+     "hcpJuego": 10,
+     "puntos": 26,
+     "equipo": "PUTT&DRIVE"
+    },
+    {
+     "puesto": 75,
+     "nombre": "David Pozo Ortega",
+     "hcp": 9.8,
+     "hcpJuego": 10,
+     "puntos": 26,
+     "equipo": "SULTANES DEL SWING"
+    },
+    {
+     "puesto": 76,
+     "nombre": "Jose Manuel Gonzalez Civicos",
+     "hcp": 13.0,
+     "hcpJuego": 14,
+     "puntos": 26,
+     "equipo": "GOLF GETAFE"
+    },
+    {
+     "puesto": 77,
+     "nombre": "Guillermo Uribe Pons",
+     "hcp": 14.3,
+     "hcpJuego": 15,
+     "puntos": 26,
+     "equipo": "GALAXIA GOLF"
+    },
+    {
+     "puesto": 78,
+     "nombre": "Macarena Garcia De Castro Ruiz De Velasco",
+     "hcp": 18.2,
+     "hcpJuego": 21,
+     "puntos": 26,
+     "equipo": "GALAXIA GOLF"
+    },
+    {
+     "puesto": 79,
+     "nombre": "Javier Perez Garcia",
+     "hcp": 18.8,
+     "hcpJuego": 21,
+     "puntos": 26,
+     "equipo": "COLMENAR VIEJO"
+    },
+    {
+     "puesto": 80,
+     "nombre": "Julian Bellisco Gonzalez",
+     "hcp": 16.9,
+     "hcpJuego": 18,
+     "puntos": 25,
+     "equipo": null
+    },
+    {
+     "puesto": 81,
+     "nombre": "Arturo Alonso Moreno",
+     "hcp": 20.9,
+     "hcpJuego": 23,
+     "puntos": 25,
+     "equipo": "COLMENAR VIEJO"
+    },
+    {
+     "puesto": 82,
+     "nombre": "Julian Morcillo Moreno",
+     "hcp": 24.2,
+     "hcpJuego": 27,
+     "puntos": 25,
+     "equipo": "GOLF DE GOLFOS"
+    },
+    {
+     "puesto": 83,
+     "nombre": "Manuel Rodriguez Nuñez",
+     "hcp": 11.2,
+     "hcpJuego": 12,
+     "puntos": 24,
+     "equipo": "PUTT&DRIVE"
+    },
+    {
+     "puesto": 84,
+     "nombre": "Pawel Zygmunt Orlowski Orlowski",
+     "hcp": 14.9,
+     "hcpJuego": 16,
+     "puntos": 24,
+     "equipo": "COLMENAR VIEJO"
+    },
+    {
+     "puesto": 85,
+     "nombre": "Jose Antonio Cordoba Simon",
+     "hcp": 14.4,
+     "hcpJuego": 16,
+     "puntos": 24,
+     "equipo": "GOLF GETAFE"
+    },
+    {
+     "puesto": 86,
+     "nombre": "Alfonso Jose Piña Huidobro",
+     "hcp": 20.4,
+     "hcpJuego": 22,
+     "puntos": 24,
+     "equipo": "GOLF DE GOLFOS"
+    },
+    {
+     "puesto": 87,
+     "nombre": "Fernando Manuel Falero Mendez",
+     "hcp": 23.5,
+     "hcpJuego": 26,
+     "puntos": 24,
+     "equipo": "TEAM&FRIENDS"
+    },
+    {
+     "puesto": 88,
+     "nombre": "Jesus Pastor Camacho",
+     "hcp": 13.7,
+     "hcpJuego": 15,
+     "puntos": 23,
+     "equipo": "AEPJG"
+    },
+    {
+     "puesto": 89,
+     "nombre": "David Sancha Ramirez",
+     "hcp": 18.9,
+     "hcpJuego": 21,
+     "puntos": 23,
+     "equipo": "OCTOPUS GOLF"
+    },
+    {
+     "puesto": 90,
+     "nombre": "Pedro Esteras Bustos",
+     "hcp": 23.2,
+     "hcpJuego": 26,
+     "puntos": 23,
+     "equipo": null
+    },
+    {
+     "puesto": 91,
+     "nombre": "Tomas Muñoz Montijano",
+     "hcp": 8.3,
+     "hcpJuego": 9,
+     "puntos": 22,
+     "equipo": "AEPJG"
+    },
+    {
+     "puesto": 92,
+     "nombre": "Luis Miguel Castaño Nuñez",
+     "hcp": 14.8,
+     "hcpJuego": 16,
+     "puntos": 22,
+     "equipo": "APPROACH Y PUTT"
+    },
+    {
+     "puesto": 93,
+     "nombre": "Javier Lopez Garcia",
+     "hcp": 18.0,
+     "hcpJuego": 20,
+     "puntos": 22,
+     "equipo": "GOLF GETAFE"
+    },
+    {
+     "puesto": 94,
+     "nombre": "Juan Gallardo Vila",
+     "hcp": 18.4,
+     "hcpJuego": 20,
+     "puntos": 22,
+     "equipo": "OCTOPUS GOLF"
+    },
+    {
+     "puesto": 95,
+     "nombre": "Pablo Andina De La Fuente",
+     "hcp": 30.8,
+     "hcpJuego": 29,
+     "puntos": 22,
+     "equipo": "INGENIEROS INDUSTRIALES"
+    },
+    {
+     "puesto": 96,
+     "nombre": "Daniel Oroz Suarez",
+     "hcp": 12.0,
+     "hcpJuego": 13,
+     "puntos": 21,
+     "equipo": "GALAXIA GOLF"
+    },
+    {
+     "puesto": 97,
+     "nombre": "Francisco Alvarez Oliva",
+     "hcp": 14.6,
+     "hcpJuego": 16,
+     "puntos": 21,
+     "equipo": "CUARTILLOS"
+    },
+    {
+     "puesto": 98,
+     "nombre": "David Del Vado Cerrillo",
+     "hcp": 26.6,
+     "hcpJuego": 29,
+     "puntos": 21,
+     "equipo": "BANCO DE ESPAÑA"
+    },
+    {
+     "puesto": 99,
+     "nombre": "David Sequera Merino",
+     "hcp": 11.4,
+     "hcpJuego": 12,
+     "puntos": 17,
+     "equipo": "CUARTILLOS"
+    },
+    {
+     "puesto": 100,
+     "nombre": "Jose Asensio Estevez",
+     "hcp": 26.0,
+     "hcpJuego": 29,
+     "puntos": 15,
+     "equipo": "OCTOPUS GOLF"
+    },
+    {
+     "puesto": 101,
+     "nombre": "Javier Duran Barieraud",
+     "hcp": 21.1,
+     "hcpJuego": 23,
+     "puntos": 14,
+     "equipo": "INGENIEROS INDUSTRIALES"
+    },
+    {
+     "puesto": 102,
+     "nombre": "Gregorio Ortega Castro",
+     "hcp": 16.7,
+     "hcpJuego": 18,
+     "puntos": 10,
+     "equipo": "INGENIEROS DE CAMINOS"
+    },
+    {
+     "puesto": null,
+     "nombre": "Alvaro Marina Escudero",
+     "hcp": 14.0,
+     "hcpJuego": null,
+     "puntos": null,
+     "equipo": "GOLF DE GOLFOS"
+    },
+    {
+     "puesto": null,
+     "nombre": "Victor Garcia Boza",
+     "hcp": 14.4,
+     "hcpJuego": null,
+     "puntos": null,
+     "equipo": "COLMENAR VIEJO"
+    },
+    {
+     "puesto": null,
+     "nombre": "Francisco Del Amo Felipe",
+     "hcp": 26.7,
+     "hcpJuego": null,
+     "puntos": null,
+     "equipo": null
+    }
+   ],
+   "pdf": "https://www.nextcaddy.com/uploads/competiciones/pdf/2513898021_060515264298.pdf.pdf",
+   "sinDatos": false,
+   "pdfLocal": "docs/fuentes/csc-2023/50209-060515264298.pdf.pdf"
+  },
+  {
+   "id": 50321,
+   "nombre": "Liga CSC (entre semana) - 1ª prueba Fase Match Play",
+   "campo": "C D la Faisanera Golf Segovia",
+   "fecha": "2023-06-08",
+   "equipos": [],
+   "individual": [],
+   "pdf": "https://www.nextcaddy.com/uploads/competiciones/pdf/3290101147_fase_match_play_lcsc_%28entre_semana%29_-_resultados_enfrentamientos.pdf",
+   "sinDatos": false,
+   "pdfLocal": "docs/fuentes/csc-2023/50321-fase_match_play_lcsc_(entre_semana)_-_resultados_enfrentamientos.pdf"
+  },
+  {
+   "id": 50490,
+   "nombre": "Liga de Clubes sin Campo (Fin de Semana) - Layos",
+   "campo": "Layos Casa Campo S A",
+   "fecha": "2023-06-24",
+   "equipos": [],
+   "individual": [],
+   "pdf": "https://www.nextcaddy.com/uploads/competiciones/pdf/3908706340_fase_match_play_lcsc_%28fin_de_semana%29_-_resultados_enfrentamientos.pdf",
+   "sinDatos": false,
+   "pdfLocal": "docs/fuentes/csc-2023/50490-fase_match_play_lcsc_(fin_de_semana)_-_resultados_enfrentamientos.pdf"
+  },
+  {
+   "id": 50671,
+   "nombre": "Liga de Clubes sin Campo Entre Semana - 2ª jornada Fase Match Play",
+   "campo": "Campo de Golf B A de Torrejon",
+   "fecha": "2023-07-06",
+   "equipos": [],
+   "individual": [],
+   "pdf": "https://www.nextcaddy.com/uploads/competiciones/pdf/3807437179_fase_match_play_lcsc_%28entre_semana%29_-_resultados_enfrentamientos.pdf",
+   "sinDatos": false,
+   "pdfLocal": "docs/fuentes/csc-2023/50671-fase_match_play_lcsc_(entre_semana)_-_resultados_enfrentamientos.pdf"
+  },
+  {
+   "id": 50789,
+   "nombre": "Liga de Clubes sin Campo Fin de Semana - 2ª jornada Fase Match Play",
+   "campo": "New Club Cabanillas Golf",
+   "fecha": "2023-07-09",
+   "equipos": [],
+   "individual": [],
+   "pdf": "https://www.nextcaddy.com/uploads/competiciones/pdf/4137332344_fase_match_play_lcsc_%28fin_de_semana%29_resultados_enfrentamientos.pdf",
+   "sinDatos": false,
+   "pdfLocal": "docs/fuentes/csc-2023/50789-fase_match_play_lcsc_(fin_de_semana)_resultados_enfrentamientos.pdf"
+  },
+  {
+   "id": 51625,
+   "nombre": "Liga de CSC Fase Match Play (fin de semana) - El Fresnillo",
+   "campo": "Club Deportivo el Fresnillo",
+   "fecha": "2023-09-16",
+   "equipos": [],
+   "individual": [],
+   "pdf": "https://www.nextcaddy.com/uploads/competiciones/pdf/1372835645_actas_el_fresnillo_web.pdf",
+   "sinDatos": false,
+   "pdfLocal": "docs/fuentes/csc-2023/51625-actas_el_fresnillo_web.pdf"
+  },
+  {
+   "id": 51649,
+   "nombre": "Torneo de Clubes sin Campo (entre semana) - La Dehesa",
+   "campo": "Club de Golf la Dehesa",
+   "fecha": "2023-09-18",
+   "equipos": [],
+   "individual": [],
+   "pdf": "https://www.nextcaddy.com/uploads/competiciones/pdf/2012908049_actas_la_dehesa_web.pdf",
+   "sinDatos": false,
+   "pdfLocal": "docs/fuentes/csc-2023/51649-actas_la_dehesa_web.pdf"
+  },
+  {
+   "id": 52115,
+   "nombre": "Campeonato de Madrid de CSC 2023 - Centro Nacional",
+   "campo": "Centro Nacional de Golf",
+   "fecha": "2023-10-28",
+   "equipos": [
+    {
+     "puesto": 1,
+     "equipo": "GALAXIAGOLF",
+     "total": 164,
+     "jugadores": [
+      {
+       "nombre": "Daniel Perez Lopez-Brea",
+       "hcp": 6.6
+      },
+      {
+       "nombre": "Antonio Javier Lancho Nogal",
+       "hcp": 10.6
+      },
+      {
+       "nombre": "Angel Luis Jimeno Zaragoza",
+       "hcp": 10.1
+      },
+      {
+       "nombre": "Daniel Oroz Suarez",
+       "hcp": 11.9
+      },
+      {
+       "nombre": "David Crego Garrido",
+       "hcp": 10.1
+      },
+      {
+       "nombre": "Jesus Borjas Astorga",
+       "hcp": 8.7
+      }
+     ]
+    },
+    {
+     "puesto": 2,
+     "equipo": "INGENIEROS DE CAMINOS",
+     "total": 157,
+     "jugadores": [
+      {
+       "nombre": "Gregorio Ortega Castro",
+       "hcp": 18.1
+      },
+      {
+       "nombre": "Alberto Viana Lopez",
+       "hcp": 13.5
+      },
+      {
+       "nombre": "Mariano Calabuig Vergara",
+       "hcp": 8.1
+      },
+      {
+       "nombre": "Felix Sancho Colmenarejo",
+       "hcp": 8.8
+      },
+      {
+       "nombre": "Pablo Ladrero Caballero",
+       "hcp": 20.3
+      },
+      {
+       "nombre": "Alvaro Mateo Milan",
+       "hcp": 14.1
+      }
+     ]
+    },
+    {
+     "puesto": 3,
+     "equipo": "PUTT&DRIVE",
+     "total": 151,
+     "jugadores": [
+      {
+       "nombre": "David Gonzalez Garcia",
+       "hcp": 17.2
+      },
+      {
+       "nombre": "Fco.javier Jimenez Flores",
+       "hcp": 14.6
+      },
+      {
+       "nombre": "Eduardo Garcia Llan",
+       "hcp": 14.2
+      },
+      {
+       "nombre": "Fernando Chaparro Reboredo",
+       "hcp": 9.0
+      },
+      {
+       "nombre": "Cristina Lopez Diaz",
+       "hcp": 15.9
+      },
+      {
+       "nombre": "Marcos Al Filgueira Garcia",
+       "hcp": 13.9
+      }
+     ]
+    },
+    {
+     "puesto": 4,
+     "equipo": "FORO 2000",
+     "total": 151,
+     "jugadores": [
+      {
+       "nombre": "Jose Juan Beltran Aparicio",
+       "hcp": 21.5
+      },
+      {
+       "nombre": "Mario Torices Fernandez",
+       "hcp": 22.4
+      },
+      {
+       "nombre": "Jose Luis Gutierrez Comas",
+       "hcp": 13.3
+      },
+      {
+       "nombre": "Carlos Calvo Calvo",
+       "hcp": 19.6
+      },
+      {
+       "nombre": "Jose Luis Saguar Fernandez",
+       "hcp": 10.3
+      },
+      {
+       "nombre": "Alicia Torrubia Diaz",
+       "hcp": 23.2
+      }
+     ]
+    },
+    {
+     "puesto": 5,
+     "equipo": "BANCO DE ESPAÑA",
+     "total": 147,
+     "jugadores": [
+      {
+       "nombre": "Florencio Martinez Moriano",
+       "hcp": 20.7
+      },
+      {
+       "nombre": "Lucas Garcia Calvo",
+       "hcp": 27.0
+      },
+      {
+       "nombre": "Alejandro De La Hoz De Miguel",
+       "hcp": 9.9
+      },
+      {
+       "nombre": "Flaviano Garcia Alvarado",
+       "hcp": 17.4
+      },
+      {
+       "nombre": "Alberto Sanchez Mazarro",
+       "hcp": 21.9
+      },
+      {
+       "nombre": "Maria Luisa Leyva Salmeron",
+       "hcp": 24.5
+      }
+     ]
+    },
+    {
+     "puesto": 6,
+     "equipo": "TRES CANTOS GOLF",
+     "total": 146,
+     "jugadores": [
+      {
+       "nombre": "David Lancho Cano",
+       "hcp": 12.1
+      },
+      {
+       "nombre": "Angel Lapido Montalvo",
+       "hcp": 9.7
+      },
+      {
+       "nombre": "Jose Jaime Ruz Martinez",
+       "hcp": 13.1
+      },
+      {
+       "nombre": "Fernando Vila De Muñoa",
+       "hcp": 13.6
+      },
+      {
+       "nombre": "Alvaro Aspas Moreno",
+       "hcp": 15.4
+      },
+      {
+       "nombre": "Manuel Arroyo Naranjo",
+       "hcp": 22.8
+      }
+     ]
+    },
+    {
+     "puesto": 7,
+     "equipo": "CUARTILLOS GOLF",
+     "total": 145,
+     "jugadores": [
+      {
+       "nombre": "Alvaro Aguirre Rodriguez",
+       "hcp": 5.6
+      },
+      {
+       "nombre": "David Sequera Merino",
+       "hcp": 10.8
+      },
+      {
+       "nombre": "Eduardo Buendia Pan",
+       "hcp": 12.5
+      },
+      {
+       "nombre": "Francisco Alvarez Oliva",
+       "hcp": 15.0
+      },
+      {
+       "nombre": "Alfonso Hidalgo Lopez De Ayala",
+       "hcp": 11.3
+      },
+      {
+       "nombre": "Francisco Hidalgo Lopez De Ayala",
+       "hcp": 12.2
+      }
+     ]
+    },
+    {
+     "puesto": 8,
+     "equipo": "LOS LUNES AL GOLF",
+     "total": 144,
+     "jugadores": [
+      {
+       "nombre": "Miguel Del Val Alonso",
+       "hcp": 12.9
+      },
+      {
+       "nombre": "Jose Maria Paños Tornero",
+       "hcp": 21.2
+      },
+      {
+       "nombre": "Hilario Colmenarejo Lara",
+       "hcp": 19.5
+      },
+      {
+       "nombre": "Jurgen Krux",
+       "hcp": 16.8
+      },
+      {
+       "nombre": "Ricardo Calviño Tilves",
+       "hcp": 13.9
+      },
+      {
+       "nombre": "Jose Maria De Antonio Chaves",
+       "hcp": 21.7
+      }
+     ]
+    },
+    {
+     "puesto": 9,
+     "equipo": "GOLF GETAFE",
+     "total": 142,
+     "jugadores": [
+      {
+       "nombre": "Jose Angel Rubio Ramiro",
+       "hcp": 11.5
+      },
+      {
+       "nombre": "Jose Manuel Gonzalez Civicos",
+       "hcp": 12.6
+      },
+      {
+       "nombre": "Jose Antonio Cordoba Simon",
+       "hcp": 12.8
+      },
+      {
+       "nombre": "Roberto Cordoba Torrente",
+       "hcp": 2.8
+      },
+      {
+       "nombre": "Jose David Rodriguez Diaz",
+       "hcp": 20.6
+      },
+      {
+       "nombre": "Javier Lopez Garcia",
+       "hcp": 16.1
+      }
+     ]
+    },
+    {
+     "puesto": 10,
+     "equipo": "TEAM&FRIENDS",
+     "total": 139,
+     "jugadores": [
+      {
+       "nombre": "Victor Manuel Moreno Perez",
+       "hcp": 11.8
+      },
+      {
+       "nombre": "Ignacio Oviedo Delgado",
+       "hcp": 14.8
+      },
+      {
+       "nombre": "Jose Ramon Laorden Pacheco",
+       "hcp": 14.7
+      },
+      {
+       "nombre": "Jorge Barrera Cordero",
+       "hcp": 19.9
+      },
+      {
+       "nombre": "Jesus Antonio Fernandez Benavente",
+       "hcp": 14.9
+      },
+      {
+       "nombre": "Miguel Angel Martinez Ibort",
+       "hcp": 19.0
+      }
+     ]
+    },
+    {
+     "puesto": 11,
+     "equipo": "GOLF DE GOLFOS",
+     "total": 137,
+     "jugadores": [
+      {
+       "nombre": "Cesar Roch Vergara",
+       "hcp": 20.2
+      },
+      {
+       "nombre": "Dario Mauricio Ocampo Aguirre",
+       "hcp": 23.5
+      },
+      {
+       "nombre": "Raul De La Flor Contreras",
+       "hcp": 15.8
+      },
+      {
+       "nombre": "Raul Leon Diez",
+       "hcp": 4.1
+      },
+      {
+       "nombre": "Alexis Rosa Pinedo",
+       "hcp": 20.1
+      },
+      {
+       "nombre": "Julian Morcillo Moreno",
+       "hcp": 24.4
+      }
+     ]
+    },
+    {
+     "puesto": 12,
+     "equipo": "APPROACH Y PUTT",
+     "total": 130,
+     "jugadores": [
+      {
+       "nombre": "Alvaro Sanz Alvarez",
+       "hcp": 12.0
+      },
+      {
+       "nombre": "Oscar Diaz Garcia",
+       "hcp": 24.5
+      },
+      {
+       "nombre": "Luis Miguel Castaño Nuñez",
+       "hcp": 15.1
+      },
+      {
+       "nombre": "Ivan Luis Ramiro",
+       "hcp": 10.0
+      },
+      {
+       "nombre": "Luis Alberto Puertas Pedrosa",
+       "hcp": 11.6
+      },
+      {
+       "nombre": "Vicente Lopez Porras",
+       "hcp": 23.9
+      }
+     ]
+    },
+    {
+     "puesto": 13,
+     "equipo": "SULTANES DEL SWING",
+     "total": 126,
+     "jugadores": [
+      {
+       "nombre": "Indalecio Muñoz Pardo",
+       "hcp": 19.3
+      },
+      {
+       "nombre": "Emilio Diaz Palomo",
+       "hcp": 12.5
+      },
+      {
+       "nombre": "Juan Antonio Sacristan Barrios",
+       "hcp": 8.1
+      },
+      {
+       "nombre": "David Pozo Ortega",
+       "hcp": 10.4
+      },
+      {
+       "nombre": "Juan Luis Salom Moreno",
+       "hcp": 18.0
+      },
+      {
+       "nombre": "Pablo Lario Gomez",
+       "hcp": 16.3
+      }
+     ]
+    },
+    {
+     "puesto": 14,
+     "equipo": "CLUB DE GOLF DE ARGANDA",
+     "total": 125,
+     "jugadores": [
+      {
+       "nombre": "Julian Bellisco Gonzalez",
+       "hcp": 16.5
+      },
+      {
+       "nombre": "Jose Ignacio Alonso Calzada",
+       "hcp": 13.0
+      },
+      {
+       "nombre": "Juan Carlos Garcia Tornero",
+       "hcp": 19.6
+      },
+      {
+       "nombre": "Javier Villalmanzo Bonilla",
+       "hcp": 21.2
+      },
+      {
+       "nombre": "Juan Carlos Ruiz Morales",
+       "hcp": 16.1
+      },
+      {
+       "nombre": "Francisco Garcia Ramirez",
+       "hcp": 13.2
+      }
+     ]
+    },
+    {
+     "puesto": 15,
+     "equipo": "AEPJG",
+     "total": 125,
+     "jugadores": [
+      {
+       "nombre": "Francisco Javier Hernandez Mateos",
+       "hcp": 18.4
+      },
+      {
+       "nombre": "Tomas Muñoz Montijano",
+       "hcp": 8.0
+      },
+      {
+       "nombre": "Alfonso Gutierrez De Teran Gonzalez",
+       "hcp": 23.1
+      },
+      {
+       "nombre": "Carlos Palomo Fernandez",
+       "hcp": 15.5
+      },
+      {
+       "nombre": "Carlos Lopez Portaña",
+       "hcp": 24.4
+      },
+      {
+       "nombre": "Jose Maria Sanjurjo Rubio",
+       "hcp": 23.3
+      }
+     ]
+    },
+    {
+     "puesto": 16,
+     "equipo": "SIERRA NORTE",
+     "total": 118,
+     "jugadores": [
+      {
+       "nombre": "Juan Antonio Madrid Miralles",
+       "hcp": 17.8
+      },
+      {
+       "nombre": "Maximino Fernandez Nava",
+       "hcp": 19.4
+      },
+      {
+       "nombre": "Maria Alonso Iriarte",
+       "hcp": 31.0
+      },
+      {
+       "nombre": "Antonio Moya Catena",
+       "hcp": 23.5
+      },
+      {
+       "nombre": "Jose Antonio Sanchez Paredes",
+       "hcp": 26.5
+      },
+      {
+       "nombre": "Jose Miguel Sanchez Mayoral",
+       "hcp": 17.6
+      }
+     ]
+    },
+    {
+     "puesto": 17,
+     "equipo": "OCTOPUS GOLF",
+     "total": 116,
+     "jugadores": [
+      {
+       "nombre": "Santiago Morales Portillo",
+       "hcp": 16.1
+      },
+      {
+       "nombre": "Jorge Navio Abad",
+       "hcp": 17.7
+      },
+      {
+       "nombre": "Fernando Garcia Mayo",
+       "hcp": 12.2
+      },
+      {
+       "nombre": "Raul Roldan Almunia",
+       "hcp": 18.5
+      },
+      {
+       "nombre": "Claudio Fernandez Barrios",
+       "hcp": 19.7
+      },
+      {
+       "nombre": "Alfredo Portillo Garcia",
+       "hcp": 28.4
+      }
+     ]
+    },
+    {
+     "puesto": 18,
+     "equipo": "DE PAR EN PAR",
+     "total": 115,
+     "jugadores": [
+      {
+       "nombre": "Isidro Martinez Gonzalez",
+       "hcp": 26.0
+      },
+      {
+       "nombre": "Angel España Herranz",
+       "hcp": 29.4
+      },
+      {
+       "nombre": "Luis De Frutos Fernandez",
+       "hcp": 23.9
+      },
+      {
+       "nombre": "Jose Villanueva Rabadan",
+       "hcp": 18.6
+      },
+      {
+       "nombre": "Cristian Monserrat Naranjo",
+       "hcp": 27.8
+      },
+      {
+       "nombre": "Beatriz Julia Alvarez",
+       "hcp": 26.5
+      }
+     ]
+    },
+    {
+     "puesto": 19,
+     "equipo": "CLUB DE GOLF PUERTA DEL SOL",
+     "total": 112,
+     "jugadores": [
+      {
+       "nombre": "Juan Madrid Gutierrez",
+       "hcp": 15.9
+      },
+      {
+       "nombre": "Agustina Maria Olarra Goiriena",
+       "hcp": 26.0
+      },
+      {
+       "nombre": "Pilar Diez Jimeno",
+       "hcp": 26.5
+      },
+      {
+       "nombre": "Frank Postiglioni Botana",
+       "hcp": 17.3
+      },
+      {
+       "nombre": "Diego Callejon Lirola",
+       "hcp": 26.5
+      },
+      {
+       "nombre": "Juan Domingo Corbalan Portillo",
+       "hcp": 25.5
+      }
+     ]
+    }
+   ],
+   "individual": [
+    {
+     "puesto": 1,
+     "nombre": "Maria Luisa Leyva Salmeron",
+     "hcp": 24.5,
+     "hcpJuego": 23,
+     "puntos": 31,
+     "equipo": "BANCO DE ESPAÑA"
+    },
+    {
+     "puesto": 2,
+     "nombre": "Maria Alonso Iriarte",
+     "hcp": 31.0,
+     "hcpJuego": 29,
+     "puntos": 24,
+     "equipo": "SIERRA NORTE"
+    },
+    {
+     "puesto": 3,
+     "nombre": "Cristina Lopez Diaz",
+     "hcp": 15.9,
+     "hcpJuego": 14,
+     "puntos": 23,
+     "equipo": "PUTT&DRIVE"
+    },
+    {
+     "puesto": 4,
+     "nombre": "Agustina Maria Olarra Goiriena",
+     "hcp": 26.0,
+     "hcpJuego": 24,
+     "puntos": 20,
+     "equipo": "CLUB DE GOLF PUERTA DEL SOL"
+    },
+    {
+     "puesto": 5,
+     "nombre": "Pilar Diez Jimeno",
+     "hcp": 26.5,
+     "hcpJuego": 25,
+     "puntos": 20,
+     "equipo": "CLUB DE GOLF PUERTA DEL SOL"
+    },
+    {
+     "puesto": 6,
+     "nombre": "Alicia Torrubia Diaz",
+     "hcp": 23.2,
+     "hcpJuego": 22,
+     "puntos": 18,
+     "equipo": "FORO 2000"
+    },
+    {
+     "puesto": 7,
+     "nombre": "Beatriz Julia Alvarez",
+     "hcp": 26.5,
+     "hcpJuego": 25,
+     "puntos": 16,
+     "equipo": "DE PAR EN PAR"
+    }
+   ],
+   "pdf": null,
+   "sinDatos": false
+  },
+  {
+   "id": 53003,
+   "nombre": "Superfinal Clubes Sin Campo Villaitana",
+   "campo": "Real Federacion de Golf de Madrid",
+   "fecha": "2023-12-16",
+   "equipos": [],
+   "individual": [],
+   "pdf": "https://www.nextcaddy.com/uploads/competiciones/pdf/3015693970_enfrentamientos_villaitana_-_clasificaciones_finales.pdf",
+   "sinDatos": false,
+   "pdfLocal": "docs/fuentes/csc-2023/53003-enfrentamientos_villaitana_-_clasificaciones_finales.pdf"
+  }
+ ]
+}
