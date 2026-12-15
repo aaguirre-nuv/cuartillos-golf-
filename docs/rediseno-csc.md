@@ -8,6 +8,10 @@ hecho se va anotando en [`ESTADO.md`](ESTADO.md); este documento es el destino, 
 > inscripciones en D1 por el Worker ([`inscripciones-csc.md`](inscripciones-csc.md)). Lo de la app es
 > provisional. Los requisitos que hay hasta ahora están justo debajo.
 
+> **2026-12-15 · histórico recuperado**: 2024 y 2025 en [`csc-historico.md`](csc-historico.md). Formato
+> distinto al de 2026 (fase por puntos Stableford y grupos de match play); el modelo de la reforma tiene
+> que poder guardar los tres años.
+
 ## Requisitos de la reforma (Álvaro, 2026-12-05)
 
 Sin construir; se definen y se construyen cuando llegue el momento.

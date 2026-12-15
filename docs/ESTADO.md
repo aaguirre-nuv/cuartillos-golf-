@@ -120,6 +120,10 @@ socios; en 2026, mediana de 5 registros por socio). Detalle en
 
 ## Lo siguiente (al cerrar el 2026-12-05)
 
+- **Histórico de las CSC 2024 y 2025 recuperado (2026-12-15):** de NextCaddy y del Gmail de Álvaro, en
+  [`csc-historico.md`](csc-historico.md) (formato de cada año y recorrido de Cuartillos). Datos en
+  `fuentes/nextcaddy-csc-2024.json`, `-2025.json` y los PDF de `fuentes/csc-2024/` y `csc-2025/`. Aún no en
+  la app (reforma de las CSC). Falta el partido con Foro 2000 del 16/06/2024.
 - **Tesorería (diseño, 2026-12-15):** cómo funciona el dinero del club y cómo montarlo con David en
   [`tesoreria.md`](tesoreria.md). Falta un extracto real y decidir lo de su apartado «Lo que hay que decidir».
 - **La Final se carga sin portátil (2026-12-15).** El Worker baja los Excel de resultados de golfdirecto
