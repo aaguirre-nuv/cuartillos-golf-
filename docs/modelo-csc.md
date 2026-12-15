@@ -177,9 +177,16 @@ La app prepararía:
 2. el texto del correo de cambios;
 3. la plantilla de elegibles.
 
-Con licencia, nombre y hándicap basta para casi todo. **Si la plantilla de elegibles pide DNI o teléfono,
-eso no va al repo**: iría en D1 solo para el comité, o se rellena a mano. Hay que ver la plantilla antes
-de decidirlo.
+Con licencia, nombre y hándicap basta para casi todo, **salvo la plantilla de elegibles**. Vista el
+2026-12-15 (la federación se la mandó a David el 12/02/2026; copia vacía en `privado/csc/`, fuera del repo):
+- **Cabecera:** club, liga (entre semana o fin de semana, una plantilla por liga), persona de contacto y
+  su teléfono.
+- **Hasta 30 filas:** licencia, nombre y dos apellidos, **teléfono y DNI**.
+
+DNI y teléfono **no van al repo nunca**. Se rellena una vez al año, más algún alta suelta. Dos opciones:
+1. **La app rellena licencia y nombre, y DNI y teléfono se ponen a mano.** Recomendada: no se guarda en
+   ningún sitio un dato que se usa una vez al año.
+2. **Se guardan en D1**, solo visibles con clave del comité, y la plantilla sale completa.
 
 **El dinero.** Una convocatoria cerrada dice quién juega cada encuentro, que es lo que necesita
 [`tesoreria.md`](tesoreria.md) para saber quién debe su green fee. La convocatoria no guarda importes: los
@@ -221,4 +228,5 @@ lleva la tesorería.
 5. **Alcance de cada temporada**: solo nuestros encuentros, o todos los de las dos ligas. El modelo admite
    las dos cosas, y para 2026 ya están todos. Recomiendo todos en adelante y, en 2022–2025, nuestros
    encuentros más las tablas que publica la federación.
-6. **DNI y teléfono**: si la plantilla de elegibles los pide, dónde se guardan (§5).
+6. **DNI y teléfono**, que la plantilla de elegibles sí pide: ponerlos a mano cada año (recomendado) o
+   guardarlos en D1 solo para el comité (§5).
