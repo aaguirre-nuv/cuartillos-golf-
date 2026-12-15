@@ -119,17 +119,153 @@ Cuartillos, Aupa, Colmenar Viejo): 3.º con 1,5 puntos.
 
 - El acta de la **semifinal de 2022** contra Sultanes del Swing (solo se publicó la de la final).
 - Resultados de las **finales de 2025** (Cuartillos no las jugó; NextCaddy no los tiene).
-- Leer partido a partido las actas en PDF de 2022 a 2025 para tener jugadores y resultado de cada
-  partido, como en 2026.
+- **Cuatro actas sin publicar** (ni en NextCaddy, ni en la web de la federación, ni en el correo):
+  El Fresnillo 17/09/2022 (4-0 a Team&Friends), El Encín 30/06/2024 (Foro 2000), Air Golf Club 13/07/2025
+  (GLX Golf) y Montealvar 16/09/2025 entre semana (Gentlemen's). Si alguien guardó las hojas, se añaden.
 - 2020 y 2021 son otros formatos: sus circulares están, sus resultados no se han buscado.
 
-## Acta de Montealvar, 28/09/2025 (leída de la imagen)
+## Partido a partido (2022 a 2025)
 
-Cuartillos – AEPJG, 0-4:
+Leído de las actas; los datos, en [`fuentes/csc-cuartillos-2022-2025.json`](fuentes/csc-cuartillos-2022-2025.json)
+(sin licencias ni hándicaps). Primero va la pareja o el jugador de Cuartillos. ✅ gana Cuartillos, ❌ pierde, ➖ empate.
 
-| Partido | Cuartillos | AEPJG | Ganador |
-|---|---|---|---|
-| Individual | Ignacio Cadarso | Tomás Muñoz Montijano | AEPJG 3&1 |
-| Individual | José Pablo Guil | Pedro Niembro Sandres | AEPJG 5&4 |
-| Fourball | José Antonio Santana y Ángel Santana | Jesús Pastor y Alfonso Gutiérrez de Terán | AEPJG 1 up |
-| Fourball | Javier Cervera y Thomas Dauterman | Óscar Carreira y Laureano Suárez del Canto | AEPJG 7&5 |
+**11 jun 2022 · Liga, grupo 2 · La Faisanera · contra Los Lunes al Golf** **2-2**
+
+- ✅ Individual: Álvaro Aguirre contra Néstor González, 2&1
+- ❌ Individual: Ángel Hernández contra Jesús Rodríguez Sacristán, 1 up
+- ✅ Fourball: Javier Chiralt y Pablo Enrique González contra Ricardo Calviño y Hilario Colmenarejo, 3&2
+- ❌ Fourball: Julio Enrique González y Javier López Gullón contra José María Paños y Pedro Blázquez, 2 up
+
+**2 jul 2022 · Liga, grupo 2 · El Encín · contra Foro 2000** **3-1**
+
+- ✅ Individual: Ignacio González contra Antonio Aboy, 2&1
+- ✅ Individual: Ignacio Casas contra José Antonio Montes, 3&2
+- ✅ Fourball: Alfonso Hidalgo y Ignacio Cadarso contra Daniel Hernán y Julián de Lago, 2&1
+- ❌ Fourball: David Sequera y Javier Cervera contra José Luis Saguar y Ángel Gabino Estebaranz, 1 up
+
+**17 sep 2022 · Liga, grupo 2 · El Fresnillo · contra Team&Friends** **4-0**
+
+- _Acta no publicada_
+
+**3 dic 2022 · Liga, semifinal · La Manga Club · contra Sultanes del Swing**
+
+- _Ganó Cuartillos (jugó la final); acta no publicada_
+
+**4 dic 2022 · Liga, final · La Manga Club · contra Arganda** **3-1**
+
+- ✅ Fourball: Álvaro Aguirre y Javier Chiralt contra Julián Bellisco y José María Grueso, 4/3
+- ✅ Fourball: David Sequera y Javier Cervera contra Juan Carlos Ruiz y Javier Villalmanzo, 1 up
+- ✅ Individual: Ignacio González contra Francisco García, 1 up
+- ❌ Individual: Ignacio Cadarso contra José Ignacio Alonso, 5/3
+
+**24 jun 2023 · Fin de semana, grupo 4 · Layos · contra Arganda** **1-3**
+
+- ❌ Individual: Ignacio Cadarso contra Francisco García, 6/5
+- ❌ Individual: Javier Arcos contra José Ignacio Alonso, 5/4
+- ✅ Fourball: Pablo Enrique González y Eduardo Buendía contra Julián Bellisco y Francisco Javier Hortal, 2/1
+- ❌ Fourball: Vicente López Calderón y Jesús Rodríguez Touceda contra Juan Carlos Ruiz y Juan Carlos García Tornero, 5/4
+
+**9 jul 2023 · Fin de semana, grupo 4 · Cabanillas · contra Somos Octopus** **4-0**
+
+- ✅ Individual: Álvaro Aguirre contra Lutgardo Jiménez, 3/1
+- ✅ Individual: Ignacio Casas contra Lutgardo Jiménez, 3/1
+- ✅ Fourball: Álvaro Montoya y Eduardo Buendía contra Fernando García Mayo y Javier de la Iglesia, 3/2
+- ✅ Fourball: Javier Cervera y Vicente López Calderón contra Jorge Navío y Claudio Fernández Barrios, 1 up
+- _El acta pone a Lutgardo Jiménez en los dos individuales_
+
+**16 sep 2023 · Fin de semana, grupo 4 · El Fresnillo · contra Sultanes del Swing** **1,5-2,5**
+
+- ➖ Individual: Ignacio Casas contra Mark Andrew Seton, A/S
+- ✅ Individual: Álvaro Montoya contra Juan Antonio Sacristán, 4/3
+- ❌ Fourball: Álvaro Nieto y Francisco Javier González Salvador contra Miguel Ángel Aguilera y Borja López Fondevila, 1 up
+- ❌ Fourball: Javier Cervera y Jesús Rodríguez Touceda contra Javier Sierra y David Pozo, 6/5
+
+**22 jun 2024 · Fin de semana, grupo 1 · Layos · contra Arganda** **2-2**
+
+- ✅ Individual: Eduardo Buendía contra José Luis Rodríguez, 7/5
+- ❌ Individual: Juan José González Salvador contra José María Grueso, 4/3
+- ❌ Fourball: Alejandro Arcos y Javier Arcos contra Juan Carlos Ruiz y Juan Carlos García Tornero, 2/1
+- ✅ Fourball: Francisco Álvarez y Francisco Javier González Salvador contra Julián Bellisco y Silvia Calvo, 4/3
+
+**30 jun 2024 · Fin de semana, grupo 1 · El Encín · contra Foro 2000** **1,5-2,5**
+
+- _Aplazado del 2/6; acta no publicada_
+
+**22 sep 2024 · Fin de semana, grupo 1 · El Fresnillo · contra Ingenieros Industriales** **3,5-0,5**
+
+- ➖ Individual: Carlos Maestro contra Carlos Peña, A/S
+- ✅ Individual: José Pablo Guil contra Javier Durán, 5/4 (retirada)
+- ✅ Fourball: Ángel Hernández y Ruslan Kochman contra Jaime Cardenal y Fabienne Lochet, 7/6
+- ✅ Fourball: Juan José González Salvador y Francisco Javier González Salvador contra Pablo Andina y Luis Alberto Domínguez, 1 up
+
+**30 abr 2025 · Entre semana, grupo 1 · El Encín · contra Aupa Golf** **4-0**
+
+- ✅ Individual: Carlos Maestro contra Andrés Sierra, 6/5
+- ✅ Individual: Alfonso Hidalgo contra Rafael Guillén, 6/5
+- ✅ Fourball: Eduardo Buendía y David Sequera contra Pedro Pablo Osuna y José Luis Rosado, 2/1
+- ✅ Fourball: Antonio Carmona y Juan Luis Sanz Hurtado contra Antonio Martínez Santana y José Luis Duque, 6/5
+
+**20 may 2025 · Entre semana, grupo 1 · Layos · contra Colmenar Viejo** **1-3**
+
+- ❌ Individual: Ignacio González contra Abel Recuero, 3/2
+- ❌ Individual: David Sequera contra Julián Gómez Berrocal, 1 up
+- ✅ Fourball: Javier Chiralt y Juan Luis Sanz Hurtado contra Juan Millán y Santiago Sánchez Ferrer, 9/8
+- ❌ Fourball: Antonio Carmona y Jesús Rodríguez Touceda contra Jesús Salinas y Mariano Berzosa, 5/3
+
+**13 jul 2025 · Fin de semana, grupo 4 · Air Golf Club · contra GLX Golf** **1-3**
+
+- _Acta no publicada_
+
+**7 sep 2025 · Fin de semana, grupo 4 · La Faisanera · contra Putt&Drive** **1,5-2,5**
+
+- ❌ Individual: Ignacio Cadarso contra Cristina López, 2 up
+- ❌ Individual: José Pablo Guil contra Francisco Herencias, 4&3
+- ✅ Fourball: Francisco Álvarez y Julio Enrique González contra David González García y Manuel Rodríguez Núñez, 4&2
+- ➖ Fourball: Javier Cervera y Vicente López Calderón contra Ignacio Yágüez y Patricia Largo, A/S
+
+**16 sep 2025 · Entre semana, grupo 1 · Montealvar · contra Gentlemen's** **2-2**
+
+- _Acta no publicada_
+
+**28 sep 2025 · Fin de semana, grupo 4 · Montealvar · contra AEPJG** **0-4**
+
+- ❌ Individual: Ignacio Cadarso contra Tomás Muñoz Montijano, 3&1
+- ❌ Individual: José Pablo Guil contra Pedro Niembro, 5&4
+- ❌ Fourball: José Antonio Santana y Ángel Santana contra Jesús Pastor y Alfonso Gutiérrez de Terán, 1 up
+- ❌ Fourball: Javier Cervera y Thomas Dauterman contra Óscar Carreira y Laureano Suárez del Canto, 7&5
+- _Acta escaneada, leída de la imagen_
+
+### Balance de cada jugador (partidos con acta)
+
+| Jugador | Partidos | Ganados | Empatados | Perdidos | Puntos |
+|---|---|---|---|---|---|
+| Eduardo Buendía | 4 | 4 | 0 | 0 | 4 |
+| Javier Chiralt | 3 | 3 | 0 | 0 | 3 |
+| Álvaro Aguirre | 3 | 3 | 0 | 0 | 3 |
+| Javier Cervera | 6 | 2 | 1 | 3 | 2,5 |
+| Ignacio Casas | 3 | 2 | 1 | 0 | 2,5 |
+| David Sequera | 4 | 2 | 0 | 2 | 2 |
+| Francisco Javier González Salvador | 3 | 2 | 0 | 1 | 2 |
+| Ignacio González | 3 | 2 | 0 | 1 | 2 |
+| Alfonso Hidalgo | 2 | 2 | 0 | 0 | 2 |
+| Francisco Álvarez | 2 | 2 | 0 | 0 | 2 |
+| Juan Luis Sanz Hurtado | 2 | 2 | 0 | 0 | 2 |
+| Pablo Enrique González | 2 | 2 | 0 | 0 | 2 |
+| Álvaro Montoya | 2 | 2 | 0 | 0 | 2 |
+| Vicente López Calderón | 3 | 1 | 1 | 1 | 1,5 |
+| Carlos Maestro | 2 | 1 | 1 | 0 | 1,5 |
+| Ignacio Cadarso | 5 | 1 | 0 | 4 | 1 |
+| José Pablo Guil | 3 | 1 | 0 | 2 | 1 |
+| Antonio Carmona | 2 | 1 | 0 | 1 | 1 |
+| Juan José González Salvador | 2 | 1 | 0 | 1 | 1 |
+| Julio Enrique González | 2 | 1 | 0 | 1 | 1 |
+| Ángel Hernández | 2 | 1 | 0 | 1 | 1 |
+| Ruslan Kochman | 1 | 1 | 0 | 0 | 1 |
+| Jesús Rodríguez Touceda | 3 | 0 | 0 | 3 | 0 |
+| Javier Arcos | 2 | 0 | 0 | 2 | 0 |
+| Alejandro Arcos | 1 | 0 | 0 | 1 | 0 |
+| Javier López Gullón | 1 | 0 | 0 | 1 | 0 |
+| José Antonio Santana | 1 | 0 | 0 | 1 | 0 |
+| Thomas Dauterman | 1 | 0 | 0 | 1 | 0 |
+| Álvaro Nieto | 1 | 0 | 0 | 1 | 0 |
+| Ángel Santana | 1 | 0 | 0 | 1 | 0 |
