@@ -120,7 +120,7 @@ socios; en 2026, mediana de 5 registros por socio). Detalle en
 
 ## Lo siguiente (al cerrar el 2026-12-05)
 
-- **Histórico de las CSC 2022 a 2025 recuperado (2026-12-15):** de NextCaddy, del Gmail de Álvaro y de
+- **Histórico de las CSC 2022 a 2026 recuperado (2026-12-15), partido a partido** en `fuentes/csc-cuartillos-2022-2026.json`: de NextCaddy, del Gmail de Álvaro y de
   la web de la Federación de Madrid (comité de Clubes sin Campo: circulares de 2015 a 2026, rankings y
   resultados de match play), en [`csc-historico.md`](csc-historico.md). **Cuartillos ganó la Liga de
   2022** (final en La Manga, 3-1 a Arganda). Datos en `fuentes/nextcaddy-csc-<año>.json`, `fuentes/csc-<año>/`

@@ -1,0 +1,1854 @@
+{
+ "nota": "Enfrentamientos de Cuartillos en las Ligas de Clubes sin Campo 2022-2026, leídos de las actas. puntos y ups: [Cuartillos, rival]. Ver docs/csc-historico.md. 2026 sale de las actas de NextCaddy (docs/fuentes/nextcaddy-2026.json).",
+ "enfrentamientos": [
+  {
+   "temporada": 2022,
+   "liga": "unica",
+   "fase": "grupo 2",
+   "fecha": "2022-06-11",
+   "campo": "La Faisanera",
+   "rival": "Los Lunes al Golf",
+   "puntos": [
+    2,
+    2
+   ],
+   "ups": [
+    5,
+    3
+   ],
+   "fuente": "fuentes/csc-2022/42232-resultados_1ª_ronda_match_play_(actas).pdf",
+   "partidos": [
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Álvaro Aguirre"
+     ],
+     "rival": [
+      "Néstor González"
+     ],
+     "gana": "cuartillos",
+     "resultado": "2&1"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Ángel Hernández"
+     ],
+     "rival": [
+      "Jesús Rodríguez Sacristán"
+     ],
+     "gana": "rival",
+     "resultado": "1 up"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Javier Chiralt",
+      "Pablo Enrique González"
+     ],
+     "rival": [
+      "Ricardo Calviño",
+      "Hilario Colmenarejo"
+     ],
+     "gana": "cuartillos",
+     "resultado": "3&2"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Julio Enrique González",
+      "Javier López Gullón"
+     ],
+     "rival": [
+      "José María Paños",
+      "Pedro Blázquez"
+     ],
+     "gana": "rival",
+     "resultado": "2 up"
+    }
+   ]
+  },
+  {
+   "temporada": 2022,
+   "liga": "unica",
+   "fase": "grupo 2",
+   "fecha": "2022-07-02",
+   "campo": "El Encín",
+   "rival": "Foro 2000",
+   "puntos": [
+    3,
+    1
+   ],
+   "ups": [
+    7,
+    1
+   ],
+   "fuente": "fuentes/csc-2022/42233-071219030105.pdf.pdf",
+   "partidos": [
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Ignacio González"
+     ],
+     "rival": [
+      "Antonio Aboy"
+     ],
+     "gana": "cuartillos",
+     "resultado": "2&1"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Ignacio Casas"
+     ],
+     "rival": [
+      "José Antonio Montes"
+     ],
+     "gana": "cuartillos",
+     "resultado": "3&2"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Alfonso Hidalgo",
+      "Ignacio Cadarso"
+     ],
+     "rival": [
+      "Daniel Hernán",
+      "Julián de Lago"
+     ],
+     "gana": "cuartillos",
+     "resultado": "2&1"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "David Sequera",
+      "Javier Cervera"
+     ],
+     "rival": [
+      "José Luis Saguar",
+      "Ángel Gabino Estebaranz"
+     ],
+     "gana": "rival",
+     "resultado": "1 up"
+    }
+   ]
+  },
+  {
+   "temporada": 2022,
+   "liga": "unica",
+   "fase": "grupo 2",
+   "fecha": "2022-09-17",
+   "campo": "El Fresnillo",
+   "rival": "Team&Friends",
+   "puntos": [
+    4,
+    0
+   ],
+   "ups": [
+    14,
+    0
+   ],
+   "fuente": "fuentes/rfgm-csc/2022-circuito-resultados-fase-match-play.pdf",
+   "partidos": null,
+   "nota": "Acta no publicada"
+  },
+  {
+   "temporada": 2022,
+   "liga": "unica",
+   "fase": "semifinal",
+   "fecha": "2022-12-03",
+   "campo": "La Manga Club",
+   "rival": "Sultanes del Swing",
+   "puntos": null,
+   "ups": null,
+   "fuente": null,
+   "partidos": null,
+   "nota": "Ganó Cuartillos (jugó la final); acta no publicada"
+  },
+  {
+   "temporada": 2022,
+   "liga": "unica",
+   "fase": "final",
+   "fecha": "2022-12-04",
+   "campo": "La Manga Club",
+   "rival": "Arganda",
+   "puntos": [
+    3,
+    1
+   ],
+   "ups": null,
+   "fuente": "fuentes/csc-2022/46723-clasificacion_final.pdf",
+   "partidos": [
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Álvaro Aguirre",
+      "Javier Chiralt"
+     ],
+     "rival": [
+      "Julián Bellisco",
+      "José María Grueso"
+     ],
+     "gana": "cuartillos",
+     "resultado": "4/3"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "David Sequera",
+      "Javier Cervera"
+     ],
+     "rival": [
+      "Juan Carlos Ruiz",
+      "Javier Villalmanzo"
+     ],
+     "gana": "cuartillos",
+     "resultado": "1 up"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Ignacio González"
+     ],
+     "rival": [
+      "Francisco García"
+     ],
+     "gana": "cuartillos",
+     "resultado": "1 up"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Ignacio Cadarso"
+     ],
+     "rival": [
+      "José Ignacio Alonso"
+     ],
+     "gana": "rival",
+     "resultado": "5/3"
+    }
+   ]
+  },
+  {
+   "temporada": 2023,
+   "liga": "FS",
+   "fase": "grupo 4",
+   "fecha": "2023-06-24",
+   "campo": "Layos",
+   "rival": "Arganda",
+   "puntos": [
+    1,
+    3
+   ],
+   "ups": [
+    2,
+    16
+   ],
+   "fuente": "fuentes/rfgm-csc/2023-circuito-actas-layos-24-junio-fs.pdf",
+   "partidos": [
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Ignacio Cadarso"
+     ],
+     "rival": [
+      "Francisco García"
+     ],
+     "gana": "rival",
+     "resultado": "6/5"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Javier Arcos"
+     ],
+     "rival": [
+      "José Ignacio Alonso"
+     ],
+     "gana": "rival",
+     "resultado": "5/4"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Pablo Enrique González",
+      "Eduardo Buendía"
+     ],
+     "rival": [
+      "Julián Bellisco",
+      "Francisco Javier Hortal"
+     ],
+     "gana": "cuartillos",
+     "resultado": "2/1"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Vicente López Calderón",
+      "Jesús Rodríguez Touceda"
+     ],
+     "rival": [
+      "Juan Carlos Ruiz",
+      "Juan Carlos García Tornero"
+     ],
+     "gana": "rival",
+     "resultado": "5/4"
+    }
+   ]
+  },
+  {
+   "temporada": 2023,
+   "liga": "FS",
+   "fase": "grupo 4",
+   "fecha": "2023-07-09",
+   "campo": "Cabanillas",
+   "rival": "Somos Octopus",
+   "puntos": [
+    4,
+    0
+   ],
+   "ups": [
+    10,
+    0
+   ],
+   "fuente": "fuentes/rfgm-csc/2023-circuito-actas-cabanillas-9-julio-fs.pdf",
+   "nota": "El acta pone a Lutgardo Jiménez en los dos individuales",
+   "partidos": [
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Álvaro Aguirre"
+     ],
+     "rival": [
+      "Lutgardo Jiménez"
+     ],
+     "gana": "cuartillos",
+     "resultado": "3/1"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Ignacio Casas"
+     ],
+     "rival": [
+      "Lutgardo Jiménez"
+     ],
+     "gana": "cuartillos",
+     "resultado": "3/1"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Álvaro Montoya",
+      "Eduardo Buendía"
+     ],
+     "rival": [
+      "Fernando García Mayo",
+      "Javier de la Iglesia"
+     ],
+     "gana": "cuartillos",
+     "resultado": "3/2"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Javier Cervera",
+      "Vicente López Calderón"
+     ],
+     "rival": [
+      "Jorge Navío",
+      "Claudio Fernández Barrios"
+     ],
+     "gana": "cuartillos",
+     "resultado": "1 up"
+    }
+   ]
+  },
+  {
+   "temporada": 2023,
+   "liga": "FS",
+   "fase": "grupo 4",
+   "fecha": "2023-09-16",
+   "campo": "El Fresnillo",
+   "rival": "Sultanes del Swing",
+   "puntos": [
+    1.5,
+    2.5
+   ],
+   "ups": [
+    4,
+    7
+   ],
+   "fuente": "fuentes/csc-2023/51625-actas_el_fresnillo_web.pdf",
+   "partidos": [
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Ignacio Casas"
+     ],
+     "rival": [
+      "Mark Andrew Seton"
+     ],
+     "gana": "empate",
+     "resultado": "A/S"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Álvaro Montoya"
+     ],
+     "rival": [
+      "Juan Antonio Sacristán"
+     ],
+     "gana": "cuartillos",
+     "resultado": "4/3"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Álvaro Nieto",
+      "Francisco Javier González Salvador"
+     ],
+     "rival": [
+      "Miguel Ángel Aguilera",
+      "Borja López Fondevila"
+     ],
+     "gana": "rival",
+     "resultado": "1 up"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Javier Cervera",
+      "Jesús Rodríguez Touceda"
+     ],
+     "rival": [
+      "Javier Sierra",
+      "David Pozo"
+     ],
+     "gana": "rival",
+     "resultado": "6/5"
+    }
+   ]
+  },
+  {
+   "temporada": 2024,
+   "liga": "FS",
+   "fase": "grupo 1",
+   "fecha": "2024-06-22",
+   "campo": "Layos",
+   "rival": "Arganda",
+   "puntos": [
+    2,
+    2
+   ],
+   "ups": [
+    11,
+    6
+   ],
+   "fuente": "fuentes/csc-2024/53501-actas_layos_(1_hoja).pdf",
+   "partidos": [
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Eduardo Buendía"
+     ],
+     "rival": [
+      "José Luis Rodríguez"
+     ],
+     "gana": "cuartillos",
+     "resultado": "7/5"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Juan José González Salvador"
+     ],
+     "rival": [
+      "José María Grueso"
+     ],
+     "gana": "rival",
+     "resultado": "4/3"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Alejandro Arcos",
+      "Javier Arcos"
+     ],
+     "rival": [
+      "Juan Carlos Ruiz",
+      "Juan Carlos García Tornero"
+     ],
+     "gana": "rival",
+     "resultado": "2/1"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Francisco Álvarez",
+      "Francisco Javier González Salvador"
+     ],
+     "rival": [
+      "Julián Bellisco",
+      "Silvia Calvo"
+     ],
+     "gana": "cuartillos",
+     "resultado": "4/3"
+    }
+   ]
+  },
+  {
+   "temporada": 2024,
+   "liga": "FS",
+   "fase": "grupo 1",
+   "fecha": "2024-06-30",
+   "campo": "El Encín",
+   "rival": "Foro 2000",
+   "puntos": [
+    1.5,
+    2.5
+   ],
+   "ups": [
+    3,
+    6
+   ],
+   "fuente": "fuentes/rfgm-csc/2024-circuito-enfrentamientos-liga-csc-fin-de-semana.pdf",
+   "partidos": null,
+   "nota": "Aplazado del 2/6; acta no publicada"
+  },
+  {
+   "temporada": 2024,
+   "liga": "FS",
+   "fase": "grupo 1",
+   "fecha": "2024-09-22",
+   "campo": "El Fresnillo",
+   "rival": "Ingenieros Industriales",
+   "puntos": [
+    3.5,
+    0.5
+   ],
+   "ups": [
+    13,
+    0
+   ],
+   "fuente": "fuentes/csc-2024/57920-actas_el_fresnillo_2209_1hoja.pdf",
+   "partidos": [
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Carlos Maestro"
+     ],
+     "rival": [
+      "Carlos Peña"
+     ],
+     "gana": "empate",
+     "resultado": "A/S"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "José Pablo Guil"
+     ],
+     "rival": [
+      "Javier Durán"
+     ],
+     "gana": "cuartillos",
+     "resultado": "5/4 (retirada)"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Ángel Hernández",
+      "Ruslan Kochman"
+     ],
+     "rival": [
+      "Jaime Cardenal",
+      "Fabienne Lochet"
+     ],
+     "gana": "cuartillos",
+     "resultado": "7/6"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Juan José González Salvador",
+      "Francisco Javier González Salvador"
+     ],
+     "rival": [
+      "Pablo Andina",
+      "Luis Alberto Domínguez"
+     ],
+     "gana": "cuartillos",
+     "resultado": "1 up"
+    }
+   ]
+  },
+  {
+   "temporada": 2025,
+   "liga": "ES",
+   "fase": "grupo 1",
+   "fecha": "2025-04-30",
+   "campo": "El Encín",
+   "rival": "Aupa Golf",
+   "puntos": [
+    4,
+    0
+   ],
+   "ups": [
+    20,
+    0
+   ],
+   "fuente": "fuentes/csc-2025/59943-csc_2025_actas_encin_e_s_1_hoja.pdf",
+   "partidos": [
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Carlos Maestro"
+     ],
+     "rival": [
+      "Andrés Sierra"
+     ],
+     "gana": "cuartillos",
+     "resultado": "6/5"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Alfonso Hidalgo"
+     ],
+     "rival": [
+      "Rafael Guillén"
+     ],
+     "gana": "cuartillos",
+     "resultado": "6/5"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Eduardo Buendía",
+      "David Sequera"
+     ],
+     "rival": [
+      "Pedro Pablo Osuna",
+      "José Luis Rosado"
+     ],
+     "gana": "cuartillos",
+     "resultado": "2/1"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Antonio Carmona",
+      "Juan Luis Sanz Hurtado"
+     ],
+     "rival": [
+      "Antonio Martínez Santana",
+      "José Luis Duque"
+     ],
+     "gana": "cuartillos",
+     "resultado": "6/5"
+    }
+   ]
+  },
+  {
+   "temporada": 2025,
+   "liga": "ES",
+   "fase": "grupo 1",
+   "fecha": "2025-05-20",
+   "campo": "Layos",
+   "rival": "Colmenar Viejo",
+   "puntos": [
+    1,
+    3
+   ],
+   "ups": [
+    9,
+    9
+   ],
+   "fuente": "fuentes/csc-2025/59944-actas_layos_2005_1_hoja.pdf",
+   "partidos": [
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Ignacio González"
+     ],
+     "rival": [
+      "Abel Recuero"
+     ],
+     "gana": "rival",
+     "resultado": "3/2"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "David Sequera"
+     ],
+     "rival": [
+      "Julián Gómez Berrocal"
+     ],
+     "gana": "rival",
+     "resultado": "1 up"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Javier Chiralt",
+      "Juan Luis Sanz Hurtado"
+     ],
+     "rival": [
+      "Juan Millán",
+      "Santiago Sánchez Ferrer"
+     ],
+     "gana": "cuartillos",
+     "resultado": "9/8"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Antonio Carmona",
+      "Jesús Rodríguez Touceda"
+     ],
+     "rival": [
+      "Jesús Salinas",
+      "Mariano Berzosa"
+     ],
+     "gana": "rival",
+     "resultado": "5/3"
+    }
+   ]
+  },
+  {
+   "temporada": 2025,
+   "liga": "FS",
+   "fase": "grupo 4",
+   "fecha": "2025-07-13",
+   "campo": "Air Golf Club",
+   "rival": "GLX Golf",
+   "puntos": [
+    1,
+    3
+   ],
+   "ups": [
+    3,
+    10
+   ],
+   "fuente": "fuentes/rfgm-csc/2025-circuito-cuadro-match-play-csc-fin-de-semana-2025.pdf",
+   "partidos": null,
+   "nota": "Acta no publicada"
+  },
+  {
+   "temporada": 2025,
+   "liga": "FS",
+   "fase": "grupo 4",
+   "fecha": "2025-09-07",
+   "campo": "La Faisanera",
+   "rival": "Putt&Drive",
+   "puntos": [
+    1.5,
+    2.5
+   ],
+   "ups": [
+    4,
+    6
+   ],
+   "fuente": "fuentes/csc-2025/59939-actas_csc_faisanera.pdf",
+   "partidos": [
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Ignacio Cadarso"
+     ],
+     "rival": [
+      "Cristina López"
+     ],
+     "gana": "rival",
+     "resultado": "2 up"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "José Pablo Guil"
+     ],
+     "rival": [
+      "Francisco Herencias"
+     ],
+     "gana": "rival",
+     "resultado": "4&3"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Francisco Álvarez",
+      "Julio Enrique González"
+     ],
+     "rival": [
+      "David González García",
+      "Manuel Rodríguez Núñez"
+     ],
+     "gana": "cuartillos",
+     "resultado": "4&2"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Javier Cervera",
+      "Vicente López Calderón"
+     ],
+     "rival": [
+      "Ignacio Yágüez",
+      "Patricia Largo"
+     ],
+     "gana": "empate",
+     "resultado": "A/S"
+    }
+   ]
+  },
+  {
+   "temporada": 2025,
+   "liga": "ES",
+   "fase": "grupo 1",
+   "fecha": "2025-09-16",
+   "campo": "Montealvar",
+   "rival": "Gentlemen's",
+   "puntos": [
+    2,
+    2
+   ],
+   "ups": [
+    11,
+    6
+   ],
+   "fuente": "fuentes/rfgm-csc/2025-circuito-cuadro-match-play-csc-entre-semana-2025.pdf",
+   "partidos": null,
+   "nota": "Acta no publicada"
+  },
+  {
+   "temporada": 2025,
+   "liga": "FS",
+   "fase": "grupo 4",
+   "fecha": "2025-09-28",
+   "campo": "Montealvar",
+   "rival": "AEPJG",
+   "puntos": [
+    0,
+    4
+   ],
+   "ups": [
+    0,
+    16
+   ],
+   "fuente": "fuentes/csc-2025/59940-actas_montealvar_280925_csc-fs.pdf",
+   "nota": "Acta escaneada, leída de la imagen",
+   "partidos": [
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Ignacio Cadarso"
+     ],
+     "rival": [
+      "Tomás Muñoz Montijano"
+     ],
+     "gana": "rival",
+     "resultado": "3&1"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "José Pablo Guil"
+     ],
+     "rival": [
+      "Pedro Niembro"
+     ],
+     "gana": "rival",
+     "resultado": "5&4"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "José Antonio Santana",
+      "Ángel Santana"
+     ],
+     "rival": [
+      "Jesús Pastor",
+      "Alfonso Gutiérrez de Terán"
+     ],
+     "gana": "rival",
+     "resultado": "1 up"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Javier Cervera",
+      "Thomas Dauterman"
+     ],
+     "rival": [
+      "Óscar Carreira",
+      "Laureano Suárez del Canto"
+     ],
+     "gana": "rival",
+     "resultado": "7&5"
+    }
+   ]
+  },
+  {
+   "temporada": 2026,
+   "liga": "ES",
+   "fase": "grupo 3",
+   "fecha": "2026-04-16",
+   "campo": "B.A. de Torrejón",
+   "rival": "Foro 2000",
+   "puntos": [
+    2,
+    1
+   ],
+   "ups": [
+    7,
+    0
+   ],
+   "fuente": "fuentes/nextcaddy-2026.json (NextCaddy 69262)",
+   "partidos": [
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Álvaro Montoya",
+      "Alfonso Hidalgo"
+     ],
+     "rival": [
+      "Fco. Javier Garcia-Quijada Luaces",
+      "Fernando Martull Fariñas"
+     ],
+     "gana": "empate",
+     "resultado": "A/S"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Javier Chiralt",
+      "Álvaro Aguirre"
+     ],
+     "rival": [
+      "Ignacio Pisani Seoane",
+      "Felipe Agustin Pisani Seoane"
+     ],
+     "gana": "cuartillos",
+     "resultado": "7&5"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Juan José González Salvador",
+      "Jesús Rodríguez Touceda"
+     ],
+     "rival": [
+      "Jose Lillo Rayero",
+      "Almudena De Santiago Peña"
+     ],
+     "gana": "empate",
+     "resultado": "A/S"
+    }
+   ]
+  },
+  {
+   "temporada": 2026,
+   "liga": "FS",
+   "fase": "grupo 5",
+   "fecha": "2026-04-18",
+   "campo": "Montealvar",
+   "rival": "Approach y Putt",
+   "puntos": [
+    2,
+    1
+   ],
+   "ups": [
+    4,
+    3
+   ],
+   "fuente": "fuentes/nextcaddy-2026.json (NextCaddy 69419)",
+   "partidos": [
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Ángel Hernández"
+     ],
+     "rival": [
+      "Francisco Jose Sastre Gutierrez"
+     ],
+     "gana": "cuartillos",
+     "resultado": "1UP"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Alejandro Arcos",
+      "Javier Arcos"
+     ],
+     "rival": [
+      "Ivan Luis Ramiro",
+      "David Duran Perez"
+     ],
+     "gana": "rival",
+     "resultado": "3&1"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Francisco Hidalgo",
+      "Santiago Díaz"
+     ],
+     "rival": [
+      "David Escudero Carmona",
+      "Javier Romo Martinez"
+     ],
+     "gana": "cuartillos",
+     "resultado": "3&2"
+    }
+   ]
+  },
+  {
+   "temporada": 2026,
+   "liga": "ES",
+   "fase": "grupo 3",
+   "fecha": "2026-04-30",
+   "campo": "La Faisanera",
+   "rival": "Grow Golf",
+   "puntos": [
+    2,
+    1
+   ],
+   "ups": [
+    7,
+    3
+   ],
+   "fuente": "fuentes/nextcaddy-2026.json (NextCaddy 69696)",
+   "partidos": [
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Carlos Maestro",
+      "David Sequera"
+     ],
+     "rival": [
+      "Emmanuel Marchand",
+      "Alfonso Perez Ferreiro"
+     ],
+     "gana": "cuartillos",
+     "resultado": "2&1"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Álvaro Aguirre",
+      "Javier Chiralt"
+     ],
+     "rival": [
+      "Jorge Chamochin Escribano",
+      "Fco. Javier Fernandez Alvaro"
+     ],
+     "gana": "cuartillos",
+     "resultado": "5&3"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Julio Enrique González",
+      "Jesús Rodríguez Touceda"
+     ],
+     "rival": [
+      "Angel Jimenez Bariñaga",
+      "Luis Maria Giaretta Roncal"
+     ],
+     "gana": "rival",
+     "resultado": "3&2"
+    }
+   ]
+  },
+  {
+   "temporada": 2026,
+   "liga": "FS",
+   "fase": "grupo 5",
+   "fecha": "2026-05-09",
+   "campo": "El Robledal Golf",
+   "rival": "Putt & Drive",
+   "puntos": [
+    2,
+    1
+   ],
+   "ups": [
+    8,
+    4
+   ],
+   "fuente": "fuentes/nextcaddy-2026.json (NextCaddy 70293)",
+   "partidos": [
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "José Pablo Guil"
+     ],
+     "rival": [
+      "Fernando Chaparro Reboredo"
+     ],
+     "gana": "cuartillos",
+     "resultado": "4&2"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Ángel Santana",
+      "José Antonio Santana"
+     ],
+     "rival": [
+      "Alberto Ruiz Lopez",
+      "Carlos Roos Peñaloza"
+     ],
+     "gana": "cuartillos",
+     "resultado": "4&3"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Jorge Alberto Martínez",
+      "Francisco Javier González Salvador"
+     ],
+     "rival": [
+      "Cristina Lopez Diaz",
+      "Francisco Herencias Lopez"
+     ],
+     "gana": "rival",
+     "resultado": "4&3"
+    }
+   ]
+  },
+  {
+   "temporada": 2026,
+   "liga": "ES",
+   "fase": "grupo 3",
+   "fecha": "2026-05-14",
+   "campo": "El Robledal Golf",
+   "rival": "Club El Estudiante",
+   "puntos": [
+    1,
+    2
+   ],
+   "ups": [
+    3,
+    5
+   ],
+   "fuente": "fuentes/nextcaddy-2026.json (NextCaddy 70423)",
+   "partidos": [
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Alfonso Hidalgo",
+      "Javier Chiralt"
+     ],
+     "rival": [
+      "Alvaro Hernandez Ruiz",
+      "Diego Zulueta Piastra"
+     ],
+     "gana": "rival",
+     "resultado": "3&1"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Antonio Carmona",
+      "Julio Enrique González"
+     ],
+     "rival": [
+      "Pablo Segura Barranco",
+      "Carlos Alberto Calderon Ramos"
+     ],
+     "gana": "cuartillos",
+     "resultado": "3&1"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Juan José González Salvador",
+      "Jesús Rodríguez Touceda"
+     ],
+     "rival": [
+      "Ignacio Bel Lizarraga",
+      "Damaso Nef Gonzalez"
+     ],
+     "gana": "rival",
+     "resultado": "2&1"
+    }
+   ]
+  },
+  {
+   "temporada": 2026,
+   "liga": "FS",
+   "fase": "grupo 5",
+   "fecha": "2026-05-23",
+   "campo": "Palomarejos",
+   "rival": "Foro 2000",
+   "puntos": [
+    2,
+    1
+   ],
+   "ups": [
+    3,
+    0
+   ],
+   "fuente": "fuentes/nextcaddy-2026.json (NextCaddy 70759)",
+   "partidos": [
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "José Pablo Guil"
+     ],
+     "rival": [
+      "Daniel Hernan Cristobal"
+     ],
+     "gana": "cuartillos",
+     "resultado": "3&1"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Francisco Álvarez",
+      "Vicente López Calderón"
+     ],
+     "rival": [
+      "Ruben Sanchez Diaz",
+      "Cristian Camiña Montes"
+     ],
+     "gana": "empate",
+     "resultado": "A/S"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Santiago Díaz",
+      "Francisco Javier González Salvador"
+     ],
+     "rival": [
+      "Luis Gutierrez Meyer",
+      "Mario Torices Fernandez"
+     ],
+     "gana": "empate",
+     "resultado": "A/S"
+    }
+   ]
+  },
+  {
+   "temporada": 2026,
+   "liga": "ES",
+   "fase": "grupo 3",
+   "fecha": "2026-06-04",
+   "campo": "Air Golf Club",
+   "rival": "Foro 2000",
+   "puntos": [
+    2,
+    4
+   ],
+   "ups": [
+    8,
+    15
+   ],
+   "fuente": "fuentes/nextcaddy-2026.json (NextCaddy 71146)",
+   "partidos": [
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Álvaro Montoya"
+     ],
+     "rival": [
+      "David Lopez Gallardo"
+     ],
+     "gana": "cuartillos",
+     "resultado": "4&3"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Álvaro Aguirre"
+     ],
+     "rival": [
+      "Fco. Javier Garcia-Quijada Luaces"
+     ],
+     "gana": "cuartillos",
+     "resultado": "4&2"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Alfonso Hidalgo"
+     ],
+     "rival": [
+      "Alvaro Lopez Montaña"
+     ],
+     "gana": "rival",
+     "resultado": "2&1"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "David Sequera"
+     ],
+     "rival": [
+      "Jose Lillo Rayero"
+     ],
+     "gana": "rival",
+     "resultado": "3&2"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Julio Enrique González"
+     ],
+     "rival": [
+      "Alejandro Lopez Montaña"
+     ],
+     "gana": "rival",
+     "resultado": "7&6"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Juan José González Salvador"
+     ],
+     "rival": [
+      "Felix Garrido Morcillo"
+     ],
+     "gana": "rival",
+     "resultado": "3&2"
+    }
+   ]
+  },
+  {
+   "temporada": 2026,
+   "liga": "FS",
+   "fase": "grupo 5",
+   "fecha": "2026-06-13",
+   "campo": "Layos",
+   "rival": "Approach y Putt",
+   "puntos": [
+    2.5,
+    2.5
+   ],
+   "ups": [
+    5,
+    6
+   ],
+   "fuente": "fuentes/nextcaddy-2026.json (NextCaddy 71166)",
+   "partidos": [
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Ángel Hernández"
+     ],
+     "rival": [
+      "Carlos Casal Cañizares"
+     ],
+     "gana": "rival",
+     "resultado": "5&3"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Jaime Villanueva"
+     ],
+     "rival": [
+      "Daniel Rodriguez Martinez"
+     ],
+     "gana": "cuartillos",
+     "resultado": "2&1"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Jorge Alberto Martínez"
+     ],
+     "rival": [
+      "David Duran Perez"
+     ],
+     "gana": "rival",
+     "resultado": "1UP"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Álvaro Nieto"
+     ],
+     "rival": [
+      "Javier Romo Martinez"
+     ],
+     "gana": "empate",
+     "resultado": "A/S"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Santiago Díaz"
+     ],
+     "rival": [
+      "Alejandro Valdivieso Martinez"
+     ],
+     "gana": "cuartillos",
+     "resultado": "3&2"
+    }
+   ]
+  },
+  {
+   "temporada": 2026,
+   "liga": "ES",
+   "fase": "grupo 3",
+   "fecha": "2026-09-10",
+   "campo": "Montealvar",
+   "rival": "Grow Golf",
+   "puntos": [
+    4,
+    2
+   ],
+   "ups": [
+    18,
+    7
+   ],
+   "fuente": "fuentes/nextcaddy-2026.json (NextCaddy 72852)",
+   "partidos": [
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Carlos Maestro"
+     ],
+     "rival": [
+      "Jorge Martinez Quintas"
+     ],
+     "gana": "cuartillos",
+     "resultado": "3&1"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Álvaro Montoya"
+     ],
+     "rival": [
+      "Jose Marcos Carballo Diaz"
+     ],
+     "gana": "rival",
+     "resultado": "5&4"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Álvaro Aguirre"
+     ],
+     "rival": [
+      "Fco. Javier Fernandez Alvaro"
+     ],
+     "gana": "cuartillos",
+     "resultado": "5&4"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Alfonso Hidalgo"
+     ],
+     "rival": [
+      "Luis Maria Giaretta Roncal"
+     ],
+     "gana": "cuartillos",
+     "resultado": "3&1"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Javier Chiralt"
+     ],
+     "rival": [
+      "Jorge Chamochin Escribano"
+     ],
+     "gana": "cuartillos",
+     "resultado": "7&6"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Antonio Carmona"
+     ],
+     "rival": [
+      "Angel Jimenez Bariñaga"
+     ],
+     "gana": "rival",
+     "resultado": "2&1"
+    }
+   ]
+  },
+  {
+   "temporada": 2026,
+   "liga": "FS",
+   "fase": "grupo 5",
+   "fecha": "2026-09-27",
+   "campo": "Cabanillas",
+   "rival": "Putt & Drive",
+   "puntos": [
+    4,
+    1
+   ],
+   "ups": [
+    12,
+    0
+   ],
+   "fuente": "fuentes/nextcaddy-2026.json (NextCaddy 72919)",
+   "partidos": [
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Ángel Santana"
+     ],
+     "rival": [
+      "Fernando Chaparro Reboredo"
+     ],
+     "gana": "cuartillos",
+     "resultado": "2&1"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Ángel Hernández"
+     ],
+     "rival": [
+      "Cristina Lopez Diaz"
+     ],
+     "gana": "empate",
+     "resultado": "A/S"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Santiago Díaz"
+     ],
+     "rival": [
+      "David Gonzalez Garcia"
+     ],
+     "gana": "empate",
+     "resultado": "A/S"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Francisco Hidalgo"
+     ],
+     "rival": [
+      "Carlos Roos Peñaloza"
+     ],
+     "gana": "cuartillos",
+     "resultado": "5&4"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Vicente López Calderón"
+     ],
+     "rival": [
+      "Francisco Herencias Lopez"
+     ],
+     "gana": "cuartillos",
+     "resultado": "5&3"
+    }
+   ]
+  },
+  {
+   "temporada": 2026,
+   "liga": "ES",
+   "fase": "grupo 3",
+   "fecha": "2026-10-01",
+   "campo": "El Fresnillo",
+   "rival": "Club El Estudiante",
+   "puntos": [
+    4,
+    2
+   ],
+   "ups": [
+    8,
+    5
+   ],
+   "fuente": "fuentes/nextcaddy-2026.json (NextCaddy 73972)",
+   "partidos": [
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Carlos Maestro"
+     ],
+     "rival": [
+      "Alvaro Hernandez Ruiz"
+     ],
+     "gana": "empate",
+     "resultado": "A/S"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Ignacio González"
+     ],
+     "rival": [
+      "Diego Zulueta Piastra"
+     ],
+     "gana": "rival",
+     "resultado": "5&4",
+     "nota": "incomparecencia: se pierde 5&4",
+     "incomparecencia": true
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Álvaro Montoya"
+     ],
+     "rival": [
+      "Ignacio Bel Lizarraga"
+     ],
+     "gana": "empate",
+     "resultado": "A/S"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Álvaro Aguirre"
+     ],
+     "rival": [
+      "Damaso Nef Gonzalez"
+     ],
+     "gana": "cuartillos",
+     "resultado": "3&2"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Eduardo Buendía"
+     ],
+     "rival": [
+      "Carlos Afan De Ribera Garcia-Liñan"
+     ],
+     "gana": "cuartillos",
+     "resultado": "2&1"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Javier Chiralt"
+     ],
+     "rival": [
+      "Francisco Navacerrada Parrilla"
+     ],
+     "gana": "cuartillos",
+     "resultado": "3&2"
+    }
+   ]
+  },
+  {
+   "temporada": 2026,
+   "liga": "FS",
+   "fase": "grupo 5",
+   "fecha": "2026-10-04",
+   "campo": "La Faisanera",
+   "rival": "Foro 2000",
+   "puntos": [
+    1,
+    4
+   ],
+   "ups": [
+    5,
+    12
+   ],
+   "fuente": "fuentes/nextcaddy-2026.json (NextCaddy 74025)",
+   "partidos": [
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "José Pablo Guil"
+     ],
+     "rival": [
+      "Geoffrey Lonca"
+     ],
+     "gana": "rival",
+     "resultado": "3&2"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Francisco Álvarez"
+     ],
+     "rival": [
+      "Jose Antonio Montes Alonso"
+     ],
+     "gana": "cuartillos",
+     "resultado": "5&3"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Vicente López Calderón"
+     ],
+     "rival": [
+      "Antonio Aboy Sáez"
+     ],
+     "gana": "rival",
+     "resultado": "1UP"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Jorge Alberto Martínez"
+     ],
+     "rival": [
+      "Marco Frau Madrid"
+     ],
+     "gana": "rival",
+     "resultado": "6&5"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Francisco Javier González Salvador"
+     ],
+     "rival": [
+      "Mario Torices Fernandez"
+     ],
+     "gana": "rival",
+     "resultado": "2UP"
+    }
+   ]
+  },
+  {
+   "temporada": 2026,
+   "liga": "ES",
+   "fase": "cuartos de final",
+   "fecha": "2026-10-20",
+   "campo": "El Encín",
+   "rival": "Goldfers",
+   "puntos": [
+    1.5,
+    2.5
+   ],
+   "ups": [
+    3,
+    7
+   ],
+   "fuente": "fuentes/nextcaddy-2026.json (NextCaddy 74387)",
+   "partidos": [
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Álvaro Aguirre"
+     ],
+     "rival": [
+      "Alfonso Del Rio Lavin"
+     ],
+     "gana": "cuartillos",
+     "resultado": "3&2"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Eduardo Buendía"
+     ],
+     "rival": [
+      "Cesar De Gongora Escriva De Romani"
+     ],
+     "gana": "rival",
+     "resultado": "5&4"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Álvaro Montoya",
+      "Javier Chiralt"
+     ],
+     "rival": [
+      "Juan Antonio Sacristan Barrios",
+      "David Pozo Ortega"
+     ],
+     "gana": "empate",
+     "resultado": "A/S"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Ignacio González",
+      "David Sequera"
+     ],
+     "rival": [
+      "Emilio Menguez Montero",
+      "Francisco Carlavilla Cubillo"
+     ],
+     "gana": "rival",
+     "resultado": "2UP"
+    }
+   ]
+  },
+  {
+   "temporada": 2026,
+   "liga": "FS",
+   "fase": "cuartos de final",
+   "fecha": "2026-11-15",
+   "campo": "Los Ángeles de San Rafael",
+   "rival": "CG Caminos",
+   "puntos": [
+    1.5,
+    2.5
+   ],
+   "ups": [
+    3,
+    8
+   ],
+   "fuente": "fuentes/nextcaddy-2026.json (NextCaddy 74743)",
+   "partidos": [
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "José Pablo Guil"
+     ],
+     "rival": [
+      "Alvaro Ruiz Avila"
+     ],
+     "gana": "rival",
+     "resultado": "7&6"
+    },
+    {
+     "tipo": "individual",
+     "cuartillos": [
+      "Ángel Santana"
+     ],
+     "rival": [
+      "Jose Antonio Ortega Martinez"
+     ],
+     "gana": "rival",
+     "resultado": "1UP"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "Ángel Hernández",
+      "Santiago Díaz"
+     ],
+     "rival": [
+      "Abad Ramos Infante",
+      "Felix Sancho Colmenarejo"
+     ],
+     "gana": "cuartillos",
+     "resultado": "3&2",
+     "nota": "sin terminar en el acta"
+    },
+    {
+     "tipo": "fourball",
+     "cuartillos": [
+      "José Antonio Santana",
+      "Vicente López Calderón"
+     ],
+     "rival": [
+      "Mariano Calabuig Vergara",
+      "Fernando Alvarez Bermejo"
+     ],
+     "gana": "empate",
+     "resultado": "A/S",
+     "nota": "sin terminar en el acta"
+    }
+   ]
+  }
+ ]
+}
