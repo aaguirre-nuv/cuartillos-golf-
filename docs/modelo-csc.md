@@ -39,21 +39,46 @@ veces que acaban contradiciéndose.
 
 ## 1 · Personas y clubes
 
-**Jugador de Cuartillos → su licencia.** Es lo único estable de 2020 a 2026: los nombres cambian de forma
-(«Nacho Gonzalez», «Ignacio González Salvador», «GLEZ JUAN JOSÉ»…), la licencia no. `jugadores.json` ya la
-tiene. Con eso:
-- la ficha del jugador puede enseñar su historial en las CSC;
-- el Worker puede cruzar con la tabla de hándicaps que ya tiene en D1, para el orden de alineación.
+**Jugador de Cuartillos → un identificador propio del club** (aprobado por Álvaro el 2026-12-15).
+Es un código sin significado (`J017`) que no cambia nunca, en `jugadores.json`. Es lo que se guarda en
+partidos, inscripciones y elegibles.
 
-En los partidos se guarda la licencia. El nombre que se enseña sale de `jugadores.json`.
+**Ni el nombre ni la licencia valen como identificador.**
+- **El nombre** cambia de forma: «Nacho Gonzalez», «Ignacio González Salvador», «GLEZ JUAN JOSÉ»…
+- **La licencia** también cambia, aunque poco. **Ángel Hernández** jugó 2022 con BP16300744 y desde 2024
+  juega con CME6169895. **Carlos Maestro** también cambió hace poco, según Álvaro; en las actas de 2024 y
+  2025 aún sale la antigua. Depende de la federación territorial (en el club hay CM, CME, CMA, AM, LV y
+  numéricas).
+- **El DNI** tampoco: el identificador sale en datos públicos, y un DNI pasado por una función hash se
+  recupera por fuerza bruta.
+
+La licencia queda como **dato del socio, con su historial**, para cruzar actas antiguas y hándicaps:
 
 ```jsonc
-{ "lic": "CME6076737" }     // jugador de Cuartillos
+// jugadores.json (por socio; hoy hay una fila por temporada)
+{ "id": "J017", "nombre": "Angel Hernandez",
+  "licencias": [ { "licencia": "BP16300744", "hasta": 2022 }, { "licencia": "CME6169895", "desde": 2023 } ] }
+
+// en un partido
+{ "j": "J017" }             // jugador de Cuartillos
 "Diego Zulueta Piastra"     // rival: solo el nombre, como sale en el acta
 ```
 
-Si de un jugador antiguo no consta la licencia (actas de 2022 sin ella), va `{ "nombre": "…" }` hasta que
-se sepa. La regla de siempre: lo que no se sabe, se queda vacío.
+Al cargar un acta, la licencia que trae se traduce al `id` con ese historial. Si no cuadra con ninguno,
+se para y se pregunta: no se adivina. Si de un jugador antiguo no se sabe quién es, va `{ "nombre": "…" }`
+hasta que se sepa. La regla de siempre: lo que no se sabe, se queda vacío. `desde` y `hasta` son
+temporadas; si se sabe la fecha exacta, mejor.
+
+**Los datos personales de cada socio están en golfdirecto**: nombre, licencia, correo, teléfono y quizá
+DNI. Es donde el club ya los mantiene: los contactos del club, que el Worker ya lee con la cuenta de
+organizador para los hándicaps. **No se copian ni al repo ni a D1.** El Worker los lee en el momento en que
+hacen falta: la plantilla de elegibles, el correo a la federación o el Excel de inscritos al campo. Los
+devuelve solo al comité.
+
+**Socios de cada temporada → la lista anual de golfdirecto** («Cuartillos 2026», «Cuartillos 2027»…).
+Es la que ya limita quién puede inscribirse en los torneos de la Liga, así que es la fuente de quién es
+socio cada año. **Para apuntarse a algo, en la Liga o en las CSC, hay que estar en la lista del año.** En
+las CSC, además, hay que ser elegible de esa liga (§4).
 
 **Clubes → `clubes.json`.** Un identificador y todas las formas en que aparece cada club:
 
@@ -118,7 +143,7 @@ Tres tipos. Con ellos se describen todos los años, de 2022 a 2026.
 
 ## 4 · El encuentro
 
-Es el de `rediseno-csc.md`, con tres cambios: clubes por id, jugadores por licencia y un `estado`.
+Es el de `rediseno-csc.md`, con tres cambios: clubes por id, jugadores por su `id` y un `estado`.
 
 ```jsonc
 {
@@ -132,7 +157,7 @@ Es el de `rediseno-csc.md`, con tres cambios: clubes por id, jugadores por licen
   "acta": "NextCaddy 73972",
   "partidos": [
     { "orden": 1, "tipo": "individual",
-      "lados": [ { "equipo": 0, "jugadores": [{ "lic": "4401188458" }] },
+      "lados": [ { "equipo": 0, "jugadores": [{ "j": "J009" }] },
                  { "equipo": 1, "jugadores": ["Alvaro Hernandez Ruiz"] } ],
       "ganador": null, "margen": "A/S", "ups": 0,
       "incomparecencia": null, "sinTerminar": false }
@@ -150,13 +175,13 @@ Es el de `rediseno-csc.md`, con tres cambios: clubes por id, jugadores por licen
 ### Elegibles
 
 ```jsonc
-{ "lic": "CME6308858", "alta": "2026-02-16", "baja": null, "nota": null }
+{ "j": "J004", "alta": "2026-02-16", "baja": null, "nota": null }
 ```
 
 `alta` es la fecha en que la federación lo dio por elegible; sin ella, el jugador no puede apuntarse
 (fallo n.º 7). `baja` sirve para un jugador que pasa de una liga a otra a mitad de temporada, como los dos
 que se pasaron de fin de semana a entre semana el 21/04/2026: en una lista sale con `baja` y en la otra con
-`alta`. Es la lista del requisito 4.
+`alta`. Es la lista del requisito 4. Para apuntarse hay que estar aquí **y** en la lista de socios del año (§1).
 
 ## 5 · Lo operativo, en D1
 
@@ -164,7 +189,7 @@ Se amplía lo que ya existe, sin rehacerlo:
 
 | Tabla | Qué | Cambio |
 |---|---|---|
-| `inscripciones` | quién se apunta a qué encuentro, con alta y baja | `encuentro` pasa a ser el id del encuentro del repo; `jugador`, la licencia; nueva columna `rol` (titular \| reserva), que la pone el comité |
+| `inscripciones` | quién se apunta a qué encuentro, con alta y baja | `encuentro` pasa a ser el id del encuentro del repo; `jugador`, el `id` del socio; nueva columna `rol` (titular \| reserva), que la pone el comité |
 | `convocatorias` | lo que decide el comité para cada encuentro | además de las parejas: `abre`, `cierra` (nuestro plazo, antes que el de la federación), `plazas`, `estado` (abierta \| cerrada \| enviada) |
 | `envios` *(nueva)* | lo que se manda a la federación: inscripción o cambio, con quién lo mandó y cuándo | |
 
@@ -183,10 +208,18 @@ Con licencia, nombre y hándicap basta para casi todo, **salvo la plantilla de e
   su teléfono.
 - **Hasta 30 filas:** licencia, nombre y dos apellidos, **teléfono y DNI**.
 
-**Decidido (Álvaro, 2026-12-15): DNI y teléfono se ponen a mano.** La app genera la plantilla con club,
-liga, licencia y nombre, y deja vacías las columnas de teléfono y DNI. Quien la mande las rellena antes
-de enviarla. **Esos datos no se guardan en ningún sitio**: ni en el repo ni en D1. Se rellena una vez al
-año, más alguna alta suelta.
+**DNI y teléfono (revisado el 2026-12-15).** Primero se decidió ponerlos a mano. Después Álvaro hizo
+notar que para la Final ya se han pedido los DNI (29), en la inscripción de golfdirecto. La propuesta
+ahora es que **vivan en la ficha de contacto de golfdirecto**, como el resto de los datos personales:
+- el Worker los lee solo al generar la plantilla de elegibles, que sale completa;
+- nosotros no los guardamos en ningún sitio;
+- a los socios se les dice en una línea para qué se usan.
+
+Falta medir dos cosas, sin leer ningún valor, solo qué campos existen:
+1. si la ficha de contacto tiene campo de DNI, o solo lo tiene la inscripción a un torneo;
+2. cómo se sabe a qué lista anual pertenece cada contacto (la exportación admite `?tag=<lista>`).
+
+**Si la ficha no tiene DNI**, la alternativa es guardarlo en D1, cifrado y solo para el comité.
 
 **El dinero.** Una convocatoria cerrada dice quién juega cada encuentro, que es lo que necesita
 [`tesoreria.md`](tesoreria.md) para saber quién debe su green fee. La convocatoria no guarda importes: los
@@ -202,8 +235,8 @@ lleva la tesorería.
 
 ## 7 · Cómo se llega
 
-1. **`clubes.json`** y la correspondencia de nombres a licencias de los jugadores de 2022–2026. Casi
-   todo sale de las actas, que traen licencia desde 2023.
+1. **`id` de cada socio en `jugadores.json`**, con su historial de licencias, y **`clubes.json`**. Las
+   licencias antiguas salen de las actas, que las traen desde 2023 (y alguna de 2022).
 2. **Convertidores**: `csc2.json` → `csc/2026.json`, y para 2022–2025, desde
    `fuentes/csc-cuartillos-2022-2026.json`, los rankings y los resultados de match play de la federación.
    Comprobación: los resultados por temporada y el balance por jugador tienen que salir idénticos a los de
@@ -215,8 +248,8 @@ lleva la tesorería.
 
 ## Lo que hay que decidir
 
-1. **Licencia como identificador del jugador.** Recomiendo que sí. La alternativa es el nombre corto de
-   `jugadores.json`, que ya ha cambiado de forma varias veces.
+1. ~~**Identificador del jugador**~~ **Decidido el 2026-12-15**: un `id` propio del club, con la licencia
+   como dato con historial (§1).
 2. **Quién da de alta un encuentro nuevo** cuando la federación abre plazo (fecha, campo, rival).
    Recomiendo que lo haga **el Claude de quien reciba el correo**, en el repo. Son unos 15 al año, y así
    el encuentro solo existe en un sitio. La otra opción, que el comité lo meta desde la app, obliga a
@@ -228,4 +261,5 @@ lleva la tesorería.
 5. **Alcance de cada temporada**: solo nuestros encuentros, o todos los de las dos ligas. El modelo admite
    las dos cosas, y para 2026 ya están todos. Recomiendo todos en adelante y, en 2022–2025, nuestros
    encuentros más las tablas que publica la federación.
-6. ~~**DNI y teléfono**~~ **Decidido el 2026-12-15**: a mano en la plantilla y sin guardarlos (§5).
+6. **DNI y teléfono**: en la ficha de contacto de golfdirecto si tiene campo para el DNI; si no, en D1
+   cifrado. Pendiente de medir (§5).
