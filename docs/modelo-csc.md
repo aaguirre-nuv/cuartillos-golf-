@@ -40,6 +40,10 @@ veces que acaban contradiciéndose.
 ## 1 · Personas y clubes
 
 **Jugador de Cuartillos → un identificador propio del club** (aprobado por Álvaro el 2026-12-15).
+**El número de socio de golfdirecto** (la ficha de contacto tiene ese campo, según Álvaro el 2026-12-15) **es
+ese identificador**. El mismo número va en la ficha de golfdirecto y en `jugadores.json`, y por él cruza
+el Worker los contactos con nuestros datos, sin depender de la licencia ni del nombre. Si el campo solo
+admite números, el `id` es un número (`17`) en vez de `J017`.
 Es un código sin significado (`J017`) que no cambia nunca, en `jugadores.json`. Es lo que se guarda en
 partidos, inscripciones y elegibles.
 
