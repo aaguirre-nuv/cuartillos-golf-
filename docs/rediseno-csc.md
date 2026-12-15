@@ -12,6 +12,9 @@ hecho se va anotando en [`ESTADO.md`](ESTADO.md); este documento es el destino, 
 > distinto al de 2026 (fase por puntos Stableford y grupos de match play); el modelo de la reforma tiene
 > que poder guardar los tres años.
 
+> **2026-12-15 · propuesta de modelo** para la reforma, con el histórico y los requisitos de abajo:
+> [`modelo-csc.md`](modelo-csc.md). Pendiente de que la aprueben Álvaro y David.
+
 ## Requisitos de la reforma (Álvaro, 2026-12-05)
 
 Sin construir; se definen y se construyen cuando llegue el momento.
