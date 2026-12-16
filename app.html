@@ -1903,6 +1903,9 @@ function nombreLegible(j){var t=function(s){return String(s||'').toLowerCase().r
 function preguntaComida(d){var p=(d.preguntas||[]).filter(function(q){return /cena|comida|men[uú]|c[oó]ctel|almuerzo/i.test(q);});return p[0]||null;}
 // «Sí», «Sí, me quedo»… (\b no sirve: en JavaScript la í no cuenta como letra para \b).
 function siComida(v){return /^s[ií](?![a-zñáéíóú])/i.test(String(v||'').trim());}
+// Se queda a la comida: lo que contestó en golfdirecto, salvo quien avisó después de que no se queda
+// (comida.noSeQuedan del calendario, por licencia; su respuesta en golfdirecto no se puede cambiar).
+function comeT(t,j,q){return siComida(j.respuestas[q])&&((t&&t.comida&&t.comida.noSeQuedan)||[]).indexOf(j.licencia)<0;}
 function xlsxBlob(filas,hoja){
   var enc=new TextEncoder(), x=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
   var colL=function(i){var s='';i++;while(i){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;};
@@ -1938,13 +1941,13 @@ function comiteInscritos(){
     var d=t&&I.datos[I.t];
     if(d){
       if(I.dni==null)I.dni=/santander/i.test(t.campo);
-      var js=d.jugadores||[], q=preguntaComida(d), comen=q?js.filter(function(j){return siComida(j.respuestas[q]);}):[], sinResp=q?js.filter(function(j){return !String(j.respuestas[q]||'').trim();}):[], sinDni=js.filter(function(j){return !j.dni;});
+      var js=d.jugadores||[], q=preguntaComida(d), comen=q?js.filter(function(j){return comeT(t,j,q);}):[], sinResp=q?js.filter(function(j){return !String(j.respuestas[q]||'').trim();}):[], sinDni=js.filter(function(j){return !j.dni;});
       h+='<section class="card stack" style="gap:10px"><div style="display:flex;justify-content:space-between;align-items:baseline"><b>'+js.length+' inscritos</b><span class="xs muted">golfdirecto, '+esc(d.actualizado)+'</span></div>'+
         (q?'<div class="sm"><b>'+esc(q)+':</b> '+comen.length+' se quedan'+(sinResp.length?' · <span style="color:var(--bad)">'+sinResp.length+' sin contestar: '+sinResp.map(function(j){return esc(nombreLegible(j));}).join(', ')+'</span>':'')+'</div>':'<div class="sm muted">Este torneo no tiene pregunta de comida.</div>')+
         '<label class="sm" style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-act="insDni"'+(I.dni?' checked':'')+'> Incluir el DNI (lo pide Santander)</label>'+
         (I.dni&&sinDni.length?'<div class="warn">Sin DNI en golfdirecto: '+sinDni.map(function(j){return esc(nombreLegible(j));}).join(', ')+'. Pídeselo antes de mandar la lista.</div>':'')+
         '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr class="xs muted" style="text-align:left"><th style="padding:6px 4px">Licencia</th><th style="padding:6px 4px">Apellidos y nombre</th><th style="padding:6px 4px;text-align:right">Hcp</th>'+(I.dni?'<th style="padding:6px 4px">DNI</th>':'')+(q?'<th style="padding:6px 4px">Comida</th>':'')+'</tr>'+
-        js.map(function(j){return '<tr style="border-top:1px solid var(--line2)"><td style="padding:6px 4px;white-space:nowrap">'+esc(j.licencia||'')+'</td><td style="padding:6px 4px">'+esc(j.apellidos+', '+j.nombre)+'</td><td style="padding:6px 4px;text-align:right">'+(j.hcp!=null?coma(j.hcp,1):'–')+'</td>'+(I.dni?'<td style="padding:6px 4px">'+(j.dni?esc(j.dni):'<span style="color:var(--bad)">falta</span>')+'</td>':'')+(q?'<td style="padding:6px 4px">'+(siComida(j.respuestas[q])?'Sí':String(j.respuestas[q]||'').trim()?'No':'<span style="color:var(--bad)">?</span>')+'</td>':'')+'</tr>';}).join('')+'</table></div>';
+        js.map(function(j){return '<tr style="border-top:1px solid var(--line2)"><td style="padding:6px 4px;white-space:nowrap">'+esc(j.licencia||'')+'</td><td style="padding:6px 4px">'+esc(j.apellidos+', '+j.nombre)+'</td><td style="padding:6px 4px;text-align:right">'+(j.hcp!=null?coma(j.hcp,1):'–')+'</td>'+(I.dni?'<td style="padding:6px 4px">'+(j.dni?esc(j.dni):'<span style="color:var(--bad)">falta</span>')+'</td>':'')+(q?'<td style="padding:6px 4px">'+(comeT(t,j,q)?'Sí':String(j.respuestas[q]||'').trim()?'No':'<span style="color:var(--bad)">?</span>')+'</td>':'')+'</tr>';}).join('')+'</table></div>';
       var cols=['licencia','nombre completo','hándicap'];if(I.dni)cols.push('DNI');if(q)cols.push('si se queda a comer');
       var listaCols=cols.slice(0,-1).join(', ')+' y '+cols[cols.length-1];
       var fecha=fLarga(t.fecha)+' de '+t.fecha.slice(0,4);
@@ -1952,7 +1955,7 @@ function comiteInscritos(){
       var txt=plantilla.replace(/\{\{fecha\}\}/g,fecha).replace(/\{\{campo\}\}/g,t.campo).replace(/\{\{jugadores\}\}/g,js.length).replace(/\{\{columnas\}\}/g,listaCols).replace(/\{\{comida\}\}/g,comidaTxt).replace(/\{\{firma\}\}/g,FIRMAS[org.quien]||org.quien).replace(/\n{3,}/g,'\n\n');
       var lin=txt.split('\n'), f=fichaDe(fichas,t.campo);
       S.insMail={para:f?f.correos.map(function(c){return c.correo;}):[],correos:f?f.correos:[],campo:f?f.campo:'',asunto:(lin[0]||'').replace(/^Asunto:\s*/,''),
-        filas:[['Licencia','Apellidos y nombre','Hándicap'].concat(I.dni?['DNI']:[],q?['Comida']:[])].concat(js.map(function(j){return [j.licencia||'',j.apellidos+', '+j.nombre,j.hcp!=null?j.hcp:''].concat(I.dni?[j.dni||'']:[],q?[siComida(j.respuestas[q])?'Sí':String(j.respuestas[q]||'').trim()?'No':'']:[]);})),
+        filas:[['Licencia','Apellidos y nombre','Hándicap'].concat(I.dni?['DNI']:[],q?['Comida']:[])].concat(js.map(function(j){return [j.licencia||'',j.apellidos+', '+j.nombre,j.hcp!=null?j.hcp:''].concat(I.dni?[j.dni||'']:[],q?[comeT(t,j,q)?'Sí':String(j.respuestas[q]||'').trim()?'No':'']:[]);})),
         fichero:'Cuartillos - '+t.campo.replace(/[\\\/:*?"<>|]/g,'')+' '+t.fecha+' - inscritos.xlsx'};
       h+='<button class="btn line" data-act="insExcel">Descargar el Excel para el campo</button></section>'+
         '<section class="card stack" style="gap:10px">'+paraHtml('ins',S.insMail.campo||'',S.insMail.correos||[])+'<div class="sm"><b>Asunto:</b> '+esc(S.insMail.asunto)+'</div>'+
@@ -2133,7 +2136,7 @@ function comiteWhatsapp(){
     var cenaP=gidW&&og?fetch(WORKER.replace(/\/$/,'')+'/comite/inscritos/'+gidW,{headers:{Authorization:'Bearer '+og.clave},cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}):Promise.resolve(null);
     return Promise.all([golfdirecto(gidW),cenaP]).then(function(yy){
       var gd=yy[0], ci=yy[1], js=(gd&&gd.jugadores)||[];
-      var qC=ci&&preguntaComida(ci), comen=qC?(ci.jugadores||[]).filter(function(j){return siComida(j.respuestas[qC]);}).length:null;
+      var qC=ci&&preguntaComida(ci), comen=qC?(ci.jugadores||[]).filter(function(j){return comeT(t,j,qC);}).length:null;
       var tipo=t.tipoSalida||(/tiro/i.test(t.observaciones||'')?'tiro':/sucesiv|consecutiv/i.test(t.observaciones||'')?'sucesivas':'');
       var eur=function(n){return String(n).replace('.',',')+' €';}, com=t.comida?[t.comida.nombre||'Comida',t.comida.precio!=null?eur(t.comida.precio)+(t.comida.subvencionClub?' (el club pone '+eur(t.comida.subvencionClub)+')':''):''].filter(Boolean).join(' · ')+' · dilo al inscribirte':'';
       var v={torneo:t.tipoTorneo===1?'The Final · '+t.campo:'Liga '+t.temporada+' · T'+t.nTorneo+' · '+t.campo,

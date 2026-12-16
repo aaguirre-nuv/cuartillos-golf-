@@ -21,7 +21,7 @@ página estática que se sirve tal cual y lee ficheros JSON de la carpeta `datos
   No necesita `CV`: pide los JSON con `cache: 'no-cache'`. La inscripción a las CSC está en la app,
   por el Worker y su base D1: [`docs/inscripciones-csc.md`](docs/inscripciones-csc.md).
   **`microsite.html` se abandona** (2026-12-05): no se le hacen más cambios. Un torneo de `calendario.json` puede llevar `comida`
-  (nombre, cuándo, menú, precio y `subvencionClub`) y `secciones` (título, párrafos y pasos), que la
+  (nombre, cuándo, menú, precio, `subvencionClub` y `noSeQuedan`: licencias de quien se apuntó a la comida en golfdirecto y luego avisó de que no se queda, que el comité descuenta) y `secciones` (título, párrafos y pasos), que la
   ficha del torneo sin jugar enseña tal cual (desde 2026-12-04, para la Final). **En esa ficha lo primero
   son los jugadores**, salvo la comida y las secciones (como el amigo invisible), que van en tarjetas
   destacadas justo encima (Álvaro, 2026-12-12: en el carrusel no se veían); observaciones, «cómo funciona
