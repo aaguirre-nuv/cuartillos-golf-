@@ -122,8 +122,14 @@ socios; en 2026, mediana de 5 registros por socio). Detalle en
 
 - **Partidas de la ronda 1 de la Final creadas en golfdirecto desde el Worker (2026-12-17)**: 8, del 11:00 al 12:10
   por el tee del 1, con las reglas de la app (primera partida pedida y Nicolás con los Arcos). Ruta
-  `POST /comite/partidas/<id>` ([`golfdirecto.md`](golfdirecto.md)). Falta la ronda 2: cuando exista en
-  golfdirecto, su enlace va a `urlGolfDirectoFinalR2` para cargar la Final.
+  `POST /comite/partidas/<id>` ([`golfdirecto.md`](golfdirecto.md)).
+  **Ronda 1 (la ficticia) terminada el mismo día, desde el Worker**: importados los resultados de la ventaja
+  (31 actualizados; neto = 72 − ventaja en los 31, comprobado en la clasificación de golfdirecto), las 8
+  tarjetas en «Finalizada» y la ronda en «Finalizado». Sin enviar tarjetas, sin procesado ni petición a la
+  federación, Live Scoring apagado y sin actualizar hándicaps (comprobado después). El fichero y la
+  clasificación bajada, en `privado/final/` (solo en la sesión). **Falta la ronda 2**, procesable (Álvaro,
+  2026-12-17): añadirla importando los jugadores de la 1, sus 8 partidas y, el día antes, «Enviar tarjetas».
+  Su enlace va a `urlGolfDirectoFinalR2` para cargar la Final.
 - **`TodasDimensiones.xlsx` fuera del repo (2026-12-15).** El Excel maestro estaba publicado en `datos/` desde el
   10/09/2026 con móviles (10) y correos (11) de socios en su hoja «Jugadores». Se quitó del repo, del gancho
   de permitidos y se añadió a `.gitignore`; lo guarda Álvaro. **Historial reescrito el mismo día** (Álvaro): con

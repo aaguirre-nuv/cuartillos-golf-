@@ -388,3 +388,22 @@ golfdirecto** que hace el Worker: `POST /comite/partidas/<id>`, con clave del co
   vuelta y comprobadas.
 - **No hay ruta para borrar o cambiar partidas**: eso se hace en la web de golfdirecto.
 
+## La ronda ficticia de la Final desde el Worker (2026-12-17)
+
+Los pasos 2 a 4 del «Proceso para la Final» se hicieron sin la web, con dos rutas del comité que **solo
+sirven para la ronda de inscripción de una Final del calendario** y que, sin `aplicar: true`, solo enseñan:
+
+- `POST /comite/importar-resultados/<id>` `{xlsx: base64}`: sube el fichero (`/api/v2/user/upload/file`),
+  pide la vista previa (`/consumer/import/player/results/upload-file`, actual y nuevo por jugador) y, al
+  aplicar, la confirma (`…/results/finish`: 31 actualizados). Con `{plantilla: true}` devuelve las columnas
+  de la plantilla vigente: **el 2026-12-17 ya llevaba «Partida (num)» antes de «Observaciones»** y con la
+  vieja golfdirecto respondía «Old players file» (código 112). `golfdirecto_ronda_ventaja.py` ya la usa.
+- `POST /comite/finalizar-ronda/<id>`: cada tarjeta a `finished`
+  (`/consumer/game/<id>/tee-sheet/board/status {card, status}`) y el torneo a `finished`
+  (`/consumer/game/<id>/status {status}`).
+- **No se toca nunca** `/game/<id>/online-card/send-by-email` («Enviar tarjetas»), ni el procesado, ni
+  la actualización de hándicaps. Tras aplicar: `emailCardsCount` 0, `__rfegRequestStatus` null, Live Scoring
+  apagado y `hcpUpdatedCount` 0.
+- **El scratch acumulado de golfdirecto queda falseado** (suma los brutos ficticios): el scratch de la Final
+  sale solo de la ronda 2.
+
