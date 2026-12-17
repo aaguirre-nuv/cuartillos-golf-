@@ -47,11 +47,13 @@ def main():
     with open(a.entrada, encoding='utf-8') as f:
         d = json.load(f)
     pares, hcp_hoyos = d['pares'], d['hcpHoyos']
-    # Columnas de la plantilla oficial de golfdirecto (import-player-template-es.xlsx, medida el
-    # 2026-12-04); la misma sirve para «Cargar archivo» y para «Sólo resultados».
+    # Columnas de la plantilla oficial de golfdirecto; la misma sirve para «Cargar archivo» y para
+    # «Sólo resultados». Medida el 2026-12-04 y otra vez el 2026-12-17, cuando ya llevaba «Partida (num)»
+    # antes de «Observaciones» (con la vieja, golfdirecto responde «Old players file»). La plantilla actual
+    # la da el Worker: POST /comite/importar-resultados/<id> con {"plantilla": true}.
     cabecera = ['Licencia', 'Hoyo (1-18)', 'Hora (hh:mm)', 'Nombre', 'Apellidos', 'Sexo (M/F)', 'HCP',
                 'Barras', 'Email', 'Teléfono', 'Semana (1-7)', 'Turno (1-2)', 'Equipo (num)',
-                'Observaciones'] + [f'h{n}' for n in range(1, 19)]
+                'Partida (num)', 'Observaciones'] + [f'h{n}' for n in range(1, 19)]
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = 'Hoja1'
@@ -59,7 +61,7 @@ def main():
     for j in d['jugadores']:
         bruto = sum(pares) + j['hcpJuego'] - j['ventaja']
         g = repartir(pares, hcp_hoyos, bruto)
-        ws.append([j['licencia']] + [None] * 13 + g)
+        ws.append([j['licencia']] + [None] * (len(cabecera) - 19) + g)
         print(f"{j['nombre']}: ventaja {j['ventaja']}, hcp juego {j['hcpJuego']} -> bruto {sum(g)}, "
               f"neto {sum(g) - j['hcpJuego']} ({sum(g) - j['hcpJuego'] - sum(pares):+d})")
     wb.save(a.salida)

@@ -19,6 +19,8 @@
  *    GET  /comite/ritmo?temporada=AAAA       tiempo que cada jugador pierde con la partida de delante
  *    GET  /comite/resultados/<id>?que=&vista= los Excel de resultados de golfdirecto (jugadores, handicap, scratch)
  *    POST /comite/partidas/<id>               crea las partidas (salidas) en golfdirecto; sin aplicar:true solo simula
+ *    POST /comite/importar-resultados/<id>    «Sólo resultados» de golfdirecto (la ronda ficticia de la Final); sin aplicar:true, vista previa
+ *    POST /comite/finalizar-ronda/<id>        tarjetas en «Finalizada» y la ronda en «Finalizado» (la ficticia de la Final)
  *    GET  | POST /comite/propuestas          ideas y propuestas del comité, con comentarios y estado
  *    GET  | POST /comite/reuniones           resumen de cada reunión del comité y pendientes vivos
  *    POST /csc/org/apuntar | /csc/org/quitar | /csc/org/parejas
@@ -73,6 +75,10 @@ export default {
       if (url.pathname === '/comite/ritmo' && request.method === 'GET') return await ritmoJugadores(request, env, datos, cors, ctx);
       const part = url.pathname.match(/^\/comite\/partidas\/([0-9a-f]{24})$/);
       if (part && request.method === 'POST') return await crearPartidas(request, env, datos, cors, part[1]);
+      const imp = url.pathname.match(/^\/comite\/importar-resultados\/([0-9a-f]{24})$/);
+      if (imp && request.method === 'POST') return await importarResultados(request, env, datos, cors, imp[1]);
+      const fin = url.pathname.match(/^\/comite\/finalizar-ronda\/([0-9a-f]{24})$/);
+      if (fin && request.method === 'POST') return await finalizarRonda(request, env, datos, cors, fin[1]);
       const insc = url.pathname.match(/^\/comite\/inscritos\/([0-9a-f]{24})$/);
       if (insc && request.method === 'GET') {
         if (!organizador(request, env)) throw new Fallo(401, 'clave no válida');
@@ -1109,6 +1115,102 @@ async function crearPartidas(request, env, datos, cors, game) {
   }
   return json({ aplicado: true, por: quien, hechas, ...resumen }, hechas.every(h => h.status < 300) ? 200 : 502, { ...cors, 'Cache-Control': 'no-store' });
 }
+// POST /comite/importar-resultados/<id> (con clave del comité): importa golpes hoyo a hoyo en golfdirecto, como
+// «Jugadores → Opciones → Sólo resultados» de su web (Álvaro, 2026-12-17: la ronda ficticia de la Final con los
+// golpes de ventaja, docs/golfdirecto.md). Cuerpo: {xlsx: <base64 del fichero de golfdirecto_ronda_ventaja.py>,
+// aplicar: false}. Solo para la ronda de inscripción de una Final (tipoTorneo 1) del calendario. Sin aplicar:true
+// sube el fichero y devuelve la vista previa que da golfdirecto (no cambia nada); con aplicar:true la confirma.
+// Las llamadas, leídas en su JavaScript: POST /api/v2/user/upload/file (multipart) → nombre del fichero;
+// POST /api/v2/consumer/import/player/results/upload-file {fileName} → vista previa;
+// POST /api/v2/consumer/import/player/results/finish con esa vista previa → aplica.
+async function importarResultados(request, env, datos, cors, game) {
+  const quien = organizador(request, env);
+  if (!quien) throw new Fallo(401, 'clave no válida');
+  const b = await cuerpo(request, 300000);
+  if (b.plantilla) {
+    // Las columnas de la plantilla actual de golfdirecto (cambia: el 2026-12-17 ya llevaba «Partida»).
+    const s0 = await gdSesion(env); if (!s0.cookie) throw new Fallo(502, 'sin sesión en golfdirecto');
+    const c0 = await gdCliente(s0.cookie), cli0 = c0.clubes[0] && c0.clubes[0].id;
+    const x = await fetch(GD + '/api/v2/consumer/player/import/template', { headers: { ...GD_CAB, Accept: '*/*', Cookie: s0.cookie, ...(cli0 ? { client: cli0 } : {}) } });
+    if (!x.ok) return json({ error: 'golfdirecto respondió ' + x.status }, 502, cors);
+    const filas = await leerXlsx(await x.arrayBuffer());
+    return json({ cabecera: filas[0] || [], filas: filas.length }, 200, { ...cors, 'Cache-Control': 'no-store' });
+  }
+  if (!b.xlsx || typeof b.xlsx !== 'string') throw new Fallo(400, 'falta el fichero (xlsx en base64)');
+  const cal = await leerDatos(datos + 'calendario.json', 60);
+  const t = cal.find(x => !x.jugado && x.tipoTorneo === 1 && String(x.urlGolfDirecto || '').includes('/game/' + game));
+  if (!t) return json({ error: 'solo para la ronda de inscripción de una Final sin jugar del calendario' }, 404, cors);
+  const s = await gdSesion(env);
+  if (!s.cookie) throw new Fallo(502, 'sin sesión en golfdirecto');
+  const cl = await gdCliente(s.cookie), cliente = cl.clubes[0] && cl.clubes[0].id;
+  const cab = { ...GD_CAB, Cookie: s.cookie, ...(cliente ? { client: cliente } : {}) };
+  const bin = Uint8Array.from(atob(b.xlsx), c => c.charCodeAt(0));
+  const fd = new FormData();
+  fd.append('file', new Blob([bin], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'ronda1-ventaja.xlsx');
+  const up = await fetch(GD + '/api/v2/user/upload/file', { method: 'POST', headers: cab, body: fd });
+  let uj = null; try { uj = await up.json(); } catch (e) { /* */ }
+  const fileName = uj && (uj.filename || (uj.data && uj.data.filename));
+  if (!up.ok || !fileName) return json({ error: 'no se pudo subir el fichero', status: up.status, respuesta: JSON.stringify(uj).slice(0, 500) }, 502, cors);
+  const pv = await fetch(GD + '/api/v2/consumer/import/player/results/upload-file?game=' + game, { method: 'POST',
+    headers: { ...cab, 'Content-Type': 'application/json' }, body: JSON.stringify({ fileName }) });
+  let pj = null; try { pj = await pv.json(); } catch (e) { /* */ }
+  const previa = pj && Array.isArray(pj.data) ? pj.data : null;
+  if (!pv.ok || !previa) return json({ error: 'golfdirecto no dio la vista previa', status: pv.status, respuesta: JSON.stringify(pj).slice(0, 800) }, 502, cors);
+  // Resumen sin datos de contacto: nombre, licencia y los campos de resultado.
+  const fuera = /email|phone|mail|tel|dni|address|birth|photo|document/i;
+  const plano = (o, pre = '', out = {}) => { if (!o || typeof o !== 'object') return out;
+    for (const [k, v] of Object.entries(o)) { if (fuera.test(k)) continue; const r = pre ? pre + '.' + k : k;
+      if (v !== null && typeof v === 'object' && !Array.isArray(v) && pre.split('.').length < 3) plano(v, r, out);
+      else if (v === null || typeof v !== 'object') out[r] = v; } return out; };
+  const resumen = previa.map(x => plano(x));
+  if (!b.aplicar) return json({ simulacion: true, fileName, filas: previa.length, previa: resumen }, 200, { ...cors, 'Cache-Control': 'no-store' });
+  const fin = await fetch(GD + '/api/v2/consumer/import/player/results/finish?game=' + game, { method: 'POST',
+    headers: { ...cab, 'Content-Type': 'application/json' }, body: JSON.stringify(previa) });
+  let fj = null; try { fj = await fin.json(); } catch (e) { /* */ }
+  return json({ aplicado: fin.ok, por: quien, status: fin.status, filas: previa.length, respuesta: fin.ok ? plano(fj && fj.data) : JSON.stringify(fj).slice(0, 1500) },
+    fin.ok ? 200 : 502, { ...cors, 'Cache-Control': 'no-store' });
+}
+// POST /comite/finalizar-ronda/<id> (con clave del comité): pone todas las tarjetas del torneo en «Finalizada» y
+// el torneo en «Finalizado», como el paso 4 del proceso de la Final (docs/golfdirecto.md): así cuenta la ronda
+// ficticia importada. Solo para la ronda de inscripción de una Final del calendario. Sin aplicar:true devuelve el
+// estado actual. Llamadas de su web: POST /api/v2/consumer/game/<id>/tee-sheet/board/status {card, status} y
+// POST /api/v2/consumer/game/<id>/status {status}. No toca «Enviar tarjetas» (online-card/send-by-email).
+async function finalizarRonda(request, env, datos, cors, game) {
+  const quien = organizador(request, env);
+  if (!quien) throw new Fallo(401, 'clave no válida');
+  const b = await cuerpo(request, 2000);
+  const cal = await leerDatos(datos + 'calendario.json', 60);
+  if (!cal.find(x => !x.jugado && x.tipoTorneo === 1 && String(x.urlGolfDirecto || '').includes('/game/' + game)))
+    return json({ error: 'solo para la ronda de inscripción de una Final sin jugar del calendario' }, 404, cors);
+  const s = await gdSesion(env);
+  if (!s.cookie) throw new Fallo(502, 'sin sesión en golfdirecto');
+  const cl = await gdCliente(s.cookie), cliente = cl.clubes[0] && cl.clubes[0].id;
+  const cab = { ...GD_CAB, 'Content-Type': 'application/json', Cookie: s.cookie, ...(cliente ? { client: cliente } : {}) };
+  const leer = async () => {
+    const c = await gdLeer(s.cookie, '/consumer/card?game=' + game, cliente);
+    const cards = (c.json && c.json.data && (Array.isArray(c.json.data) ? c.json.data : c.json.data.docs)) || [];
+    const g = await gdLeer(s.cookie, '/public/game/' + game + '/active');
+    return { torneo: g.json && g.json.data && g.json.data.status, tarjetas: cards.map(x => ({ id: x._id, hora: hora(x.teeTime), estado: x.status, jugadores: (x.players || []).length })) };
+  };
+  const antes = await leer();
+  if (!b.aplicar) return json({ simulacion: true, ...antes }, 200, { ...cors, 'Cache-Control': 'no-store' });
+  const hechas = [];
+  for (const t of antes.tarjetas) {
+    if (t.estado === 'finished') { hechas.push({ id: t.id, ya: true }); continue; }
+    const r = await fetch(GD + '/api/v2/consumer/game/' + game + '/tee-sheet/board/status', { method: 'POST', headers: cab, body: JSON.stringify({ card: t.id, status: 'finished' }) });
+    let j = null; try { j = await r.json(); } catch (e) { /* */ }
+    hechas.push({ id: t.id, status: r.status, detalle: r.ok ? null : JSON.stringify(j).slice(0, 400) });
+    if (!r.ok) return json({ error: 'golfdirecto no dejó finalizar una tarjeta; el torneo no se ha tocado', hechas }, 502, cors);
+  }
+  let torneo = null;
+  if (antes.torneo !== 'finished') {
+    const r = await fetch(GD + '/api/v2/consumer/game/' + game + '/status', { method: 'POST', headers: cab, body: JSON.stringify({ status: 'finished' }) });
+    let j = null; try { j = await r.json(); } catch (e) { /* */ }
+    torneo = { status: r.status, detalle: r.ok ? null : JSON.stringify(j).slice(0, 400) };
+  }
+  return json({ aplicado: true, por: quien, hechas, torneo, despues: await leer() }, 200, { ...cors, 'Cache-Control': 'no-store' });
+}
+
 // Fecha (AAAA-MM-DD) y hora de Madrid → ISO en UTC, con el desfase que tenga ese día.
 function madridAUtc(dia, h, mi) {
   const guess = new Date(dia + 'T' + String(h).padStart(2, '0') + ':' + String(mi).padStart(2, '0') + ':00Z');
