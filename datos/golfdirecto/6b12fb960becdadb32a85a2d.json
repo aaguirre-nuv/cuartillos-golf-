@@ -2,7 +2,7 @@
  "game": "6b12fb960becdadb32a85a2d",
  "nombre": "CUARTILLOS LIGA 2026 - THE FINAL",
  "estado": "scheduled",
- "actualizado": "12/12 a las 9:33",
+ "actualizado": "17/12 a las 0:26",
  "jugadores": [
   {
    "nombre": "Alvaro Aguirre",
@@ -41,6 +41,12 @@
    "partida": null
   },
   {
+   "nombre": "Antonio Carmona",
+   "hj": 24,
+   "equipo": "Guardianes del Datáfono",
+   "partida": null
+  },
+  {
    "nombre": "Nacho Casas",
    "hj": 6,
    "equipo": "La Orden del Swing Sagrado",
@@ -59,9 +65,27 @@
    "partida": null
   },
   {
+   "nombre": "Thomas Dauterman",
+   "hj": 18,
+   "equipo": "Guardianes del Datáfono",
+   "partida": null
+  },
+  {
    "nombre": "Santi Diaz",
    "hj": 17,
    "equipo": "Me Alivio Golf Club",
+   "partida": null
+  },
+  {
+   "nombre": "Enrique Gonzalez R",
+   "hj": 17,
+   "equipo": "No te la lleves Mamado",
+   "partida": null
+  },
+  {
+   "nombre": "Javier Gonzalez Salvador",
+   "hj": 24,
+   "equipo": "La Amenaza Fantasma",
    "partida": null
   },
   {
@@ -152,6 +176,12 @@
    "nombre": "Jose Antonio Santana",
    "hj": 24,
    "equipo": "Guardianes del Datáfono",
+   "partida": null
+  },
+  {
+   "nombre": "Nicolas Sequera",
+   "hj": 33,
+   "equipo": "Cerdos Arqueros",
    "partida": null
   },
   {

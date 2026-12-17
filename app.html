@@ -920,11 +920,18 @@ function ordenSalidas(t,inscritos,mx,socios){
   var porK={};items.forEach(function(it){porK[it.k]=it;});
   var huesped={};
   items.forEach(function(it){if(it.invitadoDe){if(porK[norm(it.invitadoDe)])(huesped[norm(it.invitadoDe)]=huesped[norm(it.invitadoDe)]||[]).push(it);else it.sinAnfitrion=true;}});
+  // Socios que piden ir con otro (calendario.json → vaCon {"socio": "con quién"}, Álvaro 2026-12-16: Nicolás
+  // con Lucas). Se suman a la unidad de ese jugador (la de su anfitrión si es invitado), que se coloca por
+  // la posición del que la encabeza. No son invitados: solo se mueven de partida.
+  var acompa={};
+  Object.keys(t.vaCon||{}).forEach(function(k){var a=porK[norm(k)],d=porK[norm(t.vaCon[k])];if(!a||!d||a===d)return;
+    var cab=d.invitadoDe&&!d.sinAnfitrion?norm(d.invitadoDe):d.k;if(cab===a.k)return;a.vaConK=cab;(acompa[cab]=acompa[cab]||[]).push(a);});
+  var fijo=function(x){return !!(x.invitadoDe&&!x.sinAnfitrion)||!!x.vaConK||!!(huesped[x.k]||[]).length||!!(acompa[x.k]||[]).length;};
   // Sucesivas: hándicap bajo primero; por clasificación, sin puesto y últimos primero, líderes al final.
   var cmp=criterio==='handicap'?function(a,b){return ((a.j.hj==null?99:a.j.hj)-(b.j.hj==null?99:b.j.hj))||a.j.nombre.localeCompare(b.j.nombre);}
     :criterio==='clasificacion'?function(a,b){if(!a.rk!==!b.rk)return a.rk?1:-1;return ((b.rk||0)-(a.rk||0))||a.j.nombre.localeCompare(b.j.nombre);}
     :function(a,b){return a.j.nombre.localeCompare(b.j.nombre);};
-  var unidades=items.filter(function(it){return !(it.invitadoDe&&!it.sinAnfitrion);}).sort(cmp).map(function(it){return [it].concat(huesped[it.k]||[]);});
+  var unidades=items.filter(function(it){return !(it.invitadoDe&&!it.sinAnfitrion)&&!it.vaConK;}).sort(cmp).map(function(it){return [it].concat(huesped[it.k]||[],acompa[it.k]||[]);});
   // A tiro, por clasificación los líderes van delante; por hándicap ya lo están (el más bajo primero).
   if(tiro&&criterio==='clasificacion') unidades.reverse();
   var lista=[].concat.apply([],unidades);
@@ -953,20 +960,20 @@ function ordenSalidas(t,inscritos,mx,socios){
   var piden=(t.primeraPartida||[]).map(norm), aplicadas=[];
   piden.forEach(function(k){
     if(!grupos.length) return;
-    var gO=-1,pos=-1;grupos.forEach(function(gr,i){gr.forEach(function(it,j){if(it.k===k&&!(huesped[k]||[]).length&&!it.invitadoDe){gO=i;pos=j;}});});
+    var gO=-1,pos=-1;grupos.forEach(function(gr,i){gr.forEach(function(it,j){if(it.k===k&&!fijo(it)){gO=i;pos=j;}});});
     if(gO<0) return;
     aplicadas.push(grupos[gO][pos].j.nombre);
     if(gO===0) return;
     var it=grupos[gO].splice(pos,1)[0]; grupos[0].push(it);
     for(var i=0;i<gO;i++){
-      var cand=grupos[i].filter(function(x){return piden.indexOf(x.k)<0&&!x.invitadoDe&&!(huesped[x.k]||[]).length;}).sort(cmp);
+      var cand=grupos[i].filter(function(x){return piden.indexOf(x.k)<0&&!fijo(x);}).sort(cmp);
       var sale=cand[cand.length-1]; if(!sale) break;
       grupos[i].splice(grupos[i].indexOf(sale),1); grupos[i+1].push(sale);
     }
   });
   // Dentro de cada partida, por el criterio, y cada invitado justo detrás de quien le invita.
   grupos.forEach(function(gr,i){var base=gr.filter(function(x){return !(x.invitadoDe&&!x.sinAnfitrion);}).sort(cmp),out=[];
-    base.forEach(function(x){out.push(x);(huesped[x.k]||[]).forEach(function(h){if(gr.indexOf(h)>=0)out.push(h);});});
+    base.forEach(function(x){if(x.vaConK&&gr.indexOf(porK[x.vaConK])>=0)return;out.push(x);(huesped[x.k]||[]).concat(acompa[x.k]||[]).forEach(function(h){if(gr.indexOf(h)>=0)out.push(h);});});
     gr.forEach(function(x){if(out.indexOf(x)<0)out.push(x);});grupos[i]=out;});
   var m=String(t.hora||'').match(/(\d{1,2}):(\d{2})/), paso=t.intervaloSalidas||+((obs.match(/cada (\d+) minutos/)||[])[1])||10;
   return {criterio:criterio,tiro:tiro,lista:lista,primera:aplicadas,grupos:grupos.map(function(gr,i){

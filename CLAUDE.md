@@ -32,7 +32,9 @@ página estática que se sirve tal cual y lee ficheros JSON de la carpeta `datos
   observaciones) e `invitados` (`{"invitado": "anfitrión"}`: el invitado juega con quien le invita; un
   inscrito que no es socio de la temporada cuenta como invitado). `primeraPartida` (lista de nombres) sube a la primera
   partida a quien lo pide (2026-12-11: Álvaro Nieto, Nacho González y Francisco Álvarez en la Final); cada partida pasa su
-  mejor clasificado a la siguiente hasta el hueco, así que no cambia el tamaño de ninguna. **No se anuncia
+  mejor clasificado a la siguiente hasta el hueco, así que no cambia el tamaño de ninguna. `vaCon` (`{"socio": "con quién"}`) mete a un socio
+  en la partida de otro (2026-12-16: Nicolás con Lucas, y por tanto con Javier Arcos): se suma a su bloque, que se
+  coloca por la posición de quien lo encabeza, y el resto se recoloca para cubrir el hueco. **Ninguna de las dos se anuncia
   en la ficha** (Álvaro, 2026-12-12: las excepciones no se publicitan, para no incitar a pedirlas). **Sucesivas**: partidas de 3 primero;
   por clasificación los líderes salen al final, por hándicap los bajos primero. **A tiro**: delante
   (hoyo más bajo) van los líderes o los hándicaps bajos, en una partida de 4, y las de 3 justo detrás
