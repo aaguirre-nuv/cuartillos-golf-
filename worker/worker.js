@@ -21,6 +21,7 @@
  *    POST /comite/partidas/<id>               crea las partidas (salidas) en golfdirecto; sin aplicar:true solo simula
  *    POST /comite/importar-resultados/<id>    «Sólo resultados» de golfdirecto (la ronda ficticia de la Final); sin aplicar:true, vista previa
  *    POST /comite/finalizar-ronda/<id>        tarjetas en «Finalizada» y la ronda en «Finalizado» (la ficticia de la Final)
+ *    POST /comite/anadir-ronda/<id>           añade la ronda 2 de la Final e importa los jugadores de la 1; sin aplicar:true simula
  *    GET  | POST /comite/propuestas          ideas y propuestas del comité, con comentarios y estado
  *    GET  | POST /comite/reuniones           resumen de cada reunión del comité y pendientes vivos
  *    POST /csc/org/apuntar | /csc/org/quitar | /csc/org/parejas
@@ -79,6 +80,8 @@ export default {
       if (imp && request.method === 'POST') return await importarResultados(request, env, datos, cors, imp[1]);
       const fin = url.pathname.match(/^\/comite\/finalizar-ronda\/([0-9a-f]{24})$/);
       if (fin && request.method === 'POST') return await finalizarRonda(request, env, datos, cors, fin[1]);
+      const ron = url.pathname.match(/^\/comite\/anadir-ronda\/([0-9a-f]{24})$/);
+      if (ron && request.method === 'POST') return await anadirRonda(request, env, datos, cors, ron[1]);
       const insc = url.pathname.match(/^\/comite\/inscritos\/([0-9a-f]{24})$/);
       if (insc && request.method === 'GET') {
         if (!organizador(request, env)) throw new Fallo(401, 'clave no válida');
@@ -1209,6 +1212,85 @@ async function finalizarRonda(request, env, datos, cors, game) {
     torneo = { status: r.status, detalle: r.ok ? null : JSON.stringify(j).slice(0, 400) };
   }
   return json({ aplicado: true, por: quien, hechas, torneo, despues: await leer() }, 200, { ...cors, 'Cache-Control': 'no-store' });
+}
+
+// POST /comite/anadir-ronda/<id> (con clave del comité): añade la ronda 2 a la Final cuya ronda de inscripción
+// es <id> y le importa los jugadores de la ronda 1 (pasos 5 y 6 de docs/golfdirecto.md). Cuerpo: {aplicar: false}.
+// Ronda 2 (Álvaro, 2026-12-17): mismo día y hora que la 1, procesable (isRfegProcessable), Live Scoring, tarjeta
+// online y marcador encendidos, sin inscripción. Llamadas de su web: GET /consumer/tournament/<t>/game/<g>/isolated
+// (la ronda nueva que propone), POST /consumer/tournament/<t>/game (la crea), POST /consumer/import/player/previous/
+// availability y /consumer/import/player/previous {currentGameId, previousGameId, options}. Sin aplicar no escribe.
+// Si la ronda 2 ya existe, no crea otra: solo importa los jugadores si le faltan.
+async function anadirRonda(request, env, datos, cors, game) {
+  const quien = organizador(request, env);
+  if (!quien) throw new Fallo(401, 'clave no válida');
+  const b = await cuerpo(request, 2000);
+  const cal = await leerDatos(datos + 'calendario.json', 60);
+  if (!cal.find(x => !x.jugado && x.tipoTorneo === 1 && String(x.urlGolfDirecto || '').includes('/game/' + game)))
+    return json({ error: 'solo para la ronda de inscripción de una Final sin jugar del calendario' }, 404, cors);
+  const s = await gdSesion(env);
+  if (!s.cookie) throw new Fallo(502, 'sin sesión en golfdirecto');
+  const cl = await gdCliente(s.cookie), cliente = cl.clubes[0] && cl.clubes[0].id;
+  const cab = { ...GD_CAB, 'Content-Type': 'application/json', Cookie: s.cookie, ...(cliente ? { client: cliente } : {}) };
+  const post = async (ruta, body) => { const r = await fetch(GD + '/api/v2' + ruta, { method: 'POST', headers: cab, body: JSON.stringify(body) });
+    let j = null; try { j = await r.json(); } catch (e) { /* */ } return { status: r.status, ok: r.ok, json: j }; };
+  const act = await gdLeer(s.cookie, '/public/game/' + game + '/active');
+  const r1 = act.json && act.json.data;
+  if (!r1) return json({ error: 'golfdirecto no da el torneo' }, 502, cors);
+  const tid = r1.tournament && (r1.tournament._id || r1.tournament);
+  const rondas = r1.__gameRounds || [];
+  const clave = o => { const out = {}; const mira = (v, pre) => { if (!v || typeof v !== 'object' || Array.isArray(v)) return;
+    for (const [k, x] of Object.entries(v)) { const r = pre ? pre + '.' + k : k;
+      if (/rfeg|process|liveScoring|marker|onlineCard|booking\.isEnabled|^booking$|scheduleStartDate|scheduleEndDate|^status$|^name$|^order$|^lap$|privacy/i.test(r) && (x === null || typeof x !== 'object')) out[r] = x;
+      else if (x && typeof x === 'object' && !Array.isArray(x) && pre.split('.').length < 2 && /^(liveScoring|booking|privacy|gameConfig)$/.test(k)) mira(x, r); } };
+    mira(o, ''); return out; };
+  let r2id = (rondas.find(x => x._id !== game && (x.order || 0) > (r1.order || 1)) || {})._id || null;
+  let nueva = null, plantilla = null, cambios = null;
+  if (!r2id) {
+    const iso = await gdLeer(s.cookie, '/consumer/tournament/' + tid + '/game/' + game + '/isolated', cliente);
+    plantilla = iso.json && iso.json.data;
+    if (!plantilla) return json({ error: 'golfdirecto no dio la ronda nueva', status: iso.status }, 502, cors);
+    nueva = JSON.parse(JSON.stringify(plantilla));
+    nueva.scheduleStartDate = r1.scheduleStartDate;
+    if (r1.scheduleEndDate) nueva.scheduleEndDate = r1.scheduleEndDate;
+    nueva.isRfegProcessable = true;
+    nueva.liveScoring = { ...(nueva.liveScoring || {}), isEnabled: true, isMarkerEnabled: true };
+    if ('onlineCardEnabled' in nueva) nueva.onlineCardEnabled = true;
+    if (nueva.liveScoring && 'onlineCardEnabled' in nueva.liveScoring) nueva.liveScoring.onlineCardEnabled = true;
+    if (nueva.booking && typeof nueva.booking === 'object') nueva.booking.isEnabled = false;
+    cambios = { antes: clave(plantilla), despues: clave(nueva) };
+  }
+  let ronda2Config = null;
+  if (r2id) { const g2 = await gdLeer(s.cookie, '/consumer/game/' + r2id, cliente); ronda2Config = { status: g2.status, ...clave(g2.json && g2.json.data) }; }
+  if (!b.aplicar) return json({ simulacion: true, ronda1: { id: game, estado: r1.status, rondas: rondas.length }, ronda2Existente: r2id, ronda2Config, cambios,
+    camposPlantilla: plantilla ? Object.keys(plantilla) : null }, 200, { ...cors, 'Cache-Control': 'no-store' });
+  let creada = null;
+  if (!r2id) {
+    // La ronda que propone /isolated trae campos de solo lectura que el alta rechaza («Unknown property name»;
+    // su web los quita al validar con sus clases). Se quitan exactamente los que señala golfdirecto y se
+    // reintenta: un 400 de validación no crea nada.
+    const quitados = [];
+    const limpiar = (obj, errs, ruta) => { for (const e of errs || []) { if (!obj || typeof obj !== 'object') continue; const k = e.property, r = ruta + '.' + k;
+      if ((e.errors || []).some(x => /Unknown property name/i.test(x))) { delete obj[k]; quitados.push(r.slice(1)); }
+      else if (e.children && e.children.length) limpiar(obj[k], e.children, r); } };
+    let c = null;
+    for (let intento = 0; intento < 5; intento++) {
+      c = await post('/consumer/tournament/' + tid + '/game', nueva);
+      if (c.ok || c.status !== 400 || !c.json || c.json.code !== 19 || !Array.isArray(c.json.data)) break;
+      const antes = quitados.length; limpiar(nueva, c.json.data, '');
+      if (quitados.length === antes) break;
+    }
+    if (!c.ok) return json({ error: 'golfdirecto no creó la ronda 2', status: c.status, quitados, detalle: JSON.stringify(c.json).slice(0, 3000) }, 502, cors);
+    r2id = c.json && c.json.data && c.json.data._id;
+    creada = { id: r2id, status: c.status, quitados, resumen: clave(c.json && c.json.data) };
+  }
+  const disp = await post('/consumer/import/player/previous/availability', { currentGameId: r2id, previousGameId: game });
+  if (!disp.ok) return json({ error: 'sin disponibilidad para importar', creada, status: disp.status, detalle: JSON.stringify(disp.json).slice(0, 800) }, 502, cors);
+  const d = (disp.json && disp.json.data) || {};
+  const opciones = {}; ['teeTimes', 'country', 'weekShift', 'dayShift', 'team', 'linkNumber'].forEach(k => { opciones[k] = (d[k] || 0) > 0; });
+  const imp = await post('/consumer/import/player/previous', { currentGameId: r2id, previousGameId: game, options: opciones });
+  return json({ aplicado: true, por: quien, creada, ronda2: r2id, disponibilidad: d, opciones, importacion: { status: imp.status, datos: imp.ok ? imp.json && imp.json.data : JSON.stringify(imp.json).slice(0, 800) } },
+    imp.ok ? 200 : 502, { ...cors, 'Cache-Control': 'no-store' });
 }
 
 // Fecha (AAAA-MM-DD) y hora de Madrid → ISO en UTC, con el desfase que tenga ese día.

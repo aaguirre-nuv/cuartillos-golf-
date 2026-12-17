@@ -127,9 +127,12 @@ socios; en 2026, mediana de 5 registros por socio). Detalle en
   (31 actualizados; neto = 72 − ventaja en los 31, comprobado en la clasificación de golfdirecto), las 8
   tarjetas en «Finalizada» y la ronda en «Finalizado». Sin enviar tarjetas, sin procesado ni petición a la
   federación, Live Scoring apagado y sin actualizar hándicaps (comprobado después). El fichero y la
-  clasificación bajada, en `privado/final/` (solo en la sesión). **Falta la ronda 2**, procesable (Álvaro,
-  2026-12-17): añadirla importando los jugadores de la 1, sus 8 partidas y, el día antes, «Enviar tarjetas».
-  Su enlace va a `urlGolfDirectoFinalR2` para cargar la Final.
+  clasificación bajada, en `privado/final/` (solo en la sesión). **Ronda 2 creada el mismo día desde el Worker**
+  (`6b2462f2f900d12a03bca4e9`, en `urlGolfDirectoFinalR2`): 19/12 a las 11:00, **procesable**, Live Scoring,
+  tarjeta online y marcador encendidos, sin inscripción y oculta; importados de la ronda 1 los 31 jugadores con
+  sus partidas (las mismas 8, comprobado) y sus equipos. **Falta, el viernes 18: «Enviar tarjetas» de la
+  ronda 2** (Horarios → Live Scoring; manda un correo a cada jugador: aquí sí se quiere). Y el sábado, cargar
+  la Final con `bajar_resultados.py` + `cargar_torneo.py`.
 - **`TodasDimensiones.xlsx` fuera del repo (2026-12-15).** El Excel maestro estaba publicado en `datos/` desde el
   10/09/2026 con móviles (10) y correos (11) de socios en su hoja «Jugadores». Se quitó del repo, del gancho
   de permitidos y se añadió a `.gitignore`; lo guarda Álvaro. **Historial reescrito el mismo día** (Álvaro): con

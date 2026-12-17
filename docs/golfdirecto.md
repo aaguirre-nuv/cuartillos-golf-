@@ -406,4 +406,14 @@ sirven para la ronda de inscripción de una Final del calendario** y que, sin `a
   apagado y `hcpUpdatedCount` 0.
 - **El scratch acumulado de golfdirecto queda falseado** (suma los brutos ficticios): el scratch de la Final
   sale solo de la ronda 2.
+- `POST /comite/anadir-ronda/<id>` (con la ronda de inscripción de la Final): crea la ronda 2 y le importa
+  los jugadores de la 1. La ronda que propone su web sale de `GET /consumer/tournament/<t>/game/<g>/isolated`
+  (con fecha el día siguiente y todo apagado); se cambia la fecha a la de la ronda 1 y se encienden
+  `isRfegProcessable`, `liveScoring.isEnabled`, `liveScoring.onlineCardEnabled` y `liveScoring.isMarkerEnabled`,
+  y se crea con `POST /consumer/tournament/<t>/game`. Esa ronda trae campos de solo lectura que el alta
+  rechaza («Unknown property name», código 19: `status`, `order`, los `__…`, los datos del club…): el Worker
+  quita exactamente los que señala golfdirecto y reintenta (un 400 de validación no crea nada). Después,
+  `/consumer/import/player/previous/availability` y `/consumer/import/player/previous` con las opciones
+  disponibles (`teeTimes`, `team`, `country`): se traen jugadores, partidas y equipos. Hecho el 2026-12-17:
+  31 jugadores, 8 partidas, 0 omitidos. Si la ronda 2 ya existe, la simulación enseña su configuración.
 
