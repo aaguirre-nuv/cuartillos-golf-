@@ -2,194 +2,282 @@
  "game": "6b12fb960becdadb32a85a2d",
  "nombre": "CUARTILLOS LIGA 2026 - THE FINAL",
  "estado": "scheduled",
- "actualizado": "17/12 a las 0:26",
+ "actualizado": "17/12 a las 20:57",
  "jugadores": [
-  {
-   "nombre": "Alvaro Aguirre",
-   "hj": 8,
-   "equipo": "La Orden del Swing Sagrado",
-   "partida": null
-  },
   {
    "nombre": "Francisco Alvarez",
    "hj": 16,
    "equipo": "La Amenaza Fantasma",
-   "partida": null
-  },
-  {
-   "nombre": "Lucas Arcos",
-   "hj": 33,
-   "equipo": "Cerdos Arqueros",
-   "partida": null
-  },
-  {
-   "nombre": "Javier Arcos",
-   "hj": 13,
-   "equipo": "Cerdos Arqueros",
-   "partida": null
-  },
-  {
-   "nombre": "Eduardo Buendía",
-   "hj": 9,
-   "equipo": "Cerdos Arqueros",
-   "partida": null
-  },
-  {
-   "nombre": "Ignacio Cadarso",
-   "hj": 8,
-   "equipo": "SIN EQUIPO",
-   "partida": null
-  },
-  {
-   "nombre": "Antonio Carmona",
-   "hj": 24,
-   "equipo": "Guardianes del Datáfono",
-   "partida": null
-  },
-  {
-   "nombre": "Nacho Casas",
-   "hj": 6,
-   "equipo": "La Orden del Swing Sagrado",
-   "partida": null
-  },
-  {
-   "nombre": "Javier Cervera",
-   "hj": 22,
-   "equipo": "No te la lleves Mamado",
-   "partida": null
-  },
-  {
-   "nombre": "Javier Chiralt",
-   "hj": 10,
-   "equipo": "La Orden del Swing Sagrado",
-   "partida": null
-  },
-  {
-   "nombre": "Thomas Dauterman",
-   "hj": 18,
-   "equipo": "Guardianes del Datáfono",
-   "partida": null
-  },
-  {
-   "nombre": "Santi Diaz",
-   "hj": 17,
-   "equipo": "Me Alivio Golf Club",
-   "partida": null
-  },
-  {
-   "nombre": "Enrique Gonzalez R",
-   "hj": 17,
-   "equipo": "No te la lleves Mamado",
-   "partida": null
-  },
-  {
-   "nombre": "Javier Gonzalez Salvador",
-   "hj": 24,
-   "equipo": "La Amenaza Fantasma",
-   "partida": null
+   "partida": "6b243ea482b49fdcaf9e5a64"
   },
   {
    "nombre": "Nacho Gonzalez",
    "hj": 7,
    "equipo": "Cerdos Arqueros",
-   "partida": null
-  },
-  {
-   "nombre": "GLEZ JUAN JOSÉ",
-   "hj": 24,
-   "equipo": "Guardianes del Datáfono",
-   "partida": null
-  },
-  {
-   "nombre": "J. Enrique Gonzalez",
-   "hj": 22,
-   "equipo": "La Amenaza Fantasma",
-   "partida": null
-  },
-  {
-   "nombre": "José Pablo Guil",
-   "hj": 6,
-   "equipo": "Me Alivio Golf Club",
-   "partida": null
-  },
-  {
-   "nombre": "Angel Hernandez",
-   "hj": 8,
-   "equipo": "Me Alivio Golf Club",
-   "partida": null
-  },
-  {
-   "nombre": "Alfonso Hidalgo",
-   "hj": 9,
-   "equipo": "Me Alivio Golf Club",
-   "partida": null
-  },
-  {
-   "nombre": "Francisco Hidalgo",
-   "hj": 19,
-   "equipo": "Me Alivio Golf Club",
-   "partida": null
-  },
-  {
-   "nombre": "Ruslan Kochman",
-   "hj": 21,
-   "equipo": "La Orden del Swing Sagrado",
-   "partida": null
-  },
-  {
-   "nombre": "Miche Lopez",
-   "hj": 19,
-   "equipo": "No te la lleves Mamado",
-   "partida": null
-  },
-  {
-   "nombre": "Jorge Alberto Martínez Sánchez",
-   "hj": 16,
-   "equipo": "Guardianes del Datáfono",
-   "partida": null
-  },
-  {
-   "nombre": "Alvaro Montoya",
-   "hj": 6,
-   "equipo": "La Orden del Swing Sagrado",
-   "partida": null
+   "partida": "6b243ea482b49fdcaf9e5a64"
   },
   {
    "nombre": "Alvaro Nieto",
    "hj": 17,
    "equipo": "La Amenaza Fantasma",
-   "partida": null
+   "partida": "6b243ea482b49fdcaf9e5a64"
   },
   {
-   "nombre": "Jesus Touceda",
-   "hj": 25,
+   "nombre": "Ignacio Cadarso",
+   "hj": 8,
+   "equipo": "SIN EQUIPO",
+   "partida": "6b243ea582b49fdcaf9e72eb"
+  },
+  {
+   "nombre": "Javier Gonzalez Salvador",
+   "hj": 24,
    "equipo": "La Amenaza Fantasma",
-   "partida": null
+   "partida": "6b243ea582b49fdcaf9e72eb"
+  },
+  {
+   "nombre": "Ruslan Kochman",
+   "hj": 21,
+   "equipo": "La Orden del Swing Sagrado",
+   "partida": "6b243ea582b49fdcaf9e72eb"
   },
   {
    "nombre": "Angel Santana",
    "hj": 5,
    "equipo": "Guardianes del Datáfono",
-   "partida": null
+   "partida": "6b243ea582b49fdcaf9e72eb"
   },
   {
-   "nombre": "Jose Antonio Santana",
-   "hj": 24,
-   "equipo": "Guardianes del Datáfono",
-   "partida": null
+   "nombre": "Javier Cervera",
+   "hj": 22,
+   "equipo": "No te la lleves Mamado",
+   "partida": "6b243ea582b49fdcaf9e8b69"
+  },
+  {
+   "nombre": "Santi Diaz",
+   "hj": 17,
+   "equipo": "Me Alivio Golf Club",
+   "partida": "6b243ea582b49fdcaf9e8b69"
+  },
+  {
+   "nombre": "Francisco Hidalgo",
+   "hj": 19,
+   "equipo": "Me Alivio Golf Club",
+   "partida": "6b243ea582b49fdcaf9e8b69"
+  },
+  {
+   "nombre": "Jesus Touceda",
+   "hj": 25,
+   "equipo": "La Amenaza Fantasma",
+   "partida": "6b243ea582b49fdcaf9e8b69"
+  },
+  {
+   "nombre": "Lucas Arcos",
+   "hj": 33,
+   "equipo": "Cerdos Arqueros",
+   "partida": "6b243ea582b49fdcaf9eaa71"
+  },
+  {
+   "nombre": "Javier Arcos",
+   "hj": 13,
+   "equipo": "Cerdos Arqueros",
+   "partida": "6b243ea582b49fdcaf9eaa71"
+  },
+  {
+   "nombre": "Enrique Gonzalez R",
+   "hj": 17,
+   "equipo": "No te la lleves Mamado",
+   "partida": "6b243ea582b49fdcaf9eaa71"
   },
   {
    "nombre": "Nicolas Sequera",
    "hj": 33,
    "equipo": "Cerdos Arqueros",
-   "partida": null
+   "partida": "6b243ea582b49fdcaf9eaa71"
+  },
+  {
+   "nombre": "Thomas Dauterman",
+   "hj": 18,
+   "equipo": "Guardianes del Datáfono",
+   "partida": "6b243ea582b49fdcaf9ec33f"
+  },
+  {
+   "nombre": "GLEZ JUAN JOSÉ",
+   "hj": 24,
+   "equipo": "Guardianes del Datáfono",
+   "partida": "6b243ea582b49fdcaf9ec33f"
+  },
+  {
+   "nombre": "Angel Hernandez",
+   "hj": 8,
+   "equipo": "Me Alivio Golf Club",
+   "partida": "6b243ea582b49fdcaf9ec33f"
+  },
+  {
+   "nombre": "Alvaro Montoya",
+   "hj": 6,
+   "equipo": "La Orden del Swing Sagrado",
+   "partida": "6b243ea582b49fdcaf9ec33f"
+  },
+  {
+   "nombre": "Antonio Carmona",
+   "hj": 24,
+   "equipo": "Guardianes del Datáfono",
+   "partida": "6b243ea6f900d12a03ddf01d"
+  },
+  {
+   "nombre": "Nacho Casas",
+   "hj": 6,
+   "equipo": "La Orden del Swing Sagrado",
+   "partida": "6b243ea6f900d12a03ddf01d"
+  },
+  {
+   "nombre": "J. Enrique Gonzalez",
+   "hj": 22,
+   "equipo": "La Amenaza Fantasma",
+   "partida": "6b243ea6f900d12a03ddf01d"
+  },
+  {
+   "nombre": "Jorge Alberto Martínez Sánchez",
+   "hj": 16,
+   "equipo": "Guardianes del Datáfono",
+   "partida": "6b243ea6f900d12a03ddf01d"
+  },
+  {
+   "nombre": "Eduardo Buendía",
+   "hj": 9,
+   "equipo": "Cerdos Arqueros",
+   "partida": "6b243ea6f900d12a03de0e77"
+  },
+  {
+   "nombre": "Alfonso Hidalgo",
+   "hj": 9,
+   "equipo": "Me Alivio Golf Club",
+   "partida": "6b243ea6f900d12a03de0e77"
+  },
+  {
+   "nombre": "Jose Antonio Santana",
+   "hj": 24,
+   "equipo": "Guardianes del Datáfono",
+   "partida": "6b243ea6f900d12a03de0e77"
   },
   {
    "nombre": "David Sequera",
    "hj": 15,
    "equipo": "Cerdos Arqueros",
-   "partida": null
+   "partida": "6b243ea6f900d12a03de0e77"
+  },
+  {
+   "nombre": "Alvaro Aguirre",
+   "hj": 8,
+   "equipo": "La Orden del Swing Sagrado",
+   "partida": "6b243ea782b49fdcaf9eff52"
+  },
+  {
+   "nombre": "Javier Chiralt",
+   "hj": 10,
+   "equipo": "La Orden del Swing Sagrado",
+   "partida": "6b243ea782b49fdcaf9eff52"
+  },
+  {
+   "nombre": "José Pablo Guil",
+   "hj": 6,
+   "equipo": "Me Alivio Golf Club",
+   "partida": "6b243ea782b49fdcaf9eff52"
+  },
+  {
+   "nombre": "Miche Lopez",
+   "hj": 19,
+   "equipo": "No te la lleves Mamado",
+   "partida": "6b243ea782b49fdcaf9eff52"
   }
  ],
- "partidas": []
+ "partidas": [
+  {
+   "id": "6b243ea482b49fdcaf9e5a64",
+   "hora": "11:00",
+   "tee": 1,
+   "jugadores": [
+    "Nacho Gonzalez",
+    "Francisco Alvarez",
+    "Alvaro Nieto"
+   ]
+  },
+  {
+   "id": "6b243ea582b49fdcaf9e72eb",
+   "hora": "11:10",
+   "tee": 1,
+   "jugadores": [
+    "Ruslan Kochman",
+    "Ignacio Cadarso",
+    "Javier Gonzalez Salvador",
+    "Angel Santana"
+   ]
+  },
+  {
+   "id": "6b243ea582b49fdcaf9e8b69",
+   "hora": "11:20",
+   "tee": 1,
+   "jugadores": [
+    "Santi Diaz",
+    "Jesus Touceda",
+    "Francisco Hidalgo",
+    "Javier Cervera"
+   ]
+  },
+  {
+   "id": "6b243ea582b49fdcaf9eaa71",
+   "hora": "11:30",
+   "tee": 1,
+   "jugadores": [
+    "Javier Arcos",
+    "Lucas Arcos",
+    "Nicolas Sequera",
+    "Enrique Gonzalez R"
+   ]
+  },
+  {
+   "id": "6b243ea582b49fdcaf9ec33f",
+   "hora": "11:40",
+   "tee": 1,
+   "jugadores": [
+    "Alvaro Montoya",
+    "Angel Hernandez",
+    "Thomas Dauterman",
+    "GLEZ JUAN JOSÉ"
+   ]
+  },
+  {
+   "id": "6b243ea6f900d12a03ddf01d",
+   "hora": "11:50",
+   "tee": 1,
+   "jugadores": [
+    "Antonio Carmona",
+    "J. Enrique Gonzalez",
+    "Nacho Casas",
+    "Jorge Alberto Martínez Sánchez"
+   ]
+  },
+  {
+   "id": "6b243ea6f900d12a03de0e77",
+   "hora": "12:00",
+   "tee": 1,
+   "jugadores": [
+    "Eduardo Buendía",
+    "Jose Antonio Santana",
+    "Alfonso Hidalgo",
+    "David Sequera"
+   ]
+  },
+  {
+   "id": "6b243ea782b49fdcaf9eff52",
+   "hora": "12:10",
+   "tee": 1,
+   "jugadores": [
+    "Alvaro Aguirre",
+    "Javier Chiralt",
+    "Miche Lopez",
+    "José Pablo Guil"
+   ]
+  }
+ ]
 }

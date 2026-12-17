@@ -18,6 +18,7 @@
  *    GET  | POST /comite/premios             entregas de premios y cajas de bolas (docs/premios.md)
  *    GET  /comite/ritmo?temporada=AAAA       tiempo que cada jugador pierde con la partida de delante
  *    GET  /comite/resultados/<id>?que=&vista= los Excel de resultados de golfdirecto (jugadores, handicap, scratch)
+ *    POST /comite/partidas/<id>               crea las partidas (salidas) en golfdirecto; sin aplicar:true solo simula
  *    GET  | POST /comite/propuestas          ideas y propuestas del comité, con comentarios y estado
  *    GET  | POST /comite/reuniones           resumen de cada reunión del comité y pendientes vivos
  *    POST /csc/org/apuntar | /csc/org/quitar | /csc/org/parejas
@@ -70,6 +71,8 @@ export default {
       const res = url.pathname.match(/^\/comite\/resultados\/([0-9a-f]{24})$/);
       if (res && request.method === 'GET') return await resultadosGd(request, env, datos, cors, res[1], url.searchParams);
       if (url.pathname === '/comite/ritmo' && request.method === 'GET') return await ritmoJugadores(request, env, datos, cors, ctx);
+      const part = url.pathname.match(/^\/comite\/partidas\/([0-9a-f]{24})$/);
+      if (part && request.method === 'POST') return await crearPartidas(request, env, datos, cors, part[1]);
       const insc = url.pathname.match(/^\/comite\/inscritos\/([0-9a-f]{24})$/);
       if (insc && request.method === 'GET') {
         if (!organizador(request, env)) throw new Fallo(401, 'clave no válida');
@@ -1038,6 +1041,81 @@ async function resultadosGd(request, env, datos, cors, game, q) {
   if (!x.ok) return json({ error: 'golfdirecto respondió ' + x.status, ruta: ruta.replace(/game=[0-9a-f]+/, 'game=…') }, 502, cors);
   return new Response(await x.arrayBuffer(), { status: 200, headers: { ...cors, 'Content-Type': x.headers.get('Content-Type') || 'application/octet-stream',
     'Content-Disposition': 'attachment; filename="' + nombre.replace(/[^\w .()-]/g, '_') + '"', 'Cache-Control': 'no-store' } });
+}
+
+// POST /comite/partidas/<id> (con clave del comité): crea las partidas (salidas) de un torneo en golfdirecto
+// con la cuenta de organizador (Álvaro, 2026-12-17: «créalas tú», la ronda 1 de la Final). Cuerpo:
+// {partidas: [{hora: "11:00", tee: 1, jugadores: ["nombre como en la app", …]}], aplicar: false, referencia: "<id>"}.
+// Sin aplicar:true no escribe nada: devuelve lo que mandaría y, con referencia, los campos de una partida de
+// otro torneo tal como los guarda la web de golfdirecto (para copiar su forma). Se niega si el torneo ya tiene
+// partidas, si un nombre no casa con un inscrito o si alguien sale dos veces. La llamada es la del formulario
+// «Crear partida» de su web: POST /api/v2/consumer/card?game=<id>, con los jugadores por su id.
+async function crearPartidas(request, env, datos, cors, game) {
+  const quien = organizador(request, env);
+  if (!quien) throw new Fallo(401, 'clave no válida');
+  const b = await cuerpo(request, 50000);
+  const pedidas = Array.isArray(b && b.partidas) ? b.partidas : null;
+  if (!pedidas || !pedidas.length) throw new Fallo(400, 'faltan partidas');
+  const [cal, jugs] = await Promise.all([leerDatos(datos + 'calendario.json', 60), leerDatos(datos + 'jugadores.json', 60)]);
+  const enUrl = u => String(u || '').includes('/game/' + game);
+  const t = cal.find(x => !x.jugado && (enUrl(x.urlGolfDirecto) || enUrl(x.urlGolfDirectoR1) || enUrl(x.urlGolfDirectoR2) || enUrl(x.urlGolfDirectoFinalR2)));
+  if (!t) return json({ error: 'torneo sin jugar no publicado en el calendario del club' }, 404, cors);
+  const socios = jugs.filter(j => j.temporada === t.temporada);
+  const s = await gdSesion(env);
+  if (!s.cookie) throw new Fallo(502, 'sin sesión en golfdirecto');
+  const cl = await gdCliente(s.cookie), cliente = cl.clubes[0] && cl.clubes[0].id;
+  const act = await gdLeer(s.cookie, '/public/game/' + game + '/active');
+  const juego = act.json && act.json.data;
+  if (!juego) return json({ error: 'golfdirecto no da el torneo' }, 502, cors);
+  const pl = await gdLeer(s.cookie, '/consumer/player?game=' + game, cliente);
+  const lista = (pl.json && pl.json.data && (Array.isArray(pl.json.data) ? pl.json.data : pl.json.data.docs)) || [];
+  if (!lista.length) return json({ error: 'sin jugadores en golfdirecto', status: pl.status }, 502, cors);
+  const porNombre = {};
+  lista.forEach(p => { const gd = ((p.firstName || '') + ' ' + (p.surname || '')).trim(); const n = casar(gd, socios) || titulo(gd);
+    (porNombre[palabras(n).join(' ')] = porNombre[palabras(n).join(' ')] || []).push(p._id); });
+  const ya = await gdLeer(s.cookie, '/consumer/card?game=' + game, cliente);
+  const existentes = (ya.json && ya.json.data && (Array.isArray(ya.json.data) ? ya.json.data : ya.json.data.docs)) || [];
+  const dia = String(juego.scheduleStartDate || '').slice(0, 10) || t.fecha;
+  const errores = [], usados = {};
+  const docs = pedidas.map((q, i) => {
+    const ids = (q.jugadores || []).map(n => { const c = porNombre[palabras(n).join(' ')] || [];
+      if (c.length !== 1) { errores.push((c.length ? 'nombre repetido en golfdirecto: ' : 'no casa con ningún inscrito: ') + n); return null; }
+      if (usados[c[0]]) errores.push('sale dos veces: ' + n); usados[c[0]] = 1; return c[0]; });
+    const m = String(q.hora || '').match(/^(\d{1,2}):(\d{2})$/);
+    if (!m) errores.push('hora no válida en la partida ' + (i + 1));
+    // La misma forma que las partidas que guarda su web (medido con el T10): sin número, grupos vacíos.
+    return { teeNumber: +q.tee || 1, teeTime: m ? madridAUtc(dia, +m[1], +m[2]) : null, players: ids, groups: [] };
+  });
+  const sinPartida = lista.filter(p => !usados[p._id]).map(p => ((p.firstName || '') + ' ' + (p.surname || '')).trim());
+  let referencia = null;
+  if (b.referencia && /^[0-9a-f]{24}$/.test(b.referencia)) {
+    const r = await gdLeer(s.cookie, '/consumer/card?game=' + b.referencia, cliente);
+    const c0 = ((r.json && r.json.data && (Array.isArray(r.json.data) ? r.json.data : r.json.data.docs)) || [])[0];
+    if (c0) { referencia = {}; for (const [k, v] of Object.entries(c0)) referencia[k] = v === null || typeof v !== 'object' ? v
+      : Array.isArray(v) ? 'array(' + v.length + ')' + (v.length ? ':' + (typeof v[0] === 'object' ? 'objeto' : typeof v[0]) : '') : 'objeto'; }
+  }
+  const resumen = { torneo: juego.name, dia, inscritos: lista.length, enPartidas: Object.keys(usados).length, sinPartida,
+    partidasYaEnGolfdirecto: existentes.length, errores, enviaria: docs, referencia };
+  if (!b.aplicar) return json({ simulacion: true, ...resumen }, 200, { ...cors, 'Cache-Control': 'no-store' });
+  if (errores.length || existentes.length || sinPartida.length)
+    return json({ error: 'no se crea nada: hay errores, partidas ya creadas o inscritos sin partida', ...resumen }, 409, cors);
+  const hechas = [];
+  for (const d of docs) {
+    const r = await fetch(GD + '/api/v2/consumer/card?game=' + game, { method: 'POST',
+      headers: { ...GD_CAB, 'Content-Type': 'application/json', Cookie: s.cookie, ...(cliente ? { client: cliente } : {}) }, body: JSON.stringify({ ...d, players: d.players.map(id => ({ _id: id })) }) });
+    let j = null; try { j = await r.json(); } catch (e) { /* */ }
+    hechas.push({ partida: docs.indexOf(d) + 1, status: r.status, id: j && j.data && j.data._id || null, error: r.ok ? null : (j && (j.message || j.error)) || null, detalle: r.ok ? null : JSON.stringify(j).slice(0, 1500) });
+    if (!r.ok) break;
+  }
+  return json({ aplicado: true, por: quien, hechas, ...resumen }, hechas.every(h => h.status < 300) ? 200 : 502, { ...cors, 'Cache-Control': 'no-store' });
+}
+// Fecha (AAAA-MM-DD) y hora de Madrid → ISO en UTC, con el desfase que tenga ese día.
+function madridAUtc(dia, h, mi) {
+  const guess = new Date(dia + 'T' + String(h).padStart(2, '0') + ':' + String(mi).padStart(2, '0') + ':00Z');
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .formatToParts(guess).map(x => [x.type, x.value]));
+  const desfase = (+p.hour * 60 + +p.minute) - (h * 60 + mi);
+  return new Date(guess.getTime() - desfase * 60000).toISOString();
 }
 
 // GET /comite/ritmo?temporada=AAAA (con clave del comité). Minutos que pierde cada partida frente a la

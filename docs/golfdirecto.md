@@ -366,3 +366,25 @@ la de `scoreMode: 'gross'`). `view`: `day` (la ronda) o `acc` (acumulado de rond
 El Worker lo sirve en `/comite/resultados/<id>?que=jugadores|handicap|scratch&vista=day|acc`
 (`formato=clasificacion` para la tabla). `herramientas/bajar_resultados.py` deja los Excel con los
 nombres que busca `cargar_torneo.py`.
+
+## Crear las partidas (salidas) desde el Worker (2026-12-17)
+
+Álvaro pidió crear las partidas de la ronda 1 de la Final sin pasar por la web. **La única escritura en
+golfdirecto** que hace el Worker: `POST /comite/partidas/<id>`, con clave del comité. Cuerpo:
+`{partidas: [{hora, tee, jugadores: [nombres como en la app]}], aplicar, referencia}`.
+
+- **Sin `aplicar: true` solo simula**: casa cada nombre con un inscrito (`casar`, como la foto pública) y
+  devuelve lo que mandaría. Con `referencia` (otro torneo) enseña los campos de una partida guardada por
+  su web, para copiar la forma.
+- **Se niega** si el torneo ya tiene partidas, si un nombre no casa o sale dos veces, o si queda algún
+  inscrito sin partida.
+- **La llamada** es la del formulario «Crear partida» de su web (leída en su JavaScript):
+  `POST /api/v2/consumer/card?game=<id>` con `{teeNumber, teeTime (UTC), players: [{_id}], groups: []}`,
+  una por partida. Con los jugadores como texto suelto responde 400 («each value in players must have a
+  valid id»). El asistente de su web (`POST /card/wizard`) no sirve: ordena por su ranking o por hándicap
+  y no sabe de nuestras excepciones (`primeraPartida`, `vaCon`).
+- Las partidas se calculan con `ordenSalidas` de `app.html` (las provisionales de la ficha) y se mandan
+  con un guion corto; así se hizo con la Final: 8 partidas desde las 11:00 cada 10 minutos, leídas de
+  vuelta y comprobadas.
+- **No hay ruta para borrar o cambiar partidas**: eso se hace en la web de golfdirecto.
+
