@@ -97,6 +97,12 @@ guiones del repo van en `herramientas/`.
 
 ## golfdirecto: inscritos y salidas
 
+**Notificar es cosa de Álvaro (2026-12-18).** Claude puede cambiar cosas en golfdirecto (partidas, equipos,
+bajas, hándicaps) si se lo piden, pero **no envía nada a nadie sin su OK expreso para ese envío**: ni «Enviar
+tarjetas», ni correos o avisos de golfdirecto, ni mensajes. Tampoco elige entre opciones que afectan a los
+jugadores (rehacer partidas, quién se mueve): las propone y espera. Las rutas del Worker que escriben en
+golfdirecto están en [`docs/golfdirecto.md`](docs/golfdirecto.md) y siempre se simulan antes.
+
 Los socios se inscriben a cada torneo en golfdirecto (`urlGolfDirecto` en el calendario). Su API
 pública da sin sesión inscritos, hándicap de juego, partidas y horas de salida, pero **no admite
 llamadas desde el navegador del microsite**: hay que pasar por un servidor. Llamadas, campos y diseño

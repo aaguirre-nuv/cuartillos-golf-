@@ -416,6 +416,8 @@ sirven para la ronda de inscripción de una Final del calendario** y que, sin `a
   `/consumer/import/player/previous/availability` y `/consumer/import/player/previous` con las opciones
   disponibles (`teeTimes`, `team`, `country`): se traen jugadores, partidas y equipos. Hecho el 2026-12-17:
   31 jugadores, 8 partidas, 0 omitidos. Si la ronda 2 ya existe, la simulación enseña su configuración.
+- **Enviar algo a los jugadores (`POST /comite/enviar-tarjetas/<id>` o cualquier aviso) solo con el OK expreso de
+  Álvaro para ese envío** (2026-12-18, `CLAUDE.md`). Cambiar partidas o equipos sí, si lo pide; notificar, no.
 - `POST /comite/actualizar-hcp/<id>`: «actualizar hándicap» **solo en la ronda 2** de la Final (se niega con la
   ronda de inscripción, cuyo hándicap sostiene la ventaja). Su web usa `POST /consumer/player-lookup/hcp-update`
   (paginada, de 3 en 3) si el club tiene ese servicio; el nuestro no (responde «Access denied», código 24, sin
