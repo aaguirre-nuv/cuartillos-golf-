@@ -994,7 +994,10 @@ function torneoPrevio(t){
       '<div><div class="xs muted">Green fee</div><b>'+(t.precio?esc(t.precio)+' €':'–')+'</b></div>'+
       '<div><div class="xs muted">Barras</div><b>'+esc(t.barras||'–')+'</b></div>'+
       '<div><div class="xs muted">Par</div><b>'+esc(t.parTotal||'–')+'</b></div></div></section>'+
-      (t.urlGolfDirecto?'<a class="btn gold" href="'+esc(t.urlGolfDirecto)+'" target="_blank" rel="noopener">Inscribirme en golfdirecto</a>':'<div class="note">La inscripción aún no está abierta. Saldrá aquí en cuanto se publique.</div>');
+      // Con la inscripción cerrada (calendario.json → inscripcionCerrada) el botón lleva a seguir el torneo en
+      // golfdirecto; en la Final, a la ronda 2, la que se juega (Álvaro, 2026-12-18).
+      (t.urlGolfDirecto?(t.inscripcionCerrada?'<a class="btn gold" href="'+esc((fin&&t.urlGolfDirectoFinalR2)||t.urlGolfDirecto)+'" target="_blank" rel="noopener">Ver '+(fin?'la Final':'el torneo')+' en golfdirecto</a>'
+        :'<a class="btn gold" href="'+esc(t.urlGolfDirecto)+'" target="_blank" rel="noopener">Inscribirme en golfdirecto</a>'):'<div class="note">La inscripción aún no está abierta. Saldrá aquí en cuanto se publique.</div>');
     if(t.observaciones) extras.push({t:'Información práctica',ico:'doc',html:P+esc(t.observaciones)+'</p>'});
     if(fin) extras.push({t:'Cómo funciona la Final',ico:'cup',html:P+'Cada jugador sale con los <b>golpes de ventaja</b> que ha ganado en la liga: 1 golpe por cada 100 puntos de la clasificación general. <b>Gana el mejor neto menos los golpes de ventaja.</b></p>'});
     // Comida o cena del torneo (calendario.json → comida): menú, precio y lo que pone el club.

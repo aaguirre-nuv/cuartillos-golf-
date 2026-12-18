@@ -39,7 +39,9 @@ página estática que se sirve tal cual y lee ficheros JSON de la carpeta `datos
   por clasificación los líderes salen al final, por hándicap los bajos primero. **A tiro**: delante
   (hoyo más bajo) van los líderes o los hándicaps bajos, en una partida de 4, y las de 3 justo detrás
   (criterio provisional). Los invitados los dice Álvaro: golfdirecto no sabe quién invita a quién.
-  La portada enseña cuántos inscritos hay.
+  La portada enseña cuántos inscritos hay. Con `inscripcionCerrada: true` el botón de la ficha pasa de «Inscribirme en
+  golfdirecto» a «Ver … en golfdirecto» (en la Final, a la ronda 2). La Final explica sus dos rondas de golfdirecto
+  en una sección (`secciones`): la 1 es la ventaja, la 2 la que se juega; equipos y scratch, solo la ronda 2.
 - `datos/` — los datos, en JSON por temporada (2021 a 2026):
   - `jugadores.json`, `handicaps.json`, `calendario.json`, `campos.json`, `estadisticas.json`.
     `campos.json` (tarjeta oficial de cada campo) sale de la ficha del club en la web de la RFEG:
