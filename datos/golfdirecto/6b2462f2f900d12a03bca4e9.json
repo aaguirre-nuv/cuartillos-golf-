@@ -2,7 +2,7 @@
  "game": "6b2462f2f900d12a03bca4e9",
  "nombre": "Ronda 2",
  "estado": "running",
- "actualizado": "18/12 a las 18:41",
+ "actualizado": "18/12 a las 20:11",
  "jugadores": [
   {
    "nombre": "Francisco Alvarez",
@@ -68,12 +68,6 @@
    "nombre": "Javier Arcos",
    "hj": 13,
    "equipo": "Cerdos Arqueros",
-   "partida": "6b2462f3f900d12a03bd04f6"
-  },
-  {
-   "nombre": "Javier Cervera",
-   "hj": 22,
-   "equipo": "No te la lleves Mamado",
    "partida": "6b2462f3f900d12a03bd04f6"
   },
   {
@@ -217,8 +211,7 @@
    "jugadores": [
     "Javier Arcos",
     "Lucas Arcos",
-    "Nicolas Sequera",
-    "Javier Cervera"
+    "Nicolas Sequera"
    ]
   },
   {

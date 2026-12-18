@@ -147,7 +147,10 @@ socios; en 2026, mediana de 5 registros por socio). Detalle en
   para que las partidas de 3 sigan siendo las primeras, Javier Cervera pasa de las 11:20 a las 11:30
   (`POST /comite/mover-jugador/<id>`); nadie más cambia. 29 jugadores: 3 partidas de 3 y 5 de 4. **Tarjetas
   reenviadas** a las 18:36: 28 enviadas y 1 sin enviar (golfdirecto no tiene su correo; no se sabe quién: el
-  Worker ya devuelve el nombre en los próximos envíos). (Horarios → Live Scoring; manda un correo a cada jugador: aquí sí se quiere). Y el sábado, cargar
+  Worker ya devuelve el nombre en los próximos envíos). **Baja de Javier Cervera el 18/12 a última hora**: quitado de la ronda 2 sin mover a
+  nadie (la partida de las 11:30 vuelve a ser de 3): 28 jugadores, 4 partidas de 3 y 4 de 4; las reglas de la
+  app habrían hecho 7 de 4 y cambiado casi todas las horas. Tarjetas reenviadas a las 20:11: 27 enviadas y 1 sin
+  enviar, **Nacho González** (golfdirecto no tiene su correo; la de Lucas Arcos le llega a Javier). (Horarios → Live Scoring; manda un correo a cada jugador: aquí sí se quiere). Y el sábado, cargar
   la Final con `bajar_resultados.py` + `cargar_torneo.py`.
 - **`TodasDimensiones.xlsx` fuera del repo (2026-12-15).** El Excel maestro estaba publicado en `datos/` desde el
   10/09/2026 con móviles (10) y correos (11) de socios en su hoja «Jugadores». Se quitó del repo, del gancho
