@@ -24,6 +24,7 @@
  *    POST /comite/anadir-ronda/<id>           añade la ronda 2 de la Final e importa los jugadores de la 1; sin aplicar:true simula
  *    POST /comite/actualizar-hcp/<id>         actualiza los hándicaps de la ronda 2 de la Final (nunca la 1); sin aplicar:true, los actuales
  *    POST /comite/cambiar-equipo/<id>         cambia el equipo de jugadores en golfdirecto; sin aplicar:true simula
+ *    POST /comite/enviar-tarjetas/<id>        «Enviar tarjetas» de la ronda 2 de la Final (correo a cada jugador); sin aplicar:true, el estado
  *    GET  | POST /comite/propuestas          ideas y propuestas del comité, con comentarios y estado
  *    GET  | POST /comite/reuniones           resumen de cada reunión del comité y pendientes vivos
  *    POST /csc/org/apuntar | /csc/org/quitar | /csc/org/parejas
@@ -88,6 +89,8 @@ export default {
       if (ahcp && request.method === 'POST') return await actualizarHcp(request, env, datos, cors, ahcp[1]);
       const ceq = url.pathname.match(/^\/comite\/cambiar-equipo\/([0-9a-f]{24})$/);
       if (ceq && request.method === 'POST') return await cambiarEquipo(request, env, datos, cors, ceq[1]);
+      const env_ = url.pathname.match(/^\/comite\/enviar-tarjetas\/([0-9a-f]{24})$/);
+      if (env_ && request.method === 'POST') return await enviarTarjetas(request, env, datos, cors, env_[1]);
       const insc = url.pathname.match(/^\/comite\/inscritos\/([0-9a-f]{24})$/);
       if (insc && request.method === 'GET') {
         if (!organizador(request, env)) throw new Fallo(401, 'clave no válida');
@@ -1401,6 +1404,34 @@ async function cambiarEquipo(request, env, datos, cors, game) {
   const despues = await leer();
   return json({ aplicado: true, por: quien, hechos, ahora: plan.map(x => ({ jugador: x.jugador, equipo: (despues.find(d => d.id === x.id) || {}).equipo })) },
     200, { ...cors, 'Cache-Control': 'no-store' });
+}
+
+// POST /comite/enviar-tarjetas/<id> (con clave del comité): «Enviar tarjetas» (Horarios → Live Scoring) de la ronda 2
+// de la Final: manda a cada jugador por correo el enlace de su tarjeta digital (Álvaro, 2026-12-18: a las 16:00 del
+// día antes). Solo acepta el torneo de urlGolfDirectoFinalR2 de una Final sin jugar, nunca la ronda de inscripción.
+// Se niega si ya se enviaron (lastEmailCardsAt) salvo con reenviar:true, o si el Live Scoring está apagado. Sin
+// aplicar:true devuelve el estado. Llamada de su web: GET /api/v2/consumer/game/<id>/online-card/send-by-email.
+async function enviarTarjetas(request, env, datos, cors, game) {
+  const quien = organizador(request, env);
+  if (!quien) throw new Fallo(401, 'clave no válida');
+  const b = await cuerpo(request, 2000);
+  const cal = await leerDatos(datos + 'calendario.json', 60);
+  const t = cal.find(x => !x.jugado && x.tipoTorneo === 1 && String(x.urlGolfDirectoFinalR2 || '').includes('/game/' + game));
+  if (!t || String(t.urlGolfDirecto || '').includes('/game/' + game))
+    return json({ error: 'solo para la ronda 2 de una Final sin jugar del calendario' }, 404, cors);
+  const estado = async () => { const g = await gdLeer('', '/public/game/' + game + '/active'); const d = (g.json && g.json.data) || {};
+    return { ronda: d.name, estado: d.status, partidas: d.__cardsCount, liveScoring: d.liveScoring || null, correosEnviados: d.emailCardsCount ?? null, ultimoEnvio: d.lastEmailCardsAt || null }; };
+  const antes = await estado();
+  if (!b.aplicar) return json({ simulacion: true, ...antes }, 200, { ...cors, 'Cache-Control': 'no-store' });
+  if (!antes.liveScoring || !antes.liveScoring.isEnabled) return json({ error: 'la ronda tiene el Live Scoring apagado', ...antes }, 409, cors);
+  if (antes.ultimoEnvio && !b.reenviar) return json({ error: 'ya se enviaron; para volver a enviar, reenviar:true', ...antes }, 409, cors);
+  const s = await gdSesion(env);
+  if (!s.cookie) throw new Fallo(502, 'sin sesión en golfdirecto');
+  const cl = await gdCliente(s.cookie), cliente = cl.clubes[0] && cl.clubes[0].id;
+  const r = await gdLeer(s.cookie, '/consumer/game/' + game + '/online-card/send-by-email', cliente);
+  const despues = await estado();
+  return json({ aplicado: r.status < 300, por: quien, status: r.status, respuesta: JSON.stringify(r.json && (r.json.data ?? r.json)).slice(0, 600), antes, despues },
+    r.status < 300 ? 200 : 502, { ...cors, 'Cache-Control': 'no-store' });
 }
 
 // Fecha (AAAA-MM-DD) y hora de Madrid → ISO en UTC, con el desfase que tenga ese día.
