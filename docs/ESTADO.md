@@ -134,9 +134,9 @@ socios; en 2026, mediana de 5 registros por socio). Detalle en
   Worker (`POST /comite/actualizar-hcp/<id>`, solo acepta la ronda 2): cambiaron 3 (Ángel Hernández 7,5 → 7,9 y
   juego 8 → 9; David Sequera 13,1 → 13,6, juego 15; Juan José González 21 → 21,7 y juego 24 → 25), los otros 28
   ya estaban al día; la ronda 1 comprobada igual antes y después. Lucas Arcos (invitado) pasado a «SIN EQUIPO» en las dos
-  rondas el 18/12 (`POST /comite/cambiar-equipo/<id>`; estaba en Cerdos Arqueros). Pendiente de Álvaro: en
-  golfdirecto Ignacio Cadarso está en «SIN EQUIPO» (nuestros datos: No te la lleves Mamado) y Thomas Dauterman en
-  Guardianes del Datáfono (nuestros datos: GimBros). **Falta, el viernes 18: «Enviar tarjetas» de la
+  rondas el 18/12 (`POST /comite/cambiar-equipo/<id>`; estaba en Cerdos Arqueros). Ese día también, por decisión de
+  Álvaro, Ignacio Cadarso (estaba en «SIN EQUIPO») a No te la lleves Mamado y Thomas Dauterman (estaba en
+  Guardianes del Datáfono) a GimBros, como en nuestros datos: los 31 casan ya en las dos rondas. **Falta, el viernes 18: «Enviar tarjetas» de la
   ronda 2** (Horarios → Live Scoring; manda un correo a cada jugador: aquí sí se quiere). Y el sábado, cargar
   la Final con `bajar_resultados.py` + `cargar_torneo.py`.
 - **`TodasDimensiones.xlsx` fuera del repo (2026-12-15).** El Excel maestro estaba publicado en `datos/` desde el
