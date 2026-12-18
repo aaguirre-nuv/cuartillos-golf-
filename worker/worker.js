@@ -1120,9 +1120,23 @@ async function crearPartidas(request, env, datos, cors, game) {
   }
   const resumen = { torneo: juego.name, dia, inscritos: lista.length, enPartidas: Object.keys(usados).length, sinPartida,
     partidasYaEnGolfdirecto: existentes.length, errores, enviaria: docs, referencia };
+  // reemplazar:true (Álvaro, 2026-12-18: rehacer las partidas de la ronda 2 tras las bajas): borra antes las
+  // partidas que haya. Solo en la ronda 2 de una Final (urlGolfDirectoFinalR2), nunca en la de inscripción.
+  const puedeReemplazar = b.reemplazar && t.tipoTorneo === 1 && enUrl(t.urlGolfDirectoFinalR2) && !enUrl(t.urlGolfDirecto);
+  if (b.reemplazar && !puedeReemplazar) return json({ error: 'reemplazar solo vale en la ronda 2 de una Final', ...resumen }, 409, cors);
+  resumen.reemplazaria = puedeReemplazar ? existentes.length : 0;
   if (!b.aplicar) return json({ simulacion: true, ...resumen }, 200, { ...cors, 'Cache-Control': 'no-store' });
-  if (errores.length || existentes.length || sinPartida.length)
+  if (errores.length || (existentes.length && !puedeReemplazar) || sinPartida.length)
     return json({ error: 'no se crea nada: hay errores, partidas ya creadas o inscritos sin partida', ...resumen }, 409, cors);
+  if (existentes.length && puedeReemplazar) {
+    const del = await fetch(GD + '/api/v2/consumer/card?game=' + game, { method: 'DELETE',
+      headers: { ...GD_CAB, 'Content-Type': 'application/json', Cookie: s.cookie, ...(cliente ? { client: cliente } : {}) }, body: JSON.stringify(existentes.map(c => c._id)) });
+    let dj = null; try { dj = await del.json(); } catch (e) { /* */ }
+    if (!del.ok) return json({ error: 'golfdirecto no dejó borrar las partidas; no se ha creado nada', status: del.status, detalle: JSON.stringify(dj).slice(0, 400) }, 502, cors);
+    const quedan = await gdLeer(s.cookie, '/consumer/card?game=' + game, cliente);
+    const n = ((quedan.json && quedan.json.data && (Array.isArray(quedan.json.data) ? quedan.json.data : quedan.json.data.docs)) || []).length;
+    if (n) return json({ error: 'quedan ' + n + ' partidas tras borrar; no se crea nada' }, 502, cors);
+  }
   const hechas = [];
   for (const d of docs) {
     const r = await fetch(GD + '/api/v2/consumer/card?game=' + game, { method: 'POST',
