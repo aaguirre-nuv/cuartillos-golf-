@@ -1433,7 +1433,10 @@ async function enviarTarjetas(request, env, datos, cors, game) {
   const cl = await gdCliente(s.cookie), cliente = cl.clubes[0] && cl.clubes[0].id;
   const r = await gdLeer(s.cookie, '/consumer/game/' + game + '/online-card/send-by-email', cliente);
   const despues = await estado();
-  return json({ aplicado: r.status < 300, por: quien, status: r.status, respuesta: JSON.stringify(r.json && (r.json.data ?? r.json)).slice(0, 600), antes, despues },
+  const dd = (r.json && r.json.data) || {};
+  // Solo recuentos: la respuesta trae la ficha de cada jugador (licencia, foto…), que no hace falta.
+  const cuenta = Object.fromEntries(Object.entries(dd).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, v.length]));
+  return json({ aplicado: r.status < 300, por: quien, status: r.status, recuentos: cuenta, error: r.status < 300 ? null : JSON.stringify(r.json).slice(0, 400), antes, despues },
     r.status < 300 ? 200 : 502, { ...cors, 'Cache-Control': 'no-store' });
 }
 

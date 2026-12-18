@@ -140,8 +140,10 @@ socios; en 2026, mediana de 5 registros por socio). Detalle en
   de la ronda 2 (`POST /comite/quitar-jugador/<id>`, solo ronda 2; en la 1 sigue, con su inscripción, para no
   cancelarla ni que le llegue un correo). Su partida de las 11:10 queda de 3 y no se mueve a nadie: 30 jugadores,
   2 partidas de 3 y 6 de 4. La ficha de la Final, con la inscripción cerrada, lee ya la ronda 2 (foto de respaldo
-  en `datos/golfdirecto/6b2462f2f900d12a03bca4e9.json`). **Falta, el viernes 18: «Enviar tarjetas» de la
-  ronda 2** (Horarios → Live Scoring; manda un correo a cada jugador: aquí sí se quiere). Y el sábado, cargar
+  en `datos/golfdirecto/6b2462f2f900d12a03bca4e9.json`). **Tarjetas de la ronda 2 enviadas el 18/12 a las 16:00**
+  (`POST /comite/enviar-tarjetas/<id>`, programado a petición de Álvaro): un envío a todos los de la ronda 2 (30,
+  ya sin Ruslan); la ronda 1, cerrada y sin correos. ~~Falta «Enviar tarjetas» de la
+  ronda 2~~ (Horarios → Live Scoring; manda un correo a cada jugador: aquí sí se quiere). Y el sábado, cargar
   la Final con `bajar_resultados.py` + `cargar_torneo.py`.
 - **`TodasDimensiones.xlsx` fuera del repo (2026-12-15).** El Excel maestro estaba publicado en `datos/` desde el
   10/09/2026 con móviles (10) y correos (11) de socios en su hoja «Jugadores». Se quitó del repo, del gancho
