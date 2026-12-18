@@ -22,6 +22,7 @@
  *    POST /comite/importar-resultados/<id>    «Sólo resultados» de golfdirecto (la ronda ficticia de la Final); sin aplicar:true, vista previa
  *    POST /comite/finalizar-ronda/<id>        tarjetas en «Finalizada» y la ronda en «Finalizado» (la ficticia de la Final)
  *    POST /comite/anadir-ronda/<id>           añade la ronda 2 de la Final e importa los jugadores de la 1; sin aplicar:true simula
+ *    POST /comite/actualizar-hcp/<id>         actualiza los hándicaps de la ronda 2 de la Final (nunca la 1); sin aplicar:true, los actuales
  *    GET  | POST /comite/propuestas          ideas y propuestas del comité, con comentarios y estado
  *    GET  | POST /comite/reuniones           resumen de cada reunión del comité y pendientes vivos
  *    POST /csc/org/apuntar | /csc/org/quitar | /csc/org/parejas
@@ -82,6 +83,8 @@ export default {
       if (fin && request.method === 'POST') return await finalizarRonda(request, env, datos, cors, fin[1]);
       const ron = url.pathname.match(/^\/comite\/anadir-ronda\/([0-9a-f]{24})$/);
       if (ron && request.method === 'POST') return await anadirRonda(request, env, datos, cors, ron[1]);
+      const ahcp = url.pathname.match(/^\/comite\/actualizar-hcp\/([0-9a-f]{24})$/);
+      if (ahcp && request.method === 'POST') return await actualizarHcp(request, env, datos, cors, ahcp[1]);
       const insc = url.pathname.match(/^\/comite\/inscritos\/([0-9a-f]{24})$/);
       if (insc && request.method === 'GET') {
         if (!organizador(request, env)) throw new Fallo(401, 'clave no válida');
@@ -1291,6 +1294,63 @@ async function anadirRonda(request, env, datos, cors, game) {
   const imp = await post('/consumer/import/player/previous', { currentGameId: r2id, previousGameId: game, options: opciones });
   return json({ aplicado: true, por: quien, creada, ronda2: r2id, disponibilidad: d, opciones, importacion: { status: imp.status, datos: imp.ok ? imp.json && imp.json.data : JSON.stringify(imp.json).slice(0, 800) } },
     imp.ok ? 200 : 502, { ...cors, 'Cache-Control': 'no-store' });
+}
+
+// POST /comite/actualizar-hcp/<id> (con clave del comité): «actualizar hándicap» de golfdirecto en la ronda 2 de
+// la Final (Álvaro, 2026-12-18: antes de enviar las tarjetas). Solo acepta el torneo de urlGolfDirectoFinalR2 de una
+// Final sin jugar; nunca la ronda de inscripción, cuyo hándicap sostiene el neto ficticio de la ventaja. Cada ronda
+// tiene sus propios jugadores, así que no toca la 1. Sin aplicar:true devuelve los hándicaps actuales. Llamada de su
+// web: POST /api/v2/consumer/player-lookup/hcp-update?game=<id> {day, weekShift, dayShift, offset, limit}, primero
+// con limit 0 (el total) y luego por páginas de 3. Se comparan los hándicaps antes y después.
+async function actualizarHcp(request, env, datos, cors, game) {
+  const quien = organizador(request, env);
+  if (!quien) throw new Fallo(401, 'clave no válida');
+  const b = await cuerpo(request, 2000);
+  const [cal, jugs] = await Promise.all([leerDatos(datos + 'calendario.json', 60), leerDatos(datos + 'jugadores.json', 60)]);
+  const t = cal.find(x => !x.jugado && x.tipoTorneo === 1 && String(x.urlGolfDirectoFinalR2 || '').includes('/game/' + game));
+  if (!t || String(t.urlGolfDirecto || '').includes('/game/' + game))
+    return json({ error: 'solo para la ronda 2 de una Final sin jugar del calendario' }, 404, cors);
+  const socios = jugs.filter(j => j.temporada === t.temporada);
+  const s = await gdSesion(env);
+  if (!s.cookie) throw new Fallo(502, 'sin sesión en golfdirecto');
+  const cl = await gdCliente(s.cookie), cliente = cl.clubes[0] && cl.clubes[0].id;
+  const leer = async () => { const pl = await gdLeer(s.cookie, '/consumer/player?game=' + game, cliente);
+    const lista = (pl.json && pl.json.data && (Array.isArray(pl.json.data) ? pl.json.data : pl.json.data.docs)) || [];
+    const out = {}; lista.forEach(p => { const gd = ((p.firstName || '') + ' ' + (p.surname || '')).trim();
+      out[p._id] = { nombre: casar(gd, socios) || titulo(gd), hcpExacto: p.hcpExact ?? null, hcpJuego: p.hcpGame ?? null }; }); return out; };
+  const antes = await leer();
+  if (!Object.keys(antes).length) return json({ error: 'sin jugadores en la ronda 2' }, 502, cors);
+  if (!b.aplicar) return json({ simulacion: true, jugadores: Object.values(antes).sort((x, y) => x.nombre.localeCompare(y.nombre)) }, 200, { ...cors, 'Cache-Control': 'no-store' });
+  const cab = { ...GD_CAB, 'Content-Type': 'application/json', Cookie: s.cookie, ...(cliente ? { client: cliente } : {}) };
+  const filtro = { day: null, weekShift: null, dayShift: null };
+  const pedir = async (offset, limit) => { const r = await fetch(GD + '/api/v2/consumer/player-lookup/hcp-update?game=' + game, { method: 'POST', headers: cab, body: JSON.stringify({ ...filtro, offset, limit }) });
+    let j = null; try { j = await r.json(); } catch (e) { /* */ } if (!r.ok) throw new Fallo(502, 'golfdirecto: ' + r.status + ' ' + JSON.stringify(j).slice(0, 300)); return (j && j.data) || {}; };
+  const resumen = { noActualizados: 0, noEncontrados: 0, hcpNoValido: 0, inactivos: 0, invitados: 0 };
+  // Su web usa la consulta paginada solo si el club la tiene (si no, golfdirecto responde «Access denied», código
+  // 24, sin tocar nada); entonces el botón llama a GET /consumer/rfeg/hcp-update?game=<id>, que consulta la RFEG.
+  let d, total = 0, off = 0, vueltas = 0, via = 'player-lookup';
+  try { d = await pedir(0, 0); total = d.total || 0; }
+  catch (e) {
+    if (!/Access denied/.test(e.message)) throw e;
+    via = 'rfeg';
+    const r = await fetch(GD + '/api/v2/consumer/rfeg/hcp-update?game=' + game, { headers: { ...GD_CAB, Cookie: s.cookie, ...(cliente ? { client: cliente } : {}) } });
+    let j = null; try { j = await r.json(); } catch (e2) { /* */ }
+    if (!r.ok) return json({ error: 'golfdirecto (rfeg): ' + r.status, detalle: JSON.stringify(j).slice(0, 400) }, 502, cors);
+    d = (j && j.data) || {};
+    resumen.noActualizados += (d.notUpdatedPlayers || []).length; resumen.noEncontrados += (d.notFoundPlayers || []).length;
+    resumen.hcpNoValido += (d.invalidHcpPlayers || []).length; resumen.inactivos += (d.inactivePlayers || []).length; resumen.invitados += (d.guestPlayers || []).length;
+  }
+  while (via === 'player-lookup' && off < total && vueltas++ < 30) {
+    d = await pedir(off, 3);
+    resumen.noActualizados += (d.notUpdatedPlayers || []).length; resumen.noEncontrados += (d.notFoundPlayers || []).length;
+    resumen.hcpNoValido += (d.invalidHcpPlayers || []).length; resumen.inactivos += (d.inactivePlayers || []).length; resumen.invitados += (d.guestPlayers || []).length;
+    total = d.total ?? total; if (!(d.nextOffset > off)) break; off = d.nextOffset;
+  }
+  const despues = await leer();
+  const cambios = Object.keys(despues).filter(id => antes[id] && (antes[id].hcpExacto !== despues[id].hcpExacto || antes[id].hcpJuego !== despues[id].hcpJuego))
+    .map(id => ({ nombre: despues[id].nombre, exacto: [antes[id].hcpExacto, despues[id].hcpExacto], juego: [antes[id].hcpJuego, despues[id].hcpJuego] }))
+    .sort((x, y) => x.nombre.localeCompare(y.nombre));
+  return json({ aplicado: true, por: quien, via, total, resumen, cambios }, 200, { ...cors, 'Cache-Control': 'no-store' });
 }
 
 // Fecha (AAAA-MM-DD) y hora de Madrid → ISO en UTC, con el desfase que tenga ese día.

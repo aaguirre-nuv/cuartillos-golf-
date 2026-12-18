@@ -130,7 +130,10 @@ socios; en 2026, mediana de 5 registros por socio). Detalle en
   clasificación bajada, en `privado/final/` (solo en la sesión). **Ronda 2 creada el mismo día desde el Worker**
   (`6b2462f2f900d12a03bca4e9`, en `urlGolfDirectoFinalR2`): 19/12 a las 11:00, **procesable**, Live Scoring,
   tarjeta online y marcador encendidos, sin inscripción y oculta; importados de la ronda 1 los 31 jugadores con
-  sus partidas (las mismas 8, comprobado) y sus equipos. **Falta, el viernes 18: «Enviar tarjetas» de la
+  sus partidas (las mismas 8, comprobado) y sus equipos. **Hándicaps de la ronda 2 actualizados el 18/12** desde el
+  Worker (`POST /comite/actualizar-hcp/<id>`, solo acepta la ronda 2): cambiaron 3 (Ángel Hernández 7,5 → 7,9 y
+  juego 8 → 9; David Sequera 13,1 → 13,6, juego 15; Juan José González 21 → 21,7 y juego 24 → 25), los otros 28
+  ya estaban al día; la ronda 1 comprobada igual antes y después. **Falta, el viernes 18: «Enviar tarjetas» de la
   ronda 2** (Horarios → Live Scoring; manda un correo a cada jugador: aquí sí se quiere). Y el sábado, cargar
   la Final con `bajar_resultados.py` + `cargar_torneo.py`.
 - **`TodasDimensiones.xlsx` fuera del repo (2026-12-15).** El Excel maestro estaba publicado en `datos/` desde el

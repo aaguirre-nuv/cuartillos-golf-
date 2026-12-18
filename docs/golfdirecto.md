@@ -416,4 +416,10 @@ sirven para la ronda de inscripción de una Final del calendario** y que, sin `a
   `/consumer/import/player/previous/availability` y `/consumer/import/player/previous` con las opciones
   disponibles (`teeTimes`, `team`, `country`): se traen jugadores, partidas y equipos. Hecho el 2026-12-17:
   31 jugadores, 8 partidas, 0 omitidos. Si la ronda 2 ya existe, la simulación enseña su configuración.
+- `POST /comite/actualizar-hcp/<id>`: «actualizar hándicap» **solo en la ronda 2** de la Final (se niega con la
+  ronda de inscripción, cuyo hándicap sostiene la ventaja). Su web usa `POST /consumer/player-lookup/hcp-update`
+  (paginada, de 3 en 3) si el club tiene ese servicio; el nuestro no (responde «Access denied», código 24, sin
+  tocar nada), así que va por `GET /consumer/rfeg/hcp-update?game=<id>`, que consulta la RFEG. Cada ronda tiene
+  sus propios jugadores (ningún identificador en común), así que no afecta a la 1. Devuelve quién cambió,
+  comparando antes y después. Hecho el 2026-12-18: 3 cambios, 28 al día.
 
