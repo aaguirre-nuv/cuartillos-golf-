@@ -981,7 +981,9 @@ function ordenSalidas(t,inscritos,mx,socios){
     return {n:i+1,hora:hora,items:gr};})};
 }
 function torneoPrevio(t){
-  var gid=(String(t.urlGolfDirecto||'').match(/game\/([0-9a-f]{24})/)||[])[1];
+  // La Final con la inscripción cerrada enseña la ronda 2, la que se juega: sus partidas y sus bajas de última
+  // hora (2026-12-18: Ruslan Kochman). La inscripción y la cena siguen en la ronda 1 (gameDe).
+  var gid=(String((t.tipoTorneo===1&&t.inscripcionCerrada&&t.urlGolfDirectoFinalR2)||t.urlGolfDirecto||'').match(/game\/([0-9a-f]{24})/)||[])[1];
   return Promise.all([load('clas_matrix_'+t.temporada+'.json'),golfdirecto(gid),load('estadisticas.json'),load('calendario.json'),load('jugadores.json'),load('campos.json')]).then(function(x){
     var mx=x[0]||[], gd=x[1], est=x[2], cal=x[3]||[], socios=x[4]||[], camposF=x[5];
     var fin=t.tipoTorneo===1;

@@ -136,7 +136,11 @@ socios; en 2026, mediana de 5 registros por socio). Detalle en
   ya estaban al día; la ronda 1 comprobada igual antes y después. Lucas Arcos (invitado) pasado a «SIN EQUIPO» en las dos
   rondas el 18/12 (`POST /comite/cambiar-equipo/<id>`; estaba en Cerdos Arqueros). Ese día también, por decisión de
   Álvaro, Ignacio Cadarso (estaba en «SIN EQUIPO») a No te la lleves Mamado y Thomas Dauterman (estaba en
-  Guardianes del Datáfono) a GimBros, como en nuestros datos: los 31 casan ya en las dos rondas. **Falta, el viernes 18: «Enviar tarjetas» de la
+  Guardianes del Datáfono) a GimBros, como en nuestros datos: los 31 casan ya en las dos rondas. **Baja de Ruslan Kochman (lesionado) el 18/12**: quitado
+  de la ronda 2 (`POST /comite/quitar-jugador/<id>`, solo ronda 2; en la 1 sigue, con su inscripción, para no
+  cancelarla ni que le llegue un correo). Su partida de las 11:10 queda de 3 y no se mueve a nadie: 30 jugadores,
+  2 partidas de 3 y 6 de 4. La ficha de la Final, con la inscripción cerrada, lee ya la ronda 2 (foto de respaldo
+  en `datos/golfdirecto/6b2462f2f900d12a03bca4e9.json`). **Falta, el viernes 18: «Enviar tarjetas» de la
   ronda 2** (Horarios → Live Scoring; manda un correo a cada jugador: aquí sí se quiere). Y el sábado, cargar
   la Final con `bajar_resultados.py` + `cargar_torneo.py`.
 - **`TodasDimensiones.xlsx` fuera del repo (2026-12-15).** El Excel maestro estaba publicado en `datos/` desde el

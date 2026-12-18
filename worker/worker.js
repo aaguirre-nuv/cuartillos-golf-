@@ -25,6 +25,7 @@
  *    POST /comite/actualizar-hcp/<id>         actualiza los hándicaps de la ronda 2 de la Final (nunca la 1); sin aplicar:true, los actuales
  *    POST /comite/cambiar-equipo/<id>         cambia el equipo de jugadores en golfdirecto; sin aplicar:true simula
  *    POST /comite/enviar-tarjetas/<id>        «Enviar tarjetas» de la ronda 2 de la Final (correo a cada jugador); sin aplicar:true, el estado
+ *    POST /comite/quitar-jugador/<id>         quita a un jugador de la ronda 2 de la Final (baja de última hora); sin aplicar:true simula
  *    GET  | POST /comite/propuestas          ideas y propuestas del comité, con comentarios y estado
  *    GET  | POST /comite/reuniones           resumen de cada reunión del comité y pendientes vivos
  *    POST /csc/org/apuntar | /csc/org/quitar | /csc/org/parejas
@@ -91,6 +92,8 @@ export default {
       if (ceq && request.method === 'POST') return await cambiarEquipo(request, env, datos, cors, ceq[1]);
       const env_ = url.pathname.match(/^\/comite\/enviar-tarjetas\/([0-9a-f]{24})$/);
       if (env_ && request.method === 'POST') return await enviarTarjetas(request, env, datos, cors, env_[1]);
+      const qj = url.pathname.match(/^\/comite\/quitar-jugador\/([0-9a-f]{24})$/);
+      if (qj && request.method === 'POST') return await quitarJugador(request, env, datos, cors, qj[1]);
       const insc = url.pathname.match(/^\/comite\/inscritos\/([0-9a-f]{24})$/);
       if (insc && request.method === 'GET') {
         if (!organizador(request, env)) throw new Fallo(401, 'clave no válida');
@@ -145,7 +148,7 @@ async function golfdirecto(game, datos, cors, ctx) {
     if (guardada) return conCors(guardada, cors);
   }
   const [cal, jugadores] = await Promise.all([leerDatos(datos + 'calendario.json'), leerDatos(datos + 'jugadores.json')]);
-  const torneo = cal.find(t => !t.jugado && String(t.urlGolfDirecto || '').includes('/game/' + game));
+  const torneo = cal.find(t => !t.jugado && (String(t.urlGolfDirecto || '').includes('/game/' + game) || String(t.urlGolfDirectoFinalR2 || '').includes('/game/' + game)));
   if (!torneo) return json({ error: 'torneo no publicado en el calendario del club' }, 404, cors);
   const socios = jugadores.filter(j => j.temporada === torneo.temporada);
   let cuerpo;
@@ -1432,6 +1435,47 @@ async function enviarTarjetas(request, env, datos, cors, game) {
   const despues = await estado();
   return json({ aplicado: r.status < 300, por: quien, status: r.status, respuesta: JSON.stringify(r.json && (r.json.data ?? r.json)).slice(0, 600), antes, despues },
     r.status < 300 ? 200 : 502, { ...cors, 'Cache-Control': 'no-store' });
+}
+
+// POST /comite/quitar-jugador/<id> (con clave del comité): quita a un jugador de la ronda 2 de la Final, por una baja
+// de última hora (Álvaro, 2026-12-18: Ruslan Kochman, lesionado). Cuerpo: {jugador: "nombre como en la app",
+// aplicar: false}. Solo la ronda 2: en la 1 está su inscripción y borrarlo podría cancelarla y avisarle por correo.
+// Sin aplicar enseña al jugador y su partida. Llamada de su web («Eliminar» en Jugadores):
+// DELETE /api/v2/consumer/player?game=<id> con [ids]. Su hueco en la partida queda libre; no se recoloca a nadie.
+async function quitarJugador(request, env, datos, cors, game) {
+  const quien = organizador(request, env);
+  if (!quien) throw new Fallo(401, 'clave no válida');
+  const b = await cuerpo(request, 2000);
+  const [cal, jugs] = await Promise.all([leerDatos(datos + 'calendario.json', 60), leerDatos(datos + 'jugadores.json', 60)]);
+  const t = cal.find(x => !x.jugado && x.tipoTorneo === 1 && String(x.urlGolfDirectoFinalR2 || '').includes('/game/' + game));
+  if (!t || String(t.urlGolfDirecto || '').includes('/game/' + game))
+    return json({ error: 'solo para la ronda 2 de una Final sin jugar del calendario' }, 404, cors);
+  const socios = jugs.filter(j => j.temporada === t.temporada);
+  const s = await gdSesion(env);
+  if (!s.cookie) throw new Fallo(502, 'sin sesión en golfdirecto');
+  const cl = await gdCliente(s.cookie), cliente = cl.clubes[0] && cl.clubes[0].id;
+  const estado = async () => {
+    const pl = await gdLeer(s.cookie, '/consumer/player?game=' + game, cliente);
+    const lista = ((pl.json && pl.json.data && (Array.isArray(pl.json.data) ? pl.json.data : pl.json.data.docs)) || []).map(p => ({ id: p._id,
+      nombre: casar(((p.firstName || '') + ' ' + (p.surname || '')).trim(), socios) || titulo(((p.firstName || '') + ' ' + (p.surname || '')).trim()) }));
+    const nom = {}; lista.forEach(p => { nom[p.id] = p.nombre; });
+    const c = await gdLeer(s.cookie, '/consumer/card?game=' + game, cliente);
+    const cards = ((c.json && c.json.data && (Array.isArray(c.json.data) ? c.json.data : c.json.data.docs)) || [])
+      .map(x => ({ hora: hora(x.teeTime), jugadores: (x.players || []).map(p => nom[typeof p === 'string' ? p : p._id] || '?') }))
+      .sort((x, y) => (x.hora || '').localeCompare(y.hora || ''));
+    return { lista, cards };
+  };
+  const antes = await estado();
+  const p = antes.lista.filter(x => palabras(x.nombre).join(' ') === palabras(b.jugador || '').join(' '));
+  if (p.length !== 1) return json({ error: 'jugador no encontrado en la ronda 2: ' + b.jugador }, 400, cors);
+  const suPartida = antes.cards.find(c => c.jugadores.includes(p[0].nombre)) || null;
+  if (!b.aplicar) return json({ simulacion: true, jugador: p[0].nombre, jugadores: antes.lista.length, suPartida }, 200, { ...cors, 'Cache-Control': 'no-store' });
+  const r = await fetch(GD + '/api/v2/consumer/player?game=' + game, { method: 'DELETE',
+    headers: { ...GD_CAB, 'Content-Type': 'application/json', Cookie: s.cookie, ...(cliente ? { client: cliente } : {}) }, body: JSON.stringify([p[0].id]) });
+  let j = null; try { j = await r.json(); } catch (e) { /* */ }
+  const despues = await estado();
+  return json({ aplicado: r.ok, por: quien, status: r.status, detalle: r.ok ? null : JSON.stringify(j).slice(0, 400),
+    jugadores: despues.lista.length, partidas: despues.cards }, r.ok ? 200 : 502, { ...cors, 'Cache-Control': 'no-store' });
 }
 
 // Fecha (AAAA-MM-DD) y hora de Madrid → ISO en UTC, con el desfase que tenga ese día.

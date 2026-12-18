@@ -1,0 +1,276 @@
+{
+ "game": "6b2462f2f900d12a03bca4e9",
+ "nombre": "Ronda 2",
+ "estado": "scheduled",
+ "actualizado": "18/12 a las 13:38",
+ "jugadores": [
+  {
+   "nombre": "Francisco Alvarez",
+   "hj": 16,
+   "equipo": "La Amenaza Fantasma",
+   "partida": "6b2462f3f900d12a03bd04f0"
+  },
+  {
+   "nombre": "Nacho Gonzalez",
+   "hj": 7,
+   "equipo": "Cerdos Arqueros",
+   "partida": "6b2462f3f900d12a03bd04f0"
+  },
+  {
+   "nombre": "Alvaro Nieto",
+   "hj": 17,
+   "equipo": "La Amenaza Fantasma",
+   "partida": "6b2462f3f900d12a03bd04f0"
+  },
+  {
+   "nombre": "Ignacio Cadarso",
+   "hj": 8,
+   "equipo": "No te la lleves Mamado",
+   "partida": "6b2462f3f900d12a03bd04f2"
+  },
+  {
+   "nombre": "Javier Gonzalez Salvador",
+   "hj": 24,
+   "equipo": "La Amenaza Fantasma",
+   "partida": "6b2462f3f900d12a03bd04f2"
+  },
+  {
+   "nombre": "Angel Santana",
+   "hj": 5,
+   "equipo": "Guardianes del Datáfono",
+   "partida": "6b2462f3f900d12a03bd04f2"
+  },
+  {
+   "nombre": "Javier Cervera",
+   "hj": 22,
+   "equipo": "No te la lleves Mamado",
+   "partida": "6b2462f3f900d12a03bd04f4"
+  },
+  {
+   "nombre": "Santi Diaz",
+   "hj": 17,
+   "equipo": "Me Alivio Golf Club",
+   "partida": "6b2462f3f900d12a03bd04f4"
+  },
+  {
+   "nombre": "Francisco Hidalgo",
+   "hj": 19,
+   "equipo": "Me Alivio Golf Club",
+   "partida": "6b2462f3f900d12a03bd04f4"
+  },
+  {
+   "nombre": "Jesus Touceda",
+   "hj": 25,
+   "equipo": "La Amenaza Fantasma",
+   "partida": "6b2462f3f900d12a03bd04f4"
+  },
+  {
+   "nombre": "Lucas Arcos",
+   "hj": 33,
+   "equipo": "SIN EQUIPO",
+   "partida": "6b2462f3f900d12a03bd04f6"
+  },
+  {
+   "nombre": "Javier Arcos",
+   "hj": 13,
+   "equipo": "Cerdos Arqueros",
+   "partida": "6b2462f3f900d12a03bd04f6"
+  },
+  {
+   "nombre": "Enrique Gonzalez R",
+   "hj": 17,
+   "equipo": "No te la lleves Mamado",
+   "partida": "6b2462f3f900d12a03bd04f6"
+  },
+  {
+   "nombre": "Nicolas Sequera",
+   "hj": 33,
+   "equipo": "Cerdos Arqueros",
+   "partida": "6b2462f3f900d12a03bd04f6"
+  },
+  {
+   "nombre": "Thomas Dauterman",
+   "hj": 18,
+   "equipo": "GimBros",
+   "partida": "6b2462f3f900d12a03bd04f8"
+  },
+  {
+   "nombre": "GLEZ JUAN JOSÉ",
+   "hj": 25,
+   "equipo": "Guardianes del Datáfono",
+   "partida": "6b2462f3f900d12a03bd04f8"
+  },
+  {
+   "nombre": "Angel Hernandez",
+   "hj": 9,
+   "equipo": "Me Alivio Golf Club",
+   "partida": "6b2462f3f900d12a03bd04f8"
+  },
+  {
+   "nombre": "Alvaro Montoya",
+   "hj": 6,
+   "equipo": "La Orden del Swing Sagrado",
+   "partida": "6b2462f3f900d12a03bd04f8"
+  },
+  {
+   "nombre": "Antonio Carmona",
+   "hj": 24,
+   "equipo": "Guardianes del Datáfono",
+   "partida": "6b2462f3f900d12a03bd04fa"
+  },
+  {
+   "nombre": "Nacho Casas",
+   "hj": 6,
+   "equipo": "La Orden del Swing Sagrado",
+   "partida": "6b2462f3f900d12a03bd04fa"
+  },
+  {
+   "nombre": "J. Enrique Gonzalez",
+   "hj": 22,
+   "equipo": "La Amenaza Fantasma",
+   "partida": "6b2462f3f900d12a03bd04fa"
+  },
+  {
+   "nombre": "Jorge Alberto Martínez Sánchez",
+   "hj": 16,
+   "equipo": "Guardianes del Datáfono",
+   "partida": "6b2462f3f900d12a03bd04fa"
+  },
+  {
+   "nombre": "Eduardo Buendía",
+   "hj": 9,
+   "equipo": "Cerdos Arqueros",
+   "partida": "6b2462f3f900d12a03bd04fc"
+  },
+  {
+   "nombre": "Alfonso Hidalgo",
+   "hj": 9,
+   "equipo": "Me Alivio Golf Club",
+   "partida": "6b2462f3f900d12a03bd04fc"
+  },
+  {
+   "nombre": "Jose Antonio Santana",
+   "hj": 24,
+   "equipo": "Guardianes del Datáfono",
+   "partida": "6b2462f3f900d12a03bd04fc"
+  },
+  {
+   "nombre": "David Sequera",
+   "hj": 15,
+   "equipo": "Cerdos Arqueros",
+   "partida": "6b2462f3f900d12a03bd04fc"
+  },
+  {
+   "nombre": "Alvaro Aguirre",
+   "hj": 8,
+   "equipo": "La Orden del Swing Sagrado",
+   "partida": "6b2462f3f900d12a03bd04fe"
+  },
+  {
+   "nombre": "Javier Chiralt",
+   "hj": 10,
+   "equipo": "La Orden del Swing Sagrado",
+   "partida": "6b2462f3f900d12a03bd04fe"
+  },
+  {
+   "nombre": "José Pablo Guil",
+   "hj": 6,
+   "equipo": "Me Alivio Golf Club",
+   "partida": "6b2462f3f900d12a03bd04fe"
+  },
+  {
+   "nombre": "Miche Lopez",
+   "hj": 19,
+   "equipo": "No te la lleves Mamado",
+   "partida": "6b2462f3f900d12a03bd04fe"
+  }
+ ],
+ "partidas": [
+  {
+   "id": "6b2462f3f900d12a03bd04f0",
+   "hora": "11:00",
+   "tee": 1,
+   "jugadores": [
+    "Nacho Gonzalez",
+    "Francisco Alvarez",
+    "Alvaro Nieto"
+   ]
+  },
+  {
+   "id": "6b2462f3f900d12a03bd04f2",
+   "hora": "11:10",
+   "tee": 1,
+   "jugadores": [
+    "Ignacio Cadarso",
+    "Javier Gonzalez Salvador",
+    "Angel Santana"
+   ]
+  },
+  {
+   "id": "6b2462f3f900d12a03bd04f4",
+   "hora": "11:20",
+   "tee": 1,
+   "jugadores": [
+    "Santi Diaz",
+    "Jesus Touceda",
+    "Francisco Hidalgo",
+    "Javier Cervera"
+   ]
+  },
+  {
+   "id": "6b2462f3f900d12a03bd04f6",
+   "hora": "11:30",
+   "tee": 1,
+   "jugadores": [
+    "Javier Arcos",
+    "Lucas Arcos",
+    "Nicolas Sequera",
+    "Enrique Gonzalez R"
+   ]
+  },
+  {
+   "id": "6b2462f3f900d12a03bd04f8",
+   "hora": "11:40",
+   "tee": 1,
+   "jugadores": [
+    "Alvaro Montoya",
+    "Angel Hernandez",
+    "Thomas Dauterman",
+    "GLEZ JUAN JOSÉ"
+   ]
+  },
+  {
+   "id": "6b2462f3f900d12a03bd04fa",
+   "hora": "11:50",
+   "tee": 1,
+   "jugadores": [
+    "Antonio Carmona",
+    "J. Enrique Gonzalez",
+    "Nacho Casas",
+    "Jorge Alberto Martínez Sánchez"
+   ]
+  },
+  {
+   "id": "6b2462f3f900d12a03bd04fc",
+   "hora": "12:00",
+   "tee": 1,
+   "jugadores": [
+    "Eduardo Buendía",
+    "Jose Antonio Santana",
+    "Alfonso Hidalgo",
+    "David Sequera"
+   ]
+  },
+  {
+   "id": "6b2462f3f900d12a03bd04fe",
+   "hora": "12:10",
+   "tee": 1,
+   "jugadores": [
+    "Alvaro Aguirre",
+    "Javier Chiralt",
+    "Miche Lopez",
+    "José Pablo Guil"
+   ]
+  }
+ ]
+}
