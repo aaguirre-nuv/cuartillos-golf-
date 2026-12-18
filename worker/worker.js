@@ -1454,22 +1454,41 @@ async function enviarTarjetas(request, env, datos, cors, game) {
         if (RX.test(k) && (typeof v === 'boolean' || v === null || (typeof v === 'string' && /^\d{4}-\d\d-\d\d/.test(v)))) out[rr] = v;
         else if (v && typeof v === 'object' && !Array.isArray(v)) busca(v, rr, d + 1, out); } return out; };
       marcas = {}; lista.forEach(p => { marcas[titulo(((p.firstName || '') + ' ' + (p.surname || '')).trim())] = busca(p, '', 0, {}); });
+      marcas.__conUsuarioGolfdirecto = lista.filter(p => p.user).map(p => titulo(((p.firstName || '') + ' ' + (p.surname || '')).trim()));
     } catch (e) { marcas = 'no se pudo leer: ' + e.message; }
     return json({ simulacion: true, ...antes, marcas }, 200, { ...cors, 'Cache-Control': 'no-store' });
   }
   if (!antes.liveScoring || !antes.liveScoring.isEnabled) return json({ error: 'la ronda tiene el Live Scoring apagado', ...antes }, 409, cors);
-  if (antes.ultimoEnvio && !b.reenviar) return json({ error: 'ya se enviaron; para volver a enviar, reenviar:true', ...antes }, 409, cors);
+  if (antes.ultimoEnvio && !b.reenviar && !(Array.isArray(b.jugadores) && b.jugadores.length)) return json({ error: 'ya se enviaron; para volver a enviar, reenviar:true', ...antes }, 409, cors);
   const s = await gdSesion(env);
   if (!s.cookie) throw new Fallo(502, 'sin sesión en golfdirecto');
   const cl = await gdCliente(s.cookie), cliente = cl.clubes[0] && cl.clubes[0].id;
-  const r = await gdLeer(s.cookie, '/consumer/game/' + game + '/online-card/send-by-email', cliente);
+  // jugadores: [nombres] → solo a esos (su web: POST con los ids de los seleccionados). Si no, a todos (GET).
+  let r;
+  if (Array.isArray(b.jugadores) && b.jugadores.length) {
+    const cal2 = await leerDatos(datos + 'jugadores.json', 60); const socios = cal2.filter(j => j.temporada === t.temporada);
+    const pl = await gdLeer(s.cookie, '/consumer/player?game=' + game, cliente);
+    const lista = (pl.json && pl.json.data && (Array.isArray(pl.json.data) ? pl.json.data : pl.json.data.docs)) || [];
+    const ids = b.jugadores.map(n => lista.find(p => palabras(casar(((p.firstName || '') + ' ' + (p.surname || '')).trim(), socios) || titulo(((p.firstName || '') + ' ' + (p.surname || '')).trim())).join(' ') === palabras(n).join(' ')));
+    if (ids.some(x => !x)) return json({ error: 'jugador no encontrado: ' + b.jugadores.filter((n, i) => !ids[i]).join(', ') }, 400, cors);
+    const rr = await fetch(GD + '/api/v2/consumer/game/' + game + '/online-card/send-by-email', { method: 'POST',
+      headers: { ...GD_CAB, 'Content-Type': 'application/json', Cookie: s.cookie, ...(cliente ? { client: cliente } : {}) }, body: JSON.stringify(ids.map(p => p._id)) });
+    let jj = null; try { jj = await rr.json(); } catch (e) { /* */ } r = { status: rr.status, json: jj };
+  } else r = await gdLeer(s.cookie, '/consumer/game/' + game + '/online-card/send-by-email', cliente);
   const despues = await estado();
   const dd = (r.json && r.json.data) || {};
   // Solo recuentos: la respuesta trae la ficha de cada jugador (licencia, foto…), que no hace falta.
   const cuenta = Object.fromEntries(Object.entries(dd).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, v.length]));
   // A quién no le llegó (golfdirecto no tiene su correo): solo el nombre. La lista de jugadores no trae correos.
   const sinEnviar = (dd.undonePlayers || []).map(p => titulo(((p.firstName || '') + ' ' + (p.surname || '')).trim()));
-  return json({ aplicado: r.status < 300, por: quien, status: r.status, recuentos: cuenta, sinEnviar, error: r.status < 300 ? null : JSON.stringify(r.json).slice(0, 400), antes, despues },
+  // Por qué no se envió: los campos del jugador no enviado que no son datos personales (sí/no, números, estados).
+  const fuera = /mail|phone|tel|dni|address|birth|photo|license|licencia|firstName|surname|name/i;
+  const motivo = (dd.undonePlayers || []).map(p => { const o = {}; const mira = (v, r, d) => { if (!v || typeof v !== 'object' || d > 2) return;
+    for (const [k, x] of Object.entries(v)) { const rr = r ? r + '.' + k : k; if (fuera.test(k)) continue;
+      if (x === null || typeof x === 'boolean' || typeof x === 'number' || (typeof x === 'string' && x.length < 40 && !x.includes('@'))) o[rr] = x;
+      else if (typeof x === 'object' && !Array.isArray(x)) mira(x, rr, d + 1); } }; mira(p, '', 0); return o; });
+  const otrasClaves = Object.keys(dd).filter(k => !Array.isArray(dd[k]));
+  return json({ aplicado: r.status < 300, por: quien, status: r.status, recuentos: cuenta, sinEnviar, motivo, otrasClaves, error: r.status < 300 ? null : JSON.stringify(r.json).slice(0, 400), antes, despues },
     r.status < 300 ? 200 : 502, { ...cors, 'Cache-Control': 'no-store' });
 }
 
