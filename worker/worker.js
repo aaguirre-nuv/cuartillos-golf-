@@ -1442,7 +1442,21 @@ async function enviarTarjetas(request, env, datos, cors, game) {
   const estado = async () => { const g = await gdLeer('', '/public/game/' + game + '/active'); const d = (g.json && g.json.data) || {};
     return { ronda: d.name, estado: d.status, partidas: d.__cardsCount, liveScoring: d.liveScoring || null, correosEnviados: d.emailCardsCount ?? null, ultimoEnvio: d.lastEmailCardsAt || null }; };
   const antes = await estado();
-  if (!b.aplicar) return json({ simulacion: true, ...antes }, 200, { ...cors, 'Cache-Control': 'no-store' });
+  if (!b.aplicar) {
+    // Marcas que impiden el envío a un jugador (baja de comunicaciones, rebote, bloqueo…): solo el nombre del
+    // campo y su valor si es sí/no o una fecha; nunca correos ni teléfonos (2026-12-18: Nacho González sin tarjeta).
+    let marcas = null;
+    try { const s0 = await gdSesion(env); const c0 = await gdCliente(s0.cookie), cli0 = c0.clubes[0] && c0.clubes[0].id;
+      const pl = await gdLeer(s0.cookie, '/consumer/player?game=' + game, cli0);
+      const lista = (pl.json && pl.json.data && (Array.isArray(pl.json.data) ? pl.json.data : pl.json.data.docs)) || [];
+      const RX = /unsub|bounc|blacklist|optout|opt_out|block|notif|mailing|spam|invalidEmail|emailValid|emailStatus|canReceive|disabled|inactive/i;
+      const busca = (o, r, d, out) => { if (!o || typeof o !== 'object' || d > 3) return out; for (const [k, v] of Object.entries(o)) { const rr = r ? r + '.' + k : k;
+        if (RX.test(k) && (typeof v === 'boolean' || v === null || (typeof v === 'string' && /^\d{4}-\d\d-\d\d/.test(v)))) out[rr] = v;
+        else if (v && typeof v === 'object' && !Array.isArray(v)) busca(v, rr, d + 1, out); } return out; };
+      marcas = {}; lista.forEach(p => { marcas[titulo(((p.firstName || '') + ' ' + (p.surname || '')).trim())] = busca(p, '', 0, {}); });
+    } catch (e) { marcas = 'no se pudo leer: ' + e.message; }
+    return json({ simulacion: true, ...antes, marcas }, 200, { ...cors, 'Cache-Control': 'no-store' });
+  }
   if (!antes.liveScoring || !antes.liveScoring.isEnabled) return json({ error: 'la ronda tiene el Live Scoring apagado', ...antes }, 409, cors);
   if (antes.ultimoEnvio && !b.reenviar) return json({ error: 'ya se enviaron; para volver a enviar, reenviar:true', ...antes }, 409, cors);
   const s = await gdSesion(env);
