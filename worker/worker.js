@@ -26,6 +26,7 @@
  *    POST /comite/cambiar-equipo/<id>         cambia el equipo de jugadores en golfdirecto; sin aplicar:true simula
  *    POST /comite/enviar-tarjetas/<id>        «Enviar tarjetas» de la ronda 2 de la Final (correo a cada jugador); sin aplicar:true, el estado
  *    POST /comite/quitar-jugador/<id>         quita a un jugador de la ronda 2 de la Final (baja de última hora); sin aplicar:true simula
+ *    POST /comite/mover-jugador/<id>          pasa a un jugador a otra partida de la ronda 2 de la Final; sin aplicar:true simula
  *    GET  | POST /comite/propuestas          ideas y propuestas del comité, con comentarios y estado
  *    GET  | POST /comite/reuniones           resumen de cada reunión del comité y pendientes vivos
  *    POST /csc/org/apuntar | /csc/org/quitar | /csc/org/parejas
@@ -94,6 +95,8 @@ export default {
       if (env_ && request.method === 'POST') return await enviarTarjetas(request, env, datos, cors, env_[1]);
       const qj = url.pathname.match(/^\/comite\/quitar-jugador\/([0-9a-f]{24})$/);
       if (qj && request.method === 'POST') return await quitarJugador(request, env, datos, cors, qj[1]);
+      const mj = url.pathname.match(/^\/comite\/mover-jugador\/([0-9a-f]{24})$/);
+      if (mj && request.method === 'POST') return await moverJugador(request, env, datos, cors, mj[1]);
       const insc = url.pathname.match(/^\/comite\/inscritos\/([0-9a-f]{24})$/);
       if (insc && request.method === 'GET') {
         if (!organizador(request, env)) throw new Fallo(401, 'clave no válida');
@@ -1436,7 +1439,9 @@ async function enviarTarjetas(request, env, datos, cors, game) {
   const dd = (r.json && r.json.data) || {};
   // Solo recuentos: la respuesta trae la ficha de cada jugador (licencia, foto…), que no hace falta.
   const cuenta = Object.fromEntries(Object.entries(dd).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, v.length]));
-  return json({ aplicado: r.status < 300, por: quien, status: r.status, recuentos: cuenta, error: r.status < 300 ? null : JSON.stringify(r.json).slice(0, 400), antes, despues },
+  // A quién no le llegó (golfdirecto no tiene su correo): solo el nombre. La lista de jugadores no trae correos.
+  const sinEnviar = (dd.undonePlayers || []).map(p => titulo(((p.firstName || '') + ' ' + (p.surname || '')).trim()));
+  return json({ aplicado: r.status < 300, por: quien, status: r.status, recuentos: cuenta, sinEnviar, error: r.status < 300 ? null : JSON.stringify(r.json).slice(0, 400), antes, despues },
     r.status < 300 ? 200 : 502, { ...cors, 'Cache-Control': 'no-store' });
 }
 
@@ -1479,6 +1484,55 @@ async function quitarJugador(request, env, datos, cors, game) {
   const despues = await estado();
   return json({ aplicado: r.ok, por: quien, status: r.status, detalle: r.ok ? null : JSON.stringify(j).slice(0, 400),
     jugadores: despues.lista.length, partidas: despues.cards }, r.ok ? 200 : 502, { ...cors, 'Cache-Control': 'no-store' });
+}
+
+// POST /comite/mover-jugador/<id> (con clave del comité): pasa a un jugador de su partida a la de otra hora en la
+// ronda 2 de la Final (Álvaro, 2026-12-18: Javier Cervera a las 11:30 tras la baja de Enrique González). Cuerpo:
+// {jugador: "nombre como en la app", hora: "11:30", aplicar: false}. Edita las dos partidas como el formulario
+// «Editar partida» de su web: POST /api/v2/consumer/card/<cardId>?game=<id> {teeNumber, teeTime, players: [{_id}],
+// groups: []}; primero la de origen (sin él) y luego la de destino (con él al final). Se niega si la de destino
+// está llena (4).
+async function moverJugador(request, env, datos, cors, game) {
+  const quien = organizador(request, env);
+  if (!quien) throw new Fallo(401, 'clave no válida');
+  const b = await cuerpo(request, 2000);
+  const [cal, jugs] = await Promise.all([leerDatos(datos + 'calendario.json', 60), leerDatos(datos + 'jugadores.json', 60)]);
+  const t = cal.find(x => !x.jugado && x.tipoTorneo === 1 && String(x.urlGolfDirectoFinalR2 || '').includes('/game/' + game));
+  if (!t || String(t.urlGolfDirecto || '').includes('/game/' + game))
+    return json({ error: 'solo para la ronda 2 de una Final sin jugar del calendario' }, 404, cors);
+  const socios = jugs.filter(j => j.temporada === t.temporada);
+  const s = await gdSesion(env);
+  if (!s.cookie) throw new Fallo(502, 'sin sesión en golfdirecto');
+  const cl = await gdCliente(s.cookie), cliente = cl.clubes[0] && cl.clubes[0].id;
+  const leer = async () => {
+    const pl = await gdLeer(s.cookie, '/consumer/player?game=' + game, cliente);
+    const nom = {}; ((pl.json && pl.json.data && (Array.isArray(pl.json.data) ? pl.json.data : pl.json.data.docs)) || []).forEach(p => {
+      const gd = ((p.firstName || '') + ' ' + (p.surname || '')).trim(); nom[p._id] = casar(gd, socios) || titulo(gd); });
+    const c = await gdLeer(s.cookie, '/consumer/card?game=' + game, cliente);
+    const cards = ((c.json && c.json.data && (Array.isArray(c.json.data) ? c.json.data : c.json.data.docs)) || []).map(x => ({ id: x._id, teeNumber: x.teeNumber,
+      teeTime: x.teeTime, hora: hora(x.teeTime), ids: (x.players || []).map(p => typeof p === 'string' ? p : p._id) }));
+    return { nom, cards: cards.sort((x, y) => String(x.teeTime).localeCompare(String(y.teeTime))) };
+  };
+  const ver = e => e.cards.map(c => ({ hora: c.hora, jugadores: c.ids.map(i => e.nom[i] || '?') }));
+  const e = await leer();
+  const pid = Object.keys(e.nom).find(i => palabras(e.nom[i]).join(' ') === palabras(b.jugador || '').join(' '));
+  if (!pid) return json({ error: 'jugador no encontrado en la ronda 2: ' + b.jugador }, 400, cors);
+  const origen = e.cards.find(c => c.ids.includes(pid)), destino = e.cards.find(c => c.hora === String(b.hora || '').replace(/^0/, ''));
+  if (!origen || !destino) return json({ error: 'no encuentro su partida o la de las ' + b.hora }, 400, cors);
+  if (origen === destino) return json({ error: 'ya está en esa partida' }, 400, cors);
+  if (destino.ids.length >= 4) return json({ error: 'la partida de las ' + b.hora + ' ya tiene 4' }, 409, cors);
+  const plan = { jugador: e.nom[pid], de: origen.hora, a: destino.hora };
+  if (!b.aplicar) { const sim = JSON.parse(JSON.stringify(e)); const o = sim.cards.find(c => c.id === origen.id), d = sim.cards.find(c => c.id === destino.id);
+    o.ids = o.ids.filter(i => i !== pid); d.ids.push(pid); return json({ simulacion: true, ...plan, quedarian: ver(sim) }, 200, { ...cors, 'Cache-Control': 'no-store' }); }
+  const cab = { ...GD_CAB, 'Content-Type': 'application/json', Cookie: s.cookie, ...(cliente ? { client: cliente } : {}) };
+  const guardar = async (c, ids) => { const r = await fetch(GD + '/api/v2/consumer/card/' + c.id + '?game=' + game, { method: 'POST', headers: cab,
+    body: JSON.stringify({ teeNumber: c.teeNumber, teeTime: c.teeTime, players: ids.map(i => ({ _id: i })), groups: [] }) });
+    let j = null; try { j = await r.json(); } catch (x) { /* */ } return { status: r.status, ok: r.ok, detalle: r.ok ? null : JSON.stringify(j).slice(0, 400) }; };
+  const r1 = await guardar(origen, origen.ids.filter(i => i !== pid));
+  if (!r1.ok) return json({ error: 'golfdirecto no dejó editar la partida de origen; no se ha tocado nada más', r1 }, 502, cors);
+  const r2 = await guardar(destino, destino.ids.concat([pid]));
+  const despues = await leer();
+  return json({ aplicado: r2.ok, por: quien, ...plan, r1, r2, partidas: ver(despues) }, r2.ok ? 200 : 502, { ...cors, 'Cache-Control': 'no-store' });
 }
 
 // Fecha (AAAA-MM-DD) y hora de Madrid → ISO en UTC, con el desfase que tenga ese día.

@@ -1,8 +1,8 @@
 {
  "game": "6b2462f2f900d12a03bca4e9",
  "nombre": "Ronda 2",
- "estado": "scheduled",
- "actualizado": "18/12 a las 13:38",
+ "estado": "running",
+ "actualizado": "18/12 a las 18:41",
  "jugadores": [
   {
    "nombre": "Francisco Alvarez",
@@ -41,12 +41,6 @@
    "partida": "6b2462f3f900d12a03bd04f2"
   },
   {
-   "nombre": "Javier Cervera",
-   "hj": 22,
-   "equipo": "No te la lleves Mamado",
-   "partida": "6b2462f3f900d12a03bd04f4"
-  },
-  {
    "nombre": "Santi Diaz",
    "hj": 17,
    "equipo": "Me Alivio Golf Club",
@@ -77,8 +71,8 @@
    "partida": "6b2462f3f900d12a03bd04f6"
   },
   {
-   "nombre": "Enrique Gonzalez R",
-   "hj": 17,
+   "nombre": "Javier Cervera",
+   "hj": 22,
    "equipo": "No te la lleves Mamado",
    "partida": "6b2462f3f900d12a03bd04f6"
   },
@@ -213,8 +207,7 @@
    "jugadores": [
     "Santi Diaz",
     "Jesus Touceda",
-    "Francisco Hidalgo",
-    "Javier Cervera"
+    "Francisco Hidalgo"
    ]
   },
   {
@@ -225,7 +218,7 @@
     "Javier Arcos",
     "Lucas Arcos",
     "Nicolas Sequera",
-    "Enrique Gonzalez R"
+    "Javier Cervera"
    ]
   },
   {
