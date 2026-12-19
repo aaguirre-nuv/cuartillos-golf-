@@ -615,6 +615,17 @@ function equiposDelTorneo(eqT){
         '<div style="padding:0 14px 12px 58px">'+(r.jugadores||[]).map(filaJugEq).join('')+'<a href="#/equipo/'+encodeURIComponent(r.idTempEquipo)+'" style="display:block;margin-top:8px;font-size:14px;font-weight:600">Ficha del equipo →</a></div></details>';
     }).join('')+'<div class="xs muted" style="padding:10px 14px">Puntos por puesto más 10 por jugador presentado. ✓ = cuenta para el equipo (los 2 mejores netos).</div></section>';
 }
+// Clasificación final de la liga de equipos, para la ficha de la Final: total de la temporada y lo que sumó
+// cada equipo en la Final.
+function equiposLigaFinal(eq,eqT,T){
+  var enFinal={};eqT.forEach(function(r){enFinal[r.idTempEquipo]=r;});
+  return '<section class="card flush"><div style="display:flex;justify-content:space-between;padding:12px 14px 8px" class="lbl"><span>CLASIFICACIÓN FINAL · EQUIPOS '+esc(T)+'</span><span>PUNTOS</span></div>'+
+    eq.map(function(e,i){var f=enFinal[e.idTempEquipo];
+      return '<a class="row" style="min-height:58px'+(i===0?';background:linear-gradient(135deg,#FFF6D6,#FCE7A2)':'')+'" href="#/equipo/'+encodeURIComponent(e.idTempEquipo)+'"><span class="pos'+(i<3?' top':'')+'">'+(i+1)+'</span>'+escudoMini(e.nombre)+
+        '<span class="grow"><span class="name">'+esc(titulo(e.nombre))+(i===0?' <span class="xs" style="color:var(--brown);font-weight:800;letter-spacing:.05em">CAMPEÓN</span>':'')+'</span><span class="sub">'+(i>0?'a '+miles(eq[i-1].total-e.total)+' del '+i+'º':'líder')+(f?' · en la Final: '+(f.puntosTotales||0)+' pts':'')+'</span></span>'+
+        '<span class="right"><b style="font-size:16px">'+miles(e.total)+'</b></span></a>';}).join('')+
+    '<a class="xs" href="#/clasificacion" style="display:block;padding:10px 14px">Ver la clasificación de la temporada →</a></section>';
+}
 VISTAS.equipo=function(id){
   var T=+String(id||'').split(':')[0]||S.temp;
   return Promise.all([base(),load('equipos_clasificacion_'+T+'.json'),load('clas_matrix_'+T+'.json'),load('jugadores.json')]).then(function(x){
@@ -886,7 +897,11 @@ function torneoJugado(t){
         var sub='HJ '+(r.handicapJuego!=null?r.handicapJuego:'–')+(r.bruto?' · bruto '+r.bruto:'')+' · '+(nc?'no clasificado':inv?'invitado':finT?'neto '+r.neto+' − '+(r.golpesVentaja||0):(r.puntos||0)+' pts');
         return '<button class="row" data-act="tarjeta" data-i="'+i+'" aria-label="Ver la tarjeta de '+esc(nombreDe(r.idTempJugador))+'"><span class="pos'+(!nc&&r.posicionTorneo<=3?' top':'')+(nc?' none':'')+'">'+pos+'</span>'+escudoMini(!inv&&r.idTempEquipo?nombreDe(r.idTempEquipo):null)+'<span class="grow"><span class="name">'+esc(nombreDe(r.idTempJugador))+'</span><span class="sub">'+sub+'</span></span><b style="font-size:17px">'+(nc?'–':finT&&r.netoFinal!=null?r.netoFinal:r.neto)+'</b><span class="chev">'+ico('chev',16)+'</span></button>';
       }).join('')+'</section><div class="sm muted" style="text-align:center">Toca un jugador para ver su tarjeta</div>';
-    if(eqT.length) h+=equiposDelTorneo(eqT);
+    // En la Final, debajo de la clasificación final individual va la final de la liga de equipos (la temporada
+    // entera), no la del torneo (Álvaro, 2026-12-19); de la Final solo se dicen los puntos que sumó cada equipo.
+    var eqLiga=finT&&x[3]&&x[3].equipos?x[3].equipos.slice().sort(function(a,b){return b.total-a.total;}):[];
+    if(eqLiga.length) h+=equiposLigaFinal(eqLiga,eqT,t.temporada);
+    else if(eqT.length) h+=equiposDelTorneo(eqT);
     var evo=evoDatos(t,cl,tj,x[4]); if(evo) h+=evoHtml(evo);
     x[4].forEach(function(r,i){
       if(r&&r.partidas&&r.partidas.length) h+=ritmoHtml(r,t.dobleVuelta?'RITMO DE JUEGO · '+(i+1)+'ª VUELTA'+((i?t.campoR2:t.campoR1)?' · '+(i?t.campoR2:t.campoR1).toUpperCase():''):null);
