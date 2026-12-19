@@ -690,7 +690,7 @@ async function camposFicha(request, env, cors) {
 // Una caja de 3 bolas para el campeón hándicap y otra para el campeón scratch de cada torneo. Quién gana
 // lo calcula la app con los resultados del repo; aquí solo se apunta la entrega y las cajas que hay.
 // GET  /comite/premios
-// POST /comite/premios {accion:'entregar', temporada, torneo, tipo:'handicap'|'scratch'|'equipos', jugador, nota?}
+// POST /comite/premios {accion:'entregar', temporada, torneo, tipo:'handicap'|'scratch'|'equipos'|'liga', jugador, nota?}
 //                      {accion:'deshacer', temporada, torneo, tipo, jugador}
 //                      {accion:'stock', cajas (entero, negativo para ajustes), custodio?, nota?}
 // Quedan = suma de movimientos de stock − entregas apuntadas. Docs: docs/premios.md.
@@ -705,7 +705,7 @@ async function premios(request, env, cors) {
       const temporada = Number(b.temporada);
       if (!Number.isInteger(temporada) || temporada < 2020 || temporada > 2100) throw new Fallo(400, 'temporada no válida');
       if (typeof b.torneo !== 'string' || !/^\d{4}:\d{1,2}$/.test(b.torneo)) throw new Fallo(400, 'torneo no válido');
-      if (b.tipo !== 'handicap' && b.tipo !== 'scratch' && b.tipo !== 'equipos') throw new Fallo(400, 'tipo no válido');
+      if (b.tipo !== 'handicap' && b.tipo !== 'scratch' && b.tipo !== 'equipos' && b.tipo !== 'liga') throw new Fallo(400, 'tipo no válido');
       const jugador = txt(b.jugador, 80);
       if (!jugador) throw new Fallo(400, 'falta el jugador');
       if (b.accion === 'entregar') {
@@ -729,10 +729,12 @@ async function premios(request, env, cors) {
   ]);
   const entregas = e.results || [], movimientos = s.results || [];
   const comprado = movimientos.reduce((t, m) => t + (m.cajas || 0), 0);
+  // «liga» (campeón de la Liga en la Final) es otro premio, no una caja de bolas: no descuenta.
+  const cajasEntregadas = entregas.filter(x => x.tipo !== 'liga').length;
   const conCustodio = movimientos.filter(m => m.custodio);
   return json({
     entregas, movimientos,
-    stock: { comprado, entregadas: entregas.length, quedan: comprado - entregas.length,
+    stock: { comprado, entregadas: cajasEntregadas, quedan: comprado - cajasEntregadas,
       custodio: conCustodio.length ? conCustodio[conCustodio.length - 1].custodio : null },
   }, 200, { ...cors, 'Cache-Control': 'no-store' });
 }

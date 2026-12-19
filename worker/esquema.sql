@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS convocatorias (
 CREATE TABLE IF NOT EXISTS premios_entregas (
   temporada INTEGER NOT NULL,
   torneo    TEXT    NOT NULL,          -- id de calendario.json, p. ej. 2026:10
-  tipo      TEXT    NOT NULL,          -- handicap | scratch | equipos (Final: cada jugador del equipo campeón)
+  tipo      TEXT    NOT NULL,          -- handicap | scratch | equipos (Final: cada jugador del equipo campeón) | liga (Final: campeón, no es caja)
   jugador   TEXT    NOT NULL,          -- nombre tal cual en jugadores.json
   entregado TEXT    NOT NULL,          -- ISO 8601 UTC
   por       TEXT    NOT NULL,          -- miembro del comité que lo apuntó

@@ -5,7 +5,10 @@ hándicap y otra para el campeón scratch**, y llevar el control de quién la ti
 quedan era un lío. Vive en la app, **Más → Comité de dirección → Premios** (`#/comite/premios`), con la
 clave del comité.
 
-**En la Final, además, una caja de 3 bolas a cada jugador del equipo campeón** de la liga de equipos de la
+**En la Final (Álvaro, 2026-12-19) las cajas hándicap y scratch son del torneo del día** (la ronda 2 de
+golfdirecto, sin golpes de ventaja): hándicap, el 1º socio por `posicionDia`; scratch, `rankingScratch` 1,
+que ya sale de la ronda 2. **El campeón de la Liga** (neto − ventaja, `clasificacionGeneral` 1) tiene su
+premio aparte: se apunta como tipo `liga` y no descuenta cajas. **Además, una caja de 3 bolas a cada jugador del equipo campeón** de la liga de equipos de la
 temporada (Álvaro, 2026-12-19; en 2026, La Orden del Swing Sagrado: 5 cajas). Son los socios de su
 plantilla en `jugadores.json`, jugasen o no la Final. Tipo `equipos` en `premios_entregas`.
 
