@@ -167,7 +167,11 @@ socios; en 2026, mediana de 5 registros por socio). Detalle en
   sin enviar (como siempre). La ronda 1, sin correos.
   **Baja de Nacho González** después: quitado de la ronda 2 y, con el OK de Álvaro, Ignacio Cadarso vuelve a la
   partida de las 11:00. 26 jugadores: 11:00 y 11:10 de 3, y cinco de 4 hasta las 12:00. No iba a la cena (siguen
-  19). Sin enviar nada. (Horarios → Live Scoring; manda un correo a cada jugador: aquí sí se quiere). Y el sábado, cargar
+  19). Sin enviar nada.
+  **Final cargada y publicada el 19/12** (con el OK de Álvaro): `bajar_resultados.py` + `cargar_torneo.py` sobre la
+  ronda 2, 26 jugadores con tarjeta. El orden del acumulado de golfdirecto y el scratch coinciden con los nuestros.
+  **Campeón de la Liga 2026: Álvaro Nieto** (neto 75 − 10 = 65), 2.º Álvaro Aguirre (67), 3.º José Pablo Guil (70).
+  Equipos de la Final: La Amenaza Fantasma; de la temporada: La Orden del Swing Sagrado (3185). Sin récords. (Horarios → Live Scoring; manda un correo a cada jugador: aquí sí se quiere). Y el sábado, cargar
   la Final con `bajar_resultados.py` + `cargar_torneo.py`.
 - **`TodasDimensiones.xlsx` fuera del repo (2026-12-15).** El Excel maestro estaba publicado en `datos/` desde el
   10/09/2026 con móviles (10) y correos (11) de socios en su hoja «Jugadores». Se quitó del repo, del gancho
