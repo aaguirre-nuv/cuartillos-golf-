@@ -177,7 +177,8 @@ async function ritmo(game, env, datos, cors, ctx) {
   const [cal, jugadores] = await Promise.all([leerDatos(datos + 'calendario.json'), leerDatos(datos + 'jugadores.json')]);
   // Los torneos a dos vueltas (T7 de 2026) tienen una partida de golfdirecto por ronda: urlGolfDirectoR1/R2.
   const enUrl = u => String(u || '').includes('/game/' + game);
-  const torneo = cal.find(t => enUrl(t.urlGolfDirecto) || enUrl(t.urlGolfDirectoR1) || enUrl(t.urlGolfDirectoR2));
+  // La Final se juega en su ronda 2 (urlGolfDirectoFinalR2); la 1 es la ventaja y no tiene ritmo.
+  const torneo = cal.find(t => enUrl(t.urlGolfDirecto) || enUrl(t.urlGolfDirectoR1) || enUrl(t.urlGolfDirectoR2) || enUrl(t.urlGolfDirectoFinalR2));
   if (!torneo) return json({ error: 'torneo no publicado en el calendario del club' }, 404, cors);
   const ronda = enUrl(torneo.urlGolfDirectoR1) ? 1 : enUrl(torneo.urlGolfDirectoR2) ? 2 : null;
   const socios = jugadores.filter(j => j.temporada === torneo.temporada);
@@ -1610,7 +1611,7 @@ async function ritmoJugadores(request, env, datos, cors, ctx) {
   const juegos = [];
   cal.filter(t => t.temporada === temp && t.jugado).sort((a, b) => a.nTorneo - b.nTorneo).forEach(t => {
     if (t.dobleVuelta) [1, 2].forEach(r => { const g = gid(t['urlGolfDirectoR' + r]); if (g) juegos.push({ t, g, nombre: 'T' + t.nTorneo + ' ' + r + 'ª' }); });
-    else { const g = gid(t.urlGolfDirecto); if (g) juegos.push({ t, g, nombre: 'T' + t.nTorneo }); }
+    else { const g = gid((t.tipoTorneo === 1 && t.urlGolfDirectoFinalR2) || t.urlGolfDirecto); if (g) juegos.push({ t, g, nombre: 'T' + t.nTorneo }); }
   });
   const mins = h => { const m = String(h || '').match(/(\d+):(\d+)/); return m ? +m[1] * 60 + +m[2] : null; };
   const rondas = [], obs = [];

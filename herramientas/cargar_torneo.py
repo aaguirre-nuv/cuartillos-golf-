@@ -393,6 +393,9 @@ def main():
              'tipoParticipacion': m['tipoParticipacion']}
         if final and d:
             c['golpesVentaja'], c['netoFinal'] = f['gv'], d['netoTotal'] - f['gv']
+            # Puesto del día (el torneo, sin la ventaja): el orden de golfdirecto en «Resultados HANDICAP» de la
+            # ronda 2, con su desempate (Álvaro, 2026-12-19: en la Final también se quiere ver el torneo del día).
+            c['posicionDia'] = posnum((hcp.get(f['lic']) or {}).get('Pos'))
             c['clasificacionGeneral'] = f.get('rkS') or None
         if f['nc']:
             c['noClasificado'] = True

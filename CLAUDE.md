@@ -92,7 +92,9 @@ ordenador, variable `CLAVE_COMITE`). Siempre a `privado/`: el Excel de jugadores
 Comprobado con el T10: reproduce exactamente lo publicado. **La Final** (tipoTorneo 1) va en dos rondas en
 golfdirecto; se carga la ronda 2 (`urlGolfDirectoFinalR2` en el calendario): tarjeta del día, resultado =
 neto menos golpes de ventaja (`netoFinal`, `golpesVentaja`, `clasificacionGeneral`), 0 puntos individuales
-y equipos como un torneo más. En la app, la ficha enseña el campeón y Ranking la clasificación final arriba. Los
+y equipos como un torneo más. En la app, la ficha enseña el campeón y Ranking la clasificación final arriba; un selector de la ficha cambia a
+«Torneo del día» (neto sin ventaja, por `posicionDia`, el orden de golfdirecto en la ronda 2), y el ritmo y el gráfico
+del torneo salen de la ronda 2. Los
 guiones del repo van en `herramientas/`.
 
 ## golfdirecto: inscritos y salidas

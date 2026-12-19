@@ -890,12 +890,18 @@ function torneoJugado(t){
       '<div class="card" style="padding:10px"><div class="num">'+(brutos.length?Math.min.apply(null,brutos):'–')+'</div><div class="xs muted">Mejor bruto</div></div>'+
       '<div class="card" style="padding:10px"><div class="num">'+(brutos.length?Math.round(sum(brutos)/brutos.length):'–')+'</div><div class="xs muted">Bruto medio</div></div></div>';
     if(t.dobleVuelta) h+='<div class="note">Torneo a dos vueltas'+(t.campoR1?' ('+esc(t.campoR1)+' y '+esc(t.campoR2)+')':'')+': bruto y neto son la suma de las dos.</div>';
-    h+='<section class="card flush"><div style="display:flex;justify-content:space-between;padding:12px 14px 8px" class="lbl"><span>CLASIFICACIÓN'+(finT?' FINAL':'')+'</span><span>'+(finT?'NETO − VENTAJA':'NETO')+'</span></div>'+
-      cl.map(function(r,i){
+    // En la Final se puede ver la clasificación de la Liga (neto − ventaja) o la del torneo del día (neto, con el
+    // orden de golfdirecto, posicionDia), que es el que da los premios del día (Álvaro, 2026-12-19).
+    var hayDia=finT&&cl.some(function(r){return r.posicionDia!=null;}), dia=hayDia&&S.finDia;
+    var ord=cl.map(function(r,i){return i;});
+    if(dia) ord.sort(function(a,b){return (cl[a].posicionDia||999)-(cl[b].posicionDia||999);});
+    if(hayDia) h+='<div class="seg" role="tablist"><button role="tab" class="'+(dia?'':'on')+'" data-act="finDia" data-v="0" aria-selected="'+!dia+'">Liga · neto − ventaja</button><button role="tab" class="'+(dia?'on':'')+'" data-act="finDia" data-v="1" aria-selected="'+!!dia+'">Torneo del día · neto</button></div>';
+    h+='<section class="card flush"><div style="display:flex;justify-content:space-between;padding:12px 14px 8px" class="lbl"><span>'+(dia?'TORNEO DEL DÍA':'CLASIFICACIÓN'+(finT?' FINAL':''))+'</span><span>'+(finT&&!dia?'NETO − VENTAJA':'NETO')+'</span></div>'+
+      ord.map(function(i){var r=cl[i];
         var inv=r.tipoParticipacion==='Inv', nc=r.noClasificado;
-        var pos=nc?'–':r.posicionTorneo;
-        var sub='HJ '+(r.handicapJuego!=null?r.handicapJuego:'–')+(r.bruto?' · bruto '+r.bruto:'')+' · '+(nc?'no clasificado':inv?'invitado':finT?'neto '+r.neto+' − '+(r.golpesVentaja||0):(r.puntos||0)+' pts');
-        return '<button class="row" data-act="tarjeta" data-i="'+i+'" aria-label="Ver la tarjeta de '+esc(nombreDe(r.idTempJugador))+'"><span class="pos'+(!nc&&r.posicionTorneo<=3?' top':'')+(nc?' none':'')+'">'+pos+'</span>'+escudoMini(!inv&&r.idTempEquipo?nombreDe(r.idTempEquipo):null)+'<span class="grow"><span class="name">'+esc(nombreDe(r.idTempJugador))+'</span><span class="sub">'+sub+'</span></span><b style="font-size:17px">'+(nc?'–':finT&&r.netoFinal!=null?r.netoFinal:r.neto)+'</b><span class="chev">'+ico('chev',16)+'</span></button>';
+        var p=dia?r.posicionDia:r.posicionTorneo, pos=nc?'–':(dia||!inv?p:r.posicionTorneo);
+        var sub='HJ '+(r.handicapJuego!=null?r.handicapJuego:'–')+(r.bruto?' · bruto '+r.bruto:'')+' · '+(nc?'no clasificado':inv?'invitado':dia?'ventaja '+(r.golpesVentaja||0)+' · Liga: '+r.netoFinal:finT?'neto '+r.neto+' − '+(r.golpesVentaja||0):(r.puntos||0)+' pts');
+        return '<button class="row" data-act="tarjeta" data-i="'+i+'" aria-label="Ver la tarjeta de '+esc(nombreDe(r.idTempJugador))+'"><span class="pos'+(!nc&&p<=3?' top':'')+(nc?' none':'')+'">'+pos+'</span>'+escudoMini(!inv&&r.idTempEquipo?nombreDe(r.idTempEquipo):null)+'<span class="grow"><span class="name">'+esc(nombreDe(r.idTempJugador))+'</span><span class="sub">'+sub+'</span></span><b style="font-size:17px">'+(nc?'–':finT&&!dia&&r.netoFinal!=null?r.netoFinal:r.neto)+'</b><span class="chev">'+ico('chev',16)+'</span></button>';
       }).join('')+'</section><div class="sm muted" style="text-align:center">Toca un jugador para ver su tarjeta</div>';
     // En la Final, debajo de la clasificación final individual va la final de la liga de equipos (la temporada
     // entera), no la del torneo (Álvaro, 2026-12-19); de la Final solo se dicen los puntos que sumó cada equipo.
@@ -2506,6 +2512,7 @@ document.addEventListener('click',function(e){
   if(a==='hcpR'){S.hcpR=v;rerender();return;}
   if(a==='calF'){S.calF=v;guardar();rerender();}
   else if(a==='clasV'){S.clasV=v;rerender();}
+  else if(a==='finDia'){S.finDia=v==='1';rerender();}
   else if(a==='estV'){S.estV=v;var dst=v==='campos'?'#/estadisticas/'+encodeURIComponent(S.campoE||''):'#/estadisticas';if(location.hash===dst)rerender();else location.hash=dst;}
   else if(a==='vistaEq'){S.clasV='eq';}
   else if(a==='cscL'){S.cscL=v;if(location.hash==='#/csc/'+v)rerender();else location.hash='#/csc/'+v;}

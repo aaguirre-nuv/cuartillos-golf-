@@ -173,6 +173,9 @@ socios; en 2026, mediana de 5 registros por socio). Detalle en
   **Campeón de la Liga 2026: Álvaro Nieto** (neto 75 − 10 = 65), 2.º Álvaro Aguirre (67), 3.º José Pablo Guil (70).
   Equipos de la Final: La Amenaza Fantasma; de la temporada: La Orden del Swing Sagrado (3185). Sin récords. (Horarios → Live Scoring; manda un correo a cada jugador: aquí sí se quiere). Y el sábado, cargar
   la Final con `bajar_resultados.py` + `cargar_torneo.py`.
+- **Ficha de la Final (19/12, tarde)**: selector «Liga · neto − ventaja» / «Torneo del día · neto» (`posicionDia`, puesto
+  del día en golfdirecto, que ahora escribe `cargar_torneo.py`), y el Worker vuelve a dar el ritmo y el gráfico del
+  torneo (no reconocía `urlGolfDirectoFinalR2`). Debajo, la clasificación final de equipos de la temporada.
 - **`TodasDimensiones.xlsx` fuera del repo (2026-12-15).** El Excel maestro estaba publicado en `datos/` desde el
   10/09/2026 con móviles (10) y correos (11) de socios en su hoja «Jugadores». Se quitó del repo, del gancho
   de permitidos y se añadió a `.gitignore`; lo guarda Álvaro. **Historial reescrito el mismo día** (Álvaro): con
