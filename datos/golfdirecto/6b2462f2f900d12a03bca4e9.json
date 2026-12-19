@@ -2,18 +2,12 @@
  "game": "6b2462f2f900d12a03bca4e9",
  "nombre": "Ronda 2",
  "estado": "running",
- "actualizado": "18/12 a las 20:17",
+ "actualizado": "19/12 a las 9:24",
  "jugadores": [
   {
    "nombre": "Francisco Alvarez",
    "hj": 16,
    "equipo": "La Amenaza Fantasma",
-   "partida": "6b2585e33fb1582cb03ec022"
-  },
-  {
-   "nombre": "Ignacio Cadarso",
-   "hj": 8,
-   "equipo": "No te la lleves Mamado",
    "partida": "6b2585e33fb1582cb03ec022"
   },
   {
@@ -29,6 +23,12 @@
    "partida": "6b2585e33fb1582cb03ec022"
   },
   {
+   "nombre": "Ignacio Cadarso",
+   "hj": 8,
+   "equipo": "No te la lleves Mamado",
+   "partida": "6b2585e3783904ad97ac970c"
+  },
+  {
    "nombre": "Santi Diaz",
    "hj": 17,
    "equipo": "Me Alivio Golf Club",
@@ -37,12 +37,6 @@
   {
    "nombre": "Javier Gonzalez Salvador",
    "hj": 24,
-   "equipo": "La Amenaza Fantasma",
-   "partida": "6b2585e3783904ad97ac970c"
-  },
-  {
-   "nombre": "Jesus Touceda",
-   "hj": 25,
    "equipo": "La Amenaza Fantasma",
    "partida": "6b2585e3783904ad97ac970c"
   },
@@ -65,9 +59,9 @@
    "partida": "6b2585e43fb1582cb03ed7ec"
   },
   {
-   "nombre": "Francisco Hidalgo",
-   "hj": 19,
-   "equipo": "Me Alivio Golf Club",
+   "nombre": "Jesus Touceda",
+   "hj": 25,
+   "equipo": "La Amenaza Fantasma",
    "partida": "6b2585e43fb1582cb03ed7ec"
   },
   {
@@ -83,14 +77,14 @@
    "partida": "6b2585e4783904ad97acaefe"
   },
   {
-   "nombre": "GLEZ JUAN JOSÉ",
-   "hj": 25,
-   "equipo": "Guardianes del Datáfono",
+   "nombre": "Angel Hernandez",
+   "hj": 9,
+   "equipo": "Me Alivio Golf Club",
    "partida": "6b2585e4783904ad97acaefe"
   },
   {
-   "nombre": "Angel Hernandez",
-   "hj": 9,
+   "nombre": "Francisco Hidalgo",
+   "hj": 19,
    "equipo": "Me Alivio Golf Club",
    "partida": "6b2585e4783904ad97acaefe"
   },
@@ -113,15 +107,15 @@
    "partida": "6b2585e43fb1582cb03ef006"
   },
   {
-   "nombre": "J. Enrique Gonzalez",
-   "hj": 22,
-   "equipo": "La Amenaza Fantasma",
+   "nombre": "GLEZ JUAN JOSÉ",
+   "hj": 25,
+   "equipo": "Guardianes del Datáfono",
    "partida": "6b2585e43fb1582cb03ef006"
   },
   {
-   "nombre": "Jorge Alberto Martínez Sánchez",
-   "hj": 16,
-   "equipo": "Guardianes del Datáfono",
+   "nombre": "J. Enrique Gonzalez",
+   "hj": 22,
+   "equipo": "La Amenaza Fantasma",
    "partida": "6b2585e43fb1582cb03ef006"
   },
   {
@@ -137,15 +131,15 @@
    "partida": "6b2585e5783904ad97acc740"
   },
   {
-   "nombre": "Jose Antonio Santana",
-   "hj": 24,
+   "nombre": "Jorge Alberto Martínez Sánchez",
+   "hj": 16,
    "equipo": "Guardianes del Datáfono",
    "partida": "6b2585e5783904ad97acc740"
   },
   {
-   "nombre": "David Sequera",
-   "hj": 15,
-   "equipo": "Cerdos Arqueros",
+   "nombre": "Jose Antonio Santana",
+   "hj": 24,
+   "equipo": "Guardianes del Datáfono",
    "partida": "6b2585e5783904ad97acc740"
   },
   {
@@ -167,9 +161,9 @@
    "partida": "6b2585e53fb1582cb03f0870"
   },
   {
-   "nombre": "Miche Lopez",
-   "hj": 19,
-   "equipo": "No te la lleves Mamado",
+   "nombre": "David Sequera",
+   "hj": 15,
+   "equipo": "Cerdos Arqueros",
    "partida": "6b2585e53fb1582cb03f0870"
   }
  ],
@@ -180,7 +174,6 @@
    "tee": 1,
    "jugadores": [
     "Nacho Gonzalez",
-    "Ignacio Cadarso",
     "Francisco Alvarez",
     "Alvaro Nieto"
    ]
@@ -193,7 +186,7 @@
     "Javier Gonzalez Salvador",
     "Angel Santana",
     "Santi Diaz",
-    "Jesus Touceda"
+    "Ignacio Cadarso"
    ]
   },
   {
@@ -201,10 +194,10 @@
    "hora": "11:20",
    "tee": 1,
    "jugadores": [
-    "Francisco Hidalgo",
     "Javier Arcos",
     "Lucas Arcos",
-    "Nicolas Sequera"
+    "Nicolas Sequera",
+    "Jesus Touceda"
    ]
   },
   {
@@ -215,7 +208,7 @@
     "Alvaro Montoya",
     "Angel Hernandez",
     "Thomas Dauterman",
-    "GLEZ JUAN JOSÉ"
+    "Francisco Hidalgo"
    ]
   },
   {
@@ -226,7 +219,7 @@
     "Antonio Carmona",
     "J. Enrique Gonzalez",
     "Nacho Casas",
-    "Jorge Alberto Martínez Sánchez"
+    "GLEZ JUAN JOSÉ"
    ]
   },
   {
@@ -237,7 +230,7 @@
     "Eduardo Buendía",
     "Jose Antonio Santana",
     "Alfonso Hidalgo",
-    "David Sequera"
+    "Jorge Alberto Martínez Sánchez"
    ]
   },
   {
@@ -247,8 +240,8 @@
    "jugadores": [
     "Alvaro Aguirre",
     "Javier Chiralt",
-    "Miche Lopez",
-    "José Pablo Guil"
+    "José Pablo Guil",
+    "David Sequera"
    ]
   }
  ]

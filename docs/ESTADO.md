@@ -158,7 +158,12 @@ socios; en 2026, mediana de 5 registros por socio). Detalle en
   **Nacho González**: con el OK de Álvaro se le intentó enviar solo a él (`enviar-tarjetas` con `jugadores`) y
   golfdirecto tampoco lo hace, sin decir por qué. Comprobado: su correo de inscripción existe, es válido y no es
   compartido; no tiene marcas de baja ni rebote; tiene cuenta de usuario de golfdirecto, como 26 más a los que sí
-  les llega. Sin resolver; el marcador de su partida puede apuntarle el resultado. (Horarios → Live Scoring; manda un correo a cada jugador: aquí sí se quiere). Y el sábado, cargar
+  les llega. Sin resolver; el marcador de su partida puede apuntarle el resultado.
+  **Baja de Miche López el 19/12 por la mañana** (fallecimiento de su madre). Por decisión de Álvaro, la partida
+  de 3 va la primera (una de 3 al final se pasa la vuelta parada): quitado de la ronda 2 y 6 jugadores pasan a la
+  partida siguiente, 10 minutos más tarde (Cadarso, Touceda, Francisco Hidalgo, Juan José González, Jorge Alberto
+  Martínez y David Sequera; `mover-jugador`, del último hueco hacia delante). 27 jugadores: 11:00 de 3 y seis de 4
+  hasta las 12:00. **Sin enviar nada**: tarjetas y avisos, cuando Álvaro diga. (Horarios → Live Scoring; manda un correo a cada jugador: aquí sí se quiere). Y el sábado, cargar
   la Final con `bajar_resultados.py` + `cargar_torneo.py`.
 - **`TodasDimensiones.xlsx` fuera del repo (2026-12-15).** El Excel maestro estaba publicado en `datos/` desde el
   10/09/2026 con móviles (10) y correos (11) de socios en su hoja «Jugadores». Se quitó del repo, del gancho
