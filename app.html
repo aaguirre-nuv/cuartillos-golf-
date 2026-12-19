@@ -1998,7 +1998,8 @@ function comiteInscritos(){
     return h+'</div></main>';
   });
 }
-/* Premios de cada torneo (docs/premios.md): una caja de 3 bolas al campeón hándicap y otra al scratch.
+/* Premios de cada torneo (docs/premios.md): una caja de 3 bolas al campeón hándicap y otra al scratch;
+   en la Final, además, una a cada jugador del equipo campeón de la temporada.
    Decisiones de Álvaro (2026-12-05): solo socios; si el mismo gana los dos, se lleva las dos cajas.
    Hándicap: el 1º entre socios (rankingSocios 1, que ya trae el desempate del guion de carga).
    Scratch: el 1º socio en el orden scratch de golfdirecto (rankingScratch, guardado al cargar cada
@@ -2010,6 +2011,14 @@ function premiosFetch(cuerpo){
   if(cuerpo)h['Content-Type']='application/json';
   return fetch(WORKER.replace(/\/$/,'')+'/comite/premios',{method:cuerpo?'POST':'GET',headers:h,body:cuerpo?JSON.stringify(cuerpo):undefined,cache:'no-store'})
     .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok)throw new Error(j.error||('error '+r.status));return j;});});
+}
+// Equipos (Álvaro, 2026-12-19): en la Final, una caja de 3 bolas a cada jugador del equipo campeón de la
+// liga de equipos de la temporada (los socios de su plantilla en jugadores.json, jugasen o no la Final).
+function campeonesEquipos(t,ec,J){
+  if(t.tipoTorneo!==1||!ec||!(ec.equipos||[]).length)return [];
+  var e=ec.equipos.slice().sort(function(a,b){return b.total-a.total;})[0];
+  return J.filter(function(j){return j.temporada===t.temporada&&j.idTempEquipo===e.idTempEquipo&&j.tipoParticipacion!=='Inv';})
+    .map(function(j){return {jugador:j.nombre,res:titulo(e.nombre)};});
 }
 function campeones(t,cl,tj){
   var rs=cl.filter(function(r){return r.idTorneo===t.id&&r.tipoParticipacion!=='Inv'&&!r.noClasificado;});
@@ -2048,19 +2057,19 @@ function comitePremios(){
   var T;
   return base().then(function(cal0){
     T=S.temp;
-    return Promise.all([cal0,premiosFetch(),load('clasificacion_'+T+'.json'),load('tarjetas_'+T+'.json')]);
+    return Promise.all([cal0,premiosFetch(),load('clasificacion_'+T+'.json'),load('tarjetas_'+T+'.json'),load('equipos_clasificacion_'+T+'.json'),load('jugadores.json')]);
   }).then(function(x){
-    var cal=x[0], p=x[1]||{}, cl=x[2]||[], tj=x[3]||[];
+    var cal=x[0], p=x[1]||{}, cl=x[2]||[], tj=x[3]||[], ec=x[4]||{}, J=x[5]||[];
     var hecho={};(p.entregas||[]).forEach(function(e){hecho[e.torneo+'|'+e.tipo+'|'+norm(e.jugador)]=e;});
     var jug=torneosDe(cal,T).filter(function(t){return t.jugado;}).reverse();
     var pend=[], filas=jug.map(function(t){
-      var c=campeones(t,cl,tj), lin='';
-      [['handicap','Hándicap','netos'],['scratch','Scratch','golpes']].forEach(function(tp){
+      var c=campeones(t,cl,tj), lin='';c.equipos=campeonesEquipos(t,ec,J);
+      [['handicap','Hándicap','netos'],['scratch','Scratch','golpes'],['equipos','Campeón de equipos','']].forEach(function(tp){
         (c[tp[0]]||[]).forEach(function(w){
           var e=hecho[t.id+'|'+tp[0]+'|'+norm(w.jugador)], dat='data-t="'+esc(t.id)+'" data-tipo="'+tp[0]+'" data-n="'+esc(w.jugador)+'"';
           if(!e)pend.push({t:t,tipo:tp[0],jugador:w.jugador});
           lin+='<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line2)">'+escudoMini(eqDeJugador(w.jugador,T))+
-            '<span style="flex:1;min-width:0"><span class="xs muted" style="display:block">'+tp[1]+'</span><b style="font-size:15px">'+esc(w.jugador)+'</b> <span class="xs muted">'+w.res+' '+tp[2]+'</span>'+
+            '<span style="flex:1;min-width:0"><span class="xs muted" style="display:block">'+tp[1]+'</span><b style="font-size:15px">'+esc(w.jugador)+'</b> <span class="xs muted">'+esc(w.res)+(tp[2]?' '+tp[2]:'')+'</span>'+
             (e?'<span class="xs muted" style="display:flex;align-items:center;flex-wrap:wrap;gap:0 6px">El '+fCorta(e.entregado.slice(0,10))+' · '+esc(e.por.charAt(0).toUpperCase()+e.por.slice(1))+(e.nota?' · '+esc(e.nota):'')+
                 '<button data-act="premioDeshacer" '+dat+' aria-label="Deshacer la entrega a '+esc(w.jugador)+'" style="background:none;border:0;padding:8px 4px;margin:-8px 0;font:inherit;font-size:12px;color:var(--muted);text-decoration:underline">deshacer</button></span>'
               :'<span class="xs" style="display:block;color:var(--brown);font-weight:600">Sin entregar</span>')+'</span>'+
@@ -2083,7 +2092,7 @@ function comitePremios(){
         '<label class="xs" style="font-weight:600">Nota<input id="pr-nota" type="text" placeholder="Opcional: tienda, precio…" style="width:100%;min-height:44px;border:1px solid #C9D3E8;border-radius:10px;padding:0 10px;font:inherit;margin-top:4px"></label>'+
         '<button class="btn gold" data-act="premioStock">Guardar</button></div></details></section>';
     if(pend.length){
-      h+='<div class="warn"><b>'+pend.length+' premio'+(pend.length===1?'':'s')+' sin entregar:</b> '+pend.map(function(q){return esc(q.jugador)+' ('+(q.tipo==='handicap'?'hándicap':'scratch')+', T'+q.t.nTorneo+')';}).join(', ')+'.'+
+      h+='<div class="warn"><b>'+pend.length+' premio'+(pend.length===1?'':'s')+' sin entregar:</b> '+pend.map(function(q){return esc(q.jugador)+' ('+(q.tipo==='handicap'?'hándicap':q.tipo==='equipos'?'equipos':'scratch')+', T'+q.t.nTorneo+')';}).join(', ')+'.'+
         '<details style="margin-top:4px"><summary class="xs muted" style="cursor:pointer;min-height:32px;display:flex;align-items:center;gap:4px">Más opciones ▾</summary>'+
           '<div id="pr-todos" style="margin-top:4px">'+premiosTodosBoton()+'</div></details></div>';
     } else if(jug.length) h+='<div class="note">Todos los premios de '+T+' están entregados.</div>';

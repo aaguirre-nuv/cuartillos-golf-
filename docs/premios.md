@@ -5,6 +5,10 @@ hándicap y otra para el campeón scratch**, y llevar el control de quién la ti
 quedan era un lío. Vive en la app, **Más → Comité de dirección → Premios** (`#/comite/premios`), con la
 clave del comité.
 
+**En la Final, además, una caja de 3 bolas a cada jugador del equipo campeón** de la liga de equipos de la
+temporada (Álvaro, 2026-12-19; en 2026, La Orden del Swing Sagrado: 5 cajas). Son los socios de su
+plantilla en `jugadores.json`, jugasen o no la Final. Tipo `equipos` en `premios_entregas`.
+
 ## Quién gana (lo calcula la app con los resultados del repo)
 
 Decisiones de Álvaro (2026-12-05):
