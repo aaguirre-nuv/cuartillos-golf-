@@ -2,7 +2,7 @@
  "game": "6b2462f2f900d12a03bca4e9",
  "nombre": "Ronda 2",
  "estado": "running",
- "actualizado": "19/12 a las 9:24",
+ "actualizado": "19/12 a las 10:07",
  "jugadores": [
   {
    "nombre": "Francisco Alvarez",
@@ -11,9 +11,9 @@
    "partida": "6b2585e33fb1582cb03ec022"
   },
   {
-   "nombre": "Nacho Gonzalez",
-   "hj": 7,
-   "equipo": "Cerdos Arqueros",
+   "nombre": "Ignacio Cadarso",
+   "hj": 8,
+   "equipo": "No te la lleves Mamado",
    "partida": "6b2585e33fb1582cb03ec022"
   },
   {
@@ -21,12 +21,6 @@
    "hj": 17,
    "equipo": "La Amenaza Fantasma",
    "partida": "6b2585e33fb1582cb03ec022"
-  },
-  {
-   "nombre": "Ignacio Cadarso",
-   "hj": 8,
-   "equipo": "No te la lleves Mamado",
-   "partida": "6b2585e3783904ad97ac970c"
   },
   {
    "nombre": "Santi Diaz",
@@ -173,9 +167,9 @@
    "hora": "11:00",
    "tee": 1,
    "jugadores": [
-    "Nacho Gonzalez",
     "Francisco Alvarez",
-    "Alvaro Nieto"
+    "Alvaro Nieto",
+    "Ignacio Cadarso"
    ]
   },
   {
@@ -185,8 +179,7 @@
    "jugadores": [
     "Javier Gonzalez Salvador",
     "Angel Santana",
-    "Santi Diaz",
-    "Ignacio Cadarso"
+    "Santi Diaz"
    ]
   },
   {
