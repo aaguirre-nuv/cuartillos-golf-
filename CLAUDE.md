@@ -85,6 +85,9 @@ lee [`AGENTS.md`](AGENTS.md): ese fichero solo remite a este, que vale igual par
 
 ## Cargar un torneo del circuito interno
 
+Torneos de antes de golfdirecto (2025 y anteriores): `herramientas/excel_antiguo_a_golfdirecto.py` convierte
+la exportación de la plataforma anterior a esos tres Excel; en una Final, `--golpes` toma los golpes de
+ventaja de un Excel (así se cargó la Final de 2025: [`docs/historia-de-la-final.md`](docs/historia-de-la-final.md)).
 Con los tres Excel del torneo (`Jugadores`, `Resultados HANDICAP`, `Resultados SCRATCH`) en una
 carpeta: `python herramientas/cargar_torneo.py --temp <año> --torneo <n> --carpeta <carpeta>`, que
 simula; con `--aplicar` escribe los cuatro JSON, marca el torneo jugado y sube `CV`. Las reglas que

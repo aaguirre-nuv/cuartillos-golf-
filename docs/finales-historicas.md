@@ -1,5 +1,17 @@
 # Finales de temporadas anteriores (pendiente de completar)
 
+> **Superado el 2026-12-20 por [`historia-de-la-final.md`](historia-de-la-final.md)**, que tiene la historia de
+> cada año con sus fuentes. Se conserva por lo que dice del resumen de temporada. **Correcciones**, medidas en
+> los datos:
+> - La captura de 2024 **no** coincide golpe a golpe con lo cargado: David Sequera tiene 90 brutos en
+>   GameBook y 89 en `2024:11` (y en el Excel del torneo). El resto de la captura sí cuadra. Causa: se leyó
+>   la captura sin cruzar cada bruto con el dato.
+> - 2022 y 2023 no están «como torneo normal»: su T11 es `tipoTorneo: 4` (normal es 2). 2022 fue la Final
+>   con ventaja por puesto (−10 a −1, el neto guardado ya la lleva) y 2023 la de triple de puntos.
+> - 2025 ya está cargada (campeón Jorge Alberto Martínez Sánchez, 69 − 13 = 56).
+> - El empate a 65 de 2024 lo resuelve el hándicap de juego más bajo (`desempates.md`): Guil (7) antes que
+>   Javier Arcos (12).
+
 Para el resumen de la temporada (`#/resumen/<año>`, Álvaro 2026-12-20): el podio de cada año es el **resultado final
 de la Liga** (neto de la Final menos los golpes de ventaja de la Liga regular, `clasificacionGeneral` y `netoFinal`
 en `clasificacion_<año>.json`). Solo 2026 lo tiene completo. Estado al 2026-12-20:

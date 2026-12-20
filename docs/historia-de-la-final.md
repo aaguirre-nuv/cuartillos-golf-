@@ -15,7 +15,7 @@ de donde tiraban los `.pbix`), que **no** está en el repo porque las actas llev
 | 2022 | Sí: T11, 17/12/2022, Olivar | **Golpes de ventaja por puesto** en la clasificación: 1º −10, 2º −8, 3º −6, 4º −5, 5º −4, 6º −3, 7º −2, 8º −1 y del 9º en adelante 0. El ganador de la Final es el Jugador del año: **Ángel Hernández** (67 − 2 = 65). | Leído: acta de la asamblea de 2022. Medido: el repo guarda en esa Final el neto ya con la ventaja (Ángel 65), y la hoja «TorneoFinal» de `Cambio Sistema 2023` coincide |
 | 2023 | Sí: T11, 16/12/2023, Santander | **«The Final»: el triple de puntos** (1º 1.800, 2º 990, 3º 630…), que se suman a la liga. Sin golpes de ventaja. Ganó la Final Álvaro Aguirre y la Liga, Nacho Casas (2.785 puntos). | Leído: el acta de 2023 solo dice «consideración especial»; el sistema sale de `Cambio Sistema 2023 - Análisis de Resultados.xlsx`. Medido: puntos del T11 en `clasificacion_2023.json` |
 | 2024 | Sí: T11, 21/12/2024, Santander | **Golpes de ventaja por puntos: 100 puntos = 1 golpe**, con redondeo; quien gana la Final con la ventaja es el campeón del año. | Leído: acta de la asamblea de 2024. **En el repo falta la ventaja**: la Final está ordenada solo por neto (ver abajo) |
-| 2025 | Sí: T11, Olivar | La misma regla que 2024 (100 puntos = 1 golpe). Los golpes de cada uno están en `Liga\Torneos\Año 2025\Golpes Final 2025.xlsx` (Ángel 19, Gifu 16, Monti 15…). | Leído: orden del día de 2025 y acta de 2026. **En el repo la Final no está cargada** (`jugado: 0`, sin filas) |
+| 2025 | Sí: T11, Olivar | La misma regla que 2024 (100 puntos = 1 golpe). Los golpes de cada uno están en `Liga\Torneos\Año 2025\Golpes Final 2025.xlsx` (Ángel 19, Gifu 16, Monti 15…). | Leído: orden del día de 2025 y acta de 2026. **Cargada el 2026-12-20** (ver abajo): campeón Jorge Alberto Martínez Sánchez (69 − 13 = 56) |
 | 2026 | Sí: T11, 19/12/2026, Santander | La misma regla (100 puntos = 1 golpe; la de 2026 corrige el ejemplo: 849 puntos son 8 golpes). En golfdirecto va en dos rondas, la 1ª ficticia con la ventaja. Campeón: Álvaro Nieto (75 − 10 = 65). | Leído: acta de 2026. Medido: `clasificacion_2026.json` |
 
 ## Huecos en los datos del repo
@@ -25,7 +25,7 @@ de donde tiraban los `.pbix`), que **no** está en el repo porque las actas llev
    con los puntos de `clas_matrix_2024.json` (100 = 1, redondeo), el 1º sigue siendo Ángel Hernández
    (71 − 8 = 63), pero cambia el resto del podio (Javier Arcos y José Pablo Guil a 65; David Sequera,
    2º por neto, baja). **Sin confirmar**: no se ha encontrado la lista de golpes que se usó aquel día.
-2. **Final de 2025 sin cargar.** Están los resultados en
+2. ~~**Final de 2025 sin cargar.**~~ **Cargada el 2026-12-20** (siguiente apartado). Lo que decía: están los resultados en
    `Liga\Torneos\Año 2025\11 Olivar\…Resultados HANDICAP.xlsx` y los golpes en `Golpes Final 2025.xlsx`.
    Los golpes de ese fichero cuadran con los puntos de `clas_matrix_2025.json` en los primeros (Ángel 1.935
    → 19, Gifu 1.627 → 16, Monti 1.520 → 15), pero no en todos (David 883 → 8 en el fichero; Eduardo 898 → 9):
@@ -48,6 +48,28 @@ ninguna regla limpia (David Sequera 883 → 8, Jesús Touceda 680 → 6, Antonio
 Guil 739 → 10, Francisco Álvarez 791 → 5) apuntan a que los puntos del día que se hizo el Excel no son los
 que hay hoy en la app: **sin aclarar**. En 2024, que coincidan los netos finales de Ángel (789 → 8) y
 Juanjo (1.352 → 14) dice redondeo.
+
+## Carga de la Final de 2025 (2026-12-20)
+
+Golfdirecto empezó en 2026 (Álvaro): la de 2025 se cargó desde la exportación de la plataforma anterior.
+`herramientas/excel_antiguo_a_golfdirecto.py` convierte «Resultados HANDICAP» y la hoja «Anexar1» de
+«Resultados brutos.xlsx» (tarjetas en bruto sacadas del PDF) a los tres Excel de `cargar_torneo.py`, en
+`privado/T11-2025`. En la página 2 del PDF la tabla se cortó en el hoyo 17: el bruto del 18 de Cervera,
+Juanjo, Javier Arcos, Touceda y Ángel Hernández se rehízo como neto del 18 + golpes recibidos (índice 10 del
+Olivar amarillas, `campos.json`); ninguno estaba al tope de par + 4. Las 20 tarjetas casan hoyo a hoyo con el
+neto de la plataforma. El orden scratch es el de la regla (no hay orden de golfdirecto).
+
+`cargar_torneo.py --golpes «Golpes Final 2025.xlsx»` (los golpes que se usaron; mandan sobre el cálculo en
+Carmona, David Sequera, Francisco Álvarez, Touceda y Guil). Para temporadas antiguas el cargador ahora
+escribe JSON compacto (2021-2025 lo son) y toma los torneos que puntúan del último del calendario
+(11 − 3 = 8). Resultado: el de la lista contrastada con GameBook; campeón **Jorge Alberto Martínez Sánchez**
+(56), 2º Ángel Hernández (57), 3º Alfonso Hidalgo (62). La Final puntúa para equipos, como en 2024 y 2026: el
+1º y el 2º de la temporada no cambian (Eagle Mind 3.950, Condor GC 3.430), pero el 3º pasa a ser
+**Cuatreros GC (2.635)**, por delante de AngryPig (2.630).
+
+**Final de 2024, pendiente**: falta el hoyo en el que la tarjeta de David Sequera tiene un golpe más (GameBook:
+90 brutos, 73 netos, 67 con la ventaja; el Excel del torneo y el repo: 89). Con eso se corrige su tarjeta y se
+añaden la ventaja y los puestos finales.
 
 ## Cómo se ha medido
 

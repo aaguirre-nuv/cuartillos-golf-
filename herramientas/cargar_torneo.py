@@ -80,14 +80,18 @@ def leer_json(nombre):
         return json.load(f)
 
 
-def volcar(obj):
-    return json.dumps(obj, ensure_ascii=False)
+def volcar(obj, original=None):
+    """Una línea, con el formato del fichero original: 2021-2025 son compactos (sin espacios tras , y :),
+    2026 y calendario.json llevan espacios. Comprobado el 2026-12-20 en los cuatro ficheros de cada año."""
+    compacto = bool(original) and \
+        json.dumps(json.loads(original), ensure_ascii=False, separators=(',', ':')) == original.rstrip('\n')
+    return json.dumps(obj, ensure_ascii=False, separators=(',', ':') if compacto else None)
 
 
 def escribir_json(nombre, obj, original):
     """Escribe con el mismo formato que el fichero original (una linea, mismo final)."""
     ruta = os.path.join(DATOS, nombre)
-    texto = volcar(obj)
+    texto = volcar(obj, original)
     if original.endswith('\n'):
         texto += '\n'
     texto.encode('utf-8')  # valida antes de abrir en escritura (trampa de io.open)
@@ -164,6 +168,32 @@ def clave_desempate(neto, hcpj, netos_hoyo):
 
 # ---------------------------------------------------------------- temporada
 
+def n_torn_punt(torneo, cal):
+    """Torneos que puntúan al acabar este: ``nTornPunt`` (2026). Las temporadas anteriores no lo tienen y
+    su clas_matrix se publicó con el de la temporada entera: el último torneo del calendario menos sus
+    ``rdosQuitar`` (2024 y 2025: 11 − 3 = 8, el nPunt de todas sus filas; medido el 2026-12-20)."""
+    if torneo.get('nTornPunt'):
+        return torneo['nTornPunt']
+    ultimo = max((c for c in cal if c['temporada'] == torneo['temporada']), key=lambda c: c['nTorneo'])
+    return ultimo['nTorneo'] - (ultimo.get('rdosQuitar') or 0)
+
+
+def leer_golpes(ruta, maestro):
+    """Golpes de ventaja de un Excel «Mote | GolpesFinal» (2025: Golpes Final 2025.xlsx, contrastado
+    con GameBook por Álvaro el 2026-12-20). Devuelve {nombre: golpes}."""
+    por_mote = {norm(m.get('mote')): m['nombre'] for m in maestro if m.get('mote')}
+    ws = openpyxl.load_workbook(ruta, read_only=True, data_only=True).worksheets[0]
+    out = {}
+    for fila in list(ws.iter_rows(values_only=True))[1:]:
+        if not fila or fila[0] is None or not isinstance(fila[1], (int, float)):
+            continue
+        nombre = por_mote.get(norm(fila[0]))
+        if not nombre:
+            sys.exit(f'Golpes: el mote «{fila[0]}» no está en el maestro')
+        out[nombre] = int(fila[1])
+    return out
+
+
 def recalcular_matriz(matriz, n_torn_punt):
     for r in matriz:
         r['nJugados'] = len(r['torneos'])
@@ -191,6 +221,7 @@ def main():
     ap.add_argument('--torneo', type=int, required=True)
     ap.add_argument('--carpeta', required=True)
     ap.add_argument('--no-clasificado', action='append', default=[], help='licencia')
+    ap.add_argument('--golpes', help='Final: Excel «Mote | GolpesFinal» con los golpes que se usaron (manda sobre el cálculo)')
     ap.add_argument('--aplicar', action='store_true')
     a = ap.parse_args()
     T, N = a.temp, a.torneo
@@ -210,7 +241,7 @@ def main():
     for f, obj in (('tarjetas', tarjetas), ('clasificacion', clasif), ('matriz', matriz), ('equipos', eqc), ('calendario', cal)):
         nombre = {'matriz': f'clas_matrix_{T}.json', 'equipos': f'equipos_clasificacion_{T}.json',
                   'calendario': 'calendario.json'}.get(f, f'{f}_{T}.json')
-        if volcar(obj) != crudo[nombre].rstrip('\n'):
+        if volcar(obj, crudo[nombre]) != crudo[nombre].rstrip('\n'):
             sys.exit(f'FORMATO: volcar {nombre} no da los mismos bytes; no se escribe nada')
     errores = []
     for t in tarjetas:
@@ -229,7 +260,7 @@ def main():
         for e in otros[:15]:
             print('   ', e)
     jugados = [c for c in cal if c['temporada'] == T and c.get('jugado') == 1]
-    ntp_actual = max(jugados, key=lambda c: c['nTorneo'])['nTornPunt']
+    ntp_actual = n_torn_punt(max(jugados, key=lambda c: c['nTorneo']), cal)
     m2 = json.loads(volcar(matriz)); recalcular_matriz(m2, ntp_actual)
     e2 = json.loads(volcar(eqc['equipos'])); recalcular_equipos(e2, ntp_actual)
     dm = [(r['jugador'], r['total'], s['total']) for r, s in zip(matriz, m2) if r['jugador'] != s['jugador'] or r['total'] != s['total']]
@@ -243,9 +274,15 @@ def main():
     torneo = next(c for c in cal if c['id'] == tid)
     campo, fecha, par_total = torneo['campo'], torneo['fecha'], torneo['parTotal']
     final = torneo['tipoTorneo'] == 1
-    escala, ntp = ([0] * 200 if final else ESCALA[torneo['tipoTorneo']]), torneo['nTornPunt']
+    escala, ntp = ([0] * 200 if final else ESCALA[torneo['tipoTorneo']]), n_torn_punt(torneo, cal)
     # Golpes de ventaja de la Final: de la general antes de cargarla (app.html, golpesDe).
     ventaja = {r['jugador']: (0 if r.get('sinEquipo') else int(r['total'] / 100 + 0.5)) for r in matriz} if final else {}
+    if final and a.golpes:
+        xl = leer_golpes(a.golpes, maestro)
+        for nom in sorted(set(xl) | set(ventaja)):
+            if xl.get(nom) is not None and xl[nom] != ventaja.get(nom):
+                print(f'  Golpes de {nom}: {xl[nom]} en el Excel, {ventaja.get(nom)} por los puntos de hoy (manda el Excel)')
+        ventaja.update(xl)
     print(f'Torneo {tid}: {campo} {fecha}, par {par_total}, tipo {torneo["tipoTorneo"]}, cuentan {ntp}')
 
     # ---- 1. Excel
