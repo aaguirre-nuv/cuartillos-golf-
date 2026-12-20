@@ -1,5 +1,13 @@
 # Contexto del repo · Microsite del Club de Golf Cuartillos
 
+**Lo primero de cada sesión: traer GitHub** (Álvaro, 2026-12-20). Se trabaja desde varias sesiones (en
+la web y en local) y lo que hacen las otras vale: `git fetch origin` y `git pull --ff-only` antes de
+leer o tocar nada. Si no avanza sin fusionar (`main` y `origin/main` divergen), se para y se dice: no se
+fusiona ni se fuerza. Si `main` no tiene ningún commit en común con `origin/main`, es una copia anterior a
+la reescritura del historial del 2026-12-15 (`docs/ESTADO.md`): se comprueba que lo local ya está en
+GitHub y se deja igual con `git reset --hard origin/main`, apartando antes `datos/TodasDimensiones.xlsx`,
+que sigue en local, ignorado.
+
 **Estado del proyecto y lo que está pendiente: [`docs/ESTADO.md`](docs/ESTADO.md).** Leerlo al empezar.
 
 Repo personal (no es un proyecto de cliente de Nuvirta). Contiene el **microsite del club**, una única
