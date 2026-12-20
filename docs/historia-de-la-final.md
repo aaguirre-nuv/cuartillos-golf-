@@ -82,8 +82,10 @@ Solo cambian filas del 2024:11.
 en los torneos regulares de 2024 **y de 2025** `posicionTorneo` no era el puesto (parecía el puesto dentro del
 equipo; la ficha del T5 de 2024 enseñaba tres «1º» y al ganador, Juan Sanz, octavo). En esas temporadas no
 hay invitados, y se ha copiado `rankingSocios`, que sí está bien ordenado: 169 filas en 2024 y 192 en 2025;
-ningún otro campo cambia. Comprobado en la ficha del T5 de 2024. **Visto y sin investigar:** en ese T5,
-Juan Sanz (1º) y Javier Arcos (2º) tienen los dos 500 puntos.
+ningún otro campo cambia. Comprobado en la ficha del T5 de 2024. En ese T5, Juan Sanz (1º) y Javier Arcos
+(2º) tienen los dos 500 puntos: **no es un error**, es la incorporación de Juan Sanz como socio, que gana el
+puesto sin quitarle los puntos a nadie (Álvaro lo recordó; ya estaba en
+[`incorporacion-de-socios.md`](incorporacion-de-socios.md), como Marcos Ruiz y Nicolas Sequera en 2026:7).
 
 ## Cómo se ha medido
 
