@@ -90,6 +90,9 @@ export default {
       if (ron && request.method === 'POST') return await anadirRonda(request, env, datos, cors, ron[1]);
       const gmeta = url.pathname.match(/^\/comite\/gd-meta\/([0-9a-f]{24})$/);
       if (gmeta && request.method === 'GET') return await gdMeta(request, env, cors, gmeta[1]);
+      const aud = url.pathname.match(/^\/comite\/auditoria(?:\/([0-9a-f]{24}))?$/);
+      if (aud) return await auditoria(request, env, cors, aud[1]);
+      if (url.pathname === '/comite/handicaps/borrar' && request.method === 'POST') return await borrarHandicaps(request, env, cors);
       if (url.pathname === '/comite/torneo-hcp' && request.method === 'POST') return await torneoHcp(request, env, datos, cors, ctx);
       const ahcp = url.pathname.match(/^\/comite\/actualizar-hcp\/([0-9a-f]{24})$/);
       if (ahcp && request.method === 'POST') return await actualizarHcp(request, env, datos, cors, ahcp[1]);
@@ -479,6 +482,10 @@ async function diagRitmo(env, game) {
 // licencia solo si ha cambiado desde la última fila, con su valor y su variación (decisión de Álvaro,
 // 2026-12-08: el valor se sostiene solo y la variación es la resta con el anterior). Cada lectura queda
 // en handicap_lecturas.
+// Hándicaps que no se guardan hasta que se corrija la ronda 1 de la Final 2026, que el campo envió a la RFEG con
+// los golpes de ventaja restados (Álvaro, 2026-12-20: «quítalas, solo confunden»). Son las licencias inscritas en esa
+// ronda (no son datos privados: están en el resultado público). Cuando la RFEG lo corrija, vaciar la lista.
+const HCP_EN_PAUSA = new Set(["CME6076737", "CME6389026", "CM02386035", "CM15639290", "CME6501940", "CME6296170", "CMC8780682", "CM05807868", "CME6296994", "CME6632866", "CME6259082", "CM00065999", "CMA8069482", "CM81928678", "CM87625434", "AM62044928", "CME6169895", "CM15386122", "CME6296171", "CM00157281", "CME6392431", "CM15620350", "AM12098542", "CM00192650", "CM33885568", "CME6255829", "CME6308858", "CME6628917", "CM52419365", "CMA8937096", "CME6089043"]);
 async function leerHandicaps(env) {
   const leido = new Date().toISOString(), fecha = hoyMadrid();
   try {
@@ -496,7 +503,7 @@ async function leerHandicaps(env) {
       if (contactos.length >= (d.totalDocs || 0) || !d.docs.length) break;
     }
     const lecturas = contactos.map(c => ({ lic: c.federated && c.federated.license, hcp: c.federated ? c.federated.hcpExact : null }))
-      .filter(x => x.lic && typeof x.hcp === 'number');
+      .filter(x => x.lic && typeof x.hcp === 'number' && !HCP_EN_PAUSA.has(x.lic));
     // Último valor de cada licencia (para saber si ha cambiado) y último de antes de hoy (para la variación:
     // si hoy ya hubo una lectura con cambio, la fila de hoy se reescribe y su variación sigue contando
     // desde el día anterior).
@@ -1360,6 +1367,52 @@ async function gdMeta(request, env, cors, game) {
   const detalle = ultima ? await leer('/consumer/rfeg-action/' + ultima) : null;
   return json({ game, juego: g.status === 200 ? filtra(g.data, 0) : g, rfegEstado: st, rfegAccion: detalle, rfegDisponibilidad: disp,
     rfegPeticiones: docs ? docs.filter(d => JSON.stringify(d).includes(game)) : lista }, 200, { ...cors, 'Cache-Control': 'no-store' });
+}
+
+// Registro de auditoría de golfdirecto (Álvaro, 2026-12-20: «que quede un registro claro de cómo estaba configurado el
+// torneo», por si hay una reclamación). POST /comite/auditoria/<id> {nota}: guarda en D1 (tabla auditoria_gd, privada,
+// solo con clave del comité) la foto cruda de la configuración del torneo y de su estado ante la RFEG, con fecha, quién
+// y una nota. GET /comite/auditoria lista las fotos (sin el contenido); GET /comite/auditoria/<id> las de ese torneo, enteras.
+async function auditoria(request, env, cors, game) {
+  const quien = organizador(request, env);
+  if (!quien) throw new Fallo(401, 'clave no válida');
+  if (!env.DB) throw new Fallo(503, 'base de datos no configurada');
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS auditoria_gd (id INTEGER PRIMARY KEY AUTOINCREMENT, game TEXT NOT NULL, tomada TEXT NOT NULL, por TEXT NOT NULL, nota TEXT, contenido TEXT NOT NULL)').run();
+  const nc = { ...cors, 'Cache-Control': 'no-store' };
+  if (request.method === 'GET') {
+    if (!game) { const l = await env.DB.prepare('SELECT id, game, tomada, por, nota, length(contenido) bytes FROM auditoria_gd ORDER BY id').all(); return json({ fotos: l.results }, 200, nc); }
+    const l = await env.DB.prepare('SELECT * FROM auditoria_gd WHERE game = ? ORDER BY id').bind(game).all();
+    return json({ fotos: (l.results || []).map(f => ({ ...f, contenido: JSON.parse(f.contenido) })) }, 200, nc);
+  }
+  if (request.method !== 'POST' || !game) throw new Fallo(405, 'método no permitido');
+  const b = await cuerpo(request, 4000);
+  const s = await gdSesion(env);
+  if (!s.cookie) throw new Fallo(502, 'sin sesión en golfdirecto');
+  const cl = await gdCliente(s.cookie), cliente = cl.clubes[0] && cl.clubes[0].id;
+  const leer = async r => { try { const x = await gdLeer(s.cookie, r, cliente); return { ruta: r, status: x.status, data: x.json }; } catch (e) { return { ruta: r, error: String(e.message || e) }; } };
+  const partes = await Promise.all(['/consumer/game/' + game, '/public/game/' + game + '/active', '/consumer/rfeg-action/game/' + game + '/status',
+    '/consumer/rfeg-action/game/' + game + '/availability'].map(leer));
+  const tomada = new Date().toISOString();
+  const contenido = JSON.stringify({ game, tomada, fuente: 'golfdirecto, cuenta del club (lectura)', partes });
+  const r = await env.DB.prepare('INSERT INTO auditoria_gd (game, tomada, por, nota, contenido) VALUES (?, ?, ?, ?, ?)')
+    .bind(game, tomada, quien, b.nota ? String(b.nota).slice(0, 2000) : null, contenido).run();
+  return json({ guardada: true, id: r.meta && r.meta.last_row_id, game, tomada, bytes: contenido.length, estados: partes.map(p => [p.ruta, p.status || p.error]) }, 200, nc);
+}
+
+// POST /comite/handicaps/borrar {fecha, licencias, aplicar?} (con clave del comité): quita de handicap_socios las filas
+// de esa fecha de esas licencias, solo de fuente golfdirecto. Sin aplicar, dice cuáles quitaría.
+async function borrarHandicaps(request, env, cors) {
+  const quien = organizador(request, env);
+  if (!quien) throw new Fallo(401, 'clave no válida');
+  const b = await cuerpo(request, 20000);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(b.fecha || ''))) throw new Fallo(400, 'fecha no válida');
+  const lic = (Array.isArray(b.licencias) ? b.licencias : []).map(String).filter(x => /^[A-Za-z0-9]{6,16}$/.test(x));
+  if (!lic.length || lic.length > 100) throw new Fallo(400, 'licencias no válidas');
+  const q = lic.map(() => '?').join(',');
+  const filas = await env.DB.prepare(`SELECT licencia, fecha, hcp, variacion FROM handicap_socios WHERE fuente = 'golfdirecto' AND fecha = ? AND licencia IN (${q})`).bind(b.fecha, ...lic).all();
+  if (!b.aplicar) return json({ simulacion: true, filas: filas.results }, 200, { ...cors, 'Cache-Control': 'no-store' });
+  const r = await env.DB.prepare(`DELETE FROM handicap_socios WHERE fuente = 'golfdirecto' AND fecha = ? AND licencia IN (${q})`).bind(b.fecha, ...lic).run();
+  return json({ aplicado: true, por: quien, borradas: r.meta && r.meta.changes, filas: filas.results }, 200, { ...cors, 'Cache-Control': 'no-store' });
 }
 
 const NOMBRE_HCP = 'Hándicaps socios (interno, no se juega)';
