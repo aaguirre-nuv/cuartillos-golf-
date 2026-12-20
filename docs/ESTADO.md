@@ -101,7 +101,10 @@ lo da (el detalle del envío responde 404 a nuestra cuenta). Los inscritos en la
 proporción a su ventaja (Guil −3,9, Miche −3,8, Chiralt −3,4). **Para la próxima Final:** quitar el acceso de escritura
 al campo en la ronda 1 y avisarle por escrito de que solo se procesa la ronda 2. Pendiente: que el campo anule la ronda 1 (golfdirecto: «Procesar Resultado › Reenviar» con «Marcar vuelta no válida
 a efectos de hándicap»). La ronda 1 **no se modificó después del 17/12 23:32**: se envió estando marcada no procesable.
-**Registro de auditoría** (Álvaro, 2026-12-20): foto cruda de las dos rondas en D1 (`auditoria_gd`, `POST|GET
+**El campo lo reprocesará** (llamada a Álvaro, 2026-12-20): tardará unos días y avisará. **Consulta enviada a
+golfdirecto** el mismo día por «Ayuda y soporte» (`POST /comite/soporte-gd`, con su OK): por qué se pudo enviar una ronda
+no procesable, si al reenviar se puede marcar no válida, si procesar la 2 obliga a la 1, quién envió y cómo impedir que
+el campo procese una ronda. Contestan al correo de la cuenta de golfdirecto. **Registro de auditoría** (Álvaro, 2026-12-20): foto cruda de las dos rondas en D1 (`auditoria_gd`, `POST|GET
 /comite/auditoria/<id>`, privada) y copia con un resumen en `privado/auditoria/`. **Hándicaps en pausa**: borradas
 las 30 lecturas del 20/12 de los inscritos en la ronda 1 (`POST /comite/handicaps/borrar`) y la lectura lunes/viernes
 no guarda sus licencias (`HCP_EN_PAUSA` en `worker.js`) hasta que la RFEG lo corrija; entonces, vaciar la lista y
