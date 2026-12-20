@@ -597,10 +597,40 @@ function ritmoHtml(r,titulo){
 function ordenEqT(a,b){return (b.valid!==false)-(a.valid!==false)||(a.ranking||99)-(b.ranking||99);}
 // Hasta 2025 cada jugador trae total y difPar y el equipo una media (promedioDifPar), sin marcar
 // quién cuenta; desde 2026, neto, difNeto y computa, y el equipo su teamScore.
-function filaJugEq(j){
+// pts (opcional, número): puntos que ese jugador aportó al equipo en ese torneo (repartoEquipo).
+function filaJugEq(j,_i,pts){
   var res=j.neto!=null?j.neto:j.total, dif=j.difNeto!=null?j.difNeto:j.difPar;
   return '<div style="display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14px;border-top:1px solid var(--line2)"><a href="#/jugador/'+encodeURIComponent(j.nombre)+'" style="flex:1;color:var(--ink)">'+esc(j.nombre)+'</a><span class="xs muted">'+(j.neto!=null?'neto ':'')+(res!=null?res:'–')+'</span><b style="min-width:36px;text-align:right">'+(dif!=null?signo(dif):'–')+'</b>'+
-    (j.computa!==undefined?'<span style="width:20px;text-align:center;color:'+(j.computa?'var(--navy)':'transparent')+'" title="'+(j.computa?'Cuenta para el equipo':'')+'">'+(j.computa?'✓':'·')+'</span>':'')+'</div>';
+    (j.computa!==undefined?'<span style="width:20px;text-align:center;color:'+(j.computa?'var(--navy)':'transparent')+'" title="'+(j.computa?'Cuenta para el equipo':'')+'">'+(j.computa?'✓':'·')+'</span>':'')+(typeof pts==='number'?'<span style="min-width:52px;text-align:right;font-weight:700;color:var(--navy)">'+pts+' <span class="xs muted" style="font-weight:400">pts</span></span>':'')+'</div>';
+}
+/* Reparto de los puntos de un equipo entre sus jugadores (Álvaro, 2026-12-20). Solo los torneos que cuentan para
+   el equipo (e.computan), para que la suma de los jugadores dé su total. Asistencia: 10 (lo que el torneo dé por
+   jugador) a cada uno que jugó. Puntos por puesto (puntosEquipos): 60 % al mejor de los dos que cuentan y 40 % al
+   otro; en torneos a dos vueltas, mitad por vuelta y 60/40 en cada una entre los dos que contaron en ella. Si solo
+   cuenta uno, todo para él. Redondeo por restos mayores, para que cada torneo cuadre al punto.
+   Devuelve {porJug:{nombre:{asis,puesto,total}}, porT:{idTorneo:{nombre:pts}}}. */
+function repartoEquipo(e,porT){
+  var porJug={}, porTor={}, sinNadie=0;
+  (e.computan||[]).forEach(function(tid){
+    var r=porT[tid]; if(!r) return; var js=r.jugadores||[]; if(!js.length){sinNadie+=r.puntosTotales||0;return;}
+    var cuota={}; js.forEach(function(j){cuota[j.nombre]=0;});
+    var dos=js.some(function(j){return j.computaR1!==undefined||j.computaR2!==undefined;});
+    var vueltas=dos?[['computaR1','difNetoR1'],['computaR2','difNetoR2']]:[['computa','difNeto']];
+    var pe=r.puntosEquipos||0, parte=pe/vueltas.length;
+    vueltas.forEach(function(v){
+      var c=js.filter(function(j){return j[v[0]];}).sort(function(a,b){var x=a[v[1]]!=null?a[v[1]]:a.difNeto, y=b[v[1]]!=null?b[v[1]]:b.difNeto;return x-y;});
+      if(!c.length) c=js.slice(); // nadie marcado (no debería pasar): a partes iguales entre los presentes
+      var w=c.length===1?[1]:c.length===2?[0.6,0.4]:c.map(function(){return 1/c.length;});
+      c.forEach(function(j,i){cuota[j.nombre]+=parte*w[i];});
+    });
+    var ns=Object.keys(cuota), base={}, resto=pe;
+    ns.forEach(function(n){base[n]=Math.floor(cuota[n]);resto-=base[n];});
+    ns.slice().sort(function(a,b){return (cuota[b]-base[b])-(cuota[a]-base[a]);}).slice(0,Math.max(0,Math.round(resto))).forEach(function(n){base[n]++;});
+    var asisU=js.length?Math.round((r.puntosAsistencia||0)/js.length):0;
+    porTor[tid]={};
+    ns.forEach(function(n){var p=porJug[n]||(porJug[n]={asis:0,puesto:0,total:0});p.asis+=asisU;p.puesto+=base[n];p.total+=asisU+base[n];porTor[tid][n]=asisU+base[n];});
+  });
+  return {porJug:porJug,porT:porTor,sinNadie:sinNadie};
 }
 function resultadoEq(r){
   if(r.valid===false) return 'un solo resultado, no puntúa como equipo';
@@ -646,7 +676,9 @@ VISTAS.equipo=function(id){
     var plant={};J.forEach(function(j){if(j.temporada===T&&j.idTempEquipo===id&&j.tipoParticipacion!=='Inv')plant[j.nombre]={n:j.nombre,jug:0,cuenta:0,difs:[]};});
     var conCuenta=false;
     Object.keys(porT).forEach(function(tid){(porT[tid].jugadores||[]).forEach(function(j){var p=plant[j.nombre]||(plant[j.nombre]={n:j.nombre,jug:0,cuenta:0,difs:[]});p.jug++;if(j.computa!==undefined)conCuenta=true;if(j.computa)p.cuenta++;var d=j.difNeto!=null?j.difNeto:j.difPar;if(d!=null)p.difs.push(d);});});
-    var gente=Object.keys(plant).map(function(k){return plant[k];}).sort(function(a,b){return b.cuenta-a.cuenta||b.jug-a.jug||a.n.localeCompare(b.n);});
+    var rep=repartoEquipo(e,porT);
+    var ptsDe=function(n){return rep.porJug[n]||{asis:0,puesto:0,total:0};};
+    var gente=Object.keys(plant).map(function(k){return plant[k];}).sort(function(a,b){return ptsDe(b.n).total-ptsDe(a.n).total||b.cuenta-a.cuenta||b.jug-a.jug||a.n.localeCompare(b.n);});
     var ganados=Object.keys(porT).filter(function(k){return porT[k].ranking===1&&porT[k].valid!==false;}).length;
     var asis=sum(Object.keys(porT).map(function(k){return porT[k].puntosAsistencia||0;}));
     var h='<div class="pagehead dark"><div class="wrap">'+back('#/clasificacion','Clasificación')+
@@ -660,10 +692,12 @@ VISTAS.equipo=function(id){
     h+='<main><div class="wrap stack" style="max-width:720px">';
     if(pos>1) h+='<div class="note">A <b>'+miles(eqs[pos-2].total-e.total)+' puntos</b> de '+esc(titulo(eqs[pos-2].nombre))+(pos===2?', que va primero':', el '+(pos-1)+'º')+'.</div>';
     else if(eqs[1]) h+='<div class="note">Líder, con <b>'+miles(e.total-eqs[1].total)+' puntos</b> sobre '+esc(titulo(eqs[1].nombre))+'.</div>';
-    h+='<section class="card flush"><div style="display:flex;justify-content:space-between;padding:12px 14px 8px" class="lbl"><span>JUGADORES</span><span>'+(conCuenta?'CUENTA · JUGADOS':'JUGADOS')+'</span></div>'+
+    h+='<section class="card flush"><div style="display:flex;justify-content:space-between;padding:12px 14px 8px" class="lbl"><span>JUGADORES</span><span>PUNTOS APORTADOS</span></div>'+
       gente.map(function(p){var r=rk[norm(p.n)];var media=p.difs.length?sum(p.difs)/p.difs.length:null;
-        return '<a class="row" style="min-height:56px" href="#/jugador/'+encodeURIComponent(p.n)+'">'+escudoMini(nom)+'<span class="grow"><span class="name">'+esc(p.n)+'</span><span class="sub">'+(r&&!r.sinEquipo?r.rk+'º en la general · '+miles(r.total)+' pts':'sin puntos en la general')+(media!=null?' · media '+signo(Math.round(media*10)/10).replace('.',',')+' sobre el par':'')+'</span></span><span class="right">'+(conCuenta?'<b style="font-size:16px">'+p.cuenta+'</b><span class="xs muted"> / '+p.jug+'</span>':'<b style="font-size:16px">'+p.jug+'</b>')+'</span></a>';}).join('')+
-      '<div class="xs muted" style="padding:10px 14px">'+(conCuenta?'Cuenta: veces que su neto ha sido de los 2 mejores del equipo. ':'')+'Jugados: torneos con el equipo.</div></section>';
+        return '<a class="row" style="min-height:56px" href="#/jugador/'+encodeURIComponent(p.n)+'">'+escudoMini(nom)+'<span class="grow"><span class="name">'+esc(p.n)+'</span><span class="sub">'+(r&&!r.sinEquipo?r.rk+'º en la general · '+miles(r.total)+' pts':'sin puntos en la general')+(media!=null?' · media '+signo(Math.round(media*10)/10).replace('.',',')+' sobre el par':'')+'</span>'+
+          '<span class="sub">'+(conCuenta?'cuenta en '+p.cuenta+' de '+p.jug+' torneos':p.jug+' torneos')+' · asistencia '+ptsDe(p.n).asis+' · puesto '+miles(ptsDe(p.n).puesto)+'</span></span>'+
+          '<span class="right"><b style="font-size:17px">'+miles(ptsDe(p.n).total)+'</b><span class="xs muted" style="display:block;text-align:right">pts</span></span></a>';}).join('')+
+      '<div class="xs muted" style="padding:10px 14px;line-height:1.45">Puntos aportados al total del equipo, solo en los torneos que le cuentan. Asistencia: lo que suma cada uno por jugar. Puesto: los puntos del puesto del equipo, 60 % para el mejor de los dos que cuentan y 40 % para el otro (en torneos a dos vueltas, la mitad por vuelta).'+(rep.sinNadie?' Además, '+rep.sinNadie+' puntos del último puesto en torneos sin nadie del equipo, que no son de ningún jugador.':'')+(conCuenta?' Cuenta: veces que su neto ha sido de los 2 mejores del equipo.':'')+'</div></section>';
     h+='<section class="card flush"><div style="display:flex;justify-content:space-between;padding:12px 14px 8px" class="lbl"><span>TORNEO A TORNEO</span><span>PUNTOS</span></div>'+
       jug.slice().reverse().map(function(t){
         var r=porT[t.id], c=(e.computan||[]).indexOf(t.id)>=0;
@@ -671,7 +705,7 @@ VISTAS.equipo=function(id){
         return '<details style="border-top:1px solid var(--line2)"><summary style="list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 14px"><span style="width:34px;font-size:13px;font-weight:700;color:var(--navy)">T'+t.nTorneo+'</span>'+
           '<span style="flex:1;min-width:0"><span style="display:block;font-weight:500;font-size:14px">'+esc(t.campo)+'</span><span style="display:block;font-size:12px;color:var(--muted)">'+(r.valid===false?'no puntúa como equipo':r.ranking+'º del día'+(resultadoEq(r)?' · '+resultadoEq(r):''))+' · '+r.nJugadores+' jug.</span></span>'+
           '<span class="right"><span style="display:block;font-size:15px;'+(c?'font-weight:700;color:var(--navy)':'color:var(--soft);text-decoration:line-through')+'">'+(r.puntosTotales||0)+'</span><span class="xs muted">'+(r.puntosEquipos||0)+' + '+(r.puntosAsistencia||0)+'</span></span></summary>'+
-          '<div style="padding:0 14px 12px 60px">'+(r.jugadores||[]).map(filaJugEq).join('')+'<a href="#/torneo/'+encodeURIComponent(t.id)+'" style="display:block;margin-top:8px;font-size:14px;font-weight:600">Ver el torneo →</a></div></details>';
+          '<div style="padding:0 14px 12px 60px">'+(r.jugadores||[]).map(function(j){var pt=rep.porT[t.id];return filaJugEq(j,0,pt?pt[j.nombre]:undefined);}).join('')+'<a href="#/torneo/'+encodeURIComponent(t.id)+'" style="display:block;margin-top:8px;font-size:14px;font-weight:600">Ver el torneo →</a></div></details>';
       }).join('')+'<div class="xs muted" style="padding:10px 14px">Cuentan los '+(e.nPunt||'')+' mejores torneos; tachado, lo que no cuenta. Puntos = puesto del día + asistencia.</div></section>';
     h+='</div></main>';
     return h;

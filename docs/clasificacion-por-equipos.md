@@ -99,3 +99,16 @@ Desde el torneo 9 de 2026 (`herramientas/cargar_torneo.py`):
 Marca si la puntuación del equipo es comparable. En el dato **no es consistente**: en 2026 hay equipos
 con un solo jugador marcados `valid: false` (torneos 2 y 4) y otro marcado `valid: true` (torneo 6).
 Con dos jugadores o más nunca ha habido duda. Queda pendiente de aclarar qué debe hacer con uno solo.
+
+## Puntos que aporta cada jugador (solo en la app)
+
+Decisión de Álvaro del 2026-12-20: en la ficha del equipo, cada jugador lleva los puntos que ha aportado al total.
+Lo calcula `repartoEquipo` en `app.html`, sin tocar el dato:
+
+- Solo los torneos que cuentan para el equipo (`computan`), para que la suma de los jugadores dé su `total`.
+- **Asistencia**: los `puntosAsistencia` del torneo entre los jugadores presentados (10 cada uno).
+- **Puesto** (`puntosEquipos`): **60 % al mejor de los dos que cuentan y 40 % al otro**. A dos vueltas, la mitad por
+  vuelta y 60/40 entre los dos que contaron en cada una. Si solo cuenta uno, todo para él.
+- Redondeo por restos mayores: cada torneo cuadra al punto. Comprobado en todos los equipos de 2024 a 2026.
+- Los puntos de último puesto de un torneo sin nadie del equipo (Gimbros, T4 de 2026: 125) no son de ningún jugador;
+  la ficha lo dice.
