@@ -130,7 +130,8 @@ de cada torneo (`/ritmo/<id>`), que sale en la ficha del torneo jugado.
 ## La Final, año a año, y el palmarés
 
 Desde cuándo hay Final, con qué formato cada temporada (ventaja por puesto en 2022, triple de puntos en
-2023, 100 puntos = 1 golpe desde 2024) y qué falta en los datos (la ventaja de 2024 y la Final de 2025):
+2023, 100 puntos = 1 golpe desde 2024), cómo se completaron la de 2024 y la de 2025 (2026-12-20) y qué
+queda abierto (el campeón de 2021):
 [`docs/historia-de-la-final.md`](docs/historia-de-la-final.md). El podio oficial de cada año está en
 `datos/palmares.json` (lo genera `herramientas/palmares.py`, con la regla, la fuente y si está confirmado) y se
 ve en `#/palmares` y en la tarjeta «Campeones» de cada resumen. Al cerrar una temporada, regenerarlo.
