@@ -128,6 +128,8 @@ de 2022 ya dice Ángel Hernández (Final) y no Enrique González R (puntos), con
   palmarés la lleva a mano (`regla: gamebook`). Para cargarla haría falta reconstruir el bruto por hoyo
   sumando los golpes quitados, según un Excel con el reparto que Álvaro recuerda y que **no se ha encontrado**
   (buscado por contenido en todos los `.xlsx` de `Golf\Cuartillos` y por nombre en toda `Golf`).
+  **Decisión de Álvaro (2026-12-20): se deja así**, con el podio en el palmarés y sin cargar la Final.
+  Se reconsidera si aparece el Excel del reparto o las tarjetas hoyo a hoyo de GameBook.
 
 ## Cómo se ha medido
 
