@@ -605,8 +605,9 @@ function filaJugEq(j,_i,pts){
 }
 /* Reparto de los puntos de un equipo entre sus jugadores (Álvaro, 2026-12-20). Solo los torneos que cuentan para
    el equipo (e.computan), para que la suma de los jugadores dé su total. Asistencia: 10 (lo que el torneo dé por
-   jugador) a cada uno que jugó. Puntos por puesto (puntosEquipos): 60 % al mejor de los dos que cuentan y 40 % al
-   otro; en torneos a dos vueltas, mitad por vuelta y 60/40 en cada una entre los dos que contaron en ella. Si solo
+   jugador) a cada uno que jugó. Puntos por puesto (puntosEquipos): entre los dos que cuentan, en proporción a los golpes
+   que cada uno hizo mejor que la media del día (mediasDelDia); en torneos a dos vueltas, mitad por vuelta y el
+   mismo reparto en cada una entre los dos que contaron en ella. Si solo
    cuenta uno, todo para él. Redondeo por restos mayores, para que cada torneo cuadre al punto.
    Devuelve {porJug:{nombre:{asis,puesto,total}}, porT:{idTorneo:{nombre:pts}}}. */
 // Ventana con lo que aportó un jugador al equipo, torneo a torneo (Álvaro, 2026-12-20).
@@ -619,10 +620,19 @@ function detalleJugEq(n,e,jug,repTodo){
   return '<table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr class="xs muted" style="text-align:right"><th style="text-align:left;font-weight:600">Torneo</th><th style="font-weight:600">Posición</th><th style="font-weight:600">Asist.</th><th style="font-weight:600">Total</th></tr></thead><tbody>'+
     filas.reverse().join('')+'</tbody><tfoot><tr style="border-top:2px solid var(--line2)"><td style="padding:8px 0;font-weight:700">Válidos</td><td style="text-align:right;font-weight:700">'+miles(v.p)+'</td><td style="text-align:right;font-weight:700">'+v.a+'</td><td style="text-align:right;font-weight:800;color:var(--navy)">'+miles(v.p+v.a)+'</td></tr>'+
     '<tr class="xs" style="color:var(--soft)"><td>Todos los torneos</td><td style="text-align:right">'+miles(tt.p)+'</td><td style="text-align:right">'+tt.a+'</td><td style="text-align:right">'+miles(tt.p+tt.a)+'</td></tr></tfoot></table>'+
-    '<div class="xs muted" style="line-height:1.45">Tachados, los torneos que el equipo descarta: cuentan sus '+(e.nPunt||'')+' mejores. Posición: 60 % para el mejor de los dos que cuentan y 40 % para el otro. Asistencia: 10 por torneo jugado.</div>'+
+    '<div class="xs muted" style="line-height:1.45">Tachados, los torneos que el equipo descarta: cuentan sus '+(e.nPunt||'')+' mejores. Posición: los puntos del puesto del equipo, repartidos entre los dos que cuentan según los golpes que cada uno hizo mejor que la media del día. Asistencia: 10 por torneo jugado.</div>'+
     '<a class="btn line" href="#/jugador/'+encodeURIComponent(n)+'">Ver la ficha de '+esc(n)+'</a>';
 }
-function repartoEquipo(e,porT,tids){
+// Media del día (Álvaro, 2026-12-20): por torneo y vuelta, la media del resultado respecto al par (difNeto) de todos
+// los jugadores con equipo de ese día. Es el «cero» del reparto: lo que aporta cada uno son los golpes mejor que ella.
+function mediasDelDia(ec){
+  var acc={};
+  (ec.clasificacion||[]).forEach(function(r){(r.jugadores||[]).forEach(function(j){
+    ['difNeto','difNetoR1','difNetoR2'].forEach(function(k){if(j[k]==null)return;var a=(acc[r.idTorneo]=acc[r.idTorneo]||{});var b=(a[k]=a[k]||{s:0,n:0});b.s+=j[k];b.n++;});});});
+  var out={};Object.keys(acc).forEach(function(t){out[t]={};Object.keys(acc[t]).forEach(function(k){out[t][k]=acc[t][k].s/acc[t][k].n;});});
+  return out;
+}
+function repartoEquipo(e,porT,tids,medias){
   var porJug={}, porTor={}, sinNadie=0;
   (tids||e.computan||[]).forEach(function(tid){
     var r=porT[tid]; if(!r) return; var js=r.jugadores||[]; if(!js.length){sinNadie+=r.puntosTotales||0;return;}
@@ -633,7 +643,15 @@ function repartoEquipo(e,porT,tids){
     vueltas.forEach(function(v){
       var c=js.filter(function(j){return j[v[0]];}).sort(function(a,b){var x=a[v[1]]!=null?a[v[1]]:a.difNeto, y=b[v[1]]!=null?b[v[1]]:b.difNeto;return x-y;});
       if(!c.length) c=js.slice(); // nadie marcado (no debería pasar): a partes iguales entre los presentes
-      var w=c.length===1?[1]:c.length===2?[0.6,0.4]:c.map(function(){return 1/c.length;});
+      // Golpes mejor que la media del día (mínimo medio golpe, para que quien quedó peor que la media se lleve
+      // poco pero algo); si los dos quedaron peor que la media, a medias.
+      var w;
+      if(c.length===2){
+        var R=medias&&medias[tid]&&medias[tid][v[1]];
+        var dd=function(j){return j[v[1]]!=null?j[v[1]]:j.difNeto;};
+        var g=c.map(function(j){return R==null||dd(j)==null?1:Math.max(R-dd(j),0.5);});
+        w=[g[0]/(g[0]+g[1]),g[1]/(g[0]+g[1])];
+      } else w=c.length===1?[1]:c.map(function(){return 1/c.length;});
       c.forEach(function(j,i){cuota[j.nombre]+=parte*w[i];});
     });
     var ns=Object.keys(cuota), base={}, resto=pe;
@@ -689,9 +707,9 @@ VISTAS.equipo=function(id){
     var plant={};J.forEach(function(j){if(j.temporada===T&&j.idTempEquipo===id&&j.tipoParticipacion!=='Inv')plant[j.nombre]={n:j.nombre,jug:0,cuenta:0,difs:[]};});
     var conCuenta=false;
     Object.keys(porT).forEach(function(tid){(porT[tid].jugadores||[]).forEach(function(j){var p=plant[j.nombre]||(plant[j.nombre]={n:j.nombre,jug:0,cuenta:0,difs:[]});p.jug++;if(j.computa!==undefined)conCuenta=true;if(j.computa)p.cuenta++;var d=j.difNeto!=null?j.difNeto:j.difPar;if(d!=null)p.difs.push(d);});});
-    var rep=repartoEquipo(e,porT);
+    var medias=mediasDelDia(ec), rep=repartoEquipo(e,porT,null,medias);
     // Lo válido (los torneos que puntúan) y, en gris al lado, lo conseguido en todos los torneos (Álvaro, 2026-12-20).
-    var repTodo=repartoEquipo(e,porT,Object.keys(porT)); INFO=[];
+    var repTodo=repartoEquipo(e,porT,Object.keys(porT),medias); INFO=[];
     var ptsDe=function(n){return rep.porJug[n]||{asis:0,puesto:0,total:0};}, todoDe=function(n){return repTodo.porJug[n]||{asis:0,puesto:0,total:0};};
     // Lo válido en negrita y, debajo en gris pequeño, lo de todos los torneos (no cabe al lado en el móvil con tres columnas).
     var colPts=function(v,t,w,fuerte){return '<span style="width:'+w+'px;text-align:right;flex:none;white-space:nowrap;line-height:1.15"><b style="font-size:'+(fuerte?17:15)+'px;'+(fuerte?'color:var(--navy)':'')+'">'+miles(v)+'</b>'+(t!==v?'<span style="display:block;font-size:11px;color:var(--soft)">'+miles(t)+'</span>':'')+'</span>';};

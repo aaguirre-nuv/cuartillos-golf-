@@ -107,8 +107,10 @@ Lo calcula `repartoEquipo` en `app.html`, sin tocar el dato:
 
 - Solo los torneos que cuentan para el equipo (`computan`), para que la suma de los jugadores dé su `total`.
 - **Asistencia**: los `puntosAsistencia` del torneo entre los jugadores presentados (10 cada uno).
-- **Puesto** (`puntosEquipos`): **60 % al mejor de los dos que cuentan y 40 % al otro**. A dos vueltas, la mitad por
-  vuelta y 60/40 entre los dos que contaron en cada una. Si solo cuenta uno, todo para él.
+- **Puesto** (`puntosEquipos`): entre los dos que cuentan, **en proporción a los golpes que cada uno hizo mejor que la
+  media del día** (media del `difNeto` de todos los jugadores con equipo de ese torneo; Álvaro, 2026-12-20, en lugar
+  del 60/40 del primer día). Quien quedó peor que la media cuenta como medio golpe; si los dos, a medias. A dos
+  vueltas, la mitad por vuelta, con la media de esa vuelta. Si solo cuenta uno, todo para él.
 - Redondeo por restos mayores: cada torneo cuadra al punto. Comprobado en todos los equipos de 2024 a 2026.
 - Los puntos de último puesto de un torneo sin nadie del equipo (Gimbros, T4 de 2026: 125) no son de ningún jugador;
   la ficha lo dice.
