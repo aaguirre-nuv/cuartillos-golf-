@@ -15,7 +15,7 @@ página estática que se sirve tal cual y lee ficheros JSON de la carpeta `datos
   publica en <https://aaguirre-nuv.github.io/cuartillos-golf-/app.html>). Lee los mismos `datos/` que
   `microsite.html`, que sigue funcionando y enlazado desde el pie. Navega por `#/ruta`: inicio,
   calendario (con las ligas CSC), torneo, clasificación, jugador, equipo, estadísticas, csc, etiqueta, más y
-  **resumen** (`#/resumen/<año>`, desde 2026-12-20: Liga regular arriba, la Final debajo, cifras y lo mejor del año
+  **resumen** (`#/resumen/<año>`, desde 2026-12-20: podio del resultado final de la Liga (las dos rondas de la Final), Liga regular debajo, el día lo último, cifras y lo mejor del año
   con un gráfico de barras por temporada; solo socios).
   Los equipos (desde 2026-12-05): ficha `#/equipo/<idTempEquipo>` con jugadores, torneo a torneo y
   quién cuenta; clasificación por equipos en cada torneo, tabla torneo a torneo en ordenador, equipos
