@@ -88,6 +88,8 @@ export default {
       if (fin && request.method === 'POST') return await finalizarRonda(request, env, datos, cors, fin[1]);
       const ron = url.pathname.match(/^\/comite\/anadir-ronda\/([0-9a-f]{24})$/);
       if (ron && request.method === 'POST') return await anadirRonda(request, env, datos, cors, ron[1]);
+      const gmeta = url.pathname.match(/^\/comite\/gd-meta\/([0-9a-f]{24})$/);
+      if (gmeta && request.method === 'GET') return await gdMeta(request, env, cors, gmeta[1]);
       if (url.pathname === '/comite/torneo-hcp' && request.method === 'POST') return await torneoHcp(request, env, datos, cors, ctx);
       const ahcp = url.pathname.match(/^\/comite\/actualizar-hcp\/([0-9a-f]{24})$/);
       if (ahcp && request.method === 'POST') return await actualizarHcp(request, env, datos, cors, ahcp[1]);
@@ -1335,6 +1337,31 @@ async function anadirRonda(request, env, datos, cors, game) {
 //   {paso:'importar', game, tag?}    mete los contactos de la lista (por defecto «Cuartillos <año>»)
 //   {paso:'hcp', game}               actualiza hándicaps (RFEG) y relee los contactos
 // importar y hcp solo aceptan un torneo cuyo nombre empieza por «Hándicaps».
+// GET /comite/gd-meta/<id> (con clave del comité, solo lee): quién y cuándo tocó un torneo de golfdirecto y su estado
+// ante la RFEG (Álvaro, 2026-12-20: la ronda 1 de la Final llegó a la Federación). Fechas y campos de configuración y
+// procesado; las peticiones a la RFEG que mencionen el torneo.
+async function gdMeta(request, env, cors, game) {
+  if (!organizador(request, env)) throw new Fallo(401, 'clave no válida');
+  const s = await gdSesion(env);
+  if (!s.cookie) throw new Fallo(502, 'sin sesión en golfdirecto');
+  const cl = await gdCliente(s.cookie), cliente = cl.clubes[0] && cl.clubes[0].id;
+  const leer = async r => { try { const x = await gdLeer(s.cookie, r, cliente); return { status: x.status, data: x.json && (x.json.data ?? x.json) }; } catch (e) { return { error: String(e.message || e) }; } };
+  const g = await leer('/consumer/game/' + game);
+  const filtra = (o, n) => { const out = {}; if (!o || typeof o !== 'object' || n > 3) return out;
+    for (const [k, v] of Object.entries(o)) { if (Array.isArray(v)) continue;
+      if (v && typeof v === 'object') { const sub = filtra(v, n + 1); for (const [k2, v2] of Object.entries(sub)) out[k + '.' + k2] = v2; }
+      else if (/(At|Date|By|By_|user|User|rfeg|Rfeg|process|Process|status|privacy|clubMaster|forced|Forced|sent|Sent|name$)/.test(k)) out[k] = v; }
+    return out; };
+  const [st, disp, lista] = await Promise.all([leer('/consumer/rfeg-action/game/' + game + '/status'), leer('/consumer/rfeg-action/game/' + game + '/availability'),
+    leer('/consumer/rfeg-action?limit=50&sort=-createdAt')]);
+  const docs = lista.data && (lista.data.docs || (Array.isArray(lista.data) ? lista.data : null));
+  const ids = []; JSON.stringify(st.data || {}).replace(/"lastRfegAction":\{[^]*?"_id":"([0-9a-f]{24})"\}/g, (m, id) => { ids.push(id); return m; });
+  const acc = st.data && st.data.fullGameOption; const ultima = acc && acc.lastRfegAction && acc.lastRfegAction._id;
+  const detalle = ultima ? await leer('/consumer/rfeg-action/' + ultima) : null;
+  return json({ game, juego: g.status === 200 ? filtra(g.data, 0) : g, rfegEstado: st, rfegAccion: detalle, rfegDisponibilidad: disp,
+    rfegPeticiones: docs ? docs.filter(d => JSON.stringify(d).includes(game)) : lista }, 200, { ...cors, 'Cache-Control': 'no-store' });
+}
+
 const NOMBRE_HCP = 'Hándicaps socios (interno, no se juega)';
 async function torneoHcp(request, env, datos, cors, ctx) {
   const quien = organizador(request, env);

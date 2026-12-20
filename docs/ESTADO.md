@@ -93,6 +93,14 @@ vez de grupos, y aligerar cada fila. No tocar nada hasta hablarlo con él.
    Alfonso y «las cuentas». Con el idioma de Teams en español y la transcripción a `privado/`.
 5. Sin decidir: el correo de inscritos al campo con la lista escrita en vez del Excel.
 
+**La ronda 1 de la Final llegó a la Federación (2026-12-20).** Confirmado por el campo de Santander a Álvaro y por
+golfdirecto (`GET /comite/gd-meta/<id>`, solo lee): ronda 1 enviada el 19/12 a las **17:25** y ronda 2 a las **17:29**
+(hora de Madrid), las dos con «OK» y válidas para hándicap. La ronda 1 sigue con `isRfegProcessable: false`, y las dos
+tienen `privacy.clubMasterAccess: write` (el club donde se juega puede editar y procesar). Quién lo envió: golfdirecto no
+lo da (el detalle del envío responde 404 a nuestra cuenta). Los inscritos en la ronda 1 bajaron de hándicap casi en
+proporción a su ventaja (Guil −3,9, Miche −3,8, Chiralt −3,4). **Para la próxima Final:** quitar el acceso de escritura
+al campo en la ronda 1 y avisarle por escrito de que solo se procesa la ronda 2. Pendiente: que el campo anule la ronda 1.
+
 **Plan B de hándicaps, hecho el 2026-12-20 (Álvaro: «crea ese torneo y actualiza hoy los handicaps»).** Las lecturas
 del 8 al 18 de diciembre confirmaron la H4: golfdirecto solo refresca el hándicap de quien se inscribe en un torneo.
 Torneo oculto en golfdirecto **`6b27919f663462e5000549ab`** («Hándicaps socios (interno, no se juega)»: `hidden`, no
