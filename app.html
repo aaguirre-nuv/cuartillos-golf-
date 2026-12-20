@@ -680,7 +680,8 @@ VISTAS.equipo=function(id){
     var ptsDe=function(n){return rep.porJug[n]||{asis:0,puesto:0,total:0};};
     var gente=Object.keys(plant).map(function(k){return plant[k];}).sort(function(a,b){return ptsDe(b.n).total-ptsDe(a.n).total||b.cuenta-a.cuenta||b.jug-a.jug||a.n.localeCompare(b.n);});
     var ganados=Object.keys(porT).filter(function(k){return porT[k].ranking===1&&porT[k].valid!==false;}).length;
-    var asis=sum(Object.keys(porT).map(function(k){return porT[k].puntosAsistencia||0;}));
+    // Solo los torneos que cuentan para el equipo, como el reparto entre jugadores (Álvaro, 2026-12-20).
+    var asis=sum((e.computan||[]).map(function(k){return (porT[k]&&porT[k].puntosAsistencia)||0;}));
     var h='<div class="pagehead dark"><div class="wrap">'+back('#/clasificacion','Clasificación')+
       '<div style="display:flex;gap:14px;align-items:center">'+escudo(nom).replace('class="escudo"','class="escudo" style="width:64px;height:64px;flex-basis:64px;border-radius:16px;background:#fff"')+
       '<div><h1>'+esc(titulo(nom))+'</h1><div class="sm" style="color:var(--on-navy);margin-top:4px">Equipo · temporada '+T+'</div></div></div>'+
