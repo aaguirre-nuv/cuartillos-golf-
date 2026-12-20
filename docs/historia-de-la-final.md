@@ -40,6 +40,15 @@ Hernández (76 − 19 = 57) y 3º Alfonso Hidalgo (70 − 8 = 62). **2024**: net
 de `clas_matrix_2024.json`; 1º Ángel Hernández (71 − 8 = 63), 2º José Pablo Guil (81 − 16 = 65) y 3º Javier
 Arcos (74 − 9 = 65). Álvaro las contrasta con las partidas de GameBook antes de cargar nada.
 
+**Contrastadas por Álvaro el mismo día:** 2025 cuadra con GameBook (vale el Excel de golpes); de 2024
+coinciden los netos finales, pendiente de validar con los brutos de los primeros. **Redondeo o truncado
+en 2025**: Álvaro creía que solo contaba cada 100 completo, pero medido contra `clas_matrix_2025.json`, el
+Excel coincide con el redondeo en 32 de 37 jugadores y con el truncado en 20. Los 5 que no cuadran con
+ninguna regla limpia (David Sequera 883 → 8, Jesús Touceda 680 → 6, Antonio Carmona 591 → 5, José Pablo
+Guil 739 → 10, Francisco Álvarez 791 → 5) apuntan a que los puntos del día que se hizo el Excel no son los
+que hay hoy en la app: **sin aclarar**. En 2024, que coincidan los netos finales de Ángel (789 → 8) y
+Juanjo (1.352 → 14) dice redondeo.
+
 ## Cómo se ha medido
 
 - `herramientas/extraer_textos.py`: vuelca a texto los `.docx`, `.pdf` y `.xlsx` de la carpeta de OneDrive
