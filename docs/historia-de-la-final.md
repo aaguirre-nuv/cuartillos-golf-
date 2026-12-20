@@ -32,6 +32,14 @@ de donde tiraban los `.pbix`), que **no** está en el repo porque las actas llev
    **sin aclarar** si se truncó, se redondeó o los puntos eran otros el día que se hizo.
 3. **2021**: qué fue el torneo del 11/12/2021 en el Centro Nacional y si hubo «Torneo de Navidad».
 
+**2026-12-20 · listas para confirmar.** `herramientas/final_con_ventaja.py` rehace las dos Finales
+(neto del día − golpes; a igualdad, hándicap de juego más bajo). **2025**: neto de la exportación
+«Resultados HANDICAP» del Olivar (20 socios, todos cruzados por licencia; cumple el Medal + 4: ningún hoyo
+pasa de par + 4) y golpes del Excel; saldría 1º Jorge Alberto Martínez Sánchez (69 − 13 = 56), 2º Ángel
+Hernández (76 − 19 = 57) y 3º Alfonso Hidalgo (70 − 8 = 62). **2024**: neto del repo y golpes por los puntos
+de `clas_matrix_2024.json`; 1º Ángel Hernández (71 − 8 = 63), 2º José Pablo Guil (81 − 16 = 65) y 3º Javier
+Arcos (74 − 9 = 65). Álvaro las contrasta con las partidas de GameBook antes de cargar nada.
+
 ## Cómo se ha medido
 
 - `herramientas/extraer_textos.py`: vuelca a texto los `.docx`, `.pdf` y `.xlsx` de la carpeta de OneDrive

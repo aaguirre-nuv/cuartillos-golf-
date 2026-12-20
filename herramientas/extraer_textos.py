@@ -8,9 +8,6 @@ import re
 import sys
 import zipfile
 
-raiz, salida = sys.argv[1], sys.argv[2]
-filtro = re.compile(sys.argv[3], re.I) if len(sys.argv) > 3 else None
-
 
 def docx(p):
     with zipfile.ZipFile(p) as z:
@@ -81,16 +78,26 @@ def xls(p):
 
 
 LECTORES = {'.docx': docx, '.pdf': pdf, '.xlsx': xlsx, '.xls': xls}
-with open(salida, 'w', encoding='utf8') as f:
-    for d, _, fs in os.walk(raiz):
-        for n in sorted(fs):
-            p = os.path.join(d, n)
-            ext = os.path.splitext(n)[1].lower()
-            if ext not in LECTORES or (filtro and not filtro.search(p)):
-                continue
-            try:
-                t = LECTORES[ext](p)
-            except Exception as e:  # noqa: BLE001
-                t = f'[error: {e}]'
-            f.write(f'\n\n######## {os.path.relpath(p, raiz)}\n{t}')
-print('ok', salida)
+
+
+def main():
+    raiz, salida = sys.argv[1], sys.argv[2]
+    filtro = re.compile(sys.argv[3], re.I) if len(sys.argv) > 3 else None
+    with open(salida, 'w', encoding='utf8') as f:
+        for d, _, fs in os.walk(raiz):
+            for n in sorted(fs):
+                p = os.path.join(d, n)
+                ext = os.path.splitext(n)[1].lower()
+                if ext not in LECTORES or (filtro and not filtro.search(p)):
+                    continue
+                try:
+                    t = LECTORES[ext](p)
+                except Exception as e:  # noqa: BLE001
+                    t = f'[error: {e}]'
+                f.write(f'\n\n######## {os.path.relpath(p, raiz)}\n{t}')
+    print('ok', salida)
+
+
+# Se importa desde final_con_ventaja.py (por xlsx): sin este guardia, importarlo escribía un fichero.
+if __name__ == '__main__':
+    main()
