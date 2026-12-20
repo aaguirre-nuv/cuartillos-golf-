@@ -111,8 +111,9 @@ enviara válida, pero solo en las 48 horas siguientes al envío** (ronda 1 envia
 plazo acaba el lunes 21/12 hacia las 17:25**); 3) en varias rondas, procesar la 2 obliga a procesar antes la 1;
 4) quién hizo el envío no lo dan (confidencial: preguntar al campo); 5) para el futuro basta con marcar la ronda
 no procesable (con acceso de escritura el campo no puede cambiarlo). **Choca con lo del campo** («tardará unos
-días»): borrador de respuesta al campo en el Gmail de Álvaro, en el hilo de la mañana, pidiendo el reenvío antes
-del plazo; lo envía Álvaro. Pendiente: comprobar el lunes con `gd-meta` o en la ficha de los jugadores que
+días»): respuesta al campo pidiendo el reenvío antes del plazo, **enviada por Álvaro el 20/12** desde su Gmail
+(hilo de la mañana); falta agradecer a golfdirecto la respuesta (borrador dado a Álvaro, lo envía desde la
+cuenta de golfdirecto). Pendiente: comprobar el lunes con `gd-meta` o en la ficha de los jugadores que
 la ronda 1 consta como no válida. **Registro de auditoría** (Álvaro, 2026-12-20): foto cruda de las dos rondas en D1 (`auditoria_gd`, `POST|GET
 /comite/auditoria/<id>`, privada) y copia con un resumen en `privado/auditoria/`. **Hándicaps en pausa**: borradas
 las 30 lecturas del 20/12 de los inscritos en la ronda 1 (`POST /comite/handicaps/borrar`) y la lectura lunes/viernes

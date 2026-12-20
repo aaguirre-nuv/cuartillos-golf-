@@ -78,9 +78,12 @@ asistencia, y el orden no cambia) y añade `golpesVentaja`, `netoFinal`, `posici
 Campeón **Ángel Hernández** (71 − 8 = 63), 2º José Pablo Guil (65, HJ 7), 3º Javier Arcos (65, HJ 12).
 Solo cambian filas del 2024:11.
 
-**Hueco que queda, de antes:** en los diez torneos regulares de 2024 `posicionTorneo` no es el puesto
-(coincide con `rankingSocios` en 1-3 filas por torneo), y la ficha del torneo de la app ordena por ese
-campo. En la Final era el número de torneos jugados; se ha sustituido por el puesto final.
+~~**Hueco que queda, de antes:**~~ **Arreglado el mismo día** (`herramientas/arreglar_posicion_torneo.py`):
+en los torneos regulares de 2024 **y de 2025** `posicionTorneo` no era el puesto (parecía el puesto dentro del
+equipo; la ficha del T5 de 2024 enseñaba tres «1º» y al ganador, Juan Sanz, octavo). En esas temporadas no
+hay invitados, y se ha copiado `rankingSocios`, que sí está bien ordenado: 169 filas en 2024 y 192 en 2025;
+ningún otro campo cambia. Comprobado en la ficha del T5 de 2024. **Visto y sin investigar:** en ese T5,
+Juan Sanz (1º) y Javier Arcos (2º) tienen los dos 500 puntos.
 
 ## Cómo se ha medido
 
