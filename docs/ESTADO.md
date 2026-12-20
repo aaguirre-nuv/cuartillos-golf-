@@ -1,6 +1,17 @@
 # Estado del proyecto
 
-**Al 2026-12-10.** Los estados anteriores están en el historial de git.
+**Al 2026-12-20.** Los estados anteriores están en el historial de git.
+
+**2026-12-20 (sesión de Álvaro en el portátil), cierre.** Hecho: copia local alineada con GitHub (era de antes
+de la reescritura del 15/12) y ramas integradas borradas; podio de la portada y desempate de «Cómo fue el
+torneo» arreglados; **Finales de 2024 y 2025 completadas** (ventaja, tarjeta de David Sequera, carga de 2025
+desde la plataforma anterior); puesto de las fichas de 2024-2025, descalificados de 2021:1 y 2023:7 y tarjeta de
+José Antonio Santana en 2023:7 corregidos; **palmarés** `#/palmares` con el campeón de cada año de 2021 a 2026,
+todos confirmados. Detalle en [`historia-de-la-final.md`](historia-de-la-final.md). **Pendiente para el lunes
+21/12:** que el campo reenvíe la ronda 1 de la Final como no válida **antes de las 17:25** (plazo de 48 h de
+golfdirecto; correo enviado por Álvaro) y comprobarlo con `gd-meta` o en la ficha de los jugadores; Álvaro mira si
+la federación ha devuelto los hándicaps de los 30 inscritos.
+
 
 **Hoy 2026-12-10, 18:30 · reunión por Teams con David y Alfonso** (Alfonso se une al salir de la
 Federación, a las 19:00; convocatoria enviada por Álvaro): paseo por la app y qué tienen que instalar.
