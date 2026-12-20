@@ -2629,7 +2629,7 @@ function resCifra(titulo,serie,T,fmt,menorMejor){
 }
 VISTAS.resumen=function(arg){
   return base().then(function(cal){
-    var T=+arg||Math.max.apply(null,S.temps), ts=S.temps.filter(function(y){return y<=T;});
+    var T=+arg||S.temp||Math.max.apply(null,S.temps), ts=S.temps.filter(function(y){return y<=T;}); S.temp=T;
     return Promise.all([recDatos(),load('clas_matrix_'+T+'.json'),load('equipos_clasificacion_'+T+'.json'),load('palmares.json')]).then(function(x){
       var R=x[0], mx=(x[1]||[]).slice().sort(function(a,b){return b.total-a.total;}), eqs=((x[2]||{}).equipos||[]).slice().sort(function(a,b){return b.total-a.total;});
       // El podio oficial del año, si está en el palmarés (2026-12-20): así el resumen y #/palmares dicen lo mismo.
@@ -2654,7 +2654,7 @@ VISTAS.resumen=function(arg){
       });
       var S0=stat[T]||{}, ser=function(f){var o={};ts.forEach(function(y){o[y]=stat[y]?f(stat[y]):null;});return o;};
       var h='<div class="pagehead dark"><div class="wrap"><span class="eyebrow" style="color:var(--gold)">RESUMEN</span><h1>Temporada '+T+'</h1>'+
-        '<div style="display:flex;gap:6px;overflow-x:auto;margin-top:12px;padding-bottom:2px;scrollbar-width:none">'+S.temps.slice().reverse().map(function(y){return '<a href="#/resumen/'+y+'" aria-current="'+(y===T?'page':'false')+'" style="flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;'+(y===T?'background:var(--gold);color:var(--navy2)':'background:rgba(255,255,255,.12);color:#fff')+'">'+y+'</a>';}).join('')+'</div></div></div>';
+        '<div style="margin-top:10px">'+selTemp().replace('data-act="temp"','data-act="tempRes"')+'</div></div></div>';
       h+='<main><div class="wrap stack" style="max-width:720px">';
       // 1. Liga regular
       var pod=function(r,pos,w){return r?'<a href="#/jugador/'+encodeURIComponent(r.n)+'"'+(w?' class="w"':'')+' style="color:var(--ink)"><div class="xs" style="font-weight:700;color:'+(w?'var(--brown)':'var(--muted)')+'">'+pos+'º</div><div style="display:flex;justify-content:center;margin:6px 0 4px">'+escudoMini(eqDeJugador(r.n,T))+'</div><div class="n">'+esc(r.n)+'</div><div class="xs muted">'+r.v+'</div></a>':'<div></div>';};
@@ -2918,6 +2918,7 @@ document.addEventListener('change',function(e){
     rerender();return;
   }
   if(a==='temp'){S.temp=+s.value;rerender();}
+  else if(a==='tempRes'){S.temp=+s.value;location.hash='#/resumen/'+s.value;}
   else if(a==='campoE'){S.campoE=s.value;location.hash='#/estadisticas/'+encodeURIComponent(s.value);}
   else if(a==='cscYo'){try{localStorage.setItem('csc_jugador',s.value);}catch(e){}rerender();}
   else if(a==='cscOrgApuntar'&&s.value&&S.cscCtx){cscPost('/csc/org/apuntar',{liga:S.cscCtx.liga,encuentro:S.cscCtx.encuentro,jugador:s.value},cscOrg()).then(rerender,cscError);}
