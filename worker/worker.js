@@ -93,6 +93,7 @@ export default {
       const aud = url.pathname.match(/^\/comite\/auditoria(?:\/([0-9a-f]{24}))?$/);
       if (aud) return await auditoria(request, env, cors, aud[1]);
       if (url.pathname === '/comite/soporte-gd' && request.method === 'POST') return await soporteGd(request, env, cors);
+      if (url.pathname === '/comite/renombrar-jugador' && request.method === 'POST') return await renombrarJugador(request, env, cors);
       if (url.pathname === '/comite/handicaps/borrar' && request.method === 'POST') return await borrarHandicaps(request, env, cors);
       if (url.pathname === '/comite/torneo-hcp' && request.method === 'POST') return await torneoHcp(request, env, datos, cors, ctx);
       const ahcp = url.pathname.match(/^\/comite\/actualizar-hcp\/([0-9a-f]{24})$/);
@@ -1429,6 +1430,30 @@ async function soporteGd(request, env, cors) {
     headers: { ...GD_CAB, 'Content-Type': 'application/json', Cookie: s.cookie, client: club._id }, body: JSON.stringify(carga) });
   let j = null; try { j = await r.json(); } catch (e) { /* */ }
   return json({ enviado: r.ok, status: r.status, por: quien, respondenA: tapa(email), respuesta: JSON.stringify(j).slice(0, 300) }, r.ok ? 200 : 502, { ...cors, 'Cache-Control': 'no-store' });
+}
+
+// POST /comite/renombrar-jugador {de, a, aplicar?} (con clave del comité): cambia el nombre de un socio en las tablas
+// de D1 que lo guardan tal cual (inscripciones CSC, convocatorias, entregas de premios), cuando se cambia en los datos
+// del repo (Álvaro, 2026-12-20: «GLEZ JUAN JOSÉ» → «Juanjo Gonzalez Salvador»). Sin aplicar, cuenta lo que cambiaría.
+async function renombrarJugador(request, env, cors) {
+  const quien = organizador(request, env);
+  if (!quien) throw new Fallo(401, 'clave no válida');
+  const b = await cuerpo(request, 2000);
+  const de = String(b.de || '').trim(), a = String(b.a || '').trim();
+  if (!de || !a || de === a || a.length > 80) throw new Fallo(400, 'nombres no válidos');
+  const like = '%' + JSON.stringify(de).slice(1, -1) + '%';
+  const [i, c, p] = await env.DB.batch([
+    env.DB.prepare('SELECT COUNT(*) n FROM inscripciones WHERE jugador = ?').bind(de),
+    env.DB.prepare('SELECT COUNT(*) n FROM convocatorias WHERE parejas LIKE ?').bind(like),
+    env.DB.prepare('SELECT COUNT(*) n FROM premios_entregas WHERE jugador = ?').bind(de)]);
+  const cuenta = { inscripciones: i.results[0].n, convocatorias: c.results[0].n, premios: p.results[0].n };
+  if (!b.aplicar) return json({ simulacion: true, de, a, cuenta }, 200, { ...cors, 'Cache-Control': 'no-store' });
+  const ja = JSON.stringify(a).slice(1, -1), jd = JSON.stringify(de).slice(1, -1);
+  await env.DB.batch([
+    env.DB.prepare('UPDATE inscripciones SET jugador = ? WHERE jugador = ?').bind(a, de),
+    env.DB.prepare('UPDATE convocatorias SET parejas = REPLACE(parejas, ?, ?) WHERE parejas LIKE ?').bind(jd, ja, like),
+    env.DB.prepare('UPDATE premios_entregas SET jugador = ? WHERE jugador = ?').bind(a, de)]);
+  return json({ aplicado: true, por: quien, de, a, cuenta }, 200, { ...cors, 'Cache-Control': 'no-store' });
 }
 
 // POST /comite/handicaps/borrar {fecha, licencias, aplicar?} (con clave del comité): quita de handicap_socios las filas

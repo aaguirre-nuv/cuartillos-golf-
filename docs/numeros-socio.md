@@ -31,7 +31,7 @@ libre (el **61**). Hoy hay **60** personas: 45 han sido socias algún año y 43 
 | 10 | 8 | J. Enrique Gonzalez | Julio Enrique Gonzalez Salvador | CME6392431 | socio desde 2019-2020 | sí |
 | 11 | 10 | Pablo Munitiz | Pablo Munitiz San Martin | CME6756891 | socio desde 2019-2020 | no |
 | 12 | 12 | Angel Hernandez | Angel Hernandez Rilova | CME6169895 | socio desde 2019-2020 | sí |
-| 13 | 13 | GLEZ JUAN JOSÉ | Juan José Gonzalez Salvador | CME6296171 | socio desde 2019-2020 | sí |
+| 13 | 13 | Juanjo Gonzalez Salvador | Juan José Gonzalez Salvador | CME6296171 | socio desde 2019-2020 | sí |
 | 14 | 14 | Jesus Touceda | Jesus Rodriguez Touceda | CME6296994 | socio desde 2019-2020 | sí |
 | 15 | 15 | Luis Escudero | Luis Manuel Escudero Mas | CME6760523 | socio desde 2019-2020 | no |
 | 16 | 16 | Javier Cervera | Javier Cervera Rodriguez | CME6259082 | socio desde 2019-2020 | sí |
