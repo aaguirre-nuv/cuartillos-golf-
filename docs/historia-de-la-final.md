@@ -100,8 +100,11 @@ González, por **tarjeta incorrecta**, que es el caso de la decisión del comit�
 de Valdecañas, bola fuera de límites; el comité señaló además la mala señalización). La versión vigente de ese
 Excel tiene la pestaña vacía. `herramientas/marcar_descalificados.py` les pone `descalificado` y
 `motivoDescalificacion` (sin cambiar puestos ni puntos) y la ficha dice «descalificado»; la ventana de la
-tarjeta también deja de pintar el «0» dorado. **Visto de paso:** en 2023:7 José Antonio Santana tiene HJ 0 con
-bruto 117 y neto 87; no es descalificación (Álvaro: quizá se incorporó en otro momento), se deja.
+tarjeta también deja de pintar el «0» dorado. **Cerrado el mismo día:** en 2023:7 José Antonio Santana tenía
+HJ 0 y hcp 0 y el hoyo 6 vacío (117/87 eran de 17 hoyos). La exportación del torneo
+(`2023\Torneos\2023-07-22_Valdecañas.xlsx`) da hcp 26,2 y HJ 31, que casa con los golpes recibidos de los otros
+17 hoyos y el índice de Valdecañas; GameBook (Álvaro): 9 en el hoyo 6. `herramientas/corregir_tarjeta.py` lo
+deja en HJ 31, hoyo 6 9/8, vuelta 126/95; sigue último de los socios (23º, 48 puntos), sin equipos ese año.
 
 `cargar_torneo.py` (`volcar`) reproduce ahora también los ficheros con sangría: `clasificacion_2021.json`
 (saltos de Windows) y `clasificacion_2023.json`. Todos los de `datos/` se reproducen byte a byte salvo

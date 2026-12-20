@@ -28836,25 +28836,25 @@
     "campo": "Valdecañas",
     "fecha": "2023-07-22",
     "hcp": 26.2,
-    "hcpJ": 0,
+    "hcpJ": 31,
     "parTotal": 72,
-    "ida": 54,
+    "ida": 63,
     "vta": 63,
-    "total": 117,
-    "netoIda": 39,
+    "total": 126,
+    "netoIda": 47,
     "netoVta": 48,
-    "netoTotal": 87,
+    "netoTotal": 95,
     "parIda": 36,
     "parVta": 36,
-    "difPar": 45,
-    "difIda": 18,
+    "difPar": 54,
+    "difIda": 27,
     "difVta": 27,
-    "eagle": 1,
+    "eagle": 0,
     "birdie": 0,
     "par": 0,
     "bogey": 2,
     "dbogey": 3,
-    "tbogey": 12,
+    "tbogey": 13,
     "p3": 13,
     "p4": 21,
     "p5": 11,
@@ -28887,9 +28887,10 @@
         "n": 4
       },
       "6": {
-        "b": 0,
+        "b": 9,
         "p": 4,
-        "n": 0
+        "n": 8,
+        "c": "tbogey"
       },
       "7": {
         "b": 8,
@@ -28952,7 +28953,7 @@
         "n": 5
       }
     },
-    "difNetoIda": 3,
+    "difNetoIda": 11,
     "difNetoVta": 12
   },
   {
