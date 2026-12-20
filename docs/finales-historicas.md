@@ -8,7 +8,8 @@
 >   la captura sin cruzar cada bruto con el dato.
 > - 2022 y 2023 no están «como torneo normal»: su T11 es `tipoTorneo: 4` (normal es 2). 2022 fue la Final
 >   con ventaja por puesto (−10 a −1, el neto guardado ya la lleva) y 2023 la de triple de puntos.
-> - 2025 ya está cargada (campeón Jorge Alberto Martínez Sánchez, 69 − 13 = 56).
+> - 2025 ya está cargada (campeón Jorge Alberto Martínez Sánchez, 69 − 13 = 56) y 2024 completada con la
+>   ventaja y la tarjeta de David corregida (hoyo 8: 7), campeón Ángel Hernández (63).
 > - El empate a 65 de 2024 lo resuelve el hándicap de juego más bajo (`desempates.md`): Guil (7) antes que
 >   Javier Arcos (12).
 

@@ -20,7 +20,7 @@ de donde tiraban los `.pbix`), que **no** está en el repo porque las actas llev
 
 ## Huecos en los datos del repo
 
-1. **Final de 2024 sin golpes de ventaja.** `clasificacion_2024.json` tiene la Final (T11) con
+1. ~~**Final de 2024 sin golpes de ventaja.**~~ **Completada el 2026-12-20** (apartado propio). Lo que decía: `clasificacion_2024.json` tiene la Final (T11) con
    `clasificacionGeneral` igual al orden por neto y sin `golpesVentaja` ni `netoFinal`. Calculando la ventaja
    con los puntos de `clas_matrix_2024.json` (100 = 1, redondeo), el 1º sigue siendo Ángel Hernández
    (71 − 8 = 63), pero cambia el resto del podio (Javier Arcos y José Pablo Guil a 65; David Sequera,
@@ -67,9 +67,20 @@ escribe JSON compacto (2021-2025 lo son) y toma los torneos que puntúan del úl
 1º y el 2º de la temporada no cambian (Eagle Mind 3.950, Condor GC 3.430), pero el 3º pasa a ser
 **Cuatreros GC (2.635)**, por delante de AngryPig (2.630).
 
-**Final de 2024, pendiente**: falta el hoyo en el que la tarjeta de David Sequera tiene un golpe más (GameBook:
-90 brutos, 73 netos, 67 con la ventaja; el Excel del torneo y el repo: 89). Con eso se corrige su tarjeta y se
-añaden la ventaja y los puestos finales.
+## Final de 2024 completada (2026-12-20)
+
+La foto de GameBook de la tarjeta de David Sequera da **7 en el hoyo 8** (el Excel del torneo y el repo
+tenían 6): bruto 90, neto 73. GameBook le pone HCP 23 = 17 de juego + 6 de ventaja, y su «90/67» y su 5º
+puesto son ya el resultado final, lo que confirma la ventaja por redondeo. `herramientas/completar_final_cargada.py
+--temp 2024 --corregir "David Sequera:8:7"` corrige la tarjeta (stableford 37 → 36), el promedio de AngryPig
+en los equipos del día (16,5 → 17,0; **en 2024 los equipos de la Final se puntuaron en bruto**, sin
+asistencia, y el orden no cambia) y añade `golpesVentaja`, `netoFinal`, `posicionDia` y los puestos finales.
+Campeón **Ángel Hernández** (71 − 8 = 63), 2º José Pablo Guil (65, HJ 7), 3º Javier Arcos (65, HJ 12).
+Solo cambian filas del 2024:11.
+
+**Hueco que queda, de antes:** en los diez torneos regulares de 2024 `posicionTorneo` no es el puesto
+(coincide con `rankingSocios` en 1-3 filas por torneo), y la ficha del torneo de la app ordena por ese
+campo. En la Final era el número de torneos jugados; se ha sustituido por el puesto final.
 
 ## Cómo se ha medido
 
