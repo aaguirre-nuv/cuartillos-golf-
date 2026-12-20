@@ -397,32 +397,26 @@ VISTAS.inicio=function(){
           '<div style="display:flex;gap:8px">'+(prox.urlGolfDirecto?'<a class="btn gold" style="flex:1" href="'+esc(prox.urlGolfDirecto)+'" target="_blank" rel="noopener">Inscribirme</a>':'<span class="btn off" style="flex:1">Inscripción aún sin abrir</span>')+
           '<a class="btn ghost" style="flex:1" href="#/torneo/'+encodeURIComponent(prox.id)+'">Ver torneo</a></div></div></section>';
       } else {
-        h+='<section class="hero"><span class="eyebrow">TEMPORADA '+T+'</span><div class="disp" style="font-size:34px">Temporada terminada</div>'+(finJ&&ligaF[0]?'<div style="color:#fff;font-size:15px;line-height:1.5">Campeón de la Liga: <b>'+esc(nombreDe(ligaF[0].idTempJugador))+'</b>'+(eq[0]?'<br>Campeón por equipos: <b>'+esc(titulo(eq[0].nombre))+'</b>':'')+'</div>':'')+'<div style="color:var(--on-navy)">El calendario de la próxima saldrá aquí.</div></section>';
+        h+='<section class="hero"><span class="eyebrow">TEMPORADA '+T+'</span><div class="disp" style="font-size:34px">'+(finJ?'Liga terminada':'Temporada terminada')+'</div>'+(finJ&&ligaF[0]?'<div style="color:#fff;font-size:15px;line-height:1.5">Campeón de la Liga: <b>'+esc(nombreDe(ligaF[0].idTempJugador))+'</b>'+(eq[0]?'<br>Campeón por equipos: <b>'+esc(titulo(eq[0].nombre))+'</b>':'')+'</div>':'')+'<div style="color:var(--on-navy)">El calendario de la próxima saldrá aquí.</div></section>';
       }
       if(finalPend&&mx.length){
         var gl=mx.filter(function(r){return golpesDe(r)>0;}).sort(function(a,b){return b.total-a.total;}).slice(0,10);
         h+='<section class="card"><div class="head"><h2>Golpes para la Final</h2><span class="xs muted">1 golpe / 100 pts</span></div><div class="strip">'+
           gl.map(function(r){return '<a class="g" href="#/jugador/'+encodeURIComponent(r.jugador)+'" style="color:var(--ink)"><span style="display:flex;justify-content:space-between;align-items:center"><b>+'+golpesDe(r)+'</b>'+escudoMini(eqDeJugador(r.jugador,T))+'</span><span>'+esc(r.jugador)+'</span></a>';}).join('')+'</div></section>';
       }
-      if(ult){
-        var rs=cl.filter(function(r){return r.idTorneo===ult.id&&r.rankingSocios>=1&&r.rankingSocios<=3;}).sort(function(a,b){return a.rankingSocios-b.rankingSocios;});
-        if(finJ) rs=cl.filter(function(r){return r.idTorneo===ult.id&&r.posicionDia!=null&&r.tipoParticipacion!=='Inv';}).sort(function(a,b){return a.posicionDia-b.posicionDia;}).slice(0,3)
-          .map(function(r,i){return Object.assign({},r,{rankingSocios:i+1});});
-        var nj=cl.filter(function(r){return r.idTorneo===ult.id;}).length;
-        var cel=function(r,w){return r?'<div'+(w?' class="w"':'')+'><div class="xs" style="font-weight:700;color:'+(w?'var(--brown)':'var(--muted)')+'">'+r.rankingSocios+'º'+(finJ?'':' · '+r.puntos+' pts')+'</div><div style="display:flex;justify-content:center;margin:6px 0 4px">'+escudoMini(r.idTempEquipo?nombreDe(r.idTempEquipo):eqDeJugador(nombreDe(r.idTempJugador),T))+'</div><div class="n">'+esc(nombreDe(r.idTempJugador))+'</div><div class="xs muted">'+r.neto+' netos</div></div>':'<div></div>';};
-        h+='<section class="card"><div class="head"><h2>'+(finJ?'Último torneo':'Último resultado')+'</h2>'+tagTorneo(ult)+'</div><div class="sm muted" style="margin:-4px 0 12px">T'+ult.nTorneo+' · '+esc(ult.campo)+' · '+fCorta(ult.fecha)+' · '+nj+' jugadores'+(finJ?'<br>Resultado del día (ronda 2): neto, sin golpes de ventaja':'')+'</div>'+
-          '<div class="podio">'+cel(rs[1])+cel(rs[0],1)+cel(rs[2])+'</div>'+
-          (function(){var g=((x[2]&&x[2].clasificacion)||[]).filter(function(r){return r.idTorneo===ult.id&&r.ranking===1&&r.valid!==false;})[0];
-            return g?'<a href="#/equipo/'+encodeURIComponent(g.idTempEquipo)+'" style="display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--bg);color:var(--ink)">'+escudoMini(nombreDe(g.idTempEquipo))+'<span style="flex:1;font-size:14px"><span class="xs muted" style="display:block">'+(finJ?'Por equipos, en el torneo, gana':'Por equipos gana')+'</span><b>'+esc(titulo(nombreDe(g.idTempEquipo)))+'</b></span><b>'+(g.puntosTotales||0)+' pts</b></a>':'';})()+
-          '<a href="#/torneo/'+encodeURIComponent(ult.id)+'" style="font-size:14px;font-weight:600;min-height:44px;display:flex;align-items:center;margin-top:6px">Clasificación y tarjetas del torneo →</a></section>';
-      }
       h+='</div><div class="stack">';
-      if(ligaF.length){
-        h+='<section class="card"><div class="head"><h2>Liga '+T+' · final</h2><a href="#/clasificacion">Ver todo</a></div><div class="xs muted" style="margin:-4px 0 6px">Neto de la Final menos los golpes de ventaja ganados en la temporada</div>'+
-          ligaF.slice(0,5).map(function(r){var n=nombreDe(r.idTempJugador);return '<a class="row" href="#/jugador/'+encodeURIComponent(n)+'"'+(r.clasificacionGeneral===1?' style="background:linear-gradient(135deg,#FFF6D6,#FCE7A2)"':'')+'><span class="disp" style="width:24px;font-size:20px;color:var(--navy)">'+r.clasificacionGeneral+'</span>'+escudoMini(eqDeJugador(n,T))+'<span class="grow"><span class="name" style="font-weight:500">'+esc(n)+(r.clasificacionGeneral===1?' <span class="xs" style="color:var(--brown);font-weight:800;letter-spacing:.05em">CAMPEÓN</span>':'')+'</span><span class="sub">'+r.neto+' − '+(r.golpesVentaja||0)+' de ventaja</span></span><b>'+r.netoFinal+'</b></a>';}).join('')+'</section>';
-      } else if(mx.length){
-        h+='<section class="card"><div class="head"><h2>Clasificación general</h2><a href="#/clasificacion">Ver todo</a></div>'+
-          mx.slice(0,5).map(function(r){return '<a class="row" href="#/jugador/'+encodeURIComponent(r.jugador)+'"><span class="disp" style="width:24px;font-size:20px;color:var(--navy)">'+r.rk+'</span>'+escudoMini(eqDeJugador(r.jugador,T))+'<span class="grow"><span class="name" style="font-weight:500">'+esc(r.jugador)+'</span></span><b>'+miles(r.total)+'</b></a>';}).join('')+'</section>';
+      // Portada (Álvaro, 2026-12-20): la Liga, no el último torneo. Podio y ranking de los 5 primeros y los 3
+      // primeros equipos. Con la Liga en marcha, por puntos (clas_matrix); terminada, la clasificación final
+      // (neto de la Final − golpes de ventaja: clasificacionGeneral). El torneo se ve en su ficha.
+      var top=finJ?ligaF.slice(0,5).map(function(r){var n=nombreDe(r.idTempJugador);return {n:n,pos:r.clasificacionGeneral,v:r.netoFinal,u:'neto',sub:r.neto+' − '+(r.golpesVentaja||0)+' de ventaja'};})
+        :mx.slice(0,5).map(function(r){return {n:r.jugador,pos:r.rk,v:miles(r.total),u:'pts',sub:''};});
+      if(top.length){
+        var pc=function(r,w){return r?'<a href="#/jugador/'+encodeURIComponent(r.n)+'"'+(w?' class="w"':'')+' style="color:var(--ink)"><div class="xs" style="font-weight:700;color:'+(w?'var(--brown)':'var(--muted)')+'">'+r.pos+'º</div><div style="display:flex;justify-content:center;margin:6px 0 4px">'+escudoMini(eqDeJugador(r.n,T))+'</div><div class="n">'+esc(r.n)+'</div><div class="xs muted">'+r.v+' '+r.u+'</div></a>':'<div></div>';};
+        h+='<section class="card"><div class="head"><h2>Liga '+T+(finJ?' · final':'')+'</h2><a href="#/clasificacion">Ranking</a></div>'+
+          (finJ?'<div class="xs muted" style="margin:-4px 0 10px">Neto de la Final menos los golpes de ventaja de la temporada</div>':'')+
+          '<div class="podio">'+pc(top[1])+pc(top[0],1)+pc(top[2])+'</div>'+
+          top.slice(3).map(function(r){return '<a class="row" href="#/jugador/'+encodeURIComponent(r.n)+'"><span class="disp" style="width:24px;font-size:20px;color:var(--navy)">'+r.pos+'</span>'+escudoMini(eqDeJugador(r.n,T))+'<span class="grow"><span class="name" style="font-weight:500">'+esc(r.n)+'</span>'+(r.sub?'<span class="sub">'+esc(r.sub)+'</span>':'')+'</span><b>'+r.v+'</b></a>';}).join('')+
+          '<a href="#/clasificacion" style="font-size:14px;font-weight:600;min-height:44px;display:flex;align-items:center;margin-top:6px">Ver el ranking de la Liga →</a></section>';
       }
       if(eq.length){
         h+='<section class="card"><div class="head"><h2>'+(finJ?'Equipos '+T+' · final':'Equipos')+'</h2><a href="#/clasificacion" data-act="vistaEq">Ver todo</a></div>'+(finJ?'<div class="xs muted" style="margin:-4px 0 6px">Acumulado de todos los torneos de la temporada, la Final incluida</div>':'')+'<div class="stack" style="gap:10px">'+
@@ -690,10 +684,11 @@ VISTAS.equipo=function(id){
    Clasificación = neto acumulado respecto al par de los hoyos jugados, solo socios clasificados (como
    la del torneo). A tiro, cada partida empieza por su hoyo. A dos vueltas, la 2ª arranca con lo de la 1ª. */
 var EVO=null;
-function evoDatos(t,cl,tj,ritmos){
+// dia: en la Final, el torneo del día (ronda 2) sin golpes de ventaja, con su orden (posicionDia).
+function evoDatos(t,cl,tj,ritmos,dia){
   var socio={};cl.forEach(function(r){if(r.tipoParticipacion!=='Inv'&&!r.noClasificado)socio[nombreDe(r.idTempJugador)]=1;});
   // En la Final cada uno arranca con sus golpes de ventaja restados (cargar_torneo.py: golpesVentaja).
-  var ventF={};if(t.tipoTorneo===1)cl.forEach(function(r){if(r.golpesVentaja)ventF[nombreDe(r.idTempJugador)]=-r.golpesVentaja;});
+  var ventF={};if(t.tipoTorneo===1&&!dia)cl.forEach(function(r){if(r.golpesVentaja)ventF[nombreDe(r.idTempJugador)]=-r.golpesVentaja;});
   var mins=function(h){var m=String(h||'').match(/(\d+):(\d+)/);return m?(+m[1])*60+(+m[2]):null;};
   var ev=[], base={};
   for(var ri=0;ri<ritmos.length;ri++){
@@ -741,11 +736,12 @@ function evoDatos(t,cl,tj,ritmos){
   });
   var fin=fotos[fotos.length-1], lider=fin.tabla.filter(function(x){return x.pos===1;}).map(function(x){return x.j;});
   // El ganador oficial (rankingSocios 1): si acabaron empatados, lo decidió el desempate.
-  var ofi=cl.filter(function(r){return r.rankingSocios===1;}).map(function(r){return nombreDe(r.idTempJugador);}).filter(function(j){return lider.indexOf(j)>=0;});
+  var pdMin=Math.min.apply(null,cl.filter(function(r){return r.posicionDia!=null&&r.tipoParticipacion!=='Inv';}).map(function(r){return r.posicionDia;}));
+  var ofi=cl.filter(function(r){return dia?r.posicionDia===pdMin&&r.tipoParticipacion!=='Inv':r.rankingSocios===1;}).map(function(r){return nombreDe(r.idTempJugador);}).filter(function(j){return lider.indexOf(j)>=0;});
   var gan=ofi.length?ofi:lider, empate=lider.filter(function(j){return gan.indexOf(j)<0;});
   var desde=null;
   for(var k=fotos.length-1;k>=0;k--){var ok=fotos[k].tabla.some(function(x){return x.pos===1&&gan.indexOf(x.j)>=0;});if(!ok)break;desde=fotos[k];}
-  return {fotos:fotos,cambios:cambios,cabeza:cabeza,gan:gan,empate:empate,desde:desde,dos:ritmos.length>1,final:t.tipoTorneo===1};
+  return {fotos:fotos,cambios:cambios,cabeza:cabeza,gan:gan,empate:empate,desde:desde,dos:ritmos.length>1,final:t.tipoTorneo===1&&!dia};
 }
 function evoPar(d){return d===0?'par':(d>0?'+':'−')+Math.abs(d);}
 function evoHora(m){return Math.floor(m/60)+':'+String(m%60).padStart(2,'0');}
@@ -916,13 +912,15 @@ function torneoJugado(t){
     // En la Final, debajo de la clasificación final individual va la final de la liga de equipos (la temporada
     // entera), no la del torneo (Álvaro, 2026-12-19); de la Final solo se dicen los puntos que sumó cada equipo.
     var eqLiga=finT&&x[3]&&x[3].equipos?x[3].equipos.slice().sort(function(a,b){return b.total-a.total;}):[];
-    if(eqLiga.length) h+=equiposLigaFinal(eqLiga,eqT,t.temporada);
+    // En la vista del día, los equipos del torneo (ronda 2); en la de la Liga, la temporada.
+    if(eqLiga.length&&!dia) h+=equiposLigaFinal(eqLiga,eqT,t.temporada);
     else if(eqT.length) h+=equiposDelTorneo(eqT);
-    var evo=evoDatos(t,cl,tj,x[4]); if(evo) h+=evoHtml(evo);
+    var evo=evoDatos(t,cl,tj,x[4],dia); if(evo) h+=evoHtml(evo);
     x[4].forEach(function(r,i){
       if(r&&r.partidas&&r.partidas.length) h+=ritmoHtml(r,t.dobleVuelta?'RITMO DE JUEGO · '+(i+1)+'ª VUELTA'+((i?t.campoR2:t.campoR1)?' · '+(i?t.campoR2:t.campoR1).toUpperCase():''):null);
     });
-    if(t.urlGolfDirecto) h+='<a class="btn line" href="'+esc(t.urlGolfDirecto)+'" target="_blank" rel="noopener">Ver el torneo en golfdirecto</a>';
+    var urlGd=(finT&&t.urlGolfDirectoFinalR2)||t.urlGolfDirecto;
+    if(urlGd) h+='<a class="btn line" href="'+esc(urlGd)+'" target="_blank" rel="noopener">Ver el torneo en golfdirecto'+(finT&&t.urlGolfDirectoFinalR2?' (ronda 2)':'')+'</a>';
     else if(t.urlGolfDirectoR1) h+='<div style="display:flex;gap:8px"><a class="btn line" style="flex:1" href="'+esc(t.urlGolfDirectoR1)+'" target="_blank" rel="noopener">1ª vuelta en golfdirecto</a>'+(t.urlGolfDirectoR2?'<a class="btn line" style="flex:1" href="'+esc(t.urlGolfDirectoR2)+'" target="_blank" rel="noopener">2ª vuelta</a>':'')+'</div>';
     h+='</div></main>';
     return h;
