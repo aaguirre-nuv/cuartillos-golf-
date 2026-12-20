@@ -1004,7 +1004,7 @@ function torneoJugado(t){
         var inv=r.tipoParticipacion==='Inv', nc=r.noClasificado;
         // sinPos: puesto 0 o vacío; guion gris como los no clasificados, sin el dorado del podio
         var p=dia?r.posicionDia:r.posicionTorneo, sinPos=!nc&&!p, pos=nc||sinPos?'–':(dia||!inv?p:r.posicionTorneo);
-        var sub='HJ '+(r.handicapJuego!=null?r.handicapJuego:'–')+(r.bruto?' · bruto '+r.bruto:'')+' · '+(nc?'no clasificado':inv?'invitado':dia?'ventaja '+(r.golpesVentaja||0)+' · Liga: '+r.netoFinal:finT?'neto '+r.neto+' − '+(r.golpesVentaja||0):(r.puntos||0)+' pts');
+        var sub='HJ '+(r.handicapJuego!=null?r.handicapJuego:'–')+(r.bruto?' · bruto '+r.bruto:'')+' · '+(nc?'no clasificado':r.descalificado?'descalificado':inv?'invitado':dia?'ventaja '+(r.golpesVentaja||0)+' · Liga: '+r.netoFinal:finT?'neto '+r.neto+' − '+(r.golpesVentaja||0):(r.puntos||0)+' pts');
         return '<button class="row" data-act="tarjeta" data-i="'+i+'" aria-label="Ver la tarjeta de '+esc(nombreDe(r.idTempJugador))+'"><span class="pos'+(!nc&&!sinPos&&p<=3?' top':'')+(nc||sinPos?' none':'')+'">'+pos+'</span>'+escudoMini(!inv&&r.idTempEquipo?nombreDe(r.idTempEquipo):null)+'<span class="grow"><span class="name">'+esc(nombreDe(r.idTempJugador))+'</span><span class="sub">'+sub+'</span></span><b style="font-size:17px">'+(nc?'–':finT&&!dia&&r.netoFinal!=null?r.netoFinal:r.neto)+'</b><span class="chev">'+ico('chev',16)+'</span></button>';
       }).join('')+'</section><div class="sm muted" style="text-align:center">Toca un jugador para ver su tarjeta</div>';
     // En la Final, debajo de la clasificación final individual va la final de la liga de equipos (la temporada
@@ -1257,8 +1257,8 @@ function pintarSheet(){
   if(st.asignar){el.innerHTML=pintarAsignar();return;}
   var r=st.r, nc=r.noClasificado, inv=r.tipoParticipacion==='Inv';
   var h='<div class="sheet"><button class="back-drop" data-act="cerrar" aria-label="Cerrar la tarjeta"></button><div class="panel" role="dialog" aria-modal="true" aria-label="Tarjeta de '+esc(st.nom)+'">'+
-    '<div class="ph"><span class="grab"></span><div style="display:flex;align-items:center;gap:12px"><span class="pos'+(!nc&&r.posicionTorneo<=3?' top':'')+'">'+(nc?'–':r.posicionTorneo)+'</span>'+escudoMini(!inv&&r.idTempEquipo?nombreDe(r.idTempEquipo):null)+
-    '<span style="flex:1;min-width:0"><a href="#/jugador/'+encodeURIComponent(st.nom)+'" style="display:block;font-weight:700;font-size:16px;color:var(--ink)">'+esc(st.nom)+'</a><span class="xs muted">HJ '+(r.handicapJuego!=null?r.handicapJuego:'–')+' · bruto '+(r.bruto||'–')+' · neto '+(nc?'–':r.neto)+' · '+(nc?'no clasificado':inv?'invitado':(r.puntos||0)+' pts')+'</span></span>'+
+    '<div class="ph"><span class="grab"></span><div style="display:flex;align-items:center;gap:12px"><span class="pos'+(!nc&&r.posicionTorneo&&r.posicionTorneo<=3?' top':'')+(nc||!r.posicionTorneo?' none':'')+'">'+(nc||!r.posicionTorneo?'–':r.posicionTorneo)+'</span>'+escudoMini(!inv&&r.idTempEquipo?nombreDe(r.idTempEquipo):null)+
+    '<span style="flex:1;min-width:0"><a href="#/jugador/'+encodeURIComponent(st.nom)+'" style="display:block;font-weight:700;font-size:16px;color:var(--ink)">'+esc(st.nom)+'</a><span class="xs muted">HJ '+(r.handicapJuego!=null?r.handicapJuego:'–')+' · bruto '+(r.bruto||'–')+' · neto '+(nc?'–':r.neto)+' · '+(nc?'no clasificado':r.descalificado?'descalificado':inv?'invitado':(r.puntos||0)+' pts')+'</span></span>'+
     '<button class="x" data-act="cerrar" aria-label="Cerrar">'+ico('x',20)+'</button></div>'+
     (st.desdeJugador&&st.t?'<a href="#/torneo/'+encodeURIComponent(st.t.id)+'" style="display:flex;justify-content:space-between;align-items:center;min-height:40px;border-top:1px solid #EAD9A0;margin-top:2px;font-size:14px;font-weight:600"><span>'+esc(nombreTorneo(st.t))+' · '+fCorta(st.t.fecha)+'</span><span>Ver el torneo completo →</span></a>':'')+
     '</div>';

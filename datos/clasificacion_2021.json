@@ -270,7 +270,9 @@
     "rankingSocios": 0,
     "puntos": 0,
     "idTempEquipo": "",
-    "tipoParticipacion": "Si"
+    "tipoParticipacion": "Si",
+    "descalificado": true,
+    "motivoDescalificacion": "No entregar tarjeta"
   },
   {
     "id": "2021:1:Francisco Alvarez",
@@ -291,7 +293,9 @@
     "rankingSocios": 0,
     "puntos": 0,
     "idTempEquipo": "",
-    "tipoParticipacion": "Si"
+    "tipoParticipacion": "Si",
+    "descalificado": true,
+    "motivoDescalificacion": "No entregar tarjeta"
   },
   {
     "id": "2021:1:Miche Lopez",
@@ -312,7 +316,9 @@
     "rankingSocios": 0,
     "puntos": 0,
     "idTempEquipo": "",
-    "tipoParticipacion": "Si"
+    "tipoParticipacion": "Si",
+    "descalificado": true,
+    "motivoDescalificacion": "No entregar tarjeta"
   },
   {
     "id": "2021:2:Javier Gonzalez Salvador",

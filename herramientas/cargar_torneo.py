@@ -80,12 +80,28 @@ def leer_json(nombre):
         return json.load(f)
 
 
+FORMATOS = (  # (separadores, sangría, fin de línea), en el orden en que se prueban
+    (None, None, '\n'),            # 2026 y calendario.json: una línea con espacios
+    ((',', ':'), None, '\n'),      # 2022-2025 (y casi todo 2021): una línea compacta
+    (None, 2, '\r\n'),             # clasificacion_2021.json: sangría 2 y saltos de Windows
+    (None, 2, '\n'),
+)
+
+
+def _dump(obj, fmt):
+    sep, ind, eol = fmt
+    texto = json.dumps(obj, ensure_ascii=False, separators=sep, indent=ind)
+    return texto.replace('\n', eol) if ind else texto
+
+
 def volcar(obj, original=None):
-    """Una línea, con el formato del fichero original: 2021-2025 son compactos (sin espacios tras , y :),
-    2026 y calendario.json llevan espacios. Comprobado el 2026-12-20 en los cuatro ficheros de cada año."""
-    compacto = bool(original) and \
-        json.dumps(json.loads(original), ensure_ascii=False, separators=(',', ':')) == original.rstrip('\n')
-    return json.dumps(obj, ensure_ascii=False, separators=(',', ':') if compacto else None)
+    """Con el formato del fichero original: el primero de FORMATOS que lo reproduce byte a byte (medido el
+    2026-12-20 en todos los ficheros de datos); sin original, el de 2026."""
+    fmt = FORMATOS[0]
+    if original:
+        base = json.loads(original)
+        fmt = next((f for f in FORMATOS if _dump(base, f) == original.rstrip('\r\n')), FORMATOS[0])
+    return _dump(obj, fmt)
 
 
 def escribir_json(nombre, obj, original):

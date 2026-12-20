@@ -93,9 +93,19 @@ puesto sin quitarle los puntos a nadie (Álvaro lo recordó; ya estaba en
 Lo que marcaba eran las filas con `posicionTorneo` 0: los **invitados de 2022-2023** (tienen 0, no un puesto
 entre todos como en 2026) y **cuatro socios sin puesto ni puntos**. La ficha los pintaba al final con un «0»
 dorado y desordenados; desde este día `app.html` les pone un guion gris y los ordena por neto (comprobado en
-2022:8; 2026:11 no cambia). **Abierto, para Álvaro:** por qué no puntuaron esos cuatro socios: Javier Cervera
-(80), Francisco Álvarez (82) y Miche López (87) en 2021:1, y Nacho González en 2023:7 con 70 netos, que
-habría sido 4º. **Visto de paso:** en 2023:7 José Antonio Santana tiene HJ 0 con bruto 117 y neto 87.
+2022:8; 2026:11 no cambia). Los **cuatro socios sin puntos eran descalificados**, según la pestaña
+«Descalificados» de `Liga Cuartilla\<año>\2021 Todas Dimensiones.xlsx` (Álvaro recordó que estaba ahí): en
+2021:1 Francisco Álvarez, Javier Cervera y Miche López, por **no entregar la tarjeta**; en 2023:7 Nacho
+González, por **tarjeta incorrecta**, que es el caso de la decisión del comité de competición de 2023 (hoyo 18
+de Valdecañas, bola fuera de límites; el comité señaló además la mala señalización). La versión vigente de ese
+Excel tiene la pestaña vacía. `herramientas/marcar_descalificados.py` les pone `descalificado` y
+`motivoDescalificacion` (sin cambiar puestos ni puntos) y la ficha dice «descalificado»; la ventana de la
+tarjeta también deja de pintar el «0» dorado. **Visto de paso:** en 2023:7 José Antonio Santana tiene HJ 0 con
+bruto 117 y neto 87; no es descalificación (Álvaro: quizá se incorporó en otro momento), se deja.
+
+`cargar_torneo.py` (`volcar`) reproduce ahora también los ficheros con sangría: `clasificacion_2021.json`
+(saltos de Windows) y `clasificacion_2023.json`. Todos los de `datos/` se reproducen byte a byte salvo
+`csc2.json`, que estos guiones no tocan.
 
 ## Cómo se ha medido
 

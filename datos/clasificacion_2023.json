@@ -3189,7 +3189,9 @@
     "rankingSocios": 0,
     "puntos": 0,
     "idTempEquipo": "",
-    "tipoParticipacion": "Si"
+    "tipoParticipacion": "Si",
+    "descalificado": true,
+    "motivoDescalificacion": "Tarjeta incorrecta"
   },
   {
     "id": "2023:8:Eduardo Buendía",
