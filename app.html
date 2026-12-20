@@ -2643,12 +2643,13 @@ VISTAS.resumen=function(arg){
       var conGen=fr.some(function(r){return r.clasificacionGeneral!=null;});
       var podF=fr.filter(function(r){return conGen?r.clasificacionGeneral>=1&&r.clasificacionGeneral<=3:r.rankingSocios>=1&&r.rankingSocios<=3;})
         .sort(function(a,b){return conGen?a.clasificacionGeneral-b.clasificacionGeneral:a.rankingSocios-b.rankingSocios;})
-        .map(function(r){return {n:nombreDe(r.idTempJugador),v:conGen?r.netoFinal+' <span style="font-size:11px">('+r.neto+' − '+(r.golpesVentaja||0)+')</span>':r.neto+' netos'};});
+        .map(function(r){return {n:nombreDe(r.idTempJugador),v:r.netoFinal!=null?r.netoFinal+' <span style="font-size:11px">('+r.neto+' − '+(r.golpesVentaja||0)+')</span>':r.neto+' netos'};});
+      var conDesglose=fr.some(function(r){return r.netoFinal!=null;});
       var lr=mx.slice(0,3).map(function(r){return {n:r.jugador,v:miles(r.total)+' pts'};});
       var dia=fr.filter(function(r){return r.posicionDia!=null&&r.tipoParticipacion!=='Inv';}).sort(function(a,b){return a.posicionDia-b.posicionDia;})[0];
       if(podF.length){
         h+='<section class="card"><div class="head"><h2>Campeones de la Liga '+T+'</h2><a href="#/torneo/'+encodeURIComponent(fin.id)+'">The Final</a></div>'+
-          (conGen?'<div class="xs muted" style="margin:-4px 0 10px">Resultado final: neto de la Final menos los golpes de ventaja de la Liga regular</div>':'')+
+          (conDesglose?'<div class="xs muted" style="margin:-4px 0 10px">Resultado final: neto de la Final menos los golpes de ventaja de la Liga regular</div>':'')+
           '<div class="podio">'+pod(podF[1],2)+pod(podF[0],1,1)+pod(podF[2],3)+'</div></section>';
         if(lr.length) h+='<section class="card" style="padding:12px 14px"><div class="head" style="margin:0 0 6px"><h2 style="font-size:20px">Liga regular</h2><a href="#/clasificacion">Ranking</a></div>'+
           lr.map(function(r,i){return '<a class="row" href="#/jugador/'+encodeURIComponent(r.n)+'" style="min-height:44px"><span class="disp" style="width:22px;color:var(--navy)">'+(i+1)+'</span>'+escudoMini(eqDeJugador(r.n,T))+'<span class="grow"><span class="name" style="font-weight:500">'+esc(r.n)+'</span></span><b>'+r.v+'</b></a>';}).join('')+
