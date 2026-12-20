@@ -87,6 +87,16 @@ ningún otro campo cambia. Comprobado en la ficha del T5 de 2024. En ese T5, Jua
 puesto sin quitarle los puntos a nadie (Álvaro lo recordó; ya estaba en
 [`incorporacion-de-socios.md`](incorporacion-de-socios.md), como Marcos Ruiz y Nicolas Sequera en 2026:7).
 
+## Fichas de 2021 a 2023 (2026-12-20)
+
+`herramientas/revisar_fichas.py` en 2021-2023: los socios con puesto salen en orden y con los puntos de la escala.
+Lo que marcaba eran las filas con `posicionTorneo` 0: los **invitados de 2022-2023** (tienen 0, no un puesto
+entre todos como en 2026) y **cuatro socios sin puesto ni puntos**. La ficha los pintaba al final con un «0»
+dorado y desordenados; desde este día `app.html` les pone un guion gris y los ordena por neto (comprobado en
+2022:8; 2026:11 no cambia). **Abierto, para Álvaro:** por qué no puntuaron esos cuatro socios: Javier Cervera
+(80), Francisco Álvarez (82) y Miche López (87) en 2021:1, y Nacho González en 2023:7 con 70 netos, que
+habría sido 4º. **Visto de paso:** en 2023:7 José Antonio Santana tiene HJ 0 con bruto 117 y neto 87.
+
 ## Cómo se ha medido
 
 - `herramientas/extraer_textos.py`: vuelca a texto los `.docx`, `.pdf` y `.xlsx` de la carpeta de OneDrive

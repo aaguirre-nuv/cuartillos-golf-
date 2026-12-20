@@ -976,7 +976,9 @@ function torneoJugado(t){
     var eqT=((x[3]&&x[3].clasificacion)||[]).filter(function(r){return r.idTorneo===t.id;});
     var cl=(x[0]||[]).filter(function(r){return r.idTorneo===t.id;});
     var tj=(x[1]||[]).filter(function(c){return c.ntorn===t.nTorneo;});
-    cl.sort(function(a,b){return (!!a.noClasificado-!!b.noClasificado)||((a.posicionTorneo||999)-(b.posicionTorneo||999));});
+    // Sin puesto (posicionTorneo 0: los invitados de 2022-2023 y algún socio sin puntos), al final y por neto
+    // (Álvaro, 2026-12-20: salían con un «0» dorado y desordenados).
+    cl.sort(function(a,b){return (!!a.noClasificado-!!b.noClasificado)||((a.posicionTorneo||999)-(b.posicionTorneo||999))||((a.neto||999)-(b.neto||999));});
     var clas=cl.filter(function(r){return !r.noClasificado;});
     var brutos=clas.map(function(r){return r.bruto;}).filter(function(v){return v>0;});
     TJ={t:t,cl:cl,tj:tj,hoyos:x[2]};
@@ -1000,9 +1002,10 @@ function torneoJugado(t){
     h+='<section class="card flush"><div style="display:flex;justify-content:space-between;padding:12px 14px 8px" class="lbl"><span>'+(dia?'TORNEO DEL DÍA':'CLASIFICACIÓN'+(finT?' FINAL':''))+'</span><span>'+(finT&&!dia?'NETO − VENTAJA':'NETO')+'</span></div>'+
       ord.map(function(i){var r=cl[i];
         var inv=r.tipoParticipacion==='Inv', nc=r.noClasificado;
-        var p=dia?r.posicionDia:r.posicionTorneo, pos=nc?'–':(dia||!inv?p:r.posicionTorneo);
+        // sinPos: puesto 0 o vacío; guion gris como los no clasificados, sin el dorado del podio
+        var p=dia?r.posicionDia:r.posicionTorneo, sinPos=!nc&&!p, pos=nc||sinPos?'–':(dia||!inv?p:r.posicionTorneo);
         var sub='HJ '+(r.handicapJuego!=null?r.handicapJuego:'–')+(r.bruto?' · bruto '+r.bruto:'')+' · '+(nc?'no clasificado':inv?'invitado':dia?'ventaja '+(r.golpesVentaja||0)+' · Liga: '+r.netoFinal:finT?'neto '+r.neto+' − '+(r.golpesVentaja||0):(r.puntos||0)+' pts');
-        return '<button class="row" data-act="tarjeta" data-i="'+i+'" aria-label="Ver la tarjeta de '+esc(nombreDe(r.idTempJugador))+'"><span class="pos'+(!nc&&p<=3?' top':'')+(nc?' none':'')+'">'+pos+'</span>'+escudoMini(!inv&&r.idTempEquipo?nombreDe(r.idTempEquipo):null)+'<span class="grow"><span class="name">'+esc(nombreDe(r.idTempJugador))+'</span><span class="sub">'+sub+'</span></span><b style="font-size:17px">'+(nc?'–':finT&&!dia&&r.netoFinal!=null?r.netoFinal:r.neto)+'</b><span class="chev">'+ico('chev',16)+'</span></button>';
+        return '<button class="row" data-act="tarjeta" data-i="'+i+'" aria-label="Ver la tarjeta de '+esc(nombreDe(r.idTempJugador))+'"><span class="pos'+(!nc&&!sinPos&&p<=3?' top':'')+(nc||sinPos?' none':'')+'">'+pos+'</span>'+escudoMini(!inv&&r.idTempEquipo?nombreDe(r.idTempEquipo):null)+'<span class="grow"><span class="name">'+esc(nombreDe(r.idTempJugador))+'</span><span class="sub">'+sub+'</span></span><b style="font-size:17px">'+(nc?'–':finT&&!dia&&r.netoFinal!=null?r.netoFinal:r.neto)+'</b><span class="chev">'+ico('chev',16)+'</span></button>';
       }).join('')+'</section><div class="sm muted" style="text-align:center">Toca un jugador para ver su tarjeta</div>';
     // En la Final, debajo de la clasificación final individual va la final de la liga de equipos (la temporada
     // entera), no la del torneo (Álvaro, 2026-12-19); de la Final solo se dicen los puntos que sumó cada equipo.
