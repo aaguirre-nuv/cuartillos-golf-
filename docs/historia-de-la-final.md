@@ -120,10 +120,14 @@ de 2022 ya dice Ángel Hernández (Final) y no Enrique González R (puntos), con
 
 - **2023, confirmado por Álvaro:** el campeón es **Nacho Casas, por puntos** (con la Final a triple incluida);
   Álvaro Aguirre ganó la Final, que se enseña aparte, sin título.
-- **2021, pendiente:** podio por puntos (David Sequera, Francisco Álvarez, Álvaro Aguirre). Álvaro mandó la
-  partida de GameBook del **11/12/2021 en el Centro Nacional**: 1º Alfonso Hidalgo 66 netos, 2º Nacho González
-  70, 3º David Sequera 71, 12 jugadores. Sus HCP no llevan sumada la ventaja (David Sequera, líder por puntos,
-  10; Álvaro y Nacho, 4), así que **no consta** que fuera la Final del «Torneo de Navidad».
+- **2021, confirmado por Álvaro:** la Final fue la partida de GameBook del **11/12/2021 en el Centro Nacional**
+  (12 jugadores). La ventaja por puesto **se restó hoyo a hoyo de los golpes reales, con un máximo de 2 por
+  hoyo**, así que el neto de GameBook ya es el resultado final y sus HCP son los normales (medido: iguales a
+  los del T9 de 2021, ±1). Podio: **1º Alfonso Hidalgo 66** (11º de la Liga, sin ventaja), 2º Nacho González
+  70, 3º David Sequera 71. La Final **no está cargada** en la app (los datos de 2021 acaban en el T9); el
+  palmarés la lleva a mano (`regla: gamebook`). Para cargarla haría falta reconstruir el bruto por hoyo
+  sumando los golpes quitados, según un Excel con el reparto que Álvaro recuerda y que **no se ha encontrado**
+  (buscado por contenido en todos los `.xlsx` de `Golf\Cuartillos` y por nombre en toda `Golf`).
 
 ## Cómo se ha medido
 

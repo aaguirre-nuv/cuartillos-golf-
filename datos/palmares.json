@@ -205,30 +205,30 @@
  },
  {
   "temporada": 2021,
-  "regla": "puntos",
-  "formato": "Liga por puntos. No consta Final en los datos.",
+  "regla": "gamebook",
+  "formato": "Final con golpes de ventaja por puesto en la Liga, restados hoyo a hoyo (máximo 2 por hoyo).",
   "podio": [
    {
     "pos": 1,
-    "jugador": "David Sequera",
-    "resultado": "1.810 puntos"
+    "jugador": "Alfonso Hidalgo",
+    "resultado": "66 con la ventaja"
    },
    {
     "pos": 2,
-    "jugador": "Francisco Alvarez",
-    "resultado": "1.665 puntos"
+    "jugador": "Nacho Gonzalez",
+    "resultado": "70 con la ventaja"
    },
    {
     "pos": 3,
-    "jugador": "Alvaro Aguirre",
-    "resultado": "1.524 puntos"
+    "jugador": "David Sequera",
+    "resultado": "71 con la ventaja"
    }
   ],
-  "confirmado": false,
-  "nota": "La asamblea de enero de 2021 aprobó un «Torneo de Navidad» con ventaja que daría el campeón. El 11/12/2021 se jugó en el Centro Nacional (GameBook): ganó Alfonso Hidalgo con 66 netos, por delante de Nacho González (70) y David Sequera (71); no consta si fue esa Final. Podio por puntos, pendiente de confirmar.",
-  "fuente": "clas_matrix_2021.json; acta de la asamblea del 17/01/2021; GameBook del 11/12/2021",
+  "confirmado": true,
+  "nota": "La Final se jugó el 11 de diciembre de 2021 en el Centro Nacional. El neto ya lleva la ventaja.",
+  "fuente": "GameBook del 11/12/2021 (fotos de Álvaro, 2026-12-20); acta de la asamblea del 17/01/2021",
   "idFinal": null,
-  "campoFinal": null,
-  "fechaFinal": null
+  "campoFinal": "Centro Nacional",
+  "fechaFinal": "2021-12-11"
  }
 ]

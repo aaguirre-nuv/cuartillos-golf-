@@ -2727,7 +2727,7 @@ VISTAS.palmares=function(){
     P.forEach(function(a){var T=a.temporada;
       h+='<section class="card" id="palm-'+T+'"><div class="head"><h2>'+T+'</h2><a href="#/resumen/'+T+'" style="white-space:nowrap">Resumen</a></div>'+
         (a.confirmado?'':'<div class="xs" style="display:inline-block;margin:-4px 0 8px;padding:3px 8px;border-radius:999px;background:var(--cream);border:1px solid var(--gold);color:var(--brown);font-weight:700">Pendiente de confirmar</div>')+
-        '<div class="xs muted" style="margin:-4px 0 10px">'+esc(a.formato)+(a.idFinal?' · Final en '+esc(a.campoFinal)+', '+fCorta(a.fechaFinal)+' de '+a.fechaFinal.slice(0,4):'')+'</div>'+
+        '<div class="xs muted" style="margin:-4px 0 10px">'+esc(a.formato)+(a.campoFinal?' · Final en '+esc(a.campoFinal)+', '+fCorta(a.fechaFinal)+' de '+a.fechaFinal.slice(0,4):'')+'</div>'+
         '<div class="podio">'+pod(a.podio[1],T)+pod(a.podio[0],T,1)+pod(a.podio[2],T)+'</div>'+
         (a.ganadorFinal?'<div class="sm" style="margin-top:10px">Ganador de la Final: <a href="#/jugador/'+encodeURIComponent(a.ganadorFinal.jugador)+'"><b>'+esc(a.ganadorFinal.jugador)+'</b></a> <span class="muted">('+esc(a.ganadorFinal.resultado)+')</span></div>':'')+
         (a.equipos&&a.equipos.length?'<a href="#/equipo/'+encodeURIComponent(a.equipos[0].idTempEquipo)+'" style="display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line2);color:var(--ink);min-height:44px">'+escudo(a.equipos[0].nombre)+'<span style="flex:1"><span class="xs muted" style="display:block">Campeón por equipos</span><b>'+esc(titulo(a.equipos[0].nombre))+'</b></span><b>'+miles(a.equipos[0].total)+'</b></a>':'')+

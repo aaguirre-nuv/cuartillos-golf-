@@ -30,13 +30,16 @@ def miles(n):
 # Regla y estado de cada temporada. 'regla': puntos (clas_matrix), final_puesto (la Final, rankingSocios, con
 # el neto ya con la ventaja), final_ventaja (clasificacionGeneral, neto − golpesVentaja).
 TEMPORADAS = {
-    2021: dict(regla='puntos', confirmado=False,
-               formato='Liga por puntos. No consta Final en los datos.',
-               nota='La asamblea de enero de 2021 aprobó un «Torneo de Navidad» con ventaja que daría el campeón. '
-                    'El 11/12/2021 se jugó en el Centro Nacional (GameBook): ganó Alfonso Hidalgo con 66 netos, '
-                    'por delante de Nacho González (70) y David Sequera (71); no consta si fue esa Final. '
-                    'Podio por puntos, pendiente de confirmar.',
-               fuente='clas_matrix_2021.json; acta de la asamblea del 17/01/2021; GameBook del 11/12/2021'),
+    # 2021: la Final no está cargada en la app; el podio es el de GameBook, cuyo neto ya lleva la ventaja
+    # (se restó hoyo a hoyo, con un máximo de 2 por hoyo). Álvaro, 2026-12-20.
+    2021: dict(regla='gamebook', confirmado=True,
+               formato='Final con golpes de ventaja por puesto en la Liga, restados hoyo a hoyo (máximo 2 por hoyo).',
+               nota='La Final se jugó el 11 de diciembre de 2021 en el Centro Nacional. El neto ya lleva la ventaja.',
+               fuente='GameBook del 11/12/2021 (fotos de Álvaro, 2026-12-20); acta de la asamblea del 17/01/2021',
+               podio=[dict(pos=1, jugador='Alfonso Hidalgo', resultado='66 con la ventaja'),
+                      dict(pos=2, jugador='Nacho Gonzalez', resultado='70 con la ventaja'),
+                      dict(pos=3, jugador='David Sequera', resultado='71 con la ventaja')],
+               final_gamebook=dict(campo='Centro Nacional', fecha='2021-12-11')),
     2022: dict(regla='final_puesto', confirmado=True,
                formato='Final con golpes de ventaja por puesto en la Liga (del −10 del 1º al −1 del 8º).',
                nota='El ganador de la Final es el Jugador del año.',
@@ -89,7 +92,12 @@ def main():
         cfg = TEMPORADAS[anio]
         cl = J(f'clasificacion_{anio}.json')
         fin = final_de(cal, anio)
-        if cfg['regla'] == 'puntos':
+        if cfg['regla'] == 'gamebook':
+            podio = cfg['podio']
+            jug = {j['nombre'] for j in J('jugadores.json') if j.get('temporada') == anio}
+            if any(p['jugador'] not in jug for p in podio):
+                sys.exit(f'{anio}: algún nombre del podio no está en jugadores.json')
+        elif cfg['regla'] == 'puntos':
             podio = podio_puntos(anio)
         else:
             if not fin:
@@ -101,6 +109,8 @@ def main():
         fila = dict(temporada=anio, regla=cfg['regla'], formato=cfg['formato'], podio=podio, confirmado=cfg['confirmado'],
                     nota=cfg['nota'], fuente=cfg['fuente'], idFinal=fin['id'] if fin else None,
                     campoFinal=fin['campo'] if fin else None, fechaFinal=fin['fecha'] if fin else None)
+        if cfg.get('final_gamebook'):  # Final que no está en la app (2021)
+            fila['campoFinal'], fila['fechaFinal'] = cfg['final_gamebook']['campo'], cfg['final_gamebook']['fecha']
         if cfg.get('final_aparte') and fin:
             g = podio_final(cl, fin, 'rankingSocios')[0]
             fila['ganadorFinal'] = dict(jugador=g['jugador'], resultado=g['resultado'])
