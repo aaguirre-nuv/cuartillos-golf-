@@ -45,7 +45,7 @@ extracto (ING) ──► privado/ (portátil de David o Alfonso, nunca git)
   movimiento lo hace único aunque dos pagos sean iguales el mismo día. Si dos personas suben extractos
   que se solapan, lo repetido se salta.
 - **`banco_alias`**: cómo aparece cada persona en el banco → su nombre en el club. Por ejemplo,
-  «TRANSFERENCIA DE GONZALEZ SALVADOR JUAN JOSE» → GLEZ JUAN JOSÉ. Se aprende la primera vez (lo confirma
+  «TRANSFERENCIA DE GONZALEZ SALVADOR JUAN JOSE» → Juanjo Gonzalez Salvador. Se aprende la primera vez (lo confirma
   quien carga) y a partir de ahí se reconoce solo. Sirve también cuando paga el cónyuge u otro familiar.
 - **Categorías**: cuota · CSC (cobro a un jugador) · CSC (pago a la Federación) · bolas y premios ·
   comidas · viajes y adelantos (salida y devolución) · comisiones del banco · otros.
