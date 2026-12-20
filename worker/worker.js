@@ -22,6 +22,7 @@
  *    POST /comite/importar-resultados/<id>    «Sólo resultados» de golfdirecto (la ronda ficticia de la Final); sin aplicar:true, vista previa
  *    POST /comite/finalizar-ronda/<id>        tarjetas en «Finalizada» y la ronda en «Finalizado» (la ficticia de la Final)
  *    POST /comite/anadir-ronda/<id>           añade la ronda 2 de la Final e importa los jugadores de la 1; sin aplicar:true simula
+ *    POST /comite/torneo-hcp                 torneo oculto de golfdirecto para refrescar el hándicap de todos los socios (crear, importar, hcp)
  *    POST /comite/actualizar-hcp/<id>         actualiza los hándicaps de la ronda 2 de la Final (nunca la 1); sin aplicar:true, los actuales
  *    POST /comite/cambiar-equipo/<id>         cambia el equipo de jugadores en golfdirecto; sin aplicar:true simula
  *    POST /comite/enviar-tarjetas/<id>        «Enviar tarjetas» de la ronda 2 de la Final (correo a cada jugador); sin aplicar:true, el estado
@@ -87,6 +88,7 @@ export default {
       if (fin && request.method === 'POST') return await finalizarRonda(request, env, datos, cors, fin[1]);
       const ron = url.pathname.match(/^\/comite\/anadir-ronda\/([0-9a-f]{24})$/);
       if (ron && request.method === 'POST') return await anadirRonda(request, env, datos, cors, ron[1]);
+      if (url.pathname === '/comite/torneo-hcp' && request.method === 'POST') return await torneoHcp(request, env, datos, cors, ctx);
       const ahcp = url.pathname.match(/^\/comite\/actualizar-hcp\/([0-9a-f]{24})$/);
       if (ahcp && request.method === 'POST') return await actualizarHcp(request, env, datos, cors, ahcp[1]);
       const ceq = url.pathname.match(/^\/comite\/cambiar-equipo\/([0-9a-f]{24})$/);
@@ -1323,6 +1325,115 @@ async function anadirRonda(request, env, datos, cors, game) {
   const imp = await post('/consumer/import/player/previous', { currentGameId: r2id, previousGameId: game, options: opciones });
   return json({ aplicado: true, por: quien, creada, ronda2: r2id, disponibilidad: d, opciones, importacion: { status: imp.status, datos: imp.ok ? imp.json && imp.json.data : JSON.stringify(imp.json).slice(0, 800) } },
     imp.ok ? 200 : 502, { ...cors, 'Cache-Control': 'no-store' });
+}
+
+// POST /comite/torneo-hcp (con clave del comité). Plan B de Álvaro (2026-12-20) para tener al día el hándicap de
+// TODOS los socios: un torneo oculto y no procesable en golfdirecto, solo para eso, con los contactos de la lista
+// de la temporada y «actualizar hándicap»; después se relee la lista de contactos (leerHandicaps) para la D1.
+// Nunca envía nada a nadie. Pasos, cada uno simula salvo aplicar:true:
+//   {paso:'crear', plantilla?:<id>}  clona la configuración de un torneo jugado (por defecto el último del calendario)
+//   {paso:'importar', game, tag?}    mete los contactos de la lista (por defecto «Cuartillos <año>»)
+//   {paso:'hcp', game}               actualiza hándicaps (RFEG) y relee los contactos
+// importar y hcp solo aceptan un torneo cuyo nombre empieza por «Hándicaps».
+const NOMBRE_HCP = 'Hándicaps socios (interno, no se juega)';
+async function torneoHcp(request, env, datos, cors, ctx) {
+  const quien = organizador(request, env);
+  if (!quien) throw new Fallo(401, 'clave no válida');
+  const b = await cuerpo(request, 2000);
+  const s = await gdSesion(env);
+  if (!s.cookie) throw new Fallo(502, 'sin sesión en golfdirecto');
+  const cl = await gdCliente(s.cookie), cliente = cl.clubes[0] && cl.clubes[0].id;
+  const cab = { ...GD_CAB, 'Content-Type': 'application/json', Cookie: s.cookie, ...(cliente ? { client: cliente } : {}) };
+  const post = async (ruta, body, q) => { const r = await fetch(GD + '/api/v2/consumer' + ruta + (q || ''), { method: 'POST', headers: cab, body: JSON.stringify(body) });
+    let j = null; try { j = await r.json(); } catch (e) { /* */ } return { status: r.status, ok: r.ok, json: j }; };
+  const nc = { 'Cache-Control': 'no-store' };
+  const esNuestro = async game => { if (!/^[0-9a-f]{24}$/.test(String(game || ''))) throw new Fallo(400, 'falta game');
+    const g = await gdLeer(s.cookie, '/consumer/game/' + game, cliente); const d = g.json && g.json.data;
+    const nombre = d && ((d.tournament && d.tournament.name) || d.name);
+    if (!d || !/^Hándicaps/.test(String(nombre || ''))) throw new Fallo(400, 'ese torneo no es el de hándicaps: ' + nombre);
+    return d; };
+  const plano = o => { const out = {}; const mira = (v, pre, n) => { if (!v || typeof v !== 'object' || Array.isArray(v) || n > 2) return;
+    for (const [k, x] of Object.entries(v)) { const r = pre ? pre + '.' + k : k;
+      if (x === null || typeof x !== 'object') { if (/name|date|status|rfeg|process|booking|liveScoring|privacy|visib|public|hidden|onlineCard|profile|gameMode|isEnabled/i.test(r)) out[r] = x; }
+      else if (!Array.isArray(x)) mira(x, r, n + 1); } }; mira(o, '', 0); return out; };
+
+  if (b.paso === 'crear') {
+    const cal = await leerDatos(datos + 'calendario.json', 60);
+    const gid = u => (String(u || '').match(/game\/([0-9a-f]{24})/) || [])[1];
+    const ult = cal.filter(t => t.jugado && t.tipoTorneo !== 1 && !t.dobleVuelta && gid(t.urlGolfDirecto)).sort((x, y) => (x.fecha < y.fecha ? -1 : 1)).pop();
+    const plantillaId = b.plantilla || gid(ult && ult.urlGolfDirecto);
+    const g = await gdLeer(s.cookie, '/consumer/game/' + plantillaId, cliente);
+    const orig = g.json && g.json.data;
+    if (!orig) return json({ error: 'golfdirecto no dio la plantilla', status: g.status }, 502, cors);
+    const nuevo = JSON.parse(JSON.stringify(orig));
+    const fuera = ['_id', 'id', 'createdAt', 'updatedAt', '__v', 'status', 'players', 'groups', 'cards', 'results', 'ads'];
+    fuera.forEach(k => delete nuevo[k]);
+    if (nuevo.tournament && typeof nuevo.tournament === 'object') { ['_id', 'id', 'createdAt', 'updatedAt', '__v', 'games'].forEach(k => delete nuevo.tournament[k]); nuevo.tournament.name = NOMBRE_HCP; }
+    if ('name' in nuevo) nuevo.name = NOMBRE_HCP;
+    const hoy = new Date(); hoy.setUTCDate(hoy.getUTCDate() + 14); hoy.setUTCHours(9, 0, 0, 0);
+    nuevo.scheduleStartDate = hoy.toISOString(); if ('scheduleEndDate' in nuevo) nuevo.scheduleEndDate = hoy.toISOString();
+    nuevo.isRfegProcessable = false;
+    if (nuevo.liveScoring && typeof nuevo.liveScoring === 'object') nuevo.liveScoring.isEnabled = false;
+    if ('onlineCardEnabled' in nuevo) nuevo.onlineCardEnabled = false;
+    if (nuevo.booking && typeof nuevo.booking === 'object') nuevo.booking.isEnabled = false;
+    // Oculto: todo lo que diga público/visible a false; «visibility» a HIDDEN.
+    const ocultar = (o, n) => { if (!o || typeof o !== 'object' || n > 3) return; for (const [k, x] of Object.entries(o)) {
+      if (typeof x === 'boolean' && /^(is)?(public|visible|showInCalendar|isPublished|published)/i.test(k)) o[k] = false;
+      else if (/visibility$/i.test(k) && typeof x === 'string') o[k] = 'HIDDEN';
+      else if (x && typeof x === 'object' && !Array.isArray(x)) ocultar(x, n + 1); } };
+    ocultar(nuevo, 0);
+    // «hidden»: según su web, solo lo ve el organizador en su calendario. Sin tarjetas en línea ni equipos.
+    if (nuevo.privacy && typeof nuevo.privacy === 'object') nuevo.privacy.privacy = 'hidden';
+    if (nuevo.liveScoring && typeof nuevo.liveScoring === 'object') { nuevo.liveScoring.onlineCardEnabled = false; nuevo.liveScoring.onlineCardAvailableInApp = false; nuevo.liveScoring.isMarkerEnabled = false; }
+    const sinIds = o => { if (!o || typeof o !== 'object') return; if (Array.isArray(o)) { o.forEach(sinIds); return; } delete o._id; Object.values(o).forEach(sinIds); };
+    sinIds(nuevo.booking); sinIds(nuevo.categories);
+    nuevo.teams = [];
+    if (!b.aplicar) return json({ simulacion: true, plantilla: plantillaId, antes: plano(orig), despues: plano(nuevo), claves: Object.keys(nuevo) }, 200, { ...cors, ...nc });
+    const quitados = [];
+    const limpiar = (obj, errs, ruta) => { for (const e of errs || []) { if (!obj || typeof obj !== 'object') continue; const k = e.property, r = ruta + '.' + k;
+      if ((e.errors || []).some(x => /Unknown property name/i.test(x))) { delete obj[k]; quitados.push(r.slice(1)); }
+      else if (e.children && e.children.length) limpiar(obj[k], e.children, r); } };
+    let c = null;
+    for (let i = 0; i < 6; i++) {
+      c = await post('/game', nuevo);
+      if (c.ok || c.status !== 400 || !c.json || c.json.code !== 19 || !Array.isArray(c.json.data)) break;
+      const n0 = quitados.length; limpiar(nuevo, c.json.data, ''); if (quitados.length === n0) break;
+    }
+    if (!c.ok) return json({ error: 'golfdirecto no creó el torneo', status: c.status, quitados, detalle: JSON.stringify(c.json).slice(0, 3000) }, 502, cors);
+    const d = c.json.data || {};
+    return json({ aplicado: true, por: quien, game: d._id, quitados, resumen: plano(d) }, 200, { ...cors, ...nc });
+  }
+
+  if (b.paso === 'importar') {
+    await esNuestro(b.game);
+    const tg = await gdLeer(s.cookie, '/consumer/tag', cliente);
+    const tags = ((tg.json && tg.json.data && (tg.json.data.docs || tg.json.data)) || []).map(t => ({ id: t._id, nombre: t.name, tipo: t.type }));
+    const quiero = b.tag || ('Cuartillos ' + new Date().getUTCFullYear());
+    const tag = tags.find(t => t.id === b.tag) || tags.find(t => String(t.nombre).trim() === quiero);
+    if (!tag) return json({ error: 'no encuentro la lista ' + quiero, tags }, 404, cors);
+    const r = await post('/player/import/contact', { gameId: b.game, tagIds: [tag.id] }, b.aplicar ? '?commit=true' : '');
+    return json({ simulacion: !b.aplicar, tag, status: r.status, datos: r.ok ? r.json && r.json.data : JSON.stringify(r.json).slice(0, 800) }, r.ok ? 200 : 502, { ...cors, ...nc });
+  }
+
+  if (b.paso === 'hcp') {
+    await esNuestro(b.game);
+    const leer = async () => { const pl = await gdLeer(s.cookie, '/consumer/player?game=' + b.game, cliente);
+      const lista = (pl.json && pl.json.data && (Array.isArray(pl.json.data) ? pl.json.data : pl.json.data.docs)) || [];
+      const out = {}; lista.forEach(p => { out[p._id] = { nombre: titulo(((p.firstName || '') + ' ' + (p.surname || '')).trim()), hcp: p.hcpExact ?? null }; }); return out; };
+    const antes = await leer();
+    if (!b.aplicar) return json({ simulacion: true, jugadores: Object.keys(antes).length }, 200, { ...cors, ...nc });
+    const r = await fetch(GD + '/api/v2/consumer/rfeg/hcp-update?game=' + b.game, { headers: { ...GD_CAB, Cookie: s.cookie, ...(cliente ? { client: cliente } : {}) } });
+    let j = null; try { j = await r.json(); } catch (e) { /* */ }
+    if (!r.ok) return json({ error: 'golfdirecto (rfeg): ' + r.status, detalle: JSON.stringify(j).slice(0, 400) }, 502, cors);
+    const d = (j && j.data) || {};
+    const despues = await leer();
+    const cambios = Object.keys(despues).filter(id => antes[id] && antes[id].hcp !== despues[id].hcp)
+      .map(id => ({ nombre: despues[id].nombre, antes: antes[id].hcp, despues: despues[id].hcp }));
+    const sinActualizar = ['notUpdatedPlayers', 'notFoundPlayers', 'invalidHcpPlayers', 'inactivePlayers'].reduce((o, k) => { o[k] = (d[k] || []).length; return o; }, {});
+    let lectura = null; try { lectura = await leerHandicaps(env); } catch (e) { lectura = { error: String(e.message || e) }; }
+    return json({ aplicado: true, por: quien, jugadores: Object.keys(despues).length, cambios, sinActualizar, lectura }, 200, { ...cors, ...nc });
+  }
+  throw new Fallo(400, 'paso no válido (crear, importar o hcp)');
 }
 
 // POST /comite/actualizar-hcp/<id> (con clave del comité): «actualizar hándicap» de golfdirecto en la ronda 2 de

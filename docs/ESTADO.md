@@ -93,6 +93,16 @@ vez de grupos, y aligerar cada fila. No tocar nada hasta hablarlo con él.
    Alfonso y «las cuentas». Con el idioma de Teams en español y la transcripción a `privado/`.
 5. Sin decidir: el correo de inscritos al campo con la lista escrita en vez del Excel.
 
+**Plan B de hándicaps, hecho el 2026-12-20 (Álvaro: «crea ese torneo y actualiza hoy los handicaps»).** Las lecturas
+del 8 al 18 de diciembre confirmaron la H4: golfdirecto solo refresca el hándicap de quien se inscribe en un torneo.
+Torneo oculto en golfdirecto **`6b27919f663462e5000549ab`** («Hándicaps socios (interno, no se juega)»: `hidden`, no
+procesable, sin inscripción ni tarjetas en línea, fecha 3-ene-2027), con los 48 contactos de «Cuartillos 2026». Ruta
+`POST /comite/torneo-hcp` (pasos `crear`, `importar`, `hcp`; simula sin `aplicar`): detalle en `golfdirecto.md`. Para
+refrescar otra vez: `{"paso":"hcp","game":"6b27919f663462e5000549ab","aplicar":true}`. Resultado del día 20: al importar,
+golfdirecto ya trajo el hándicap de la RFEG (el «actualizar» dio los 48 al día) y la lectura guardó **38 cambios** en
+D1. **Por confirmar:** algunas bajadas grandes que no salen de la Final (Guil 5,9 → 2,0, Miche 16,6 → 12,8, Chiralt
+9,6 → 6,2, Marcos Ruiz 25,4 → 21,0); la ronda 1 de la Final es no procesable (comprobado), así que no es la ventaja.
+
 **Nuevo del 2026-12-08 · hándicap de los socios.** El Worker guarda ya el hándicap de los 48 socios
 leyendo los **contactos del club en golfdirecto**, **lunes y viernes** (cron desplegado y aprobado por
 Álvaro), en D1 (`handicap_socios`, una fila solo cuando cambia, y `handicap_lecturas`). Primera lectura
