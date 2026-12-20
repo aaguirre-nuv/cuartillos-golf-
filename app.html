@@ -611,6 +611,14 @@ function filaJugEq(j,_i,pts){
    cuenta uno, todo para él. Redondeo por restos mayores, para que cada torneo cuadre al punto.
    Devuelve {porJug:{nombre:{asis,puesto,total}}, porT:{idTorneo:{nombre:pts}}}. */
 // Ventana con lo que aportó un jugador al equipo, torneo a torneo (Álvaro, 2026-12-20).
+// Nota de la ficha del equipo (Álvaro, 2026-12-20: «yo pondría una nota en la app»).
+var NOTA_REPARTO=
+  '<p style="margin:0">Los puntos que gana un equipo en un torneo son de dos tipos, y cada jugador se lleva su parte.</p>'+
+  '<div><b>Asistencia</b><p style="margin:4px 0 0">10 puntos por cada jugador que se presenta. Cada uno se lleva sus 10, cuente o no para el equipo.</p></div>'+
+  '<div><b>Posición</b><p style="margin:4px 0 0">Los puntos del puesto del equipo (500 al primero, 400 al segundo…) se reparten entre los dos que cuentan, según <b>cuántos golpes hizo cada uno mejor que la media del día</b>, es decir, de todos los que jugaron ese torneo con equipo.</p></div>'+
+  '<div style="background:var(--bg);border-radius:12px;padding:12px 14px"><b>Ejemplo</b><p style="margin:6px 0 0">La media del día es +8. Ana hace +2: 6 golpes mejor que la media. Luis hace +6: 2 golpes mejor. Entre los dos suman 8 golpes por encima de la media, así que Ana se lleva 6 de 8 partes (75 %) y Luis 2 de 8 (25 %). Si el equipo quedó segundo, con 400 puntos: Ana 300 y Luis 100.</p></div>'+
+  '<p style="margin:0">Si uno de los dos quedó peor que la media, se lleva una parte pequeña, como si hubiera hecho medio golpe mejor. Si los dos quedaron peor que la media, se reparten a medias. En los torneos a dos vueltas, la mitad de los puntos por cada vuelta.</p>'+
+  '<p style="margin:0">Solo cuentan los mejores torneos del equipo, igual que en el total de la clasificación. Los demás salen tachados y en gris.</p>';
 function detalleJugEq(n,e,jug,repTodo){
   var filas=jug.filter(function(t){var d=repTodo.porT[t.id];return d&&d.det&&d.det[n];}).map(function(t){
     var d=repTodo.porT[t.id].det[n], c=(e.computan||[]).indexOf(t.id)>=0, st=c?'':'color:var(--soft);text-decoration:line-through';
@@ -735,7 +743,8 @@ VISTAS.equipo=function(id){
         return '<button class="row" data-act="info" data-v="'+(INFO.length-1)+'" style="min-height:56px;gap:8px;width:100%;background:none;border:0;border-top:1px solid var(--line2);font:inherit;text-align:left;color:inherit;cursor:pointer"><span class="grow" style="min-width:0"><span class="name" style="white-space:normal;overflow:visible">'+esc(p.n)+'</span><span class="sub">'+(r&&!r.sinEquipo?r.rk+'º general':'sin puntos')+'</span>'+
           '<span class="sub">'+(conCuenta?'cuenta '+p.cuenta+'/'+p.jug:p.jug+' torneos')+'</span></span>'+
           colPts(ptsDe(p.n).puesto,todoDe(p.n).puesto,70)+colPts(ptsDe(p.n).asis,todoDe(p.n).asis,50)+colPts(ptsDe(p.n).total,todoDe(p.n).total,74,1)+'</button>';}).join('')+
-      '<div class="xs muted" style="padding:10px 14px">En gris, contando los torneos descartados. Toca un jugador para ver su detalle.'+(rep.sinNadie?' '+rep.sinNadie+' pts del equipo son de un torneo sin nadie.':'')+'</div></section>';
+      '<div class="xs muted" style="padding:10px 14px 4px">En gris, contando los torneos descartados. Toca un jugador para ver su detalle.'+(rep.sinNadie?' '+rep.sinNadie+' pts del equipo son de un torneo sin nadie.':'')+'</div>'+
+      (function(){INFO.push({t:'Cómo se reparten los puntos',ico:'team',html:NOTA_REPARTO});return '<button data-act="info" data-v="'+(INFO.length-1)+'" style="display:block;background:none;border:0;padding:4px 14px 12px;font:inherit;font-size:14px;font-weight:600;color:var(--navy);cursor:pointer;min-height:40px">¿Cómo se reparten los puntos? →</button>';})()+'</section>';
     h+='<section class="card flush"><div style="display:flex;justify-content:space-between;padding:12px 14px 8px" class="lbl"><span>TORNEO A TORNEO</span><span>PUNTOS</span></div>'+
       jug.slice().reverse().map(function(t){
         var r=porT[t.id], c=(e.computan||[]).indexOf(t.id)>=0;
