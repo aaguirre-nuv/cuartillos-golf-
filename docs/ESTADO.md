@@ -104,7 +104,16 @@ a efectos de hándicap»). La ronda 1 **no se modificó después del 17/12 23:32
 **El campo lo reprocesará** (llamada a Álvaro, 2026-12-20): tardará unos días y avisará. **Consulta enviada a
 golfdirecto** el mismo día por «Ayuda y soporte» (`POST /comite/soporte-gd`, con su OK): por qué se pudo enviar una ronda
 no procesable, si al reenviar se puede marcar no válida, si procesar la 2 obliga a la 1, quién envió y cómo impedir que
-el campo procese una ronda. Contestan al correo de la cuenta de golfdirecto. **Registro de auditoría** (Álvaro, 2026-12-20): foto cruda de las dos rondas en D1 (`auditoria_gd`, `POST|GET
+el campo procese una ronda. Contestan al correo de la cuenta de golfdirecto. **Respuesta de golfdirecto
+(20/12, 13:04; reenviada por Álvaro a su Gmail):** 1) con la ronda no procesable el campo no debería haber
+podido enviarla, lo investigan; 2) **se puede reenviar marcándola no válida a efectos de hándicap aunque se
+enviara válida, pero solo en las 48 horas siguientes al envío** (ronda 1 enviada el 19/12 a las 17:25: **el
+plazo acaba el lunes 21/12 hacia las 17:25**); 3) en varias rondas, procesar la 2 obliga a procesar antes la 1;
+4) quién hizo el envío no lo dan (confidencial: preguntar al campo); 5) para el futuro basta con marcar la ronda
+no procesable (con acceso de escritura el campo no puede cambiarlo). **Choca con lo del campo** («tardará unos
+días»): borrador de respuesta al campo en el Gmail de Álvaro, en el hilo de la mañana, pidiendo el reenvío antes
+del plazo; lo envía Álvaro. Pendiente: comprobar el lunes con `gd-meta` o en la ficha de los jugadores que
+la ronda 1 consta como no válida. **Registro de auditoría** (Álvaro, 2026-12-20): foto cruda de las dos rondas en D1 (`auditoria_gd`, `POST|GET
 /comite/auditoria/<id>`, privada) y copia con un resumen en `privado/auditoria/`. **Hándicaps en pausa**: borradas
 las 30 lecturas del 20/12 de los inscritos en la ronda 1 (`POST /comite/handicaps/borrar`) y la lectura lunes/viernes
 no guarda sus licencias (`HCP_EN_PAUSA` en `worker.js`) hasta que la RFEG lo corrija; entonces, vaciar la lista y
