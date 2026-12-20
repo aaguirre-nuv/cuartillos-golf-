@@ -2619,10 +2619,9 @@ VISTAS.resumen=function(arg){
         var cards=R.cards.filter(function(c){return c.c.temp===y&&c.socio;});
         var jug={},vict={},bir={},dif={};
         cl.forEach(function(r){var n=nombreDe(r.idTempJugador);jug[n]=(jug[n]||0)+1;});
-        tor.forEach(function(t){var rs=cl.filter(function(r){return r.idTorneo===t.id&&!r.noClasificado;}), w;
-          var dia=rs.filter(function(r){return r.posicionDia!=null;});
-          if(t.tipoTorneo===1&&dia.length) w=dia.sort(function(a,b){return a.posicionDia-b.posicionDia;})[0];
-          else w=rs.filter(function(r){return r.rankingSocios===1;})[0];
+        // Torneos ganados: los de la Liga regular; la Final no cuenta como torneo ganado (su resultado es el de la Liga).
+        tor.forEach(function(t){if(t.tipoTorneo===1)return;var rs=cl.filter(function(r){return r.idTorneo===t.id&&!r.noClasificado;}), w;
+          w=rs.filter(function(r){return r.rankingSocios===1;})[0];
           if(w){var n=nombreDe(w.idTempJugador);vict[n]=(vict[n]||0)+1;}});
         cards.forEach(function(c){var n=c.c.nombre;bir[n]=(bir[n]||0)+(c.c.birdie||0)+(c.c.eagle||0);if(c.c.netoTotal&&c.c.parTotal)(dif[n]=dif[n]||[]).push(c.c.netoTotal-c.c.parTotal);});
         var minT=Math.floor(tor.length/2), medias={};Object.keys(dif).forEach(function(n){if((jug[n]||0)>=minT&&dif[n].length)medias[n]=dif[n].reduce(function(a,b){return a+b;},0)/dif[n].length;});
@@ -2633,7 +2632,7 @@ VISTAS.resumen=function(arg){
       });
       var S0=stat[T]||{}, ser=function(f){var o={};ts.forEach(function(y){o[y]=stat[y]?f(stat[y]):null;});return o;};
       var h='<div class="pagehead dark"><div class="wrap"><span class="eyebrow" style="color:var(--gold)">RESUMEN</span><h1>Temporada '+T+'</h1>'+
-        '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">'+S.temps.slice().reverse().map(function(y){return '<a class="chip'+(y===T?' on':'')+'" href="#/resumen/'+y+'" style="'+(y===T?'':'background:rgba(255,255,255,.1);color:#fff;border-color:transparent')+'">'+y+'</a>';}).join('')+'</div></div></div>';
+        '<div style="display:flex;gap:6px;overflow-x:auto;margin-top:12px;padding-bottom:2px;scrollbar-width:none">'+S.temps.slice().reverse().map(function(y){return '<a href="#/resumen/'+y+'" aria-current="'+(y===T?'page':'false')+'" style="flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;'+(y===T?'background:var(--gold);color:var(--navy2)':'background:rgba(255,255,255,.12);color:#fff')+'">'+y+'</a>';}).join('')+'</div></div></div>';
       h+='<main><div class="wrap stack" style="max-width:720px">';
       // 1. Liga regular
       var pod=function(r,pos,w){return r?'<a href="#/jugador/'+encodeURIComponent(r.n)+'"'+(w?' class="w"':'')+' style="color:var(--ink)"><div class="xs" style="font-weight:700;color:'+(w?'var(--brown)':'var(--muted)')+'">'+pos+'º</div><div style="display:flex;justify-content:center;margin:6px 0 4px">'+escudoMini(eqDeJugador(r.n,T))+'</div><div class="n">'+esc(r.n)+'</div><div class="xs muted">'+r.v+'</div></a>':'<div></div>';};
@@ -2646,14 +2645,13 @@ VISTAS.resumen=function(arg){
         .map(function(r){return {n:nombreDe(r.idTempJugador),v:r.netoFinal!=null?r.netoFinal+' <span style="font-size:11px">('+r.neto+' − '+(r.golpesVentaja||0)+')</span>':r.neto+' netos'};});
       var conDesglose=fr.some(function(r){return r.netoFinal!=null;});
       var lr=mx.slice(0,3).map(function(r){return {n:r.jugador,v:miles(r.total)+' pts'};});
-      var dia=fr.filter(function(r){return r.posicionDia!=null&&r.tipoParticipacion!=='Inv';}).sort(function(a,b){return a.posicionDia-b.posicionDia;})[0];
       if(podF.length){
-        h+='<section class="card"><div class="head"><h2>Campeones de la Liga '+T+'</h2><a href="#/torneo/'+encodeURIComponent(fin.id)+'">The Final</a></div>'+
+        h+='<section class="card"><div class="head"><h2>Campeones '+T+'</h2><a href="#/torneo/'+encodeURIComponent(fin.id)+'" style="white-space:nowrap">La Final</a></div>'+
           (conDesglose?'<div class="xs muted" style="margin:-4px 0 10px">Resultado final: neto de la Final menos los golpes de ventaja de la Liga regular</div>':'')+
           '<div class="podio">'+pod(podF[1],2)+pod(podF[0],1,1)+pod(podF[2],3)+'</div></section>';
         if(lr.length) h+='<section class="card" style="padding:12px 14px"><div class="head" style="margin:0 0 6px"><h2 style="font-size:20px">Liga regular</h2><a href="#/clasificacion">Ranking</a></div>'+
           lr.map(function(r,i){return '<a class="row" href="#/jugador/'+encodeURIComponent(r.n)+'" style="min-height:44px"><span class="disp" style="width:22px;color:var(--navy)">'+(i+1)+'</span>'+escudoMini(eqDeJugador(r.n,T))+'<span class="grow"><span class="name" style="font-weight:500">'+esc(r.n)+'</span></span><b>'+r.v+'</b></a>';}).join('')+
-          (dia?'<div class="xs muted" style="padding-top:8px">The Final, el torneo del día (ronda 2): ganó '+esc(nombreDe(dia.idTempJugador))+' con '+dia.neto+' netos.</div>':'')+'</section>';
+'</section>';
       } else if(lr.length) h+='<section class="card"><div class="head"><h2>Liga regular</h2><a href="#/clasificacion">Ranking</a></div><div class="podio">'+pod(lr[1],2)+pod(lr[0],1,1)+pod(lr[2],3)+'</div></section>';
       if(eqs.length) h+='<section class="card"><div class="head"><h2>Equipos</h2></div><div class="stack" style="gap:10px">'+eqs.slice(0,3).map(function(e,i){return '<a href="#/equipo/'+encodeURIComponent(e.idTempEquipo)+'" style="display:flex;align-items:center;gap:12px;color:var(--ink);min-height:44px"><span class="disp" style="width:20px;color:var(--navy)">'+(i+1)+'</span>'+escudo(e.nombre)+'<span style="flex:1;font-size:14px;font-weight:600">'+esc(titulo(e.nombre))+'</span><b>'+miles(e.total)+'</b></a>';}).join('')+'</div></section>';
       // 2. Cifras
@@ -2675,9 +2673,9 @@ VISTAS.resumen=function(arg){
         return '<div style="display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line2)"><span style="flex:1;min-width:0"><span class="xs muted" style="display:block">'+m.t+'</span><b>'+q.quien+'</b>'+(rec?' <span class="xs" style="font-weight:800;color:var(--brown)">RÉCORD</span>':'')+'</span><b style="white-space:nowrap">'+m.f(L[0].v,L[0].x.c)+'</b></div>';}).join('')+'</section>';
       // 5. Torneos
       h+='<section class="card flush"><div class="lbl" style="padding:12px 14px 8px">LOS TORNEOS</div>'+(S0.tor||[]).map(function(t){var rs=S0.cl.filter(function(r){return r.idTorneo===t.id;}), w;
-        var dia=rs.filter(function(r){return r.posicionDia!=null;}).sort(function(a,b){return a.posicionDia-b.posicionDia;});
-        w=t.tipoTorneo===1&&dia.length?dia[0]:rs.filter(function(r){return r.rankingSocios===1;})[0];
-        return '<a class="row" href="#/torneo/'+encodeURIComponent(t.id)+'"><span style="width:34px;font-size:13px;font-weight:700;color:var(--navy)">'+(t.tipoTorneo===1?'Final':'T'+t.nTorneo)+'</span><span class="grow"><span class="name" style="font-weight:500;font-size:14px">'+esc(t.campo)+'</span><span class="sub">'+(w?esc(nombreDe(w.idTempJugador))+' · '+w.neto+' netos':'')+'</span></span><span class="xs muted">'+rs.length+' jug.</span></a>';}).join('')+'</section>';
+        var gen=rs.filter(function(r){return r.clasificacionGeneral===1;})[0];
+        w=t.tipoTorneo===1&&gen?gen:rs.filter(function(r){return r.rankingSocios===1;})[0];
+        return '<a class="row" href="#/torneo/'+encodeURIComponent(t.id)+'"><span style="width:34px;font-size:13px;font-weight:700;color:var(--navy)">'+(t.tipoTorneo===1?'Final':'T'+t.nTorneo)+'</span><span class="grow"><span class="name" style="font-weight:500;font-size:14px">'+esc(t.campo)+'</span><span class="sub">'+(w?esc(nombreDe(w.idTempJugador))+' · '+(t.tipoTorneo===1&&w.netoFinal!=null?w.netoFinal+' (neto − ventaja)':w.neto+' netos'):'')+'</span></span><span class="xs muted">'+rs.length+' jug.</span></a>';}).join('')+'</section>';
       h+='</div></main>';
       return h;
     });
