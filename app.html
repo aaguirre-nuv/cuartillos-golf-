@@ -376,6 +376,9 @@ VISTAS.inicio=function(){
       var mx=(x[0]||[]).slice().sort(function(a,b){return (a.sinEquipo-b.sinEquipo)||(a.rk-b.rk);});
       var cl=x[1]||[], eq=x[2]&&x[2].equipos?x[2].equipos.slice().sort(function(a,b){return b.total-a.total;}):[];
       var h='<main><div class="wrap stack">';
+      // Selector de temporada también en la portada (Álvaro, 2026-12-20): el del calendario cambia S.temp y la portada
+      // lo sigue, y sin él aquí no había forma de volver.
+      h+='<div style="display:flex;justify-content:flex-end;margin-bottom:-6px">'+selTemp().replace('color:var(--on-navy)','color:var(--muted)')+'</div>';
       // Tras la Final (Álvaro, 2026-12-20): no mezclar el torneo y la Liga. «Último torneo» es la ronda 2 del
       // día (neto, orden de golfdirecto: posicionDia; equipos del día); la Liga va aparte, en la otra columna:
       // individual = neto − ventaja (clasificacionGeneral) y equipos = acumulado de la temporada.
