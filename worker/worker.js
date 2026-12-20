@@ -92,6 +92,7 @@ export default {
       if (gmeta && request.method === 'GET') return await gdMeta(request, env, cors, gmeta[1]);
       const aud = url.pathname.match(/^\/comite\/auditoria(?:\/([0-9a-f]{24}))?$/);
       if (aud) return await auditoria(request, env, cors, aud[1]);
+      if (url.pathname === '/comite/soporte-gd' && request.method === 'POST') return await soporteGd(request, env, cors);
       if (url.pathname === '/comite/handicaps/borrar' && request.method === 'POST') return await borrarHandicaps(request, env, cors);
       if (url.pathname === '/comite/torneo-hcp' && request.method === 'POST') return await torneoHcp(request, env, datos, cors, ctx);
       const ahcp = url.pathname.match(/^\/comite\/actualizar-hcp\/([0-9a-f]{24})$/);
@@ -1397,6 +1398,37 @@ async function auditoria(request, env, cors, game) {
   const r = await env.DB.prepare('INSERT INTO auditoria_gd (game, tomada, por, nota, contenido) VALUES (?, ?, ?, ?, ?)')
     .bind(game, tomada, quien, b.nota ? String(b.nota).slice(0, 2000) : null, contenido).run();
   return json({ guardada: true, id: r.meta && r.meta.last_row_id, game, tomada, bytes: contenido.length, estados: partes.map(p => [p.ruta, p.status || p.error]) }, 200, nc);
+}
+
+// POST /comite/soporte-gd {mensaje, aplicar?} (con clave del comité): la consulta de «Ayuda y soporte › General» de
+// golfdirecto (POST /consumer/client/support-you {clientName, userName, userEmail, message}), con la cuenta del club. Como
+// su web: contestan al email de notificaciones del club o, si no tiene, al de la cuenta. Solo con el OK de Álvaro para
+// ese envío (CLAUDE.md). Sin aplicar, dice qué enviaría (el email, enmascarado).
+async function soporteGd(request, env, cors) {
+  const quien = organizador(request, env);
+  if (!quien) throw new Fallo(401, 'clave no válida');
+  const b = await cuerpo(request, 20000);
+  const mensaje = String(b.mensaje || '').trim();
+  if (mensaje.length < 20) throw new Fallo(400, 'falta el mensaje');
+  const s = await gdSesion(env);
+  if (!s.cookie) throw new Fallo(502, 'sin sesión en golfdirecto');
+  const c = await gdLeer(s.cookie, '/user/client?limit=5');
+  const club = (c.json && c.json.data && c.json.data.docs || [])[0];
+  if (!club) throw new Fallo(502, 'sin club en golfdirecto');
+  const act = await gdLeer(s.cookie, '/public/user/active');
+  const u = (act.json && act.json.data && (act.json.data.user || act.json.data)) || {};
+  const nombre = u._fullName || [u.firstName || u.name, u.surname || u.lastName].filter(Boolean).join(' ') || null;
+  const notify = club.config && club.config.notifyEmail;
+  const email = notify || u.email || null;
+  const tapa = e => e ? e.replace(/^(.).*(@.*)$/, '$1***$2') : null;
+  const carga = { clientName: club.name, userName: nombre, userEmail: email, message: mensaje };
+  if (!b.aplicar || !email || !nombre) return json({ simulacion: true, clientName: club.name, userName: nombre, respondenA: tapa(email),
+    origenEmail: notify ? 'email de notificaciones del club' : 'email de la cuenta', caracteres: mensaje.length,
+    camposUsuario: Object.keys(u) }, 200, { ...cors, 'Cache-Control': 'no-store' });
+  const r = await fetch(GD + '/api/v2/consumer/client/support-you', { method: 'POST',
+    headers: { ...GD_CAB, 'Content-Type': 'application/json', Cookie: s.cookie, client: club._id }, body: JSON.stringify(carga) });
+  let j = null; try { j = await r.json(); } catch (e) { /* */ }
+  return json({ enviado: r.ok, status: r.status, por: quien, respondenA: tapa(email), respuesta: JSON.stringify(j).slice(0, 300) }, r.ok ? 200 : 502, { ...cors, 'Cache-Control': 'no-store' });
 }
 
 // POST /comite/handicaps/borrar {fecha, licencias, aplicar?} (con clave del comité): quita de handicap_socios las filas
