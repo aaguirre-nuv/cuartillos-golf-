@@ -815,14 +815,28 @@ function evoDatos(t,cl,tj,ritmos,dia){
     lid.forEach(function(x){cabeza[x.j]=(cabeza[x.j]||0)+dur;});
     if(clave!==prev){cambios.push({ronda:f.ronda,t:f.t,lid:lid});prev=clave;}
   });
-  var fin=fotos[fotos.length-1], lider=fin.tabla.filter(function(x){return x.pos===1;}).map(function(x){return x.j;});
-  // El ganador oficial (rankingSocios 1): si acabaron empatados, lo decidió el desempate.
-  var pdMin=Math.min.apply(null,cl.filter(function(r){return r.posicionDia!=null&&r.tipoParticipacion!=='Inv';}).map(function(r){return r.posicionDia;}));
-  var ofi=cl.filter(function(r){return dia?r.posicionDia===pdMin&&r.tipoParticipacion!=='Inv':r.rankingSocios===1;}).map(function(r){return nombreDe(r.idTempJugador);}).filter(function(j){return lider.indexOf(j)>=0;});
-  var gan=ofi.length?ofi:lider, empate=lider.filter(function(j){return gan.indexOf(j)<0;});
-  var desde=null;
-  for(var k=fotos.length-1;k>=0;k--){var ok=fotos[k].tabla.some(function(x){return x.pos===1&&gan.indexOf(x.j)>=0;});if(!ok)break;desde=fotos[k];}
-  return {fotos:fotos,cambios:cambios,cabeza:cabeza,gan:gan,empate:empate,desde:desde,dos:ritmos.length>1,final:t.tipoTorneo===1&&!dia};
+  var fin=fotos[fotos.length-1];
+  // Al acabar no hay empates (Álvaro, 2026-12-20): a igual neto manda el puesto oficial, que ya trae el
+  // desempate (docs/desempates.md: hándicap de juego más bajo y luego los últimos hoyos). En el torneo del
+  // día, posicionDia; si no, rankingSocios. Solo queda compartido si el puesto oficial también lo es.
+  var ofiR={};cl.forEach(function(r){if(r.tipoParticipacion!=='Inv')ofiR[nombreDe(r.idTempJugador)]=r;});
+  var ofiK=function(j){var r=ofiR[j],v=r&&(dia?r.posicionDia:r.rankingSocios);return v!=null?v:Infinity;};
+  fin.tabla.sort(function(a,b){return a.d-b.d||ofiK(a.j)-ofiK(b.j)||a.j.localeCompare(b.j);});
+  fin.tabla.forEach(function(x,k){var p=fin.tabla[k-1];x.pos=(k===0||x.d!==p.d||ofiK(x.j)!==ofiK(p.j))?k+1:p.pos;});
+  var lider=fin.tabla.filter(function(x){return x.pos===1;}).map(function(x){return x.j;});
+  var gan=lider, empate=lider.slice(1);
+  // Los que acabaron con el mismo neto que el ganador pero detrás por el desempate, y por qué.
+  var mismo=fin.tabla.filter(function(x){return x.pos>1&&x.d===fin.tabla[0].d;}).map(function(x){return x.j;});
+  var motivo='';
+  if(mismo.length&&empate.length===0){
+    var hj=function(j){var r=ofiR[j];return r&&r.handicapJuego!=null?+r.handicapJuego:null;};
+    var h0=hj(gan[0]), hs=mismo.map(hj);
+    motivo=h0!=null&&hs.every(function(v){return v!=null&&v>h0;})?'por hándicap de juego más bajo ('+h0+' frente a '+hs.join(' y ')+')':'en el desempate por los últimos hoyos';
+  }
+  var desde=null, k1=fotos.length-1;
+  for(var k=fotos.length-1;k>=0;k--){var ok=fotos[k].tabla.some(function(x){return x.pos===1&&gan.indexOf(x.j)>=0;});if(!ok)break;desde=fotos[k];k1=k;}
+  var compartida=fotos.slice(k1).some(function(f){return f.tabla.filter(function(x){return x.pos===1;}).length>1;});
+  return {fotos:fotos,cambios:cambios,cabeza:cabeza,gan:gan,empate:empate,mismo:mismo,motivo:motivo,compartida:compartida,desde:desde,dos:ritmos.length>1,final:t.tipoTorneo===1&&!dia};
 }
 function evoPar(d){return d===0?'par':(d>0?'+':'−')+Math.abs(d);}
 function evoHora(m){return Math.floor(m/60)+':'+String(m%60).padStart(2,'0');}
@@ -945,7 +959,7 @@ function evoHtml(e){
     '<div class="xs muted" style="display:flex;justify-content:space-between;margin-bottom:8px"><span>'+evoCuando(e.fotos[0])+'</span><span>'+evoCuando(e.fotos[k0])+'</span></div>'+
     '<div id="evo-tabla">'+evoTabla(k0)+'</div>';
   h=h.replace('<div style="display:flex;align-items:center;gap:10px;margin:2px 0 4px"><button',evoGrafico(e)+'<div style="display:flex;align-items:center;gap:10px;margin:2px 0 4px"><button');
-  if(e.desde) h+='<div class="note" style="margin-top:10px">'+e.gan.map(esc).join(' y ')+' '+(e.gan.length>1?'van':'va')+' en cabeza'+(e.empate.length?' (compartida)':'')+' desde las '+evoCuando(e.desde)+(e.desde===e.fotos[0]?', de principio a fin':'')+'.'+(e.empate.length?' Acaba empatado con '+e.empate.map(esc).join(' y ')+' y gana en el desempate.':'')+'</div>';
+  if(e.desde) h+='<div class="note" style="margin-top:10px">'+e.gan.map(esc).join(' y ')+' '+(e.gan.length>1?'van':'va')+' en cabeza'+(e.compartida?' (compartida)':'')+' desde las '+evoCuando(e.desde)+(e.desde===e.fotos[0]?', de principio a fin':'')+'.'+(e.motivo?' Acaba con el mismo neto que '+e.mismo.map(esc).join(' y ')+' y gana '+e.motivo+'.':'')+'</div>';
   var cab=Object.keys(e.cabeza).filter(function(j){return e.cabeza[j]>0;}).sort(function(a,b){return e.cabeza[b]-e.cabeza[a];});
   if(cab.length) h+='<div class="lbl" style="margin:12px 0 4px">TIEMPO EN CABEZA</div><div class="sm" style="line-height:1.7">'+cab.map(function(j){return esc(j)+' <b>'+hm(e.cabeza[j])+'</b>';}).join(' · ')+'</div><div class="xs muted">Cuenta también el liderato compartido.</div>';
   h+='<details style="margin-top:10px"><summary class="sm" style="font-weight:600;color:var(--navy);cursor:pointer;min-height:36px;display:flex;align-items:center">Cambios de líder ('+e.cambios.length+')</summary><div class="sm" style="margin-top:4px">'+
