@@ -124,6 +124,12 @@ y desplegado con `npx wrangler deploy` desde `worker/`: detalle en [`docs/worker
 `app.html` lo usa (`WORKER`); si falla, tira de la foto del repo. También sirve el **ritmo de juego**
 de cada torneo (`/ritmo/<id>`), que sale en la ficha del torneo jugado.
 
+## La Final, año a año
+
+Desde cuándo hay Final, con qué formato cada temporada (ventaja por puesto en 2022, triple de puntos en
+2023, 100 puntos = 1 golpe desde 2024) y qué falta en los datos (la ventaja de 2024 y la Final de 2025):
+[`docs/historia-de-la-final.md`](docs/historia-de-la-final.md).
+
 ## Incorporación de socios y puntos del circuito interno
 
 Cómo se reconocen los puntos de alguien que jugó un torneo sin ser socio y se incorpora después, qué

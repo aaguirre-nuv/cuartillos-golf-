@@ -1,0 +1,43 @@
+# Historia de la Final del circuito interno, temporada a temporada
+
+Reconstruida el 2026-12-20 a petición de Álvaro, que no recordaba desde qué año hay Final ni con qué formato.
+Fuentes: la carpeta de OneDrive de Álvaro `Golf\Cuartillos` (subcarpetas `Comité Dirección` y `Liga Cuartilla`,
+de donde tiraban los `.pbix`), que **no** está en el repo porque las actas llevan datos privados, y los
+`datos/` del repo (2021-2026). Se separa lo **medido** en los datos de lo **leído** en un documento.
+
+## Resumen
+
+| Temporada | ¿Final? | Formato | Fuente |
+|---|---|---|---|
+| 2018-2019 | No | Orden de mérito (12 torneos, abril 2018 a marzo 2019). Campeón: Nacho González. | Leído: reunión del 17/09/2019 |
+| 2019-2020 | Sí, la primera con ese nombre: 19/12/2020, Centro Nacional | Previsto en septiembre de 2019: 3 torneos de *playoff* (abril a junio de 2020). El modelo de puntos de la temporada tenía el tipo «The Finals» con el doble de puntos que un torneo normal. La pandemia alargó la temporada hasta diciembre de 2020. **No se ha podido confirmar** si esa Final se jugó con puntos dobles o con otra regla: el fichero del torneo solo trae la exportación de GameBook. | Leído: reunión 09/2019, `2019-2020\Torneos\2020-12-19 Centro Nacional (Final)` |
+| 2021 | Aprobada, no consta jugada | La asamblea del 17/01/2021 aprueba un «Torneo de Navidad» en el que cada uno sale con la ventaja ganada en la liga, y que da el campeón. En los datos hay 9 torneos, el último el 13/11/2021, y ninguno es Final. Existe una lista de salida del 11/12/2021 en el Centro Nacional que no aparece en la clasificación de la liga. **Abierto**: qué fue ese torneo. | Leído: acta 2020 (fechada 17/01/2021) y notas de esa asamblea. Medido: `calendario.json`, `Clasificación_2021.xlsx` |
+| 2022 | Sí: T11, 17/12/2022, Olivar | **Golpes de ventaja por puesto** en la clasificación: 1º −10, 2º −8, 3º −6, 4º −5, 5º −4, 6º −3, 7º −2, 8º −1 y del 9º en adelante 0. El ganador de la Final es el Jugador del año: **Ángel Hernández** (67 − 2 = 65). | Leído: acta de la asamblea de 2022. Medido: el repo guarda en esa Final el neto ya con la ventaja (Ángel 65), y la hoja «TorneoFinal» de `Cambio Sistema 2023` coincide |
+| 2023 | Sí: T11, 16/12/2023, Santander | **«The Final»: el triple de puntos** (1º 1.800, 2º 990, 3º 630…), que se suman a la liga. Sin golpes de ventaja. Ganó la Final Álvaro Aguirre y la Liga, Nacho Casas (2.785 puntos). | Leído: el acta de 2023 solo dice «consideración especial»; el sistema sale de `Cambio Sistema 2023 - Análisis de Resultados.xlsx`. Medido: puntos del T11 en `clasificacion_2023.json` |
+| 2024 | Sí: T11, 21/12/2024, Santander | **Golpes de ventaja por puntos: 100 puntos = 1 golpe**, con redondeo; quien gana la Final con la ventaja es el campeón del año. | Leído: acta de la asamblea de 2024. **En el repo falta la ventaja**: la Final está ordenada solo por neto (ver abajo) |
+| 2025 | Sí: T11, Olivar | La misma regla que 2024 (100 puntos = 1 golpe). Los golpes de cada uno están en `Liga\Torneos\Año 2025\Golpes Final 2025.xlsx` (Ángel 19, Gifu 16, Monti 15…). | Leído: orden del día de 2025 y acta de 2026. **En el repo la Final no está cargada** (`jugado: 0`, sin filas) |
+| 2026 | Sí: T11, 19/12/2026, Santander | La misma regla (100 puntos = 1 golpe; la de 2026 corrige el ejemplo: 849 puntos son 8 golpes). En golfdirecto va en dos rondas, la 1ª ficticia con la ventaja. Campeón: Álvaro Nieto (75 − 10 = 65). | Leído: acta de 2026. Medido: `clasificacion_2026.json` |
+
+## Huecos en los datos del repo
+
+1. **Final de 2024 sin golpes de ventaja.** `clasificacion_2024.json` tiene la Final (T11) con
+   `clasificacionGeneral` igual al orden por neto y sin `golpesVentaja` ni `netoFinal`. Calculando la ventaja
+   con los puntos de `clas_matrix_2024.json` (100 = 1, redondeo), el 1º sigue siendo Ángel Hernández
+   (71 − 8 = 63), pero cambia el resto del podio (Javier Arcos y José Pablo Guil a 65; David Sequera,
+   2º por neto, baja). **Sin confirmar**: no se ha encontrado la lista de golpes que se usó aquel día.
+2. **Final de 2025 sin cargar.** Están los resultados en
+   `Liga\Torneos\Año 2025\11 Olivar\…Resultados HANDICAP.xlsx` y los golpes en `Golpes Final 2025.xlsx`.
+   Los golpes de ese fichero cuadran con los puntos de `clas_matrix_2025.json` en los primeros (Ángel 1.935
+   → 19, Gifu 1.627 → 16, Monti 1.520 → 15), pero no en todos (David 883 → 8 en el fichero; Eduardo 898 → 9):
+   **sin aclarar** si se truncó, se redondeó o los puntos eran otros el día que se hizo.
+3. **2021**: qué fue el torneo del 11/12/2021 en el Centro Nacional y si hubo «Torneo de Navidad».
+
+## Cómo se ha medido
+
+- `herramientas/extraer_textos.py`: vuelca a texto los `.docx`, `.pdf` y `.xlsx` de la carpeta de OneDrive
+  (la salida, con datos de socios, se queda fuera del repo).
+- `herramientas/finales_por_temporada.py`: la Final de cada temporada según `calendario.json` y
+  `clasificacion_<año>.json`. Tipos de torneo vistos: 2 normal, 3 major, 4 la Final de 2022 y 2023, 1 la Final
+  de 2024 en adelante.
+- `herramientas/ventaja_por_puntos.py`: golpes de 2024 y 2025 con la regla de 100 puntos y la Final de 2024
+  rehecha con ellos.
