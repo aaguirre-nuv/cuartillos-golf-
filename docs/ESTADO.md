@@ -213,6 +213,11 @@ socios; en 2026, mediana de 5 registros por socio). Detalle en
   `git fetch origin` y `git reset --hard origin/<rama>` (perdiendo lo no subido), o clonar de nuevo. Si alguien
   sube la historia vieja, el Excel vuelve. GitHub puede seguir sirviendo unos días los commits antiguos a quien
   tenga su identificador exacto; para borrarlos del todo hay que pedírselo a su soporte.
+  **2026-12-20:** la copia local de Álvaro en el portátil (`C:\Personal\golf\cuartillos-golf-`) era una de
+  esas copias; se comprobó que sus 398 commits estaban en GitHub con el mismo mensaje y se dejó igual que
+  `origin/main` (el Excel sigue en local, ignorado). Las ramas `reuniones`, `claude/amazing-thompson-2fw5dk` y
+  `claude/cuartillos-torneo-posicion-4yu2yc` se borraron en GitHub, sin commits fuera de `main`: hoy solo
+  queda `main`. Quedan por comprobar las copias de David y de otras máquinas, si las hay.
 - **Propuesta de modelo de datos para la reforma de las CSC (2026-12-15)** en [`modelo-csc.md`](modelo-csc.md): temporada por año en `datos/csc/`, jugadores por licencia, D1 para lo operativo. Pendiente de aprobar (seis decisiones al final).
 - **Histórico de las CSC 2022 a 2026 recuperado (2026-12-15), partido a partido** en `fuentes/csc-cuartillos-2022-2026.json`: de NextCaddy, del Gmail de Álvaro y de
   la web de la Federación de Madrid (comité de Clubes sin Campo: circulares de 2015 a 2026, rankings y
