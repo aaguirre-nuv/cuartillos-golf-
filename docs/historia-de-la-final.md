@@ -110,6 +110,21 @@ deja en HJ 31, hoyo 6 9/8, vuelta 126/95; sigue último de los socios (23º, 48 
 (saltos de Windows) y `clasificacion_2023.json`. Todos los de `datos/` se reproducen byte a byte salvo
 `csc2.json`, que estos guiones no tocan.
 
+## Palmarés (2026-12-20)
+
+Petición de Álvaro: una vista con el podio de cada año, «importante para la historia del club». La historia
+se guarda tal como se proclamó: `herramientas/palmares.py` genera `datos/palmares.json` con la regla de cada
+año (puntos, Final por puesto o Final con ventaja), su fuente y si está confirmado; `app.html` lo enseña en
+`#/palmares` (enlace en «Más») y el resumen de cada temporada toma de ahí su tarjeta «Campeones», así que el
+de 2022 ya dice Ángel Hernández (Final) y no Enrique González R (puntos), con la Liga regular debajo.
+
+- **2023, confirmado por Álvaro:** el campeón es **Nacho Casas, por puntos** (con la Final a triple incluida);
+  Álvaro Aguirre ganó la Final, que se enseña aparte, sin título.
+- **2021, pendiente:** podio por puntos (David Sequera, Francisco Álvarez, Álvaro Aguirre). Álvaro mandó la
+  partida de GameBook del **11/12/2021 en el Centro Nacional**: 1º Alfonso Hidalgo 66 netos, 2º Nacho González
+  70, 3º David Sequera 71, 12 jugadores. Sus HCP no llevan sumada la ventaja (David Sequera, líder por puntos,
+  10; Álvaro y Nacho, 4), así que **no consta** que fuera la Final del «Torneo de Navidad».
+
 ## Cómo se ha medido
 
 - `herramientas/extraer_textos.py`: vuelca a texto los `.docx`, `.pdf` y `.xlsx` de la carpeta de OneDrive

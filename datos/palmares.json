@@ -1,0 +1,234 @@
+[
+ {
+  "temporada": 2026,
+  "regla": "final_ventaja",
+  "formato": "Final con golpes de ventaja: 100 puntos de Liga = 1 golpe.",
+  "podio": [
+   {
+    "pos": 1,
+    "jugador": "Alvaro Nieto",
+    "resultado": "65 (75 − 10)"
+   },
+   {
+    "pos": 2,
+    "jugador": "Alvaro Aguirre",
+    "resultado": "67 (78 − 11)"
+   },
+   {
+    "pos": 3,
+    "jugador": "José Pablo Guil",
+    "resultado": "70 (85 − 15)"
+   }
+  ],
+  "confirmado": true,
+  "nota": "",
+  "fuente": "Final 2026:11 (Santander), golfdirecto",
+  "idFinal": "2026:11",
+  "campoFinal": "Santander",
+  "fechaFinal": "2026-12-19",
+  "equipos": [
+   {
+    "pos": 1,
+    "idTempEquipo": "2026:LA ORDEN DEL SWING SAGRADO",
+    "nombre": "LA ORDEN DEL SWING SAGRADO",
+    "total": 3185
+   },
+   {
+    "pos": 2,
+    "idTempEquipo": "2026:ME ALIVIO GOLF CLUB",
+    "nombre": "ME ALIVIO GOLF CLUB",
+    "total": 3110
+   },
+   {
+    "pos": 3,
+    "idTempEquipo": "2026:CERDOS ARQUEROS",
+    "nombre": "CERDOS ARQUEROS",
+    "total": 2990
+   }
+  ]
+ },
+ {
+  "temporada": 2025,
+  "regla": "final_ventaja",
+  "formato": "Final con golpes de ventaja: 100 puntos de Liga = 1 golpe.",
+  "podio": [
+   {
+    "pos": 1,
+    "jugador": "Jorge Alberto Martínez Sánchez",
+    "resultado": "56 (69 − 13)"
+   },
+   {
+    "pos": 2,
+    "jugador": "Angel Hernandez",
+    "resultado": "57 (76 − 19)"
+   },
+   {
+    "pos": 3,
+    "jugador": "Alfonso Hidalgo",
+    "resultado": "62 (70 − 8)"
+   }
+  ],
+  "confirmado": true,
+  "nota": "",
+  "fuente": "Final 2025:11 (Olivar), contrastada con GameBook",
+  "idFinal": "2025:11",
+  "campoFinal": "Olivar",
+  "fechaFinal": "2025-11-29",
+  "equipos": [
+   {
+    "pos": 1,
+    "idTempEquipo": "2025:EAGLE MIND",
+    "nombre": "EAGLE MIND",
+    "total": 3950
+   },
+   {
+    "pos": 2,
+    "idTempEquipo": "2025:CONDOR GC",
+    "nombre": "CONDOR GC",
+    "total": 3430
+   },
+   {
+    "pos": 3,
+    "idTempEquipo": "2025:CUATREROS GC",
+    "nombre": "CUATREROS GC",
+    "total": 2635
+   }
+  ]
+ },
+ {
+  "temporada": 2024,
+  "regla": "final_ventaja",
+  "formato": "Final con golpes de ventaja: 100 puntos de Liga = 1 golpe.",
+  "podio": [
+   {
+    "pos": 1,
+    "jugador": "Angel Hernandez",
+    "resultado": "63 (71 − 8)"
+   },
+   {
+    "pos": 2,
+    "jugador": "José Pablo Guil",
+    "resultado": "65 (81 − 16)"
+   },
+   {
+    "pos": 3,
+    "jugador": "Javier Arcos",
+    "resultado": "65 (74 − 9)"
+   }
+  ],
+  "confirmado": true,
+  "nota": "",
+  "fuente": "Final 2024:11 (Santander), contrastada con GameBook",
+  "idFinal": "2024:11",
+  "campoFinal": "Santander",
+  "fechaFinal": "2024-12-21",
+  "equipos": [
+   {
+    "pos": 1,
+    "idTempEquipo": "2024:CONDOR GC",
+    "nombre": "CONDOR GC",
+    "total": 3400
+   },
+   {
+    "pos": 2,
+    "idTempEquipo": "2024:EAGLE MIND",
+    "nombre": "EAGLE MIND",
+    "total": 2850
+   },
+   {
+    "pos": 3,
+    "idTempEquipo": "2024:THE ARCHERS",
+    "nombre": "THE ARCHERS",
+    "total": 2750
+   }
+  ]
+ },
+ {
+  "temporada": 2023,
+  "regla": "puntos",
+  "formato": "«The Final» con el triple de puntos, sumados a la Liga.",
+  "podio": [
+   {
+    "pos": 1,
+    "jugador": "Nacho Casas",
+    "resultado": "2.785 puntos"
+   },
+   {
+    "pos": 2,
+    "jugador": "Alvaro Aguirre",
+    "resultado": "2.515 puntos"
+   },
+   {
+    "pos": 3,
+    "jugador": "Eduardo Buendía",
+    "resultado": "1.911 puntos"
+   }
+  ],
+  "confirmado": true,
+  "nota": "El campeón es el de la Liga por puntos, con la Final incluida.",
+  "fuente": "clas_matrix_2023.json y Final 2023:11 (Santander); confirmado por Álvaro el 2026-12-20",
+  "idFinal": "2023:11",
+  "campoFinal": "Santander",
+  "fechaFinal": "2023-12-16",
+  "ganadorFinal": {
+   "jugador": "Alvaro Aguirre",
+   "resultado": "74 netos"
+  }
+ },
+ {
+  "temporada": 2022,
+  "regla": "final_puesto",
+  "formato": "Final con golpes de ventaja por puesto en la Liga (del −10 del 1º al −1 del 8º).",
+  "podio": [
+   {
+    "pos": 1,
+    "jugador": "Angel Hernandez",
+    "resultado": "65 con la ventaja"
+   },
+   {
+    "pos": 2,
+    "jugador": "Javier Chiralt",
+    "resultado": "67 con la ventaja"
+   },
+   {
+    "pos": 3,
+    "jugador": "Enrique Gonzalez R",
+    "resultado": "70 con la ventaja"
+   }
+  ],
+  "confirmado": true,
+  "nota": "El ganador de la Final es el Jugador del año.",
+  "fuente": "Final 2022:11 (Olivar); acta de la asamblea de 2022",
+  "idFinal": "2022:11",
+  "campoFinal": "Olivar",
+  "fechaFinal": "2022-12-17"
+ },
+ {
+  "temporada": 2021,
+  "regla": "puntos",
+  "formato": "Liga por puntos. No consta Final en los datos.",
+  "podio": [
+   {
+    "pos": 1,
+    "jugador": "David Sequera",
+    "resultado": "1.810 puntos"
+   },
+   {
+    "pos": 2,
+    "jugador": "Francisco Alvarez",
+    "resultado": "1.665 puntos"
+   },
+   {
+    "pos": 3,
+    "jugador": "Alvaro Aguirre",
+    "resultado": "1.524 puntos"
+   }
+  ],
+  "confirmado": false,
+  "nota": "La asamblea de enero de 2021 aprobó un «Torneo de Navidad» con ventaja que daría el campeón. El 11/12/2021 se jugó en el Centro Nacional (GameBook): ganó Alfonso Hidalgo con 66 netos, por delante de Nacho González (70) y David Sequera (71); no consta si fue esa Final. Podio por puntos, pendiente de confirmar.",
+  "fuente": "clas_matrix_2021.json; acta de la asamblea del 17/01/2021; GameBook del 11/12/2021",
+  "idFinal": null,
+  "campoFinal": null,
+  "fechaFinal": null
+ }
+]

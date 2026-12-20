@@ -2627,8 +2627,10 @@ function resCifra(titulo,serie,T,fmt,menorMejor){
 VISTAS.resumen=function(arg){
   return base().then(function(cal){
     var T=+arg||Math.max.apply(null,S.temps), ts=S.temps.filter(function(y){return y<=T;});
-    return Promise.all([recDatos(),load('clas_matrix_'+T+'.json'),load('equipos_clasificacion_'+T+'.json')]).then(function(x){
+    return Promise.all([recDatos(),load('clas_matrix_'+T+'.json'),load('equipos_clasificacion_'+T+'.json'),load('palmares.json')]).then(function(x){
       var R=x[0], mx=(x[1]||[]).slice().sort(function(a,b){return b.total-a.total;}), eqs=((x[2]||{}).equipos||[]).slice().sort(function(a,b){return b.total-a.total;});
+      // El podio oficial del año, si está en el palmarés (2026-12-20): así el resumen y #/palmares dicen lo mismo.
+      var PAL=(x[3]||[]).filter(function(a){return a.temporada===T;})[0];
       var stat={}; // por año
       ts.forEach(function(y){
         var tor=torneosDe(cal,y).filter(function(t){return t.jugado;});
@@ -2662,7 +2664,16 @@ VISTAS.resumen=function(arg){
         .map(function(r){return {n:nombreDe(r.idTempJugador),v:r.netoFinal!=null?r.netoFinal+' <span style="font-size:11px">('+r.neto+' − '+(r.golpesVentaja||0)+')</span>':r.neto+' netos'};});
       var conDesglose=fr.some(function(r){return r.netoFinal!=null;});
       var lr=mx.slice(0,3).map(function(r){return {n:r.jugador,v:miles(r.total)+' pts'};});
-      if(podF.length){
+      if(PAL){
+        var pp=PAL.podio.map(function(p){return {n:p.jugador,v:esc(p.resultado)};});
+        h+='<section class="card"><div class="head"><h2>Campeones '+T+'</h2><a href="#/palmares" style="white-space:nowrap">Palmarés</a></div>'+
+          (PAL.confirmado?'':'<div class="xs" style="display:inline-block;margin:-4px 0 8px;padding:3px 8px;border-radius:999px;background:var(--cream);border:1px solid var(--gold);color:var(--brown);font-weight:700">Pendiente de confirmar</div>')+
+          '<div class="xs muted" style="margin:-4px 0 10px">'+esc(PAL.formato)+'</div>'+
+          '<div class="podio">'+pod(pp[1],2)+pod(pp[0],1,1)+pod(pp[2],3)+'</div>'+
+          (PAL.ganadorFinal?'<div class="sm" style="margin-top:10px">Ganador de la Final: <b>'+esc(PAL.ganadorFinal.jugador)+'</b> <span class="muted">('+esc(PAL.ganadorFinal.resultado)+')</span></div>':'')+'</section>';
+        if(PAL.regla!=='puntos'&&lr.length) h+='<section class="card" style="padding:12px 14px"><div class="head" style="margin:0 0 6px"><h2 style="font-size:20px">Liga regular</h2><a href="#/clasificacion">Ranking</a></div>'+
+          lr.map(function(r,i){return '<a class="row" href="#/jugador/'+encodeURIComponent(r.n)+'" style="min-height:44px"><span class="disp" style="width:22px;color:var(--navy)">'+(i+1)+'</span>'+escudoMini(eqDeJugador(r.n,T))+'<span class="grow"><span class="name" style="font-weight:500">'+esc(r.n)+'</span></span><b>'+r.v+'</b></a>';}).join('')+'</section>';
+      } else if(podF.length){
         h+='<section class="card"><div class="head"><h2>Campeones '+T+'</h2><a href="#/torneo/'+encodeURIComponent(fin.id)+'" style="white-space:nowrap">La Final</a></div>'+
           (conDesglose?'<div class="xs muted" style="margin:-4px 0 10px">Resultado final: neto de la Final menos los golpes de ventaja de la Liga regular</div>':'')+
           '<div class="podio">'+pod(podF[1],2)+pod(podF[0],1,1)+pod(podF[2],3)+'</div></section>';
@@ -2698,8 +2709,36 @@ VISTAS.resumen=function(arg){
     });
   });
 };
+/* ---------- PALMARÉS (#/palmares) ----------
+   Historia del club (Álvaro, 2026-12-20): el podio oficial de cada temporada, tal como se proclamó, de
+   datos/palmares.json (lo genera herramientas/palmares.py, con la regla y la fuente de cada año; formatos en
+   docs/historia-de-la-final.md). Lo no confirmado por Álvaro sale marcado. */
+VISTAS.palmares=function(){
+  return Promise.all([base(),load('palmares.json')]).then(function(x){
+    var P=x[1]||[];
+    var pod=function(p,T,w){return p?'<a href="#/jugador/'+encodeURIComponent(p.jugador)+'"'+(w?' class="w"':'')+' style="color:var(--ink)"><div class="xs" style="font-weight:700;color:'+(w?'var(--brown)':'var(--muted)')+'">'+p.pos+'º</div><div style="display:flex;justify-content:center;margin:6px 0 4px">'+escudoMini(eqDeJugador(p.jugador,T))+'</div><div class="n">'+esc(p.jugador)+'</div><div class="xs muted">'+esc(p.resultado)+'</div></a>':'<div></div>';};
+    var h='<div class="pagehead dark"><div class="wrap"><span class="eyebrow" style="color:var(--gold)">HISTORIA DEL CLUB</span><h1>Palmarés</h1>'+
+      '<div style="color:var(--on-navy);font-size:14px;margin-top:6px">Campeones de la Liga Cuartilla, temporada a temporada</div></div></div>';
+    h+='<main><div class="wrap stack" style="max-width:720px">';
+    // Lista corta de campeones, para verlos de un vistazo
+    h+='<section class="card flush"><div class="lbl" style="padding:12px 14px 8px">CAMPEONES</div>'+P.map(function(a){var c=a.podio[0];
+      return '<button class="row" data-act="irPalm" data-v="'+a.temporada+'" style="min-height:48px;width:100%;background:none;border:0;border-top:1px solid var(--line2);font:inherit;text-align:left;color:inherit;cursor:pointer"><span class="disp" style="width:52px;font-size:20px;color:var(--navy)">'+a.temporada+'</span>'+escudoMini(eqDeJugador(c.jugador,a.temporada))+
+        '<span class="grow"><span class="name">'+esc(c.jugador)+'</span>'+(a.confirmado?'':'<span class="sub" style="color:var(--brown)">pendiente de confirmar</span>')+'</span><span class="chev">'+ico('chev',16)+'</span></button>';}).join('')+'</section>';
+    P.forEach(function(a){var T=a.temporada;
+      h+='<section class="card" id="palm-'+T+'"><div class="head"><h2>'+T+'</h2><a href="#/resumen/'+T+'" style="white-space:nowrap">Resumen</a></div>'+
+        (a.confirmado?'':'<div class="xs" style="display:inline-block;margin:-4px 0 8px;padding:3px 8px;border-radius:999px;background:var(--cream);border:1px solid var(--gold);color:var(--brown);font-weight:700">Pendiente de confirmar</div>')+
+        '<div class="xs muted" style="margin:-4px 0 10px">'+esc(a.formato)+(a.idFinal?' · Final en '+esc(a.campoFinal)+', '+fCorta(a.fechaFinal)+' de '+a.fechaFinal.slice(0,4):'')+'</div>'+
+        '<div class="podio">'+pod(a.podio[1],T)+pod(a.podio[0],T,1)+pod(a.podio[2],T)+'</div>'+
+        (a.ganadorFinal?'<div class="sm" style="margin-top:10px">Ganador de la Final: <a href="#/jugador/'+encodeURIComponent(a.ganadorFinal.jugador)+'"><b>'+esc(a.ganadorFinal.jugador)+'</b></a> <span class="muted">('+esc(a.ganadorFinal.resultado)+')</span></div>':'')+
+        (a.equipos&&a.equipos.length?'<a href="#/equipo/'+encodeURIComponent(a.equipos[0].idTempEquipo)+'" style="display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line2);color:var(--ink);min-height:44px">'+escudo(a.equipos[0].nombre)+'<span style="flex:1"><span class="xs muted" style="display:block">Campeón por equipos</span><b>'+esc(titulo(a.equipos[0].nombre))+'</b></span><b>'+miles(a.equipos[0].total)+'</b></a>':'')+
+        (a.nota?'<div class="xs muted" style="margin-top:10px;line-height:1.45">'+esc(a.nota)+'</div>':'')+'</section>';
+    });
+    h+='<div class="xs muted" style="text-align:center">Antes de 2021 la Liga no está en la app.</div></div></main>';
+    return h;
+  });
+};
 VISTAS.mas=function(){
-  var it=[['#/csc','team','Ligas CSC','Las dos ligas de la Federación de Madrid'],['#/etiqueta','flag','Guía de etiqueta','Cómo jugar entre todos'],['#/resumen','cup','Resumen de la temporada','Campeones, cifras y lo mejor de cada año'],['#/estadisticas','chart','Estadísticas','Récords de la Liga y datos de cada campo'],['microsite.html','doc','Versión anterior','El microsite de siempre'],['#/comite','lock','Comité de dirección','Organizadores y comité, con clave']];
+  var it=[['#/csc','team','Ligas CSC','Las dos ligas de la Federación de Madrid'],['#/etiqueta','flag','Guía de etiqueta','Cómo jugar entre todos'],['#/palmares','cup','Palmarés','Los campeones de cada temporada, desde 2021'],['#/resumen','cup','Resumen de la temporada','Campeones, cifras y lo mejor de cada año'],['#/estadisticas','chart','Estadísticas','Récords de la Liga y datos de cada campo'],['microsite.html','doc','Versión anterior','El microsite de siempre'],['#/comite','lock','Comité de dirección','Organizadores y comité, con clave']];
   return '<div class="pagehead"><div class="wrap"><h1>Más</h1></div></div><main><div class="wrap stack" style="max-width:720px"><section class="card flush">'+it.map(function(x){return '<a class="row" style="min-height:64px" href="'+x[0]+'"><span style="color:var(--navy)">'+ico(x[1],24)+'</span><span class="grow"><span class="name">'+x[2]+'</span><span class="sub">'+x[3]+'</span></span><span class="chev">'+ico('chev',16)+'</span></a>';}).join('')+'</section></div></main>';
 };
 
@@ -2736,6 +2775,7 @@ document.addEventListener('click',function(e){
   if(a==='calF'){S.calF=v;guardar();rerender();}
   else if(a==='clasV'){S.clasV=v;rerender();}
   else if(a==='finDia'){S.finDia=v==='1';rerender();}
+    else if(a==='irPalm'){var pe=document.getElementById('palm-'+v);if(pe)pe.scrollIntoView({behavior:'smooth',block:'start'});}
   else if(a==='estV'){S.estV=v;var dst=v==='campos'?'#/estadisticas/'+encodeURIComponent(S.campoE||''):'#/estadisticas';if(location.hash===dst)rerender();else location.hash=dst;}
   else if(a==='vistaEq'){S.clasV='eq';}
   else if(a==='cscL'){S.cscL=v;if(location.hash==='#/csc/'+v)rerender();else location.hash='#/csc/'+v;}
