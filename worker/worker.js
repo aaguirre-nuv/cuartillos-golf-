@@ -1345,7 +1345,10 @@ async function anadirRonda(request, env, datos, cors, game) {
 //   {paso:'crear', plantilla?:<id>}  clona la configuración de un torneo jugado (por defecto el último del calendario)
 //   {paso:'importar', game, tag?}    mete los contactos de la lista (por defecto «Cuartillos <año>»)
 //   {paso:'hcp', game}               actualiza hándicaps (RFEG) y relee los contactos
-// importar y hcp solo aceptan un torneo cuyo nombre empieza por «Hándicaps».
+//   {paso:'borrar', game}            borra el torneo (Álvaro, 2026-12-21: aunque esté oculto, a los socios les sale
+//                                    en su app de golfdirecto como próximo torneo; hay que quitarlo al acabar)
+//   {paso:'todo'}                    crear + importar + hcp + borrar, de una vez (lo normal desde el 2026-12-21)
+// importar, hcp y borrar solo aceptan un torneo cuyo nombre empieza por «Hándicaps».
 // GET /comite/gd-meta/<id> (con clave del comité, solo lee): quién y cuándo tocó un torneo de golfdirecto y su estado
 // ante la RFEG (Álvaro, 2026-12-20: la ronda 1 de la Final llegó a la Federación). Fechas y campos de configuración y
 // procesado; las peticiones a la RFEG que mencionen el torneo.
@@ -1570,7 +1573,31 @@ async function torneoHcp(request, env, datos, cors, ctx) {
     let lectura = null; try { lectura = await leerHandicaps(env); } catch (e) { lectura = { error: String(e.message || e) }; }
     return json({ aplicado: true, por: quien, jugadores: Object.keys(despues).length, cambios, sinActualizar, lectura }, 200, { ...cors, ...nc });
   }
-  throw new Fallo(400, 'paso no válido (crear, importar o hcp)');
+  if (b.paso === 'borrar') {
+    const g = await esNuestro(b.game);
+    if (!b.aplicar) return json({ simulacion: true, game: b.game, nombre: (g.tournament && g.tournament.name) || g.name }, 200, { ...cors, ...nc });
+    const r = await fetch(GD + '/api/v2/consumer/game/' + b.game, { method: 'DELETE', headers: cab });
+    let j = null; try { j = await r.json(); } catch (e) { /* */ }
+    return json({ aplicado: r.ok, borrado: b.game, status: r.status, respuesta: JSON.stringify(j).slice(0, 300) }, r.ok ? 200 : 502, { ...cors, ...nc });
+  }
+
+  if (b.paso === 'todo') {
+    const llamar = async body => { const rq = new Request(request.url, { method: 'POST', headers: request.headers, body: JSON.stringify(body) });
+      const resp = await torneoHcp(rq, env, datos, cors, ctx); return resp.json(); };
+    if (!b.aplicar) return json({ simulacion: true, crear: await llamar({ paso: 'crear' }) }, 200, { ...cors, ...nc });
+    const out = { crear: await llamar({ paso: 'crear', aplicar: true }) };
+    const game = out.crear && out.crear.game;
+    if (!game) return json({ error: 'no se creó el torneo', ...out }, 502, { ...cors, ...nc });
+    try {
+      out.importar = await llamar({ paso: 'importar', game, aplicar: true });
+      out.hcp = await llamar({ paso: 'hcp', game, aplicar: true });
+    } finally {
+      out.borrar = await llamar({ paso: 'borrar', game, aplicar: true });
+    }
+    return json({ aplicado: true, por: quien, game, lectura: out.hcp && out.hcp.lectura, cambios: out.hcp && out.hcp.cambios,
+      importados: out.importar && out.importar.datos, borrado: out.borrar && out.borrar.aplicado }, 200, { ...cors, ...nc });
+  }
+  throw new Fallo(400, 'paso no válido (crear, importar, hcp, borrar o todo)');
 }
 
 // POST /comite/actualizar-hcp/<id> (con clave del comité): «actualizar hándicap» de golfdirecto en la ronda 2 de

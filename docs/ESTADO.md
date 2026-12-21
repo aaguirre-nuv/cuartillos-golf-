@@ -141,8 +141,9 @@ refrescar con el torneo oculto.
 del 8 al 18 de diciembre confirmaron la H4: golfdirecto solo refresca el hándicap de quien se inscribe en un torneo.
 Torneo oculto en golfdirecto **`6b27919f663462e5000549ab`** («Hándicaps socios (interno, no se juega)»: `hidden`, no
 procesable, sin inscripción ni tarjetas en línea, fecha 3-ene-2027), con los 48 contactos de «Cuartillos 2026». Ruta
-`POST /comite/torneo-hcp` (pasos `crear`, `importar`, `hcp`; simula sin `aplicar`): detalle en `golfdirecto.md`. Para
-refrescar otra vez: `{"paso":"hcp","game":"6b27919f663462e5000549ab","aplicar":true}`. Resultado del día 20: al importar,
+`POST /comite/torneo-hcp` (pasos `crear`, `importar`, `hcp`; simula sin `aplicar`): detalle en `golfdirecto.md`. Ese torneo
+se borró el 2026-12-21 (salía a los socios en su app); para refrescar otra vez: `{"paso":"todo","aplicar":true}`, que lo
+crea, actualiza y borra de una vez. Resultado del día 20: al importar,
 golfdirecto ya trajo el hándicap de la RFEG (el «actualizar» dio los 48 al día) y la lectura guardó **38 cambios** en
 D1. **Por confirmar:** algunas bajadas grandes que no salen de la Final (Guil 5,9 → 2,0, Miche 16,6 → 12,8, Chiralt
 9,6 → 6,2, Marcos Ruiz 25,4 → 21,0); la ronda 1 de la Final es no procesable (comprobado), así que no es la ventaja.

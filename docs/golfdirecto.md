@@ -424,7 +424,10 @@ sirven para la ronda de inscripción de una Final del calendario** y que, sin `a
   `{paso:'importar', game}` mete la lista de contactos «Cuartillos <año>» (`POST /consumer/player/import/contact`
   `{gameId, tagIds}`, `?commit=true` para aplicar); `{paso:'hcp', game}` llama a `GET /consumer/rfeg/hcp-update?game=` y
   relee los contactos (`leerHandicaps`). `importar` y `hcp` solo aceptan un torneo cuyo nombre empieza por «Hándicaps».
-  Creado el `6b27919f663462e5000549ab`.
+  Creado el `6b27919f663462e5000549ab` y **borrado el 2026-12-21**: aunque esté oculto, a los socios importados les sale
+  en su app de golfdirecto como próximo torneo. Desde entonces: `{paso:'borrar', game}` (`DELETE /consumer/game/<id>`) y
+  **`{paso:'todo', aplicar:true}`**, que crea, importa, actualiza, relee los contactos y borra en una sola llamada (lo
+  normal para refrescar el hándicap de todos los socios).
 - `POST /comite/actualizar-hcp/<id>`: «actualizar hándicap» **solo en la ronda 2** de la Final (se niega con la
   ronda de inscripción, cuyo hándicap sostiene la ventaja). Su web usa `POST /consumer/player-lookup/hcp-update`
   (paginada, de 3 en 3) si el club tiene ese servicio; el nuestro no (responde «Access denied», código 24, sin
