@@ -116,6 +116,8 @@ a efectos de hándicap»). La ronda 1 **no se modificó después del 17/12 23:32
 OK, dentro de las 48 h; foto en `auditoria_gd`, id 3) y la RFEG la anuló. Validado con el torneo oculto: los 5
 inscritos que no jugaron la ronda 2 (Nacho González, Cervera, Ruslan, Enrique González R., Miche) vuelven exactos a
 su hándicap de antes; el resto, a su valor con solo la ronda 2. `HCP_EN_PAUSA` vaciada y lectura guardada en D1.
+Agradecimientos enviados por Álvaro al campo y a golfdirecto (21/12). **Pendiente:** la respuesta de golfdirecto a cómo
+bloquear el envío a la RFEG de una ronda concreta (la ronda 1 de la Final), para la Final de 2027.
 **El campo lo reprocesará** (llamada a Álvaro, 2026-12-20): tardará unos días y avisará. **Consulta enviada a
 golfdirecto** el mismo día por «Ayuda y soporte» (`POST /comite/soporte-gd`, con su OK): por qué se pudo enviar una ronda
 no procesable, si al reenviar se puede marcar no válida, si procesar la 2 obliga a la 1, quién envió y cómo impedir que
