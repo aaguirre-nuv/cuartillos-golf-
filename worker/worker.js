@@ -487,7 +487,7 @@ async function diagRitmo(env, game) {
 // Hándicaps que no se guardan hasta que se corrija la ronda 1 de la Final 2026, que el campo envió a la RFEG con
 // los golpes de ventaja restados (Álvaro, 2026-12-20: «quítalas, solo confunden»). Son las licencias inscritas en esa
 // ronda (no son datos privados: están en el resultado público). Cuando la RFEG lo corrija, vaciar la lista.
-const HCP_EN_PAUSA = new Set(["CME6076737", "CME6389026", "CM02386035", "CM15639290", "CME6501940", "CME6296170", "CMC8780682", "CM05807868", "CME6296994", "CME6632866", "CME6259082", "CM00065999", "CMA8069482", "CM81928678", "CM87625434", "AM62044928", "CME6169895", "CM15386122", "CME6296171", "CM00157281", "CME6392431", "CM15620350", "AM12098542", "CM00192650", "CM33885568", "CME6255829", "CME6308858", "CME6628917", "CM52419365", "CMA8937096", "CME6089043"]);
+const HCP_EN_PAUSA = new Set([]); // vaciada el 2026-12-21: la RFEG ya anuló la ronda 1 (validado con el torneo oculto)
 async function leerHandicaps(env) {
   const leido = new Date().toISOString(), fecha = hoyMadrid();
   try {

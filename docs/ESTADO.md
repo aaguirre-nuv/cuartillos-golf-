@@ -112,6 +112,10 @@ lo da (el detalle del envío responde 404 a nuestra cuenta). Los inscritos en la
 proporción a su ventaja (Guil −3,9, Miche −3,8, Chiralt −3,4). **Para la próxima Final:** quitar el acceso de escritura
 al campo en la ronda 1 y avisarle por escrito de que solo se procesa la ronda 2. Pendiente: que el campo anule la ronda 1 (golfdirecto: «Procesar Resultado › Reenviar» con «Marcar vuelta no válida
 a efectos de hándicap»). La ronda 1 **no se modificó después del 17/12 23:32**: se envió estando marcada no procesable.
+**Cerrado el 2026-12-21:** el campo reenvió la ronda 1 como no válida a efectos de hándicap (21/12 07:50, respuesta
+OK, dentro de las 48 h; foto en `auditoria_gd`, id 3) y la RFEG la anuló. Validado con el torneo oculto: los 5
+inscritos que no jugaron la ronda 2 (Nacho González, Cervera, Ruslan, Enrique González R., Miche) vuelven exactos a
+su hándicap de antes; el resto, a su valor con solo la ronda 2. `HCP_EN_PAUSA` vaciada y lectura guardada en D1.
 **El campo lo reprocesará** (llamada a Álvaro, 2026-12-20): tardará unos días y avisará. **Consulta enviada a
 golfdirecto** el mismo día por «Ayuda y soporte» (`POST /comite/soporte-gd`, con su OK): por qué se pudo enviar una ronda
 no procesable, si al reenviar se puede marcar no válida, si procesar la 2 obliga a la 1, quién envió y cómo impedir que
