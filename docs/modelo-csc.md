@@ -261,6 +261,21 @@ lleva la tesorería.
 4. **App**: inicio con los próximos partidos, sección CSC sobre `datos/csc/`, inscripción y área del
    comité. `csc.json` y `csc2.json` se borran al final, no antes.
 
+## Decidido por Álvaro el 2026-12-25
+
+- **Alta de los encuentros**: la hace el Claude de quien reciba el correo de la Federación, en el repo. Cada jugador se
+  inscribe él solo desde la app; el comité puede corregir.
+- **Nuestro plazo de inscripción**: se cierra 24 h antes que el de la Federación.
+- **Titulares y reservas**: decide el comité, con una **preclasificación** de ayuda: de los **3 últimos torneos de la
+  Liga** del club, la suma de las **2 mejores vueltas** de cada uno (neto respecto al par; en la Final, el neto del día,
+  sin ventaja). Quien jugó menos de 2 de esos torneos va detrás. Criterio fijo para toda la temporada. Por definir:
+  desempate (propuesta: la mejor de las dos vueltas, y luego el hándicap más bajo).
+- **Alcance**: todos los encuentros de las dos ligas desde 2027; de 2022 a 2025, los nuestros más las tablas de la
+  Federación.
+- **DNI y número de socio en golfdirecto**: la ficha de contacto tiene los campos `idNumber` (DNI, opcional) y
+  `membershipNumber` (número de socio), comprobado en el código de su web el 2026-12-25. golfdirecto pasa a ser la
+  fuente de verdad de los datos personales; falta cargarlos (con simulación y OK de Álvaro).
+
 ## Lo que hay que decidir
 
 1. ~~**Identificador del jugador**~~ **Decidido el 2026-12-15**: un `id` propio del club, con la licencia
