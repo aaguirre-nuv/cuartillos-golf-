@@ -95,6 +95,7 @@ export default {
       if (url.pathname === '/comite/soporte-gd' && request.method === 'POST') return await soporteGd(request, env, cors);
       if (url.pathname === '/comite/renombrar-jugador' && request.method === 'POST') return await renombrarJugador(request, env, cors);
       if (url.pathname === '/comite/handicaps/borrar' && request.method === 'POST') return await borrarHandicaps(request, env, cors);
+      if (url.pathname === '/comite/calendario') return await calendarioBorrador(request, env, cors);
       if (url.pathname === '/comite/torneo-hcp' && request.method === 'POST') return await torneoHcp(request, env, datos, cors, ctx);
       const ahcp = url.pathname.match(/^\/comite\/actualizar-hcp\/([0-9a-f]{24})$/);
       if (ahcp && request.method === 'POST') return await actualizarHcp(request, env, datos, cors, ahcp[1]);
@@ -1349,6 +1350,61 @@ async function anadirRonda(request, env, datos, cors, game) {
 //                                    en su app de golfdirecto como próximo torneo; hay que quitarlo al acabar)
 //   {paso:'todo'}                    crear + importar + hcp + borrar, de una vez (lo normal desde el 2026-12-21)
 // importar, hcp y borrar solo aceptan un torneo cuyo nombre empieza por «Hándicaps».
+// Calendario de la temporada en preparación (Álvaro, 2026-12-25): borrador de torneos que el comité (David y Álvaro)
+// va cerrando antes de publicarlo en calendario.json. Privado hasta publicarse; lo de evitar (festivos, Federación,
+// viajes) es público y vive en datos/eventos_<año>.json.
+// GET  /comite/calendario?temporada=AAAA
+// POST /comite/calendario {accion:'guardar', fila:{id?, temporada, orden, nombre, fecha, fecha2?, campo, alternativas,
+//                          tipoTorneo, estado, precio, notas}} | {accion:'borrar', id} | {accion:'sembrar', temporada, filas:[...]}
+const CAL_ESTADOS = ['idea', 'pedido', 'confirmado', 'publicado'];
+async function calendarioBorrador(request, env, cors) {
+  const quien = organizador(request, env);
+  if (!quien) throw new Fallo(401, 'clave no válida');
+  if (!env.DB) throw new Fallo(503, 'base de datos no configurada');
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS calendario_borrador (id INTEGER PRIMARY KEY AUTOINCREMENT, temporada INTEGER NOT NULL, orden INTEGER, nombre TEXT, fecha TEXT, fecha2 TEXT, campo TEXT, alternativas TEXT, tipoTorneo INTEGER, estado TEXT, precio TEXT, notas TEXT, actualizado TEXT, por TEXT)').run();
+  const nc = { ...cors, 'Cache-Control': 'no-store' };
+  const txt = (v, max) => (v == null || String(v).trim() === '' ? null : String(v).trim().slice(0, max));
+  const fecha = v => { const t = txt(v, 10); if (t && !/^\d{4}-\d{2}-\d{2}$/.test(t)) throw new Fallo(400, 'fecha no válida'); return t; };
+  const listar = async temp => (await env.DB.prepare('SELECT * FROM calendario_borrador WHERE temporada = ? ORDER BY fecha IS NULL, fecha, orden, id').bind(temp).all()).results || [];
+  if (request.method === 'GET') {
+    const temp = Number(new URL(request.url).searchParams.get('temporada')) || new Date().getUTCFullYear() + 1;
+    return json({ temporada: temp, filas: await listar(temp) }, 200, nc);
+  }
+  if (request.method !== 'POST') throw new Fallo(405, 'método no permitido');
+  const b = await cuerpo(request, 40000);
+  const ahora = new Date().toISOString();
+  const limpia = f => {
+    const temporada = Number(f.temporada);
+    if (!Number.isInteger(temporada) || temporada < 2020 || temporada > 2100) throw new Fallo(400, 'temporada no válida');
+    const estado = CAL_ESTADOS.includes(f.estado) ? f.estado : 'idea';
+    const tipo = [1, 2, 3, 4].includes(Number(f.tipoTorneo)) ? Number(f.tipoTorneo) : 2; // 4: asamblea u otro acto del club
+    return [temporada, Number(f.orden) || null, txt(f.nombre, 40), fecha(f.fecha), fecha(f.fecha2), txt(f.campo, 80), txt(f.alternativas, 200), tipo, estado, txt(f.precio, 60), txt(f.notas, 1000), ahora, quien];
+  };
+  if (b.accion === 'guardar') {
+    const v = limpia(b.fila || {});
+    if (b.fila.id) {
+      await env.DB.prepare('UPDATE calendario_borrador SET temporada=?, orden=?, nombre=?, fecha=?, fecha2=?, campo=?, alternativas=?, tipoTorneo=?, estado=?, precio=?, notas=?, actualizado=?, por=? WHERE id=?').bind(...v, Number(b.fila.id)).run();
+    } else {
+      await env.DB.prepare('INSERT INTO calendario_borrador (temporada, orden, nombre, fecha, fecha2, campo, alternativas, tipoTorneo, estado, precio, notas, actualizado, por) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)').bind(...v).run();
+    }
+    return json({ ok: true, filas: await listar(v[0]) }, 200, nc);
+  }
+  if (b.accion === 'borrar') {
+    const r = await env.DB.prepare('SELECT temporada FROM calendario_borrador WHERE id = ?').bind(Number(b.id)).first();
+    if (!r) throw new Fallo(404, 'no existe');
+    await env.DB.prepare('DELETE FROM calendario_borrador WHERE id = ?').bind(Number(b.id)).run();
+    return json({ ok: true, filas: await listar(r.temporada) }, 200, nc);
+  }
+  if (b.accion === 'sembrar') {
+    const temp = Number(b.temporada);
+    if ((await listar(temp)).length) throw new Fallo(409, 'esa temporada ya tiene borrador');
+    const filas = (Array.isArray(b.filas) ? b.filas : []).slice(0, 30).map(f => limpia({ ...f, temporada: temp }));
+    await env.DB.batch(filas.map(v => env.DB.prepare('INSERT INTO calendario_borrador (temporada, orden, nombre, fecha, fecha2, campo, alternativas, tipoTorneo, estado, precio, notas, actualizado, por) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)').bind(...v)));
+    return json({ ok: true, filas: await listar(temp) }, 200, nc);
+  }
+  throw new Fallo(400, 'acción no válida');
+}
+
 // GET /comite/gd-meta/<id> (con clave del comité, solo lee): quién y cuándo tocó un torneo de golfdirecto y su estado
 // ante la RFEG (Álvaro, 2026-12-20: la ronda 1 de la Final llegó a la Federación). Fechas y campos de configuración y
 // procesado; las peticiones a la RFEG que mencionen el torneo.

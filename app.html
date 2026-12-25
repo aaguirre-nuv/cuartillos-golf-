@@ -2037,6 +2037,115 @@ function comitePeticion(){
     return h;
   });
 }
+/* ---------- CALENDARIO DE LA TEMPORADA (comité) ----------
+   Álvaro, 2026-12-25: preparar el calendario del año que viene sin chocar con festivos y puentes de Madrid, las
+   ligas CSC de la Federación ni los viajes del club, y pedir cada torneo al campo desde aquí. El borrador es
+   privado (D1, /comite/calendario); lo que hay que evitar es público (datos/eventos_<año>.json). Publicar en
+   calendario.json lo hace Claude cuando se le pide. */
+var CAL_COL={liga:'#F5B900',club:'#2F5BD3',festivo:'#D93B30',cscES:'#159A9C',cscFS:'#2E7D32',fgm:'#E07A1F',viaje:'#7B4FB8'};
+var CAL_TXT={liga:'Liga Cuartillos',club:'Asamblea y actos del club',festivo:'Festivo o puente',cscES:'CSC entre semana',cscFS:'CSC fin de semana',fgm:'Otras de la Federación',viaje:'Viaje del club'};
+var CAL_EST={idea:['Idea','#E8ECF4','var(--muted)'],pedido:['Pedido al campo','#FFF1D6','#8A5A00'],confirmado:['Confirmado','#DDF3E4','#1E6B35'],publicado:['Publicado','#DCE6FA','var(--navy)']};
+var CAL_SEMILLA=[
+  {orden:0,nombre:'Asamblea',fecha:'2027-01-21',tipoTorneo:4,campo:'Teams, jueves por la tarde',notas:'Lanzamiento de la temporada: el año, la propuesta de calendario, cambios y cuotas.'},
+  {orden:1,nombre:'T1',fecha:'2027-02-20',tipoTorneo:2},{orden:2,nombre:'T2',fecha:'2027-03-13',tipoTorneo:2},
+  {orden:3,nombre:'T3',fecha:'2027-04-17',tipoTorneo:2},{orden:4,nombre:'T4',fecha:'2027-05-22',campo:'Saldaña',tipoTorneo:3},
+  {orden:5,nombre:'T5',fecha:'2027-05-23',campo:'Lerma',tipoTorneo:2},{orden:6,nombre:'T6',fecha:'2027-06-19',tipoTorneo:2},
+  {orden:7,nombre:'T7',fecha:'2027-07-24',fecha2:'2027-07-25',campo:'Almería (dos vueltas)',tipoTorneo:2},
+  {orden:8,nombre:'T8',fecha:'2027-09-25',tipoTorneo:2},{orden:9,nombre:'T9',fecha:'2027-10-16',tipoTorneo:2},
+  {orden:10,nombre:'T10',fecha:'2027-11-20',tipoTorneo:3},{orden:11,nombre:'Final',fecha:'2027-12-11',tipoTorneo:1}];
+function calFetch(cuerpo,temp){
+  var org=cscOrg(), h={Authorization:'Bearer '+(org&&org.clave)};
+  if(cuerpo)h['Content-Type']='application/json';
+  return fetch(WORKER.replace(/\/$/,'')+'/comite/calendario'+(cuerpo?'':'?temporada='+temp),{method:cuerpo?'POST':'GET',headers:h,body:cuerpo?JSON.stringify(cuerpo):undefined,cache:'no-store'})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok)throw new Error(j.error||('error '+r.status));return j;});});
+}
+function calD(iso){var p=iso.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));}
+function calIso(d){return d.toISOString().slice(0,10);}
+function calMas(iso,n){var d=calD(iso);d.setUTCDate(d.getUTCDate()+n);return calIso(d);}
+function calDiaSem(iso){return calD(iso).getUTCDay();} // 0 domingo
+function calFinde(iso){var w=calDiaSem(iso);var sab=w===6?iso:w===0?calMas(iso,-1):null;return sab?[sab,calMas(sab,1)]:[iso];}
+function calEventosDia(ev,iso){return ev.filter(function(e){return iso>=e.desde&&iso<=(e.hasta||e.desde);});}
+function calAvisos(f,filas,ev){
+  var out=[], dias=[f.fecha].concat(f.fecha2?[f.fecha2]:[]).filter(Boolean);
+  if(!dias.length) return out;
+  var vistos={};
+  dias.forEach(function(d){
+    calEventosDia(ev,d).forEach(function(e){var k=e.nombre;if(vistos[k])return;vistos[k]=1;out.push({g:e.tipo==='cscES'?'leve':'grave',t:e.tipo,m:'Ese día: '+e.nombre});});
+    calFinde(d).forEach(function(x){if(x===d)return;calEventosDia(ev,x).forEach(function(e){if(e.tipo==='cscES'||vistos[e.nombre])return;vistos[e.nombre]=1;out.push({g:e.tipo==='festivo'?'leve':'grave',t:e.tipo,m:'Mismo fin de semana: '+e.nombre});});});
+  });
+  // Separación con el torneo anterior de la lista (no cuenta el día siguiente: Saldaña y Lerma, torneos a dos vueltas).
+  if(f.tipoTorneo===4) return out;
+  var ord=filas.filter(function(x){return x.fecha&&x.tipoTorneo!==4;}).sort(function(a,b){return a.fecha<b.fecha?-1:1;}), i=ord.indexOf(f);
+  if(i>0){var ant=ord[i-1], fin=ant.fecha2||ant.fecha, n=Math.round((calD(f.fecha)-calD(fin))/864e5);
+    if(n>1&&n<14) out.push({g:'leve',t:'liga',m:'Solo '+n+' días después de '+(ant.nombre||'el anterior')});
+    if(n>70) out.push({g:'leve',t:'liga',m:n+' días sin torneo desde '+(ant.nombre||'el anterior')});}
+  return out;
+}
+function calMes(y,m,ev,filas){
+  var nombres=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  var primero=calIso(new Date(Date.UTC(y,m,1))), off=(calDiaSem(primero)+6)%7, n=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+  var liga={};filas.forEach(function(f){[f.fecha,f.fecha2].forEach(function(d){if(d)liga[d]=f;});});
+  var celdas='';for(var k=0;k<off;k++)celdas+='<span></span>';
+  for(var d=1;d<=n;d++){
+    var iso=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'), es=calEventosDia(ev,iso), w=calDiaSem(iso), L=liga[iso];
+    var fest=es.some(function(e){return e.tipo==='festivo';}), viaje=es.some(function(e){return e.tipo==='viaje';});
+    var puntos=['cscFS','cscES','fgm'].filter(function(t){return es.some(function(e){return e.tipo===t;});}).map(function(t){return '<i style="width:6px;height:6px;border-radius:50%;background:'+CAL_COL[t]+'"></i>';}).join('');
+    var tit=(L?(L.nombre||'Torneo')+(L.campo?' · '+L.campo:'')+'\n':'')+es.map(function(e){return e.nombre;}).join('\n');
+    celdas+='<button data-act="calDia" data-v="'+iso+'" title="'+esc(tit)+'" aria-label="'+d+' '+nombres[m]+(tit?': '+esc(tit.replace(/\n/g,'; ')):'')+'" style="position:relative;border:0;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:38px;border-radius:8px;padding:0;'+
+      'background:'+(viaje?'#EFE7FA':w===0||w===6?'#F3F5FA':'#fff')+';'+(viaje?'box-shadow:inset 0 -3px 0 '+CAL_COL.viaje+';':'')+'">'+
+      '<span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:22px;border-radius:999px;font-size:13px;'+
+        (L?'background:'+(L.tipoTorneo===4?CAL_COL.club+';color:#fff':CAL_COL.liga+';color:var(--navy2)')+';font-weight:800;':fest?'color:'+CAL_COL.festivo+';font-weight:800;':'color:var(--ink);')+(fest&&L?'box-shadow:0 0 0 2px '+CAL_COL.festivo+';':'')+'">'+d+'</span>'+
+      '<span style="display:flex;gap:2px;height:6px">'+puntos+'</span></button>';
+  }
+  return '<div><div class="xs" style="font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin-bottom:4px">'+nombres[m]+'</div>'+
+    '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:10px;color:var(--soft);text-align:center;margin-bottom:2px"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>'+
+    '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px">'+celdas+'</div></div>';
+}
+function comiteCalendario(){
+  return base().then(function(cal){
+    var T=S.calTemp||(Math.max.apply(null,cal.map(function(t){return t.temporada;}))+(cal.some(function(t){return !t.jugado&&dias(t.fecha)>=0;})?0:1));
+    S.calTemp=T;
+    return Promise.all([calFetch(null,T),fetch(D+'eventos_'+T+'.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{eventos:[]};}).catch(function(){return {eventos:[]};})]).then(function(x){
+      var filas=x[0].filas||[], E=x[1]||{}, ev=E.eventos||[];
+      S.calFilas=filas; S.calEv=ev;
+      var campos=[];cal.forEach(function(t){if(t.campo&&campos.indexOf(t.campo)<0)campos.push(t.campo);});campos.sort(function(a,b){return a.localeCompare(b,'es');});
+      var h=cabComite('Calendario '+T,'Propuesta de torneos. Solo la ve el comité hasta que se publica.');
+      h+='<section class="card stack" style="gap:8px;padding:12px 14px"><div style="display:flex;flex-wrap:wrap;gap:6px 12px">'+Object.keys(CAL_TXT).map(function(k){
+        return '<span class="xs" style="display:inline-flex;align-items:center;gap:6px;font-weight:600"><i style="width:12px;height:12px;border-radius:'+(k==='liga'?'50%':k==='festivo'||k==='viaje'?'3px':'50%')+';background:'+CAL_COL[k]+'"></i>'+CAL_TXT[k]+'</span>';}).join('')+'</div>'+
+        '<div class="xs muted">Toca un día para ver qué hay. Fines de semana en gris; el viaje, en morado.</div></section>';
+      if(!filas.length) h+='<section class="card stack" style="gap:10px"><div class="sm">Aún no hay borrador para '+T+'.</div><button class="btn gold" data-act="calSembrar">Empezar con la propuesta de Álvaro (asamblea y 11 torneos)</button><button class="btn line" data-act="calNuevo">Empezar en blanco</button></section>';
+      h+='<section class="card" style="padding:12px 10px"><div id="cal-dia" class="sm" style="min-height:0"></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">'+
+        [0,1,2,3,4,5,6,7,8,9,10,11].map(function(m){return calMes(T,m,ev,filas);}).join('')+'</div></section>';
+      // Torneos
+      var inp='width:100%;min-height:40px;border:1px solid #C9D3E8;border-radius:10px;padding:0 10px;font:inherit;font-size:14px;color:var(--ink);background:#fff';
+      h+='<div class="head" style="margin:4px 0 -4px"><h2>Torneos</h2><button class="chip" data-act="calNuevo">+ Añadir</button></div>';
+      h+=filas.map(function(f){
+        var av=calAvisos(f,filas,ev), est=CAL_EST[f.estado]||CAL_EST.idea, abierta=S.calAbierta===f.id;
+        var fechaTxt=f.fecha?fCorta(f.fecha)+(f.fecha2?' y '+fCorta(f.fecha2):'')+' · '+['dom','lun','mar','mié','jue','vie','sáb'][calDiaSem(f.fecha)]:'sin fecha';
+        return '<details class="card" style="padding:0"'+(abierta?' open':'')+'><summary style="list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer">'+
+          '<span style="flex:none;width:42px;height:42px;border-radius:12px;background:'+(f.tipoTorneo===4?CAL_COL.club+';color:#fff':CAL_COL.liga+';color:var(--navy2)')+';display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">'+esc(f.nombre||'—')+'</span>'+
+          '<span style="flex:1;min-width:0"><b style="display:block">'+esc(f.campo||(f.tipoTorneo===4?'Lugar por decidir':'Campo por decidir'))+'</b><span class="xs muted">'+fechaTxt+'</span>'+
+          (av.length?'<span class="xs" style="display:block;font-weight:700;color:'+(av.some(function(a){return a.g==='grave';})?'var(--bad)':'#8A5A00')+'">⚠ '+av.length+' aviso'+(av.length>1?'s':'')+'</span>':'<span class="xs" style="display:block;color:#1E6B35;font-weight:600">✓ Sin choques</span>')+'</span>'+
+          '<span class="xs" style="flex:none;padding:4px 8px;border-radius:999px;background:'+est[1]+';color:'+est[2]+';font-weight:700">'+est[0]+'</span></summary>'+
+          '<div style="padding:0 14px 14px;display:flex;flex-direction:column;gap:10px">'+
+          (av.length?'<div class="stack" style="gap:4px">'+av.map(function(a){return '<div class="xs" style="display:flex;gap:6px;align-items:flex-start"><i style="flex:none;margin-top:3px;width:8px;height:8px;border-radius:50%;background:'+CAL_COL[a.t]+'"></i><span style="color:'+(a.g==='grave'?'var(--bad)':'var(--ink)')+'">'+esc(a.m)+'</span></div>';}).join('')+'</div>':'')+
+          '<div class="grid2"><label class="xs muted" style="font-weight:700">NOMBRE<input id="cal-n-'+f.id+'" value="'+esc(f.nombre||'')+'" style="'+inp+'"></label><label class="xs muted" style="font-weight:700">TIPO<select id="cal-t-'+f.id+'" style="'+inp+'">'+[[2,'Liga'],[3,'Major'],[1,'Final'],[4,'Asamblea u otro acto']].map(function(o){return '<option value="'+o[0]+'"'+(f.tipoTorneo===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></label></div>'+
+          '<div class="grid2"><label class="xs muted" style="font-weight:700">FECHA<input id="cal-f-'+f.id+'" type="date" value="'+esc(f.fecha||'')+'" style="'+inp+'"></label><label class="xs muted" style="font-weight:700">2ª VUELTA (si la hay)<input id="cal-f2-'+f.id+'" type="date" value="'+esc(f.fecha2||'')+'" style="'+inp+'"></label></div>'+
+          '<label class="xs muted" style="font-weight:700">'+(f.tipoTorneo===4?'LUGAR Y HORA':'CAMPO')+'<input id="cal-c-'+f.id+'" list="cal-campos" value="'+esc(f.campo||'')+'" style="'+inp+'"></label>'+
+          '<label class="xs muted" style="font-weight:700">ALTERNATIVAS<input id="cal-a-'+f.id+'" value="'+esc(f.alternativas||'')+'" placeholder="Otros campos u otras fechas" style="'+inp+'"></label>'+
+          '<div class="grid2"><label class="xs muted" style="font-weight:700">ESTADO<select id="cal-e-'+f.id+'" style="'+inp+'">'+Object.keys(CAL_EST).map(function(k){return '<option value="'+k+'"'+((f.estado||'idea')===k?' selected':'')+'>'+CAL_EST[k][0]+'</option>';}).join('')+'</select></label><label class="xs muted" style="font-weight:700">PRECIO<input id="cal-p-'+f.id+'" value="'+esc(f.precio||'')+'" placeholder="GF y comida" style="'+inp+'"></label></div>'+
+          '<label class="xs muted" style="font-weight:700">NOTAS<textarea id="cal-o-'+f.id+'" rows="2" style="'+inp+';padding:8px 10px">'+esc(f.notas||'')+'</textarea></label>'+
+          (f.actualizado?'<span class="xs muted">Último cambio: '+esc(quienBonito(f.por||''))+', '+fCorta(f.actualizado.slice(0,10))+'</span>':'')+
+          '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" style="flex:2;min-width:140px" data-act="calGuardar" data-v="'+f.id+'">Guardar</button>'+
+          (f.tipoTorneo===4?'':'<button class="btn line" style="flex:2;min-width:140px" data-act="calPedir" data-v="'+f.id+'">Pedir al campo</button>')+
+          '<button class="chip" data-act="calBorrar" data-v="'+f.id+'">Quitar</button></div></div></details>';
+      }).join('');
+      h+='<datalist id="cal-campos">'+campos.map(function(c){return '<option value="'+esc(c)+'">';}).join('')+'</datalist>';
+      h+='<div class="xs muted" style="line-height:1.45">Los festivos salen de las noticias del decreto de la Comunidad de Madrid (por confirmar en el BOCM); las ligas CSC, del calendario que mandó la Federación el 25 de noviembre. Cuando un torneo esté confirmado, pídele a Claude que lo publique en el calendario de la app.</div>';
+      return h+'</div></main>';
+    });
+  });
+}
 /* Inscritos para el campo: el Worker cruza los jugadores de golfdirecto con su Excel de inscripciones
    (licencia, nombre federativo, hándicap, DNI y respuestas). Aquí se arma el Excel para el campo, en el
    propio dispositivo, y el correo con la comida. Nada de esto se guarda en ningún sitio. */
@@ -2554,6 +2663,7 @@ VISTAS.comite=function(arg){
   if(org&&WORKER&&arg==='campos') return comiteCampos();
   if(org&&WORKER&&arg==='inscritos') return comiteInscritos();
   if(org&&WORKER&&arg==='peticion') return comitePeticion();
+  if(org&&WORKER&&arg==='calendario') return comiteCalendario();
   var h='<div class="pagehead"><div class="wrap">'+back('#/mas','Más')+'<h1>Comité de dirección</h1>'+
     '<div class="sm" style="color:var(--on-navy)">'+(org?'Has entrado como <b style="color:#fff">'+esc(org.quien.charAt(0).toUpperCase()+org.quien.slice(1))+'</b>':'Organizadores y miembros del comité')+'</div></div></div><main><div class="wrap stack" style="max-width:720px">';
   if(!WORKER) return h+'<div class="card">El área del comité no está disponible ahora mismo.</div></div></main>';
@@ -2563,6 +2673,7 @@ VISTAS.comite=function(arg){
     '<button class="btn gold" data-act="cscEntrar">Entrar con mi clave</button></section></div></main>';
   var herr=[
     ['mail','Mensajes de WhatsApp','La convocatoria y el recordatorio de cada torneo de la Liga, con los datos, los inscritos y los enlaces, listos para enviar al grupo.','#/comite/whatsapp',null],
+    ['cal','Calendario de la temporada','La propuesta de torneos del año que viene, en un calendario de colores con los festivos, las ligas CSC y los viajes, avisos de choques y la petición a cada campo.','#/comite/calendario',null],
     ['mail','Petición de datos al campo','El correo estándar al campo con lo que hay que preguntar siempre, ya relleno con el torneo.','#/comite/peticion',null],
     ['doc','Fichas de los campos','Correos, teléfono y notas de cada campo.','#/comite/campos',null],
     ['mail','Inscritos para el campo','La lista de golfdirecto al momento: licencia, nombre federativo, hándicap, DNI si hace falta y quién se queda a comer; Excel para adjuntar y correo preparado.','#/comite/inscritos',null],
@@ -2878,6 +2989,15 @@ document.addEventListener('click',function(e){
   }
   else if(a==='insExcel'&&S.insMail){var bl=xlsxBlob(S.insMail.filas,'Inscritos'),ua=URL.createObjectURL(bl),ae=document.createElement('a');ae.href=ua;ae.download=S.insMail.fichero;document.body.appendChild(ae);ae.click();ae.remove();setTimeout(function(){URL.revokeObjectURL(ua);},4000);}
   else if(a==='insCorreo'&&S.insMail){var ti=document.getElementById('ins-cuerpo');if(!paraElegidos('ins').length&&document.querySelector('input[data-para="ins"]')){alert('Marca al menos un destinatario.');return;}location.href='mailto:'+paraElegidos('ins').map(encodeURIComponent).join(',')+'?subject='+encodeURIComponent(S.insMail.asunto)+'&body='+encodeURIComponent(ti?ti.value:'');}
+  else if(a==='calDia'){var es=calEventosDia(S.calEv||[],v), L=(S.calFilas||[]).filter(function(f){return f.fecha===v||f.fecha2===v;}), box=document.getElementById('cal-dia');
+    if(box){box.innerHTML='<div style="padding:8px 10px;margin:0 0 10px;border-radius:10px;background:var(--bg)"><b>'+fLarga(v)+'</b>'+(L.length||es.length?L.map(function(f){return '<div class="xs" style="margin-top:4px"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+(f.tipoTorneo===4?CAL_COL.club:CAL_COL.liga)+';margin-right:6px"></i>'+esc((f.nombre||'Torneo')+(f.campo?' · '+f.campo:''))+'</div>';}).join('')+es.map(function(e){return '<div class="xs" style="margin-top:4px"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+CAL_COL[e.tipo]+';margin-right:6px"></i>'+esc(e.nombre)+'</div>';}).join(''):'<div class="xs muted" style="margin-top:4px">Nada ese día.</div>')+'</div>';box.scrollIntoView({block:'nearest',behavior:'smooth'});}}
+  else if(a==='calGuardar'||a==='calNuevo'||a==='calBorrar'||a==='calSembrar'){
+    var T=S.calTemp, val=function(id){var el=document.getElementById(id+'-'+v);return el?el.value:'';};
+    var cuerpoC=a==='calSembrar'?{accion:'sembrar',temporada:T,filas:CAL_SEMILLA}:a==='calNuevo'?{accion:'guardar',fila:{temporada:T,nombre:'Nuevo',estado:'idea'}}:
+      a==='calBorrar'?(b.dataset.ok==='1'?{accion:'borrar',id:+v}:(b.dataset.ok='1',b.textContent='Toca otra vez para quitarlo',null)):
+      {accion:'guardar',fila:{id:+v,temporada:T,nombre:val('cal-n'),tipoTorneo:+val('cal-t'),fecha:val('cal-f'),fecha2:val('cal-f2'),campo:val('cal-c'),alternativas:val('cal-a'),estado:val('cal-e'),precio:val('cal-p'),notas:val('cal-o'),orden:(S.calFilas.filter(function(f){return f.id===+v;})[0]||{}).orden}};
+    if(cuerpoC){b.disabled=true;S.calAbierta=a==='calGuardar'?+v:null;calFetch(cuerpoC).then(rerender,function(er){b.disabled=false;cscError(er);});}}
+  else if(a==='calPedir'){var fp=(S.calFilas||[]).filter(function(f){return f.id===+v;})[0];if(fp){S.pet={t:'',campo:fp.campo||'',fecha:fp.fecha||'',hora:'',jug:25};location.hash='#/comite/peticion';}}
   else if(a==='petCopiar'){var tx=document.getElementById('pet-cuerpo');if(tx&&navigator.clipboard)navigator.clipboard.writeText('Asunto: '+S.petMail.asunto+'\n\n'+tx.value).then(function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar el texto';},1500);},cscError);}
   else if(a==='petCorreo'){var tc=document.getElementById('pet-cuerpo');if(!paraElegidos('pet').length&&document.querySelector('input[data-para="pet"]')){alert('Marca al menos un destinatario.');return;}location.href='mailto:'+paraElegidos('pet').map(encodeURIComponent).join(',')+'?subject='+encodeURIComponent(S.petMail.asunto)+'&body='+encodeURIComponent(tc?tc.value:'');}
   else if(a==='fichaMasCorreo'&&S.fichas){var dm=fichaLeer(+v);if(dm){dm.correos.push({correo:'',nota:''});rerender();setTimeout(function(){var el=document.getElementById('ficha-ce-'+v+'-'+(dm.correos.length-1));if(el)el.focus();},120);}}

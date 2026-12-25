@@ -217,3 +217,16 @@ que escribe la carga) a un fichero propio, para que el calendario solo lo toque 
   «Comité → Reuniones» (herramienta 9), con el resumen y los pendientes vivos, en la base privada. La
   transcripción no se guarda: ya la tienen los tres en el chat de la reunión de Teams. Reconsiderar si un
   día hace falta comprobar qué se dijo exactamente y Teams ya no la tiene.
+
+
+## Calendario de la temporada (herramienta del comité, 2026-12-25)
+
+«Comité → Calendario de la temporada» (`#/comite/calendario`): el borrador de torneos del año que viene, en un calendario
+de colores mes a mes (Liga, asamblea y actos del club, festivos y puentes de Madrid, CSC entre semana y fin de semana,
+otras pruebas de la Federación, viajes del club), con avisos de choque por torneo y el botón «Pedir al campo», que abre
+la «Petición de datos al campo» ya rellena. **De dónde salen los datos:** el borrador, en D1 (`calendario_borrador`,
+`GET|POST /comite/calendario`, privado hasta publicarse; lo editan David y Álvaro); lo que hay que evitar, en
+`datos/eventos_<año>.json` (público: festivos de las noticias del decreto de la Comunidad, por confirmar en el BOCM;
+calendario CSC 2027 de la Federación, del 25-11-2026; el viaje al WAGC de Vietnam). **Publicar** un torneo confirmado en
+`calendario.json` lo hace Claude cuando se le pide. Sembrado el 2026-12-25 con la propuesta de Álvaro: asamblea el jueves
+21 de enero (Teams) y 11 torneos, con la Final el 11 de diciembre.

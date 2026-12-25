@@ -134,3 +134,13 @@ CREATE TABLE IF NOT EXISTS reuniones_pendientes (
   resuelto_fecha TEXT,
   tema           TEXT                    -- final | premios | federacion | temporada | csc | app (lista fija), o nulo
 );
+
+-- Calendario de la temporada en preparación (comité; app «Comité → Calendario de la temporada»). Privado hasta que se
+-- publica en calendario.json. El Worker la crea si no existe.
+CREATE TABLE IF NOT EXISTS calendario_borrador (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, temporada INTEGER NOT NULL, orden INTEGER, nombre TEXT,
+  fecha TEXT, fecha2 TEXT,            -- fecha2: segunda jornada de un torneo a dos vueltas
+  campo TEXT, alternativas TEXT, tipoTorneo INTEGER, -- 1 Final, 2 normal, 3 Major, 4 asamblea u otro acto del club
+  estado TEXT,                        -- idea | pedido | confirmado | publicado
+  precio TEXT, notas TEXT, actualizado TEXT, por TEXT
+);
