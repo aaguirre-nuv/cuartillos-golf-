@@ -750,7 +750,90 @@
         }
        ],
        "estado": "sinActa",
-       "nota": "Sin acta en las fuentes (NextCaddy, web de la Federación, correo): solo el resultado y los ups del cuadro de la Federación."
+       "nota": "Sin acta publicada: la alineación sale de la hoja de salidas de NextCaddy (agrupación 3), pero no el resultado de cada partido. El 2-2 y los ups, del cuadro oficial de la Federación.",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Alfonso Payo Serrano"
+           ]
+          },
+          {
+           "jugadores": [
+            "Carlos Maestro"
+           ]
+          }
+         ],
+         "ganador": null,
+         "margen": null,
+         "sinResultado": true
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Luis Solórzano Hernández"
+           ]
+          },
+          {
+           "jugadores": [
+            "Alvaro Aguirre"
+           ]
+          }
+         ],
+         "ganador": null,
+         "margen": null,
+         "sinResultado": true
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Juan Guillermo Álamo",
+            "Francisco Maggi González"
+           ]
+          },
+          {
+           "jugadores": [
+            "Alvaro Montoya",
+            "Javier Chiralt"
+           ]
+          }
+         ],
+         "ganador": null,
+         "margen": null,
+         "sinResultado": true
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Leopoldo Pérez Hoyer",
+            "Joaquín López Fernández"
+           ]
+          },
+          {
+           "jugadores": [
+            "Alfonso Hidalgo",
+            "David Sequera"
+           ]
+          }
+         ],
+         "ganador": null,
+         "margen": null,
+         "sinResultado": true
+        }
+       ],
+       "acta": "docs/fuentes/csc-2025/agrupaciones/ag3-54010119_csc_0916_horarios_montealvar_1_hoja.pdf"
       },
       {
        "id": "2025-ES-g1-6",
