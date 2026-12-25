@@ -44,9 +44,12 @@ const CACHE_SEG = 300;
 const LIGAS = ['ES', 'FS'];
 
 export default {
-  // Cron de wrangler.toml: lunes y viernes, hándicap de los socios desde golfdirecto.
+  // Cron de wrangler.toml: lunes y viernes, refresco completo del hándicap de los socios (Álvaro, 2026-12-25: el
+  // mismo los dos días, para registrar la variación de la semana y la del fin de semana). Torneo oculto en
+  // golfdirecto con los socios, «actualizar hándicap» contra la RFEG, lectura a D1 y borrado del torneo
+  // (torneoHcp, paso «todo»). Si falla, al menos la lectura de los contactos.
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(leerHandicaps(env).catch(e => console.error('leerHandicaps', e && e.message)));
+    ctx.waitUntil(refrescoProgramado(env).catch(e => console.error('refrescoProgramado', e && e.message)));
   },
   async fetch(request, env, ctx) {
     env = env || {};
@@ -2084,7 +2087,24 @@ async function ritmoJugadores(request, env, datos, cors, ctx) {
 
 // Una clave por miembro del comité: cada secreto CLAVE_<NOMBRE> de Cloudflare es la clave de <nombre>.
 // Alta de alguien nuevo: `npx wrangler secret put CLAVE_<NOMBRE>`; baja: `npx wrangler secret delete`.
+// Peticiones que el propio Worker se hace (el cron): no viajan por la red, así que nadie de fuera puede estar aquí.
+const INTERNAS = new WeakSet();
+async function refrescoProgramado(env) {
+  const rq = new Request('https://interno/comite/torneo-hcp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ paso: 'todo', aplicar: true }) });
+  INTERNAS.add(rq);
+  try {
+    const r = await torneoHcp(rq, env, env.DATOS_URL || DATOS, {}, { waitUntil: () => {} });
+    const j = await r.json();
+    if (!j.aplicado || !(j.lectura && j.lectura.fecha)) throw new Error('refresco sin lectura: ' + JSON.stringify(j).slice(0, 300));
+    if (!j.borrado) console.error('refrescoProgramado: el torneo oculto no se borró', j.game);
+    return j;
+  } catch (e) {
+    console.error('refrescoProgramado', e && e.message);
+    return leerHandicaps(env);   // lo de antes: al menos, lo que tengan los contactos
+  }
+}
 function organizador(request, env) {
+  if (INTERNAS.has(request)) return 'cron';
   const m = (request.headers.get('Authorization') || '').match(/^Bearer\s+(.+)$/);
   if (!m) return null;
   const dada = m[1].trim();

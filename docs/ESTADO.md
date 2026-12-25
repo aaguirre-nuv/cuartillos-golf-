@@ -148,6 +148,12 @@ golfdirecto ya trajo el hándicap de la RFEG (el «actualizar» dio los 48 al d�
 D1. **Por confirmar:** algunas bajadas grandes que no salen de la Final (Guil 5,9 → 2,0, Miche 16,6 → 12,8, Chiralt
 9,6 → 6,2, Marcos Ruiz 25,4 → 21,0); la ronda 1 de la Final es no procesable (comprobado), así que no es la ventaja.
 
+**Refresco automático del hándicap (2026-12-25, Álvaro):** el cron de lunes y viernes (05:00 UTC) ya no solo lee los
+contactos: hace el refresco completo con el torneo oculto (`refrescoProgramado` → `torneoHcp` paso «todo»: crear,
+importar los socios, «actualizar hándicap» contra la RFEG, leer a D1 y borrar el torneo), el mismo los dos días, para
+registrar la variación de la semana y la del fin de semana. Si falla, hace al menos la lectura de antes. Probado el
+25/12 por HTTP con el mismo recorrido: 48 socios, torneo creado y borrado, cabe en el límite de llamadas.
+
 **Nuevo del 2026-12-08 · hándicap de los socios.** El Worker guarda ya el hándicap de los 48 socios
 leyendo los **contactos del club en golfdirecto**, **lunes y viernes** (cron desplegado y aprobado por
 Álvaro), en D1 (`handicap_socios`, una fila solo cuando cambia, y `handicap_lecturas`). Primera lectura
