@@ -270,8 +270,10 @@ lleva la tesorería.
   Liga** del club, la suma de las **2 mejores vueltas** de cada uno (neto respecto al par; en la Final, el neto del día,
   sin ventaja). Quien jugó menos de 2 de esos torneos va detrás. Criterio fijo para toda la temporada. Por definir:
   desempate (propuesta: la mejor de las dos vueltas, y luego el hándicap más bajo).
-- **Alcance**: todos los encuentros de las dos ligas desde 2027; de 2022 a 2025, los nuestros más las tablas de la
-  Federación.
+- **Alcance (corregido por Álvaro el mismo día): se publica toda la información que tengamos, de todos los años.**
+  Es la máxima: si hay datos, se organizan para poder publicarlos. Así que cada temporada, de 2022 en adelante (y lo
+  que haya de antes), lleva todos los encuentros de las dos ligas, las clasificaciones de las fases por puntos, los
+  grupos, los cuadros y el Campeonato de Madrid, no solo lo de Cuartillos.
 - **DNI y número de socio en golfdirecto**: la ficha de contacto tiene los campos `idNumber` (DNI, opcional) y
   `membershipNumber` (número de socio), comprobado en el código de su web el 2026-12-25. golfdirecto pasa a ser la
   fuente de verdad de los datos personales; falta cargarlos (con simulación y OK de Álvaro).
