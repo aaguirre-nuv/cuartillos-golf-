@@ -2045,7 +2045,7 @@ function comitePeticion(){
    calendario.json lo hace Claude cuando se le pide. */
 var CAL_COL={liga:'#F5B900',club:'#2F5BD3',festivo:'#D93B30',cscES:'#0B8A92',cscFS:'#2E7D32',fgm:'#C2185B',viaje:'#7B4FB8'};
 // Fondo suave de la casilla para las jornadas de la Federación (Álvaro, 2026-12-25: los puntos no se veían).
-var CAL_BG={cscES:'#D5F1F2',cscFS:'#DDF0DE',fgm:'#F9DCE8'}, CAL_SIG={cscES:'ES',cscFS:'FS',fgm:'FGM'};
+var CAL_BG={liga:'#FFF1C4',club:'#DFE7FB',cscES:'#D5F1F2',cscFS:'#DDF0DE',fgm:'#F9DCE8'}, CAL_SIG={liga:'LIGA',club:'ASAMB.',cscES:'ES',cscFS:'FS',fgm:'FGM'};
 var CAL_TXT={liga:'Liga Cuartillos',club:'Asamblea y actos del club',festivo:'Festivo o puente',cscES:'CSC entre semana',cscFS:'CSC fin de semana',fgm:'Otras de la Federación',viaje:'Viaje del club'};
 var CAL_EST={idea:['Idea','#E8ECF4','var(--muted)'],pedido:['Pedido al campo','#FFF1D6','#8A5A00'],confirmado:['Confirmado','#DDF3E4','#1E6B35'],publicado:['Publicado','#DCE6FA','var(--navy)']};
 var CAL_SEMILLA=[
@@ -2093,13 +2093,16 @@ function calMes(y,m,ev,filas){
     var iso=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'), es=calEventosDia(ev,iso), w=calDiaSem(iso), L=liga[iso];
     var fest=es.some(function(e){return e.tipo==='festivo';}), viaje=es.some(function(e){return e.tipo==='viaje';});
     var fed=['cscFS','cscES','fgm'].filter(function(t){return es.some(function(e){return e.tipo===t;});});
-    var puntos=fed.map(function(t){return '<b style="font-size:9px;line-height:1;letter-spacing:.02em;color:'+CAL_COL[t]+'">'+CAL_SIG[t]+'</b>';}).join('');
+    // Liga, asamblea y Federación con el mismo peso (Álvaro, 2026-12-25): casilla sombreada con su color y su
+    // etiqueta debajo del número; el festivo, con el número en rojo; el viaje, con la franja morada.
+    var lk=L?(L.tipoTorneo===4?'club':'liga'):null, k=lk||fed[0]||null;
+    var etq=(L?['<b style="font-size:9px;line-height:1;color:'+(lk==='club'?CAL_COL.club:'#8A6A00')+'">'+esc(lk==='club'?'ASAMB.':(L.nombre||'LIGA').toUpperCase())+'</b>']:[]).concat(fed.map(function(t){return '<b style="font-size:9px;line-height:1;letter-spacing:.02em;color:'+CAL_COL[t]+'">'+CAL_SIG[t]+'</b>';})).slice(0,2).join('');
     var tit=(L?(L.nombre||'Torneo')+(L.campo?' · '+L.campo:'')+'\n':'')+es.map(function(e){return e.nombre;}).join('\n');
+    var sombra=[];if(k)sombra.push('inset 0 0 0 2px '+CAL_COL[k]);if(L&&fed.length)sombra.push('inset 0 0 0 4px '+CAL_COL[fed[0]]);if(viaje)sombra.push('inset 0 -4px 0 '+CAL_COL.viaje);
     celdas+='<button data-act="calDia" data-v="'+iso+'" title="'+esc(tit)+'" aria-label="'+d+' '+nombres[m]+(tit?': '+esc(tit.replace(/\n/g,'; ')):'')+'" style="position:relative;border:0;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:38px;border-radius:8px;padding:0;'+
-      'background:'+(fed.length?CAL_BG[fed[0]]:viaje?'#EFE7FA':w===0||w===6?'#F3F5FA':'#fff')+';'+(fed.length?'box-shadow:inset 0 0 0 2px '+CAL_COL[fed[0]]+(viaje?',inset 0 -4px 0 '+CAL_COL.viaje:'')+';':viaje?'box-shadow:inset 0 -4px 0 '+CAL_COL.viaje+';':'')+'">'+
-      '<span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:22px;border-radius:999px;font-size:13px;'+
-        (L?'background:'+(L.tipoTorneo===4?CAL_COL.club+';color:#fff':CAL_COL.liga+';color:var(--navy2)')+';font-weight:800;':fest?'color:'+CAL_COL.festivo+';font-weight:800;':'color:var(--ink);')+(fest&&L?'box-shadow:0 0 0 2px '+CAL_COL.festivo+';':'')+'">'+d+'</span>'+
-      '<span style="display:flex;gap:2px;height:9px">'+puntos+'</span></button>';
+      'background:'+(k?CAL_BG[k]:viaje?'#EFE7FA':w===0||w===6?'#F3F5FA':'#fff')+';'+(sombra.length?'box-shadow:'+sombra.join(',')+';':'')+'">'+
+      '<span style="font-size:13px;line-height:1.1;'+(fest?'color:'+CAL_COL.festivo+';font-weight:800;':k?'color:var(--ink);font-weight:700;':'color:var(--ink);')+'">'+d+'</span>'+
+      '<span style="display:flex;gap:3px;height:9px">'+etq+'</span></button>';
   }
   return '<div><div class="xs" style="font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin-bottom:4px">'+nombres[m]+'</div>'+
     '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:10px;color:var(--soft);text-align:center;margin-bottom:2px"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>'+
