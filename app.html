@@ -2963,6 +2963,116 @@ function cscJugadorHtml(datos,nom){
     (r.stb.length?'<div class="xs muted" style="padding:8px 14px 12px;border-top:1px solid var(--line2)">Stableford: '+r.stb.length+' prueba'+(r.stb.length>1?'s':'')+', media '+cscNum(r.media)+' y mejor '+Math.max.apply(null,r.stb)+' puntos.</div>':'')+'</section>';
   return h;
 }
+/* Página de una temporada y liga (rediseño de Álvaro, 2026-12-25): el campeón y el recorrido de Cuartillos arriba,
+   y pestañas: Cuartillos (marcadores con sus partidos), Grupos, Cuadro y Clasificatorio. */
+var CSC_V='#1E8E4E', CSC_R='#C62828', CSC_G='#8A94A6';
+// Quién pasó una eliminatoria: por puntos, si empatan por ups (reglamento), o porque juega la ronda siguiente.
+function cscPasa(e,f){var a=e.equipos[0],b=e.equipos[1];if(e.ganador===0||e.ganador===1)return e.ganador;
+  if(a.puntos!=null&&b.puntos!=null&&a.puntos!==b.puntos)return a.puntos>b.puntos?0:1;
+  if(a.puntos!=null&&a.puntos===b.puntos&&a.ups!=null&&b.ups!=null&&a.ups!==b.ups)return a.ups>b.ups?0:1;
+  if(f){var rs=f.rondas||[], k=rs.indexOf(e.ronda), sig=(f.encuentros||[]).filter(function(x){return x!==e&&rs.indexOf(x.ronda)>k&&!/tercer|3/.test(x.ronda||'');});
+    for(var i=0;i<2;i++){var n=cscClub(e.equipos[i].club);if(sig.some(function(x){return x.equipos.some(function(q){return cscClub(q.club)===n;});}))return i;}}
+  return null;}
+function cscRes(e,i){var a=e.equipos[i].puntos,b=e.equipos[1-i].puntos;if(e.ganador===0||e.ganador===1)return e.ganador===i?'G':'P';if(a==null||b==null)return null;return a>b?'G':a<b?'P':'E';}
+function cscRecorrido(C){
+  var pasos=[], fin=null;
+  (C.fases||[]).forEach(function(f){
+    if(f.tipo==='stableford'){var cl=(f.clasificacion&&f.clasificacion.length?f.clasificacion:(f.jornadas&&f.jornadas[0]&&f.jornadas[0].clasificacion)||[]);
+      var r=cl.filter(function(x){return cscEsNuestro(x.club);})[0]; if(r) pasos.push({t:C.tipo==='prueba'?'Clasificación':'Clasificatorio',v:(r.puesto?r.puesto+'.º':'')+(r.puntos!=null?' · '+cscNum(r.puntos)+' pts':''),c:'n'});}
+    if(f.tipo==='grupos'){var g=(f.grupos||[]).filter(function(g){return g.clubes.some(cscEsNuestro);})[0]; if(!g)return;
+      var tb=cscTablaGrupo(g,(f.encuentros||[]).filter(function(e){return e.grupo===g.id;})), k=tb.map(function(x){return x.c;}).indexOf(tb.filter(function(x){return cscEsNuestro(x.c);})[0].c), r=tb[k];
+      var pasoCuadro=(C.fases||[]).some(function(ff){return ff.tipo==='cuadro'&&(ff.encuentros||[]).some(function(e){return e.equipos.some(function(q){return cscEsNuestro(q.club);});});});
+      pasos.push({t:g.nombre||'Grupo',v:(k+1)+'.º · '+r.g+'G '+r.e+'E '+r.p+'P'+(pasoCuadro?' · pasa':''),c:pasoCuadro?'v':'n',grupo:g});}
+    if(f.tipo==='cuadro'){var mios=(f.encuentros||[]).filter(function(e){return e.equipos.some(function(q){return cscEsNuestro(q.club);});});
+      mios.forEach(function(e){var i=cscEsNuestro(e.equipos[0].club)?0:1, w=cscPasa(e,f), r=w==null?cscRes(e,i):(w===i?'G':'P'), riv=cscClub(e.equipos[1-i].club), mk=e.equipos[i].puntos!=null?cscNum(e.equipos[i].puntos)+'-'+cscNum(e.equipos[1-i].puntos):'';
+        var ron=(e.ronda||'').replace(/^./,function(c){return c.toUpperCase();});
+        if(r==='G'&&/^final$/i.test(e.ronda||'')){fin={t:'Campeón',v:mk+' a '+riv,c:'oro'};}
+        else pasos.push({t:ron||'Eliminatoria',v:(r==='G'?(mk?'Gana '+mk+' a ':'Gana a '):r==='P'?(mk?'Pierde '+mk+' con ':'Pierde con '):'Contra ')+riv+(mk?'':r?' (resultado sin publicar)':''),c:r==='G'?'v':r==='P'?'r':'n'});});}
+  });
+  if(fin) pasos.push(fin);
+  // Lo que pasó entre fases: si hubo grupo y no cuadro, se quedó en el grupo.
+  if(pasos.length&&pasos[pasos.length-1].grupo&&!(C.fases||[]).some(function(f){return f.tipo==='cuadro'&&(f.encuentros||[]).some(function(e){return e.equipos.some(function(q){return cscEsNuestro(q.club);});});}))
+    pasos[pasos.length-1].c=(C.fases||[]).some(function(f){return f.tipo==='cuadro'&&(f.encuentros||[]).length;})?'r':'n';
+  return pasos;
+}
+function cscMarcador(e,fase){
+  var i=e.equipos.findIndex?e.equipos.findIndex(function(q){return cscEsNuestro(q.club);}):(cscEsNuestro(e.equipos[0].club)?0:1); if(i<0)i=0;
+  var yo=e.equipos[i], el=e.equipos[1-i], r=cscRes(e,i), col=r==='G'?CSC_V:r==='P'?CSC_R:CSC_G;
+  var et=[fase,e.jornada?'jornada '+e.jornada:'',e.vuelta?e.vuelta+'ª vuelta':'',e.ronda?e.ronda:''].filter(Boolean).join(' · ');
+  var h='<section class="card" style="padding:0;overflow:hidden"><div style="display:flex;justify-content:space-between;gap:8px;padding:8px 14px;background:'+(r==='G'?'#E7F5EC':r==='P'?'#FBE9E9':'#EEF1F6')+'"><span class="xs" style="font-weight:700;color:'+col+';text-transform:uppercase;letter-spacing:.04em">'+(r==='G'?'Ganado':r==='P'?'Perdido':r==='E'?'Empate':'Sin resultado')+'</span><span class="xs muted" style="text-align:right">'+esc(et)+'</span></div>'+
+    '<div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:12px 14px 6px">'+
+      '<b style="font-size:15px;color:var(--navy)">Cuartillos</b><span class="disp" style="font-size:30px;line-height:1;color:'+col+'">'+(yo.puntos!=null?cscNum(yo.puntos)+'<span style="color:var(--soft);font-size:20px"> – </span>'+cscNum(el.puntos):'–')+'</span><b style="font-size:15px;text-align:right">'+esc(cscClub(el.club))+'</b></div>'+
+    '<div class="xs muted" style="text-align:center;padding:0 14px 10px">'+[e.fecha?fLarga(e.fecha)+' '+e.fecha.slice(0,4):'',e.campo,yo.ups!=null&&el.ups!=null?'ups '+yo.ups+'-'+el.ups:''].filter(Boolean).map(esc).join(' · ')+'</div>';
+  (e.partidos||[]).forEach(function(p){var pr=p.ganador==null?'E':p.ganador===i?'G':'P', c2=pr==='G'?CSC_V:pr==='P'?CSC_R:CSC_G;
+    var nos=(p.lados[i]&&p.lados[i].jugadores)||[], ellos=(p.lados[1-i]&&p.lados[1-i].jugadores)||[];
+    h+='<div style="display:flex;gap:10px;align-items:center;padding:9px 14px;border-top:1px solid var(--line2);box-shadow:inset 4px 0 0 '+c2+'">'+
+      '<span style="flex:1;min-width:0"><span class="xs muted" style="display:block">'+(p.tipo==='fourball'?'Fourball':'Individual')+'</span>'+
+      '<span class="sm" style="display:block;font-weight:600">'+(nos.length?nos.map(function(n){return '<a href="#/jugador/'+encodeURIComponent(n)+'" style="color:var(--ink)">'+esc(n)+'</a>';}).join(' y '):'<i class="muted">sin jugador</i>')+'</span>'+
+      '<span class="xs muted" style="display:block">contra '+(ellos.length?esc(ellos.join(' y ')):'—')+'</span></span>'+
+      '<span style="flex:none;text-align:right"><b style="display:block;color:'+c2+'">'+(pr==='G'?'Gana':pr==='P'?'Pierde':'Empate')+'</b><span class="xs">'+esc(p.margen||(pr==='E'?'A/S':''))+'</span></span></div>';});
+  if(!(e.partidos||[]).length) h+='<div class="xs muted" style="padding:8px 14px 12px;border-top:1px solid var(--line2)">'+(e.estado==='sinActa'?'La Federación no publicó el acta: solo se sabe el resultado.':'Sin partidos.')+'</div>';
+  if(e.nota) h+='<div class="xs muted" style="padding:8px 14px 12px;border-top:1px solid var(--line2);line-height:1.4">'+esc(e.nota)+'</div>';
+  return h+'</section>';
+}
+function cscCuadro(f){
+  var rs=(f.rondas||[]).slice(), porR={};(f.encuentros||[]).forEach(function(e){(porR[e.ronda||'']=porR[e.ronda||'']||[]).push(e);});
+  Object.keys(porR).forEach(function(r){if(rs.indexOf(r)<0)rs.push(r);});
+  var cols=rs.filter(function(r){return porR[r]&&!/tercer|3/.test(r);}), extra=rs.filter(function(r){return porR[r]&&/tercer|3/.test(r);});
+  var caja=function(e){var w=cscPasa(e,f);
+    return '<div style="border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;min-width:0">'+e.equipos.map(function(q,k){var n=cscClub(q.club),us=cscEsNuestro(n);
+      return '<div style="display:flex;gap:6px;align-items:center;padding:6px 8px;'+(k?'border-top:1px solid var(--line2);':'')+(us?'background:#EEF3FC;':'')+(w===k?'box-shadow:inset 3px 0 0 '+CSC_V+';':'')+'"><span class="xs" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'+(w===k?'font-weight:800;':w!=null?'color:var(--muted);':'')+(us&&w!==k?'color:var(--navy);':'')+'">'+esc(n)+'</span><b class="xs">'+(q.puntos!=null?cscNum(q.puntos):'')+(q.puntos!=null&&e.equipos[0].puntos===e.equipos[1].puntos&&q.ups!=null?' <span style="font-weight:400;color:var(--muted)">('+q.ups+')</span>':'')+'</b></div>';}).join('')+
+      (e.fecha?'<div style="font-size:10px;color:var(--soft);padding:2px 8px 4px;border-top:1px solid var(--line2)">'+fCorta(e.fecha)+(e.campo?' · '+esc(e.campo):'')+'</div>':'')+'</div>';};
+  if(!cols.length&&!extra.length) return '<div class="card xs muted">Sin resultados publicados de esta fase.</div>';
+  var h='<section class="card" style="padding:12px 10px"><div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px">'+cols.map(function(r){
+    return '<div style="flex:1 0 150px;display:flex;flex-direction:column;gap:8px;justify-content:space-around"><div class="xs" style="font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--navy);text-align:center">'+esc(r)+'</div>'+porR[r].map(caja).join('')+'</div>';}).join('')+'</div>'+
+    extra.map(function(r){return '<div style="margin-top:10px"><div class="xs" style="font-weight:800;text-transform:uppercase;color:var(--navy);margin-bottom:6px">'+esc(r)+'</div>'+porR[r].map(caja).join('')+'</div>';}).join('')+'</section>';
+  var notas=(f.encuentros||[]).filter(function(e){return e.nota;}); if(f.nota) h+='<div class="xs muted" style="line-height:1.4">'+esc(f.nota)+'</div>';
+  if(notas.length) h+='<details class="card"><summary class="xs" style="list-style:none;cursor:pointer;font-weight:600;color:var(--navy)">Notas de la fase ›</summary><ul class="xs muted" style="padding-left:18px;line-height:1.45">'+notas.map(function(e){return '<li>'+esc(e.equipos.map(function(q){return cscClub(q.club);}).join(' – '))+': '+esc(e.nota)+'</li>';}).join('')+'</ul></details>';
+  return h;
+}
+function cscGruposHtml(f){
+  var clasificados={}; // los que aparecen después en el cuadro
+  (S.cscCuadroClubs||[]).forEach(function(c){clasificados[c]=1;});
+  var gs=(f.grupos||[]).slice().sort(function(a,b){return (b.clubes.some(cscEsNuestro)?1:0)-(a.clubes.some(cscEsNuestro)?1:0);});
+  return gs.map(function(g){var encs=(f.encuentros||[]).filter(function(e){return e.grupo===g.id;}), tb=cscTablaGrupo(g,encs), nuestro=g.clubes.some(cscEsNuestro);
+    return '<section class="card flush"'+(nuestro?' style="box-shadow:0 0 0 2px var(--navy)"':'')+'><div style="display:flex;justify-content:space-between;padding:12px 14px 6px"><b>'+esc(g.nombre||g.id)+'</b>'+(nuestro?'<span class="xs" style="font-weight:700;color:var(--navy)">CUARTILLOS</span>':'')+'</div>'+
+      '<div class="xs" style="display:grid;grid-template-columns:22px 1fr repeat(4,30px) 38px;gap:2px 4px;padding:0 14px 4px;color:var(--muted)"><span></span><span>Club</span><span style="text-align:right">PJ</span><span style="text-align:right">G</span><span style="text-align:right">E</span><span style="text-align:right">P</span><span style="text-align:right">Pts</span></div>'+
+      tb.map(function(r,k){var pasa=clasificados[r.c], us=cscEsNuestro(r.c);
+        return '<div class="sm" style="display:grid;grid-template-columns:22px 1fr repeat(4,30px) 38px;gap:2px 4px;padding:7px 14px;border-top:1px solid var(--line2);align-items:center;'+(pasa?'background:#E9F6EE;':'')+'">'+
+          '<span class="disp" style="color:'+(pasa?CSC_V:'var(--muted)')+'">'+(k+1)+'</span><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'+(us?'font-weight:800;color:var(--navy)':'font-weight:500')+'">'+esc(r.c)+'</span>'+
+          '<span style="text-align:right">'+r.j+'</span><span style="text-align:right">'+r.g+'</span><span style="text-align:right">'+r.e+'</span><span style="text-align:right">'+r.p+'</span><b style="text-align:right">'+cscNum(r.pts)+'</b></div>';}).join('')+
+      '<details><summary class="xs" style="list-style:none;padding:8px 14px 12px;cursor:pointer;font-weight:600;color:var(--navy);border-top:1px solid var(--line2)">Ver los '+encs.length+' encuentros ›</summary>'+encs.map(cscEncHtml).join('')+'</details></section>';}).join('')+
+    (Object.keys(clasificados).length?'<div class="xs muted" style="display:flex;gap:6px;align-items:center"><i style="width:12px;height:12px;border-radius:3px;background:#E9F6EE;box-shadow:inset 0 0 0 1px '+CSC_V+'"></i>En verde, los que pasaron a la fase final.</div>':'');
+}
+function cscTemporadaHtml(C,A){
+  var camp=C.campeon?cscClub(C.campeon):null, pasos=cscRecorrido(C), nuestroCamp=camp&&cscEsNuestro(camp);
+  var cuadro=(C.fases||[]).filter(function(f){return f.tipo==='cuadro';})[0], grupos=(C.fases||[]).filter(function(f){return f.tipo==='grupos';})[0], stb=(C.fases||[]).filter(function(f){return f.tipo==='stableford';});
+  S.cscCuadroClubs=[];if(cuadro)(cuadro.encuentros||[]).forEach(function(e){e.equipos.forEach(function(q){var n=cscClub(q.club);if(S.cscCuadroClubs.indexOf(n)<0)S.cscCuadroClubs.push(n);});});
+  var h='<section class="card" style="padding:16px;'+(nuestroCamp?'background:linear-gradient(135deg,#FFF6D6,#FCE7A2)':'background:var(--navy);color:#fff')+'">'+
+    '<div style="display:flex;gap:12px;align-items:center"><span style="flex:none;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:'+(nuestroCamp?'#fff':'rgba(255,255,255,.12)')+';color:'+(nuestroCamp?'var(--brown)':'var(--gold)')+'">'+ico('cup',26)+'</span>'+
+    '<span style="flex:1;min-width:0"><span class="xs" style="display:block;opacity:.8;text-transform:uppercase;letter-spacing:.06em;font-weight:700">'+esc(C.nombre)+' · '+A+'</span><b style="font-size:20px;display:block;line-height:1.2">'+(camp?esc(camp):'Campeón por conocer')+'</b>'+(camp?'<span class="xs" style="opacity:.8">campeón</span>':'')+'</span>'+
+    (C.circular?'<a class="xs" href="'+esc(C.circular)+'" target="_blank" rel="noopener" style="flex:none;font-weight:700;color:'+(nuestroCamp?'var(--navy)':'var(--gold)')+'">Circular</a>':'')+'</div></section>';
+  if(pasos.length){
+    var colP={v:CSC_V,r:CSC_R,n:'var(--navy)',oro:'#B8860B'};
+    h+='<section class="card" style="padding:14px"><div class="lbl" style="margin-bottom:10px">EL RECORRIDO DE CUARTILLOS</div><div style="display:flex;flex-direction:column;gap:0">'+pasos.map(function(p,k){
+      return '<div style="display:flex;gap:12px;align-items:stretch"><span style="flex:none;display:flex;flex-direction:column;align-items:center;width:22px"><i style="width:18px;height:18px;border-radius:50%;background:'+colP[p.c]+';box-shadow:0 0 0 3px #fff,0 0 0 4px '+colP[p.c]+';margin-top:2px"></i>'+(k<pasos.length-1?'<i style="flex:1;width:2px;background:var(--line);margin:4px 0"></i>':'')+'</span>'+
+        '<span style="padding-bottom:12px"><span class="xs muted" style="display:block;text-transform:uppercase;letter-spacing:.05em;font-weight:700">'+esc(p.t)+'</span><b style="font-size:15px;color:'+colP[p.c]+'">'+(p.c==='oro'?'🏆 ':'')+esc(p.v)+'</b></span></div>';}).join('')+'</div></section>';
+  } else if(C.tipo==='liga') h+='<div class="note">Cuartillos no jugó esta liga.</div>';
+  // Pestañas
+  var tabs=[];
+  var mios=[];(C.fases||[]).forEach(function(f){(f.encuentros||[]).forEach(function(e){if(e.equipos.some(function(q){return cscEsNuestro(q.club);}))mios.push({e:e,f:f});});});
+  if(mios.length) tabs.push(['cuartillos','Cuartillos']);
+  if(grupos) tabs.push(['grupos','Grupos']);
+  if(cuadro) tabs.push(['cuadro',C.tipo==='prueba'?'Resultado':'Cuadro']);
+  if(stb.length) tabs.push(['clasif',C.tipo==='prueba'?'Clasificación':'Puntos']);
+  var T=tabs.some(function(t){return t[0]===S.cscTab;})?S.cscTab:(tabs[0]&&tabs[0][0]);
+  if(tabs.length>1) h+='<div style="display:flex;gap:4px;background:var(--line2);border-radius:12px;padding:4px;position:sticky;top:0;z-index:5">'+tabs.map(function(t){var on=t[0]===T;return '<button data-act="cscTab" data-v="'+t[0]+'" style="flex:1;min-width:0;min-height:40px;border:0;border-radius:9px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;'+(on?'background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.12)':'background:transparent;color:var(--muted)')+'">'+t[1]+'</button>';}).join('')+'</div>';
+  if(T==='cuartillos') h+=mios.slice().sort(function(a,b){return (a.e.fecha||'')<(b.e.fecha||'')?-1:1;}).map(function(m){return cscMarcador(m.e,m.f.tipo==='cuadro'?'':(m.f.nombre||''));}).join('');
+  if(T==='grupos') h+=cscGruposHtml(grupos);
+  if(T==='cuadro') h+=cscCuadro(cuadro);
+  if(T==='clasif') stb.forEach(function(f){h+=cscFaseHtml(f);});
+  return h;
+}
 VISTAS.cschist=function(arg){
   var anos=[2022,2023,2024,2025,2026];
   if(/^jugadores/.test(arg||'')){var Y=+String(arg).split('-')[1]||0;
@@ -2982,9 +3092,7 @@ VISTAS.cschist=function(arg){
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+comps.map(function(c){var on=C&&c.id===C.id;return '<a href="#/cschist/'+A+'-'+c.id+'" style="display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;'+(on?'background:#fff;color:var(--navy)':'border:1px solid rgba(255,255,255,.35);color:#fff')+'">'+esc(c.nombre.replace(/^Liga de /,'').replace(/ de Clubes sin Campo/,''))+'</a>';}).join('')+'<a href="#/cschist/jugadores-'+A+'" style="display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;background:var(--gold);color:var(--navy2)">Jugadores</a></div></div></div>';
     h+='<main><div class="wrap stack" style="max-width:720px">';
     if(!C) return h+'<div class="card">Sin competiciones.</div></div></main>';
-    var camp=C.campeon?cscClub(C.campeon):null;
-    h+='<section class="card" style="display:flex;gap:12px;align-items:center;'+(camp&&cscEsNuestro(camp)?'background:linear-gradient(135deg,#FFF6D6,#FCE7A2)':'')+'"><span style="color:var(--brown)">'+ico('cup',26)+'</span><span style="flex:1"><span class="xs muted" style="display:block">'+esc(C.nombre)+' '+A+'</span><b style="font-size:17px">'+(camp?'Campeón: '+esc(camp):'Campeón por conocer')+'</b></span>'+(C.circular?'<a class="xs" href="'+esc(C.circular)+'" target="_blank" rel="noopener" style="font-weight:600">Circular</a>':'')+'</section>';
-    (C.fases||[]).forEach(function(f){h+=cscFaseHtml(f);});
+    h+=cscTemporadaHtml(C,A);
     if(d.notas&&d.notas.length) h+='<details class="card"><summary class="sm" style="list-style:none;cursor:pointer;font-weight:600;color:var(--navy)">Notas sobre los datos de '+A+' ›</summary><ul class="xs muted" style="margin:8px 0 0;padding-left:18px;line-height:1.5">'+d.notas.map(function(n){return '<li>'+esc(typeof n==='string'?n:JSON.stringify(n))+'</li>';}).join('')+'</ul></details>';
     return h+'</div></main>';
   });
@@ -3146,6 +3254,7 @@ document.addEventListener('click',function(e){
     var left=Math.min(Math.max(8,rc.left+rc.width/2-pw/2),document.documentElement.clientWidth-pw-8);
     var top=rc.bottom+6+ph>window.innerHeight-70?rc.top-ph-6:rc.bottom+6;
     pop.style.left=(left+window.scrollX)+'px'; pop.style.top=(top+window.scrollY)+'px';}
+  else if(a==='cscTab'){S.cscTab=v;rerender();}
   else if(a==='calPopCerrar'){var pc=document.getElementById('cal-pop');if(pc)pc.remove();}
   else if(a==='calGuardar'||a==='calNuevo'||a==='calBorrar'||a==='calSembrar'){
     var T=S.calTemp, val=function(id){var el=document.getElementById(id+'-'+v);return el?el.value:'';};
