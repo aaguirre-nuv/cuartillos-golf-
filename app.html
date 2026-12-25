@@ -2108,6 +2108,12 @@ function calMes(y,m,ev,filas){
     '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:10px;color:var(--soft);text-align:center;margin-bottom:2px"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>'+
     '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px">'+celdas+'</div></div>';
 }
+// Precio de otros años en un campo, del calendario de cada temporada (campo «precio»: green fee del socio).
+var CAL_PRECIOS={};
+function calPrecios(campo){var l=(CAL_PRECIOS[campo]||[]).slice().sort(function(a,b){return a.f<b.f?-1:1;});
+  if(!campo)return '';if(!l.length)return 'Sin precios de otros años en este campo.';
+  var por={};l.forEach(function(x){(por[x.t]=por[x.t]||[]).push(String(x.p).replace('.',',')+' €');});
+  return 'Otros años: '+Object.keys(por).map(function(t){return '<b style="color:var(--ink)">'+t+'</b> '+por[t].join(' y ');}).join(' · ');}
 function comiteCalendario(){
   return base().then(function(cal){
     var T=S.calTemp||(Math.max.apply(null,cal.map(function(t){return t.temporada;}))+(cal.some(function(t){return !t.jugado&&dias(t.fecha)>=0;})?0:1));
@@ -2115,6 +2121,7 @@ function comiteCalendario(){
     return Promise.all([calFetch(null,T),fetch(D+'eventos_'+T+'.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{eventos:[]};}).catch(function(){return {eventos:[]};})]).then(function(x){
       var filas=x[0].filas||[], E=x[1]||{}, ev=E.eventos||[];
       S.calFilas=filas; S.calEv=ev;
+      CAL_PRECIOS={};cal.forEach(function(t){if(t.precio==null||!t.campo)return;(CAL_PRECIOS[t.campo]=CAL_PRECIOS[t.campo]||[]).push({t:t.temporada,p:t.precio,f:t.fecha});});
       var campos=[];cal.forEach(function(t){[t.campoR1,t.campoR2].concat(t.dobleVuelta?[]:[t.campo]).forEach(function(c){if(c&&!/\//.test(c)&&campos.indexOf(c)<0)campos.push(c);});});campos.sort(function(a,b){return a.localeCompare(b,'es');});
       var h=cabComite('Calendario '+T,'Propuesta de torneos. Solo la ve el comité hasta que se publica.');
       h+='<section class="card stack" style="gap:8px;padding:12px 14px"><div style="display:flex;flex-wrap:wrap;gap:6px 12px">'+Object.keys(CAL_TXT).map(function(k){
@@ -2143,6 +2150,7 @@ function comiteCalendario(){
           (f.tipoTorneo===4?'<label class="xs muted" style="font-weight:700">LUGAR Y HORA<input id="cal-c-'+f.id+'" value="'+esc(f.campo||'')+'" style="'+inp+'"></label>':
             (function(){var otro=f.campo&&campos.indexOf(f.campo)<0;
               return '<label class="xs muted" style="font-weight:700">CAMPO<select id="cal-cs-'+f.id+'" data-act="calCampo" data-v="'+f.id+'" style="'+inp+'"><option value="">Por decidir</option>'+campos.map(function(c){return '<option'+(c===f.campo?' selected':'')+'>'+esc(c)+'</option>';}).join('')+'<option value="__otro"'+(otro?' selected':'')+'>Otro…</option></select></label>'+
+                '<div id="cal-pr-'+f.id+'" class="xs muted" style="margin-top:4px">'+calPrecios(f.campo)+'</div>'+
                 '<input id="cal-c-'+f.id+'" placeholder="Nombre del campo nuevo" value="'+esc(otro?f.campo:'')+'" style="'+inp+';margin-top:6px;'+(otro?'':'display:none')+'">';})())+
           '<label class="xs muted" style="font-weight:700">ALTERNATIVAS<input id="cal-a-'+f.id+'" value="'+esc(f.alternativas||'')+'" placeholder="Otros campos u otras fechas" style="'+inp+'"></label>'+
           '<div class="grid2"><label class="xs muted" style="font-weight:700">ESTADO<select id="cal-e-'+f.id+'" style="'+inp+'">'+Object.keys(CAL_EST).map(function(k){return '<option value="'+k+'"'+((f.estado||'idea')===k?' selected':'')+'>'+CAL_EST[k][0]+'</option>';}).join('')+'</select></label><label class="xs muted" style="font-weight:700">PRECIO<input id="cal-p-'+f.id+'" value="'+esc(f.precio||'')+'" placeholder="GF y comida" style="'+inp+'"></label></div>'+
@@ -3322,7 +3330,7 @@ document.addEventListener('change',function(e){
   }
   if(a==='temp'){S.temp=+s.value;rerender();}
   else if(a==='tempRes'){S.temp=+s.value;location.hash='#/resumen/'+s.value;}
-  else if(a==='calCampo'){var tx=document.getElementById('cal-c-'+s.getAttribute('data-v'));if(tx){tx.style.display=s.value==='__otro'?'block':'none';if(s.value==='__otro')tx.focus();}}
+  else if(a==='calCampo'){var pr=document.getElementById('cal-pr-'+s.getAttribute('data-v'));if(pr)pr.innerHTML=s.value==='__otro'?'':calPrecios(s.value);var tx=document.getElementById('cal-c-'+s.getAttribute('data-v'));if(tx){tx.style.display=s.value==='__otro'?'block':'none';if(s.value==='__otro')tx.focus();}}
   else if(a==='campoE'){S.campoE=s.value;location.hash='#/estadisticas/'+encodeURIComponent(s.value);}
   else if(a==='cscYo'){try{localStorage.setItem('csc_jugador',s.value);}catch(e){}rerender();}
   else if(a==='cscOrgApuntar'&&s.value&&S.cscCtx){cscPost('/csc/org/apuntar',{liga:S.cscCtx.liga,encuentro:S.cscCtx.encuentro,jugador:s.value},cscOrg()).then(rerender,cscError);}
