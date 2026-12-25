@@ -2943,6 +2943,26 @@ function cscRankingHtml(rk,titulo){
     '<div class="xs muted" style="padding:8px 14px 12px">Media de puntos Stableford en las jornadas por puntos y el Campeonato de Madrid, cuando la Federación publicó las tarjetas.</div></section>';
   return h;
 }
+/* En la ficha del jugador (Álvaro, 2026-12-25): su balance en las ligas de clubes sin campo y sus partidos. */
+function cscJugadorHtml(datos,nom){
+  var rk=cscRanking(datos), r=rk.filter(function(x){return x.n===nom;})[0];
+  if(!r) return '';
+  var lista=[];
+  datos.forEach(function(d){if(!d)return;(d.competiciones||[]).forEach(function(C){(C.fases||[]).forEach(function(f){(f.encuentros||[]).forEach(function(e){
+    var i=-1;e.equipos.forEach(function(q,k){if(cscEsNuestro(q.club))i=k;}); if(i<0)return;
+    (e.partidos||[]).forEach(function(p){var mios=(p.lados[i]&&p.lados[i].jugadores)||[]; if(mios.indexOf(nom)<0)return;
+      lista.push({fecha:e.fecha,comp:C.id,rival:cscClub(e.equipos[1-i].club),tipo:p.tipo,pareja:mios.filter(function(n){return n!==nom;}),contra:(p.lados[1-i]&&p.lados[1-i].jugadores)||[],res:p.ganador==null?'E':p.ganador===i?'G':'P',margen:p.margen,campo:e.campo,anio:d.temporada});});});});});});
+  lista.sort(function(a,b){return (b.fecha||'')<(a.fecha||'')?-1:1;});
+  var col={G:'var(--csc)',E:'var(--muted)',P:'var(--bad)'};
+  var h='<section class="card flush"><div style="display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px 8px"><span class="lbl">LIGAS DE CLUBES SIN CAMPO</span><a class="xs" href="#/cschist/jugadores" style="font-weight:600">Ranking ›</a></div>'+
+    '<div class="grid3" style="text-align:center;padding:0 14px 10px;grid-template-columns:repeat(4,1fr)">'+
+    [[r.pj,'Partidos'],[r.g+'-'+r.e+'-'+r.p,'G-E-P'],[cscNum(r.pts)+(r.pct!=null?' <span class="xs muted">'+r.pct+'%</span>':''),'Puntos'],[r.media!=null?cscNum(r.media):'–','Media Stableford']].map(function(v){return '<div><div class="num" style="font-size:20px">'+v[0]+'</div><div class="xs muted">'+v[1]+'</div></div>';}).join('')+'</div>'+
+    lista.map(function(x){return '<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 14px;border-top:1px solid var(--line2)"><b style="flex:none;width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;background:'+col[x.res]+'">'+x.res+'</b>'+
+      '<span style="flex:1;min-width:0"><span class="sm" style="display:block;font-weight:600">vs '+esc(x.rival)+' <span class="xs muted" style="font-weight:400">· '+(x.tipo==='fourball'?'fourball'+(x.pareja.length?' con '+esc(x.pareja.join(', ')):''):'individual')+'</span></span>'+
+      '<span class="xs muted">'+(x.fecha?fCorta(x.fecha)+' '+x.anio+' · ':'')+esc(x.campo||'')+' · '+esc(x.comp)+(x.contra.length?' · contra '+esc(x.contra.join(' y ')):'')+'</span></span><span class="xs" style="flex:none;font-weight:700">'+esc(x.margen||'')+'</span></div>';}).join('')+
+    (r.stb.length?'<div class="xs muted" style="padding:8px 14px 12px;border-top:1px solid var(--line2)">Stableford: '+r.stb.length+' prueba'+(r.stb.length>1?'s':'')+', media '+cscNum(r.media)+' y mejor '+Math.max.apply(null,r.stb)+' puntos.</div>':'')+'</section>';
+  return h;
+}
 VISTAS.cschist=function(arg){
   var anos=[2022,2023,2024,2025,2026];
   if(/^jugadores/.test(arg||'')){var Y=+String(arg).split('-')[1]||0;
@@ -2977,7 +2997,11 @@ VISTAS.mas=function(){
 /* ---------- eventos ---------- */
 (function(){
   var vJ=VISTAS.jugador, vE=VISTAS.estadisticas;
-  VISTAS.jugador=function(nom){return Promise.all([vJ(nom),recDatos().catch(function(){return null;})]).then(function(r){return r[1]?meterAntesDelFinal(r[0],recJugadorHtml(r[1],nom)):r[0];});};
+  VISTAS.jugador=function(nom){return Promise.all([vJ(nom),recDatos().catch(function(){return null;}),Promise.all([2022,2023,2024,2025,2026].map(function(y){return load('csc/'+y+'.json');}).concat([load('csc/clubes.json')])).catch(function(){return null;})]).then(function(r){
+    var h=r[1]?meterAntesDelFinal(r[0],recJugadorHtml(r[1],nom)):r[0];
+    if(r[2]){var cl=r[2][5];if(cl&&!CSC_ALIAS){CSC_ALIAS={};(cl.clubes||[]).forEach(function(c){[c.nombre].concat(c.alias||[]).forEach(function(n){CSC_ALIAS[norm(n)]=c.nombre;});});}
+      var x=cscJugadorHtml(r[2].slice(0,5),nom); if(x) h=meterAntesDelFinal(h,x);}
+    return h;});};
   VISTAS.estadisticas=function(campo){return Promise.all([vE(campo),recDatos().catch(function(){return null;})]).then(function(r){
     var h=r[0]; if(!r[1]) return h;
     if(S.estV==='circuito'){var m='<div class="cols"><div class="stack">';return h.indexOf(m)>=0?h.replace(m,m+recEstadisticasHtml(r[1])):meterAntesDelFinal(h,recEstadisticasHtml(r[1]));}
