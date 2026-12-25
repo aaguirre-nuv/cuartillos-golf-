@@ -1,37 +1,173 @@
 {
-  "nota": "Un nombre por club para las Ligas de Clubes sin Campo, con los alias con que sale cada año en las fuentes. La app enseña siempre «nombre». Uniones hechas el 2026-12-25 por coincidencia evidente; «Golfers» (Torneo de Primavera 2025) y «Goldfers» (2026) se dejan separados por no tener prueba de que sean el mismo.",
+  "nota": "Un nombre por club para las Ligas de Clubes sin Campo, con los alias con que sale cada año en las fuentes. La app enseña siempre «nombre». Uniones hechas el 2026-12-25 por coincidencia evidente «Golfers» (Torneo de Primavera 2025) y «Goldfers» (2026) son el mismo club (Álvaro, 2026-12-25).",
   "clubes": [
-    {"nombre": "AEPJG", "alias": []},
-    {"nombre": "Amigos del Hoyo 19", "alias": []},
-    {"nombre": "Approach & Putt", "alias": ["Approach y Putt", "Approach&Putt", "Aproach&Putt"]},
-    {"nombre": "Arganda", "alias": ["Arganda Golf"]},
-    {"nombre": "Aupa Golf", "alias": ["Aupagolf", "Aupa"]},
-    {"nombre": "Banco de España", "alias": ["CDCE Banco de España"]},
-    {"nombre": "Club El Estudiante", "alias": ["El Estudiante"]},
-    {"nombre": "Colmenar Viejo", "alias": []},
-    {"nombre": "Cuartillos", "alias": ["Cuartillos Golf", "Cuartillos Club de Golf"]},
-    {"nombre": "De Par en Par", "alias": []},
-    {"nombre": "Foro 2000", "alias": []},
-    {"nombre": "Galaxia Golf", "alias": ["GLX Golf", "Galaxia"]},
-    {"nombre": "Gentlemen's", "alias": ["Gentlemen's Spain"]},
-    {"nombre": "Goldfers", "alias": []},
-    {"nombre": "Golf de Golfos", "alias": ["CDE Golf de Golfos", "C.D.E. Golf de Golfos"]},
-    {"nombre": "Golf Getafe", "alias": []},
-    {"nombre": "Golfers", "alias": []},
-    {"nombre": "Grow Golf", "alias": []},
-    {"nombre": "Hierro 7", "alias": []},
-    {"nombre": "Ingenieros de Caminos", "alias": ["CG Caminos"]},
-    {"nombre": "Ingenieros Industriales", "alias": ["Golf COIIM"]},
-    {"nombre": "La Piña", "alias": []},
-    {"nombre": "Los Lunes al Golf", "alias": []},
-    {"nombre": "Octopus Golf", "alias": ["Somos Octopus"]},
-    {"nombre": "Puerta del Sol", "alias": []},
-    {"nombre": "Putt & Drive", "alias": ["Putt&Drive"]},
-    {"nombre": "Reanimación Golf Club", "alias": ["Reanimación Golf"]},
-    {"nombre": "Sierra Norte", "alias": ["Golf Sierra Norte"]},
-    {"nombre": "Sultanes del Swing", "alias": ["WAGC Sultanes del Swing"]},
-    {"nombre": "Team&Friends", "alias": ["Team & Friends"]},
-    {"nombre": "Tres Cantos Golf", "alias": ["Tres Cantos"]},
-    {"nombre": "Tres Picos", "alias": []}
+    {
+      "nombre": "AEPJG",
+      "alias": []
+    },
+    {
+      "nombre": "Amigos del Hoyo 19",
+      "alias": []
+    },
+    {
+      "nombre": "Approach & Putt",
+      "alias": [
+        "Approach y Putt",
+        "Approach&Putt",
+        "Aproach&Putt"
+      ]
+    },
+    {
+      "nombre": "Arganda",
+      "alias": [
+        "Arganda Golf"
+      ]
+    },
+    {
+      "nombre": "Aupa Golf",
+      "alias": [
+        "Aupagolf",
+        "Aupa"
+      ]
+    },
+    {
+      "nombre": "Banco de España",
+      "alias": [
+        "CDCE Banco de España"
+      ]
+    },
+    {
+      "nombre": "Club El Estudiante",
+      "alias": [
+        "El Estudiante"
+      ]
+    },
+    {
+      "nombre": "Colmenar Viejo",
+      "alias": []
+    },
+    {
+      "nombre": "Cuartillos",
+      "alias": [
+        "Cuartillos Golf",
+        "Cuartillos Club de Golf"
+      ]
+    },
+    {
+      "nombre": "De Par en Par",
+      "alias": []
+    },
+    {
+      "nombre": "Foro 2000",
+      "alias": []
+    },
+    {
+      "nombre": "Galaxia Golf",
+      "alias": [
+        "GLX Golf",
+        "Galaxia"
+      ]
+    },
+    {
+      "nombre": "Gentlemen's",
+      "alias": [
+        "Gentlemen's Spain"
+      ]
+    },
+    {
+      "nombre": "Goldfers",
+      "alias": [
+        "Golfers"
+      ]
+    },
+    {
+      "nombre": "Golf de Golfos",
+      "alias": [
+        "CDE Golf de Golfos",
+        "C.D.E. Golf de Golfos"
+      ]
+    },
+    {
+      "nombre": "Golf Getafe",
+      "alias": []
+    },
+    {
+      "nombre": "Grow Golf",
+      "alias": []
+    },
+    {
+      "nombre": "Hierro 7",
+      "alias": []
+    },
+    {
+      "nombre": "Ingenieros de Caminos",
+      "alias": [
+        "CG Caminos"
+      ]
+    },
+    {
+      "nombre": "Ingenieros Industriales",
+      "alias": [
+        "Golf COIIM"
+      ]
+    },
+    {
+      "nombre": "La Piña",
+      "alias": []
+    },
+    {
+      "nombre": "Los Lunes al Golf",
+      "alias": []
+    },
+    {
+      "nombre": "Octopus Golf",
+      "alias": [
+        "Somos Octopus"
+      ]
+    },
+    {
+      "nombre": "Puerta del Sol",
+      "alias": []
+    },
+    {
+      "nombre": "Putt & Drive",
+      "alias": [
+        "Putt&Drive"
+      ]
+    },
+    {
+      "nombre": "Reanimación Golf Club",
+      "alias": [
+        "Reanimación Golf"
+      ]
+    },
+    {
+      "nombre": "Sierra Norte",
+      "alias": [
+        "Golf Sierra Norte"
+      ]
+    },
+    {
+      "nombre": "Sultanes del Swing",
+      "alias": [
+        "WAGC Sultanes del Swing"
+      ]
+    },
+    {
+      "nombre": "Team&Friends",
+      "alias": [
+        "Team & Friends"
+      ]
+    },
+    {
+      "nombre": "Tres Cantos Golf",
+      "alias": [
+        "Tres Cantos"
+      ]
+    },
+    {
+      "nombre": "Tres Picos",
+      "alias": []
+    }
   ]
 }
