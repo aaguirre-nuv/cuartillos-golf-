@@ -276,7 +276,10 @@ lleva la tesorería.
   grupos, los cuadros y el Campeonato de Madrid, no solo lo de Cuartillos.
 - **DNI y número de socio en golfdirecto**: la ficha de contacto tiene los campos `idNumber` (DNI, opcional) y
   `membershipNumber` (número de socio), comprobado en el código de su web el 2026-12-25. golfdirecto pasa a ser la
-  fuente de verdad de los datos personales; falta cargarlos (con simulación y OK de Álvaro).
+  fuente de verdad de los datos personales. **DNI cargados el 2026-12-25** (con el OK de Álvaro): 31 fichas, los de los
+  inscritos en la Final, comprobados uno a uno (`POST /comite/contactos-socio`, con `verificar` para comprobar sin ver
+  valores); 17 socios siguen sin DNI. **Números de socio: sin tocar.** Las fichas ya tenían números (001 a 041, otro
+  orden que el de `numeros-socio.md`); Álvaro y David deciden qué numeración vale.
 
 ## Lo que hay que decidir
 

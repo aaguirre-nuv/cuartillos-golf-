@@ -1447,16 +1447,29 @@ async function contactosSocio(request, env, cors) {
     sinNumero: plan.filter(p => !p.numero.nuevo).map(p => p.nombre), dniSePone: plan.filter(p => p.dni === 'se pone').length,
     dniYaTiene: plan.filter(p => p.dni === 'ya tiene').length, dniSinDato: plan.filter(p => p.dni === 'sin dato').length,
     licenciasSinFicha: Object.keys(numeros).filter(l => !plan.some(p => p.licencia === l)) };
+  // La lista de contactos no trae idNumber: con verificar, se lee la ficha de cada uno (de 12 en 12, desde «desde»)
+  // y se dice solo si tiene DNI, nunca cuál.
+  if (b.verificar) {
+    const desde = Number(b.desde) || 0, trozo = plan.slice(desde, desde + 12), out = [];
+    for (const p of trozo) { const g = await gdLeer(s.cookie, '/consumer/contact/' + p.id, cliente); const d = g.json && g.json.data;
+      out.push({ nombre: p.nombre, tieneDni: !!(d && d.idNumber && String(d.idNumber).trim()), coincide: d && p._dni ? String(d.idNumber || '').trim().toUpperCase() === p._dni : null, numero: d ? d.membershipNumber : null }); }
+    return json({ verificacion: out, siguiente: desde + 12 < plan.length ? desde + 12 : null }, 200, { ...cors, 'Cache-Control': 'no-store' });
+  }
   const publico = plan.map(({ _dni, id, ...r }) => r);
   if (!b.aplicar) return json({ simulacion: true, resumen, plan: publico }, 200, { ...cors, 'Cache-Control': 'no-store' });
   // En tandas (límite de 50 llamadas por petición del plan gratuito): se repite hasta que pendientes sea 0.
   const lote = Math.min(Math.max(Number(b.lote) || 10, 1), 12);
   const todos = plan.filter(p => p.numero.cambia || p.dni === 'se pone');
   const hechos = [], fallos = [];
-  for (const p of todos.slice(0, lote)) {
+  // La lista no trae idNumber: se lee cada ficha y se salta la que ya lo tiene. Por tandas desde «desde».
+  const desde = Number(b.desde) || 0; let i = desde, escritos = 0, saltados = 0;
+  for (; i < todos.length && escritos < lote && (i - desde) < 18; i++) {
+    const p = todos[i];
     const g = await gdLeer(s.cookie, '/consumer/contact/' + p.id, cliente);
     const doc = g.json && g.json.data;
     if (!doc) { fallos.push({ nombre: p.nombre, error: 'no se pudo leer la ficha (' + g.status + ')' }); continue; }
+    if (!p.numero.cambia && doc.idNumber && String(doc.idNumber).trim()) { saltados++; continue; }
+    escritos++;
     if (p.numero.cambia) doc.membershipNumber = p.numero.nuevo;
     if (p.dni === 'se pone' && !(doc.idNumber && String(doc.idNumber).trim())) doc.idNumber = p._dni;
     const quitados = [];
@@ -1470,10 +1483,12 @@ async function contactosSocio(request, env, cors) {
       if (r.ok || r.status !== 400 || !j || j.code !== 19 || !Array.isArray(j.data)) break;
       const n0 = quitados.length; limpiar(doc, j.data, ''); if (quitados.length === n0) break;
     }
-    if (r.ok) hechos.push({ nombre: p.nombre, numero: p.numero.cambia ? p.numero.nuevo : undefined, dni: p.dni === 'se pone' ? 'puesto' : undefined });
+    const vuelta = j && j.data && typeof j.data === 'object' ? j.data : null;
+    if (r.ok) hechos.push({ nombre: p.nombre, numero: p.numero.cambia ? p.numero.nuevo : undefined, dni: p.dni === 'se pone' ? 'puesto' : undefined,
+      quitados});
     else fallos.push({ nombre: p.nombre, status: r.status, error: JSON.stringify(j).replace(/\b[0-9XYZ]\d{7}[A-Z]\b/g, '[DNI]').slice(0, 400) });
   }
-  return json({ aplicado: true, por: quien, hechos, fallos, pendientes: Math.max(0, todos.length - lote) }, fallos.length ? 207 : 200, { ...cors, 'Cache-Control': 'no-store' });
+  return json({ aplicado: true, por: quien, hechos, saltados, fallos, siguiente: i < todos.length ? i : null }, fallos.length ? 207 : 200, { ...cors, 'Cache-Control': 'no-store' });
 }
 
 // GET /comite/gd-meta/<id> (con clave del comité, solo lee): quién y cuándo tocó un torneo de golfdirecto y su estado
