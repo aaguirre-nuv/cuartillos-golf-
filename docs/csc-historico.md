@@ -100,7 +100,7 @@ Grupo 4 de match play (Putt&Drive, GLX Golf, Cuartillos, AEPJG): 4.º con 0 punt
 
 | Fecha | Dónde | Resultado |
 |---|---|---|
-| 13/07 | Air Golf Club | GLX Golf 3-1 Cuartillos (ups 10-3) |
+| 26/07 | Centro Nacional de Golf (aplazado del 13/07 en Air Golf Club) | GLX Golf 3-1 Cuartillos (ups 10-3) |
 | 07/09 | La Faisanera | Putt&Drive 2,5-1,5 Cuartillos (ups 6-4) |
 | 28/09 | Montealvar | AEPJG 4-0 Cuartillos (ups 16-0; acta escaneada, abajo) |
 
@@ -129,8 +129,8 @@ oficiales (8-15) cuadran con el acta.
 - El acta de la **semifinal de 2022** contra Sultanes del Swing (solo se publicó la de la final).
 - Resultados de las **finales de 2025** (Cuartillos no las jugó; NextCaddy no los tiene).
 - **Cuatro actas sin publicar** (ni en NextCaddy, ni en la web de la federación, ni en el correo):
-  El Fresnillo 17/09/2022 (4-0 a Team&Friends), El Encín 30/06/2024 (Foro 2000), Air Golf Club 13/07/2025
-  (GLX Golf) y Montealvar 16/09/2025 entre semana (Gentlemen's). Si alguien guardó las hojas, se añaden.
+  El Fresnillo 17/09/2022 (4-0 a Team&Friends), El Encín 30/06/2024 (Foro 2000), Centro Nacional de Golf 26/07/2025
+  (GLX Golf; aplazado del 13/07 en Air Golf Club) y Montealvar 16/09/2025 entre semana (Gentlemen's). Si alguien guardó las hojas, se añaden.
 - 2020 y 2021 son otros formatos: sus circulares están, sus resultados no se han buscado.
 
 ## Partido a partido (2022 a 2026)
@@ -231,7 +231,7 @@ con `datos/csc.json` (puntos y ups). Primero va la pareja o el jugador de Cuarti
 - ✅ Fourball: Javier Chiralt y Juan Luis Sanz Hurtado contra Juan Millán y Santiago Sánchez Ferrer, 9/8
 - ❌ Fourball: Antonio Carmona y Jesús Rodríguez Touceda contra Jesús Salinas y Mariano Berzosa, 5/3
 
-**13 jul · Fin de semana, grupo 4 · Air Golf Club · contra GLX Golf** **1-3**
+**26 jul · Fin de semana, grupo 4 · Centro Nacional de Golf (aplazado del 13 jul en Air Golf Club) · contra GLX Golf** **1-3**
 
 - _Acta no publicada_
 

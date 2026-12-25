@@ -5679,8 +5679,8 @@
        "id": "2025-FS-g4-2",
        "grupo": "g4",
        "jornada": 1,
-       "fecha": "2025-07-13",
-       "campo": "Air Golf Club",
+       "fecha": "2025-07-26",
+       "campo": "Centro Nacional de Golf",
        "equipos": [
         {
          "club": "GLX Golf",
@@ -5694,7 +5694,7 @@
         }
        ],
        "estado": "sinActa",
-       "nota": "Sin acta en las fuentes (NextCaddy, web de la Federación, correo): solo el resultado y los ups del cuadro de la Federación."
+       "nota": "Aplazado: estaba el 13/07 en Air Golf Club y se jugó el 26/07/2025 en el Centro Nacional de Golf, según los correos entre los dos clubes y la Federación (inscripción de Cuartillos y transferencia del 22/07). El acta no se publicó (ni en NextCaddy ni en la web de la Federación) ni llegó por correo: se sabe el resultado y los ups del cuadro oficial, no quién jugó."
       },
       {
        "id": "2025-FS-g4-3",
