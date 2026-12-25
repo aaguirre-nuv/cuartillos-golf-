@@ -2917,8 +2917,10 @@ function cscFaseHtml(f){
 }
 /* Ranking de jugadores de Cuartillos en las ligas de clubes sin campo (Álvaro, 2026-12-25), de todas las temporadas o
    de una: partidos de match play (ganado 1, empatado medio) y pruebas Stableford con sus puntos. */
-function cscRankingHist(datos){
-  var t={}, uno=function(n){return t[n]||(t[n]={n:n,pj:0,g:0,e:0,p:0,ind:0,fb:0,stb:[],anos:{}});};
+// liga: 'ES' | 'FS' para filtrar (la liga única de 2022, «L», cuenta como fin de semana: se jugaba en fin de semana).
+function cscLigaDe(cid){return cid==='ES'?'ES':(cid==='FS'||cid==='L')?'FS':cid;}
+function cscRankingHist(datos,liga){
+  var t={}, uno=function(n){return t[n]||(t[n]={n:n,pj:0,g:0,e:0,p:0,ind:0,fb:0,stb:[],anos:{},liga:{}});};
   datos.forEach(function(d){if(!d)return;var y=d.temporada;
     var walk=function(o){if(!o||typeof o!=='object')return;if(Array.isArray(o)){o.forEach(walk);return;}
       if(o.equipos&&o.partidos){var i=-1;o.equipos.forEach(function(q,k){if(cscEsNuestro(q.club))i=k;});
@@ -2926,22 +2928,25 @@ function cscRankingHist(datos){
           if(p.ganador==null)r.e++;else if(p.ganador===i)r.g++;else r.p++;});});}
       if(Array.isArray(o.clasificacion)&&o.fecha!==undefined)o.clasificacion.forEach(function(c){if(cscEsNuestro(c.club))(c.jugadores||[]).forEach(function(j){if(j.puntos!=null){var r=uno(j.nombre);r.stb.push(j.puntos);r.anos[y]=1;}});});
       Object.keys(o).forEach(function(k){if(k!=='equipos')walk(o[k]);});};
-    walk(d.competiciones);});
+    (d.competiciones||[]).forEach(function(C){var lg=cscLigaDe(C.id);if(liga&&lg!==liga)return;
+      var snap={};Object.keys(t).forEach(function(k){snap[k]=t[k].pj;});walk(C);Object.keys(t).forEach(function(k){var dlt=t[k].pj-(snap[k]||0);if(dlt>0)t[k].liga[lg]=(t[k].liga[lg]||0)+dlt;});});});
   return Object.keys(t).map(function(k){var r=t[k];r.pts=r.g+r.e/2;r.pct=r.pj?Math.round(100*r.pts/r.pj):null;r.media=r.stb.length?Math.round(10*r.stb.reduce(function(a,b){return a+b;},0)/r.stb.length)/10:null;return r;})
     .sort(function(a,b){return b.pts-a.pts||(b.pct||0)-(a.pct||0)||b.pj-a.pj||b.stb.length-a.stb.length||a.n.localeCompare(b.n);});
 }
 function cscBarra(r){var t=r.pj||1;return '<span style="display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--line2)">'+
   [[r.g,CSC_V],[r.e,CSC_G],[r.p,CSC_R]].map(function(x){return x[0]?'<i style="width:'+(100*x[0]/t)+'%;background:'+x[1]+'"></i>':'';}).join('')+'</span>';}
+function cscTagLiga(lg,n){var c=lg==='ES'?'#0B8A92':lg==='FS'?'#2E7D32':'#C2185B',bg=lg==='ES'?'#D5F1F2':lg==='FS'?'#DDF0DE':'#F9DCE8';
+  return '<span style="display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:999px;background:'+bg+';color:'+c+';font-size:10px;font-weight:800;letter-spacing:.03em">'+lg+(n!=null?' '+n:'')+'</span>';}
 function cscRankingHtml(rk,titulo){
   var mp=rk.filter(function(r){return r.pj;}), sb=rk.filter(function(r){return r.stb.length;}).slice().sort(function(a,b){return b.media-a.media||b.stb.length-a.stb.length;});
   var h='';
-  if(mp.length>=3){var pod=function(r,pos,w){return '<a href="#/jugador/'+encodeURIComponent(r.n)+'"'+(w?' class="w"':'')+' style="color:var(--ink)"><div class="xs" style="font-weight:700;color:'+(w?'var(--brown)':'var(--muted)')+'">'+pos+'º</div><div class="n" style="margin-top:6px">'+esc(r.n)+'</div><div class="disp" style="font-size:22px;color:var(--navy);margin:2px 0">'+cscNum(r.pts)+'</div><div class="xs muted">'+r.g+'-'+r.e+'-'+r.p+' · '+r.pct+'%</div></a>';};
+  if(mp.length>=3){var pod=function(r,pos,w){return '<a href="#/jugador/'+encodeURIComponent(r.n)+'"'+(w?' class="w"':'')+' style="color:var(--ink)"><div class="xs" style="font-weight:700;color:'+(w?'var(--brown)':'var(--muted)')+'">'+pos+'º</div><div class="n" style="margin-top:6px">'+esc(r.n)+'</div><div class="disp" style="font-size:22px;color:var(--navy);margin:2px 0">'+cscNum(r.pts)+'</div><div class="xs muted">'+r.g+'-'+r.e+'-'+r.p+' · '+r.pct+'%</div><div style="display:flex;gap:3px;justify-content:center;margin-top:4px">'+['FS','ES'].filter(function(l){return r.liga[l];}).map(function(l){return cscTagLiga(l,r.liga[l]);}).join('')+'</div></a>';};
     h+='<section class="card"><div class="head" style="margin:0 0 10px"><h2>Match play · '+esc(titulo)+'</h2></div><div class="podio">'+pod(mp[1],2)+pod(mp[0],1,1)+pod(mp[2],3)+'</div></section>';}
   h+='<section class="card flush">'+mp.slice(mp.length>=3?3:0).map(function(r,k){var i=k+(mp.length>=3?3:0);
     return '<a href="#/jugador/'+encodeURIComponent(r.n)+'" style="display:flex;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line2);color:var(--ink)">'+
       '<span class="disp" style="width:24px;color:var(--navy)">'+(i+1)+'</span><span style="flex:1;min-width:0"><span style="display:flex;justify-content:space-between;gap:8px"><b class="sm" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(r.n)+'</b><b class="sm">'+cscNum(r.pts)+' <span class="xs muted" style="font-weight:400">de '+r.pj+'</span></b></span>'+
-      '<span style="display:block;margin:5px 0 3px">'+cscBarra(r)+'</span><span class="xs muted">'+r.g+' ganados · '+r.e+' empatados · '+r.p+' perdidos · '+r.pct+'% · '+r.ind+' ind. y '+r.fb+' fourball</span></span></a>';}).join('')+
-    '<div class="xs muted" style="padding:10px 14px 12px;border-top:1px solid var(--line2)">Partidos con acta. Ganado, 1 punto; empatado, medio. En los fourball cuenta para los dos de la pareja.</div></section>';
+      '<span style="display:block;margin:5px 0 3px">'+cscBarra(r)+'</span><span style="display:flex;gap:4px;margin-bottom:2px">'+['FS','ES'].filter(function(l){return r.liga[l];}).map(function(l){return cscTagLiga(l,r.liga[l]);}).join('')+'</span><span class="xs muted">'+r.g+' ganados · '+r.e+' empatados · '+r.p+' perdidos · '+r.pct+'% · '+r.ind+' ind. y '+r.fb+' fourball</span></span></a>';}).join('')+
+    '<div class="xs muted" style="padding:10px 14px 12px;border-top:1px solid var(--line2);line-height:1.45">'+cscTagLiga('FS')+' fin de semana (y la liga única de 2022) · '+cscTagLiga('ES')+' entre semana, con los partidos de cada una. Solo cuentan los partidos con acta: de los encuentros sin acta publicada se sabe el resultado, pero no quién jugó (en 2025, GLX Golf el 13/07 y Gentlemen\'s el 16/09). Ganado, 1 punto; empatado, medio. En los fourball cuenta para los dos de la pareja.</div></section>';
   if(sb.length) h+='<section class="card flush"><div class="lbl" style="padding:12px 14px 6px">STABLEFORD · '+esc(titulo)+'</div>'+
     sb.map(function(r,i){return '<a href="#/jugador/'+encodeURIComponent(r.n)+'" class="row" style="min-height:44px;color:var(--ink)"><span class="disp" style="width:24px;color:var(--navy)">'+(i+1)+'</span><span class="grow"><span class="name" style="font-weight:500">'+esc(r.n)+'</span><span class="sub">'+r.stb.length+' prueba'+(r.stb.length>1?'s':'')+' · mejor '+Math.max.apply(null,r.stb)+'</span></span><b>'+cscNum(r.media)+' <span class="xs muted" style="font-weight:400">de media</span></b></a>';}).join('')+
     '<div class="xs muted" style="padding:8px 14px 12px">Puntos Stableford en las jornadas por puntos y el Campeonato de Madrid, cuando la Federación publicó las tarjetas.</div></section>';
@@ -2956,17 +2961,17 @@ function cscJugadorHtml(datos,nom){
     var i=-1;e.equipos.forEach(function(q,k){if(cscEsNuestro(q.club))i=k;}); if(i<0)return;
     (e.partidos||[]).forEach(function(p){var mios=(p.lados[i]&&p.lados[i].jugadores)||[]; if(mios.indexOf(nom)<0)return;
       var res=p.ganador==null?'E':p.ganador===i?'G':'P', k=d.temporada+'|'+C.nombre;
-      (grupos[k]=grupos[k]||{anio:d.temporada,comp:C.nombre,id:d.temporada+'-'+C.id,ps:[]}).ps.push({fecha:e.fecha,rival:cscClub(e.equipos[1-i].club),tipo:p.tipo,pareja:mios.filter(function(n){return n!==nom;}),contra:(p.lados[1-i]&&p.lados[1-i].jugadores)||[],res:res,margen:p.margen,campo:e.campo,ronda:e.ronda});
+      (grupos[k]=grupos[k]||{anio:d.temporada,comp:C.nombre,id:d.temporada+'-'+C.id,lg:cscLigaDe(C.id),ps:[]}).ps.push({fecha:e.fecha,rival:cscClub(e.equipos[1-i].club),tipo:p.tipo,pareja:mios.filter(function(n){return n!==nom;}),contra:(p.lados[1-i]&&p.lados[1-i].jugadores)||[],res:res,margen:p.margen,campo:e.campo,ronda:e.ronda});
       mios.filter(function(n){return n!==nom;}).forEach(function(n){var q=parejas[n]||(parejas[n]={n:n,pj:0,g:0,e:0,p:0});q.pj++;q[res==='G'?'g':res==='E'?'e':'p']++;});});});});});});
   var col={G:CSC_V,E:CSC_G,P:CSC_R};
   var h='<section class="card flush"><div style="display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px 6px"><span class="lbl">LIGAS DE CLUBES SIN CAMPO</span><a class="xs" href="#/cschist/jugadores" style="font-weight:600">Ranking ›</a></div>'+
     '<div style="padding:4px 14px 12px"><div style="display:flex;align-items:baseline;gap:10px"><span class="disp" style="font-size:30px;color:var(--navy)">'+cscNum(r.pts)+'</span><span class="sm muted">puntos en '+r.pj+' partidos · '+r.pct+'%</span></div>'+
-    '<div style="margin:8px 0 6px">'+cscBarra(r)+'</div><div class="xs" style="display:flex;gap:12px;flex-wrap:wrap"><span style="color:'+CSC_V+';font-weight:700">'+r.g+' ganados</span><span style="color:'+CSC_G+';font-weight:700">'+r.e+' empatados</span><span style="color:'+CSC_R+';font-weight:700">'+r.p+' perdidos</span>'+(r.media!=null?'<span class="muted">Stableford: '+cscNum(r.media)+' de media en '+r.stb.length+'</span>':'')+'</div></div>';
+    '<div style="margin:8px 0 6px">'+cscBarra(r)+'</div><div style="display:flex;gap:4px;margin-bottom:6px">'+['FS','ES'].filter(function(l){return r.liga[l];}).map(function(l){return cscTagLiga(l,r.liga[l]+' partidos');}).join('')+'</div><div class="xs" style="display:flex;gap:12px;flex-wrap:wrap"><span style="color:'+CSC_V+';font-weight:700">'+r.g+' ganados</span><span style="color:'+CSC_G+';font-weight:700">'+r.e+' empatados</span><span style="color:'+CSC_R+';font-weight:700">'+r.p+' perdidos</span>'+(r.media!=null?'<span class="muted">Stableford: '+cscNum(r.media)+' de media en '+r.stb.length+'</span>':'')+'</div></div>';
   var pj=Object.keys(parejas).map(function(k){return parejas[k];}).sort(function(a,b){return b.pj-a.pj||(b.g-a.g);});
   if(pj.length) h+='<div style="padding:10px 14px;border-top:1px solid var(--line2)"><div class="xs muted" style="font-weight:700;margin-bottom:6px">PAREJAS EN FOURBALL</div><div style="display:flex;flex-wrap:wrap;gap:6px">'+pj.map(function(q){
     return '<a href="#/jugador/'+encodeURIComponent(q.n)+'" class="xs" style="display:inline-flex;gap:6px;align-items:center;padding:5px 10px;border-radius:999px;background:var(--bg);color:var(--ink)"><b>'+esc(q.n)+'</b><span style="color:'+CSC_V+'">'+q.g+'</span>-<span style="color:'+CSC_G+'">'+q.e+'</span>-<span style="color:'+CSC_R+'">'+q.p+'</span></a>';}).join('')+'</div></div>';
   Object.keys(grupos).sort().reverse().forEach(function(k){var G=grupos[k];
-    h+='<details style="border-top:1px solid var(--line2)"><summary style="list-style:none;display:flex;justify-content:space-between;gap:8px;padding:10px 14px;cursor:pointer"><b class="sm">'+G.anio+' · '+esc(G.comp.replace(/^Liga de /,'Liga ').replace(/ de Clubes sin Campo/,''))+'</b><span style="display:flex;gap:3px">'+G.ps.map(function(x){return '<i style="width:16px;height:16px;border-radius:4px;background:'+col[x.res]+';display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-style:normal;font-weight:800;color:#fff">'+x.res+'</i>';}).join('')+'</span></summary>'+
+    h+='<details style="border-top:1px solid var(--line2)"><summary style="list-style:none;display:flex;justify-content:space-between;gap:8px;padding:10px 14px;cursor:pointer"><b class="sm" style="display:flex;gap:6px;align-items:center">'+cscTagLiga(G.lg)+G.anio+' · '+esc(G.comp.replace(/^Liga de /,'Liga ').replace(/ de Clubes sin Campo/,''))+'</b><span style="display:flex;gap:3px">'+G.ps.map(function(x){return '<i style="width:16px;height:16px;border-radius:4px;background:'+col[x.res]+';display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-style:normal;font-weight:800;color:#fff">'+x.res+'</i>';}).join('')+'</span></summary>'+
       G.ps.slice().sort(function(a,b){return (a.fecha||'')<(b.fecha||'')?-1:1;}).map(function(x){return '<div style="display:flex;gap:10px;align-items:center;padding:8px 14px;box-shadow:inset 4px 0 0 '+col[x.res]+';border-top:1px solid var(--line2)"><span style="flex:1;min-width:0"><span class="sm" style="display:block;font-weight:600">vs '+esc(x.rival)+'</span>'+
         '<span class="xs muted">'+(x.fecha?fCorta(x.fecha)+' · ':'')+esc(x.campo||'')+' · '+(x.tipo==='fourball'?'fourball'+(x.pareja.length?' con '+esc(x.pareja.join(', ')):''):'individual')+(x.contra.length?' · contra '+esc(x.contra.join(' y ')):'')+'</span></span>'+
         '<span style="flex:none;text-align:right"><b class="xs" style="display:block;color:'+col[x.res]+'">'+(x.res==='G'?'Gana':x.res==='P'?'Pierde':'Empate')+'</b><span class="xs">'+esc(x.margen||'')+'</span></span></div>';}).join('')+
@@ -3085,12 +3090,13 @@ function cscTemporadaHtml(C,A){
 }
 VISTAS.cschist=function(arg){
   var anos=[2022,2023,2024,2025,2026];
-  if(/^jugadores/.test(arg||'')){var Y=+String(arg).split('-')[1]||0;
+  if(/^jugadores/.test(arg||'')){var Y=+String(arg).split('-')[1]||0, LG=String(arg).split('-')[2]||'';
     return Promise.all(anos.map(function(y){return load('csc/'+y+'.json');}).concat([load('csc/clubes.json')])).then(function(x){
       var ds=x.slice(0,anos.length).filter(function(d){return d&&(!Y||d.temporada===Y);});
+      var filtroL='<div style="display:flex;gap:4px;background:var(--line2);border-radius:12px;padding:4px">'+[['','Las dos ligas'],['FS','Fin de semana'],['ES','Entre semana']].map(function(o){var on=o[0]===LG;return '<a href="#/cschist/jugadores-'+(Y||0)+(o[0]?'-'+o[0]:'')+'" style="flex:1;text-align:center;min-height:38px;display:flex;align-items:center;justify-content:center;border-radius:9px;font-size:13px;font-weight:700;text-decoration:none;'+(on?'background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.12)':'color:var(--muted)')+'">'+o[1]+'</a>';}).join('')+'</div>';
       var h='<div class="pagehead"><div class="wrap">'+back('#/cschist','Histórico')+'<h1>Jugadores en las ligas</h1><div class="sm" style="color:var(--on-navy);margin-top:4px">Cuartillos en las ligas de clubes sin campo</div>'+
-        '<div style="display:flex;gap:6px;overflow-x:auto;margin-top:12px;scrollbar-width:none">'+[0].concat(anos.slice().reverse()).map(function(y){var on=y===Y;return '<a href="#/cschist/jugadores'+(y?'-'+y:'')+'" style="flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;'+(on?'background:var(--gold);color:var(--navy2)':'background:rgba(255,255,255,.12);color:#fff')+'">'+(y||'Todas')+'</a>';}).join('')+'</div></div></div>';
-      return h+'<main><div class="wrap stack" style="max-width:720px">'+cscRankingHtml(cscRankingHist(ds),Y?String(Y):'2022–2026')+'</div></main>';});
+        '<div style="display:flex;gap:6px;overflow-x:auto;margin-top:12px;scrollbar-width:none">'+[0].concat(anos.slice().reverse()).map(function(y){var on=y===Y;return '<a href="#/cschist/jugadores-'+(y||0)+(LG?'-'+LG:'')+'" style="flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;'+(on?'background:var(--gold);color:var(--navy2)':'background:rgba(255,255,255,.12);color:#fff')+'">'+(y||'Todas')+'</a>';}).join('')+'</div></div></div>';
+      return h+'<main><div class="wrap stack" style="max-width:720px">'+filtroL+cscRankingHtml(cscRankingHist(ds,LG),(Y?String(Y):'2022–2026')+(LG==='FS'?' · fin de semana':LG==='ES'?' · entre semana':''))+'</div></main>';});
   }
   var A=+String(arg||'').split('-')[0]||S.cscHistA||2026; if(anos.indexOf(A)<0)A=2026; S.cscHistA=A;
   return Promise.all([load('csc/'+A+'.json'),load('csc/clubes.json')]).then(function(x){
