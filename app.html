@@ -2884,7 +2884,7 @@ function cscEncHtml(e){
   var sub=[e.fecha?fCorta(e.fecha):'',e.campo||'',a.ups!=null&&b.ups!=null?'ups '+a.ups+'-'+b.ups:'',e.estado==='sinActa'?'sin acta':''].filter(Boolean).join(' · ');
   var parts=(e.partidos||[]).map(function(p){var l0=(p.lados&&p.lados[0]||{}).jugadores||[],l1=(p.lados&&p.lados[1]||{}).jugadores||[];
     var nom=function(js,i){return '<span style="flex:1;min-width:0;'+(i?'text-align:right;':'')+(p.ganador===i?'font-weight:700;':'')+'">'+(js.length?js.map(esc).join(' y '):'<i class="muted">—</i>')+'</span>';};
-    return '<div style="padding:6px 0;border-top:1px solid var(--line2)"><div class="xs muted" style="text-align:center">'+(p.tipo==='fourball'?'Fourball':'Individual')+' · '+esc(p.margen||(p.ganador==null?'A/S':''))+(p.nota?' · '+esc(p.nota):'')+'</div><div class="xs" style="display:flex;gap:8px">'+nom(l0,0)+'<span class="muted">vs</span>'+nom(l1,1)+'</div></div>';}).join('');
+    return '<div style="padding:6px 0;border-top:1px solid var(--line2)"><div class="xs muted" style="text-align:center">'+(p.tipo==='fourball'?'Fourball':'Individual')+' · '+esc(p.sinResultado?'sin resultado':p.margen||(p.ganador==null?'A/S':''))+(p.nota?' · '+esc(p.nota):'')+'</div><div class="xs" style="display:flex;gap:8px">'+nom(l0,0)+'<span class="muted">vs</span>'+nom(l1,1)+'</div></div>';}).join('');
   var nuestro=cscEsNuestro(a.club)||cscEsNuestro(b.club);
   var cab='<div style="display:flex;align-items:center;gap:8px;font-size:14px">'+lado(a,0)+'<b style="flex:none;min-width:58px;text-align:center;font-size:15px">'+res+'</b>'+lado(b,1)+'</div><div class="xs muted" style="text-align:center;margin-top:2px">'+esc(sub)+'</div>';
   if(!parts&&!e.nota) return '<div style="padding:10px 12px;border-top:1px solid var(--line2);'+(nuestro?'background:#F4F7FD':'')+'">'+cab+'</div>';
@@ -2924,7 +2924,7 @@ function cscRankingHist(datos,liga){
   datos.forEach(function(d){if(!d)return;var y=d.temporada;
     var walk=function(o){if(!o||typeof o!=='object')return;if(Array.isArray(o)){o.forEach(walk);return;}
       if(o.equipos&&o.partidos){var i=-1;o.equipos.forEach(function(q,k){if(cscEsNuestro(q.club))i=k;});
-        if(i>=0)(o.partidos||[]).forEach(function(p){((p.lados&&p.lados[i]&&p.lados[i].jugadores)||[]).forEach(function(n){var r=uno(n);r.pj++;r.anos[y]=1;r[p.tipo==='individual'?'ind':'fb']++;
+        if(i>=0)(o.partidos||[]).forEach(function(p){if(p.sinResultado)return;((p.lados&&p.lados[i]&&p.lados[i].jugadores)||[]).forEach(function(n){var r=uno(n);r.pj++;r.anos[y]=1;r[p.tipo==='individual'?'ind':'fb']++;
           if(p.ganador==null)r.e++;else if(p.ganador===i)r.g++;else r.p++;});});}
       if(Array.isArray(o.clasificacion)&&o.fecha!==undefined)o.clasificacion.forEach(function(c){if(cscEsNuestro(c.club))(c.jugadores||[]).forEach(function(j){if(j.puntos!=null){var r=uno(j.nombre);r.stb.push(j.puntos);r.anos[y]=1;}});});
       Object.keys(o).forEach(function(k){if(k!=='equipos')walk(o[k]);});};
@@ -2959,7 +2959,7 @@ function cscJugadorHtml(datos,nom){
   var grupos={}, parejas={};
   datos.forEach(function(d){if(!d)return;(d.competiciones||[]).forEach(function(C){(C.fases||[]).forEach(function(f){(f.encuentros||[]).forEach(function(e){
     var i=-1;e.equipos.forEach(function(q,k){if(cscEsNuestro(q.club))i=k;}); if(i<0)return;
-    (e.partidos||[]).forEach(function(p){var mios=(p.lados[i]&&p.lados[i].jugadores)||[]; if(mios.indexOf(nom)<0)return;
+    (e.partidos||[]).forEach(function(p){var mios=(p.lados[i]&&p.lados[i].jugadores)||[]; if(mios.indexOf(nom)<0||p.sinResultado)return;
       var res=p.ganador==null?'E':p.ganador===i?'G':'P', k=d.temporada+'|'+C.nombre;
       (grupos[k]=grupos[k]||{anio:d.temporada,comp:C.nombre,id:d.temporada+'-'+C.id,lg:cscLigaDe(C.id),ps:[]}).ps.push({fecha:e.fecha,rival:cscClub(e.equipos[1-i].club),tipo:p.tipo,pareja:mios.filter(function(n){return n!==nom;}),contra:(p.lados[1-i]&&p.lados[1-i].jugadores)||[],res:res,margen:p.margen,campo:e.campo,ronda:e.ronda});
       mios.filter(function(n){return n!==nom;}).forEach(function(n){var q=parejas[n]||(parejas[n]={n:n,pj:0,g:0,e:0,p:0});q.pj++;q[res==='G'?'g':res==='E'?'e':'p']++;});});});});});});
@@ -3018,13 +3018,13 @@ function cscMarcador(e,fase){
     '<div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:12px 14px 6px">'+
       '<b style="font-size:15px;color:var(--navy)">Cuartillos</b><span class="disp" style="font-size:30px;line-height:1;color:'+col+'">'+(yo.puntos!=null?cscNum(yo.puntos)+'<span style="color:var(--soft);font-size:20px"> – </span>'+cscNum(el.puntos):'–')+'</span><b style="font-size:15px;text-align:right">'+esc(cscClub(el.club))+'</b></div>'+
     '<div class="xs muted" style="text-align:center;padding:0 14px 10px">'+[e.fecha?fLarga(e.fecha)+' '+e.fecha.slice(0,4):'',e.campo,yo.ups!=null&&el.ups!=null?'ups '+yo.ups+'-'+el.ups:''].filter(Boolean).map(esc).join(' · ')+'</div>';
-  (e.partidos||[]).forEach(function(p){var pr=p.ganador==null?'E':p.ganador===i?'G':'P', c2=pr==='G'?CSC_V:pr==='P'?CSC_R:CSC_G;
+  (e.partidos||[]).forEach(function(p){var pr=p.sinResultado?'?':p.ganador==null?'E':p.ganador===i?'G':'P', c2=pr==='G'?CSC_V:pr==='P'?CSC_R:pr==='?'?'#D4DAE5':CSC_G;
     var nos=(p.lados[i]&&p.lados[i].jugadores)||[], ellos=(p.lados[1-i]&&p.lados[1-i].jugadores)||[];
     h+='<div style="display:flex;gap:10px;align-items:center;padding:9px 14px;border-top:1px solid var(--line2);box-shadow:inset 4px 0 0 '+c2+'">'+
       '<span style="flex:1;min-width:0"><span class="xs muted" style="display:block">'+(p.tipo==='fourball'?'Fourball':'Individual')+'</span>'+
       '<span class="sm" style="display:block;font-weight:600">'+(nos.length?nos.map(function(n){return '<a href="#/jugador/'+encodeURIComponent(n)+'" style="color:var(--ink)">'+esc(n)+'</a>';}).join(' y '):'<i class="muted">sin jugador</i>')+'</span>'+
       '<span class="xs muted" style="display:block">contra '+(ellos.length?esc(ellos.join(' y ')):'—')+'</span></span>'+
-      '<span style="flex:none;text-align:right"><b style="display:block;color:'+c2+'">'+(pr==='G'?'Gana':pr==='P'?'Pierde':'Empate')+'</b><span class="xs">'+esc(p.margen||(pr==='E'?'A/S':''))+'</span></span></div>';});
+      '<span style="flex:none;text-align:right"><b style="display:block;color:'+(pr==='?'?'var(--muted)':c2)+'">'+(pr==='G'?'Gana':pr==='P'?'Pierde':pr==='?'?'Sin resultado':'Empate')+'</b><span class="xs">'+esc(p.margen||(pr==='E'?'A/S':''))+'</span></span></div>';});
   if(!(e.partidos||[]).length) h+='<div class="xs muted" style="padding:8px 14px 12px;border-top:1px solid var(--line2)">'+(e.estado==='sinActa'?'La Federación no publicó el acta: solo se sabe el resultado.':'Sin partidos.')+'</div>';
   if(e.nota) h+='<div class="xs muted" style="padding:8px 14px 12px;border-top:1px solid var(--line2);line-height:1.4">'+esc(e.nota)+'</div>';
   return h+'</section>';
