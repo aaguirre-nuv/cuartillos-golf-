@@ -3749,8 +3749,87 @@
          "ups": 0
         }
        ],
-       "estado": "sinActa",
-       "nota": "Acta no publicada (ni en NextCaddy ni en la web de la Federación); resultado y ups del documento de resultados de la fase match play."
+       "estado": "jugado",
+       "nota": "Acta no publicada por la Federación ni en NextCaddy; los partidos salen de GameBook, donde el club apuntaba los resultados. Resultado y ups, del documento de resultados de la Federación (los márgenes de GameBook suman 15 ups, la Federación da 14).",
+       "acta": "GameBook (capturas de Álvaro Aguirre, 2026-12-25)",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Alvaro Aguirre"
+           ]
+          },
+          {
+           "jugadores": [
+            "J. Sanagustín"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2 up"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Nacho Casas"
+           ]
+          },
+          {
+           "jugadores": [
+            "V. Moreno"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "4&3"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Nacho Gonzalez",
+            "Alfonso Hidalgo"
+           ]
+          },
+          {
+           "jugadores": [
+            "E. de la Hoz",
+            "J. Barrera"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2&1"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "David Sequera",
+            "Javier Chiralt"
+           ]
+          },
+          {
+           "jugadores": [
+            "F. Falero",
+            "J. Robres"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "7&5"
+        }
+       ]
       },
       {
        "id": "2022-L-g3-5",
@@ -3876,17 +3955,96 @@
        "equipos": [
         {
          "club": "Cuartillos",
-         "puntos": null,
+         "puntos": 3,
          "ups": null
         },
         {
          "club": "Sultanes del Swing",
-         "puntos": null,
+         "puntos": 1,
          "ups": null
         }
        ],
-       "estado": "sinActa",
-       "nota": "Primero del grupo 2 contra primero del grupo 3 (circular). No se publicó ni el acta ni el resultado; ganó Cuartillos, que jugó la final (Sultanes del Swing jugó el 3.º y 4.º puesto)."
+       "estado": "jugado",
+       "nota": "Primero del grupo 2 contra primero del grupo 3 (circular). La Federación no publicó ni el acta ni el resultado; los partidos y el 3-1 salen de GameBook, donde el club apuntaba los resultados. Sin ups oficiales.",
+       "acta": "GameBook (capturas de Álvaro Aguirre, 2026-12-25)",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Alvaro Aguirre"
+           ]
+          },
+          {
+           "jugadores": [
+            "F. Sierra"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3&2"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Nacho Gonzalez"
+           ]
+          },
+          {
+           "jugadores": [
+            "I. Samaniego"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "6&5"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Nacho Casas",
+            "Angel Hernandez"
+           ]
+          },
+          {
+           "jugadores": [
+            "B. López",
+            "M. Aguilera"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "1 up"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Alfonso Hidalgo",
+            "Ignacio Cadarso"
+           ]
+          },
+          {
+           "jugadores": [
+            "F. Herranz",
+            "E. Díaz"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "5&4"
+        }
+       ]
       },
       {
        "id": "2022-L-final-1",

@@ -126,10 +126,10 @@ oficiales (8-15) cuadran con el acta.
 
 ## Lo que falta
 
-- El acta de la **semifinal de 2022** contra Sultanes del Swing (solo se publicó la de la final).
+- ~~El acta de la semifinal de 2022~~: **recuperada de GameBook** (capturas de Álvaro, 2026-12-25): Cuartillos 3-1 Sultanes del Swing. También la jornada de El Fresnillo del 17/09/2022 (4-0 a Team&Friends). La final de 2022 en GameBook coincide con el acta.
 - Resultados de las **finales de 2025** (Cuartillos no las jugó; NextCaddy no los tiene).
 - **Cuatro actas sin publicar** (ni en NextCaddy, ni en la web de la federación, ni en el correo):
-  El Fresnillo 17/09/2022 (4-0 a Team&Friends), El Encín 30/06/2024 (Foro 2000), Centro Nacional de Golf 26/07/2025
+  El Encín 30/06/2024 (Foro 2000), Centro Nacional de Golf 26/07/2025
   (GLX Golf; aplazado del 13/07 en Air Golf Club) y Montealvar 16/09/2025 entre semana (Gentlemen's). Si alguien guardó las hojas, se añaden.
 - 2020 y 2021 son otros formatos: sus circulares están, sus resultados no se han buscado.
 

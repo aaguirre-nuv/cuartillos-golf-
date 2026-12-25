@@ -161,9 +161,12 @@
    "fecha": "2022-12-03",
    "campo": "La Manga Club",
    "rival": "Sultanes del Swing",
-   "puntos": null,
+   "puntos": [
+    3,
+    1
+   ],
    "ups": null,
-   "fuente": null,
+   "fuente": "GameBook (capturas de Álvaro, 2026-12-25)",
    "partidos": null,
    "nota": "Ganó Cuartillos (jugó la final); acta no publicada"
   },
