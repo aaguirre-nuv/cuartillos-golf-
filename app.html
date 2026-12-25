@@ -2915,15 +2915,51 @@ function cscFaseHtml(f){
   if(f.nota) h+='<div class="xs muted" style="padding:8px 14px 12px;line-height:1.4">'+esc(f.nota)+'</div>';
   return h+'</section>';
 }
+/* Ranking de jugadores de Cuartillos en las ligas de clubes sin campo (Álvaro, 2026-12-25), de todas las temporadas o
+   de una: partidos de match play (ganado 1, empatado medio) y pruebas Stableford con sus puntos. */
+function cscRanking(datos){
+  var t={}, uno=function(n){return t[n]||(t[n]={n:n,pj:0,g:0,e:0,p:0,ind:0,fb:0,stb:[],anos:{}});};
+  datos.forEach(function(d){if(!d)return;var y=d.temporada;
+    var walk=function(o){if(!o||typeof o!=='object')return;if(Array.isArray(o)){o.forEach(walk);return;}
+      if(o.equipos&&o.partidos){var i=-1;o.equipos.forEach(function(q,k){if(cscEsNuestro(q.club))i=k;});
+        if(i>=0)(o.partidos||[]).forEach(function(p){((p.lados&&p.lados[i]&&p.lados[i].jugadores)||[]).forEach(function(n){var r=uno(n);r.pj++;r.anos[y]=1;r[p.tipo==='individual'?'ind':'fb']++;
+          if(p.ganador==null)r.e++;else if(p.ganador===i)r.g++;else r.p++;});});}
+      if(Array.isArray(o.clasificacion)&&o.fecha!==undefined)o.clasificacion.forEach(function(c){if(cscEsNuestro(c.club))(c.jugadores||[]).forEach(function(j){if(j.puntos!=null){var r=uno(j.nombre);r.stb.push(j.puntos);r.anos[y]=1;}});});
+      Object.keys(o).forEach(function(k){if(k!=='equipos')walk(o[k]);});};
+    walk(d.competiciones);});
+  return Object.keys(t).map(function(k){var r=t[k];r.pts=r.g+r.e/2;r.pct=r.pj?Math.round(100*r.pts/r.pj):null;r.media=r.stb.length?Math.round(10*r.stb.reduce(function(a,b){return a+b;},0)/r.stb.length)/10:null;return r;})
+    .sort(function(a,b){return b.pts-a.pts||(b.pct||0)-(a.pct||0)||b.pj-a.pj||b.stb.length-a.stb.length||a.n.localeCompare(b.n);});
+}
+function cscRankingHtml(rk,titulo){
+  var mp=rk.filter(function(r){return r.pj;}), sb=rk.filter(function(r){return r.stb.length;}).slice().sort(function(a,b){return b.media-a.media||b.stb.length-a.stb.length;});
+  var h='<section class="card flush"><div class="lbl" style="padding:12px 14px 6px">MATCH PLAY · '+esc(titulo)+'</div>'+
+    '<div class="xs" style="display:grid;grid-template-columns:22px 1fr 30px 46px 34px 40px;gap:4px 6px;padding:0 14px 6px;align-items:center"><span></span><span class="muted">Jugador</span><span class="muted" style="text-align:right">PJ</span><span class="muted" style="text-align:right">G-E-P</span><span class="muted" style="text-align:right">Pts</span><span class="muted" style="text-align:right">%</span></div>'+
+    mp.map(function(r,i){return '<a href="#/jugador/'+encodeURIComponent(r.n)+'" class="sm" style="display:grid;grid-template-columns:22px 1fr 30px 46px 34px 40px;gap:4px 6px;padding:8px 14px;border-top:1px solid var(--line2);align-items:center;color:var(--ink)">'+
+      '<span class="disp" style="color:var(--navy)">'+(i+1)+'</span><span style="min-width:0"><span style="display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(r.n)+'</span><span class="xs muted">'+r.ind+' ind. · '+r.fb+' fourball · '+Object.keys(r.anos).sort().map(function(y){return "'"+y.slice(2);}).join(' ')+'</span></span>'+
+      '<span style="text-align:right">'+r.pj+'</span><span class="xs" style="text-align:right">'+r.g+'-'+r.e+'-'+r.p+'</span><b style="text-align:right">'+cscNum(r.pts)+'</b><span class="xs" style="text-align:right">'+r.pct+'%</span></a>';}).join('')+
+    '<div class="xs muted" style="padding:8px 14px 12px">Partidos con acta. Ganado, 1 punto; empatado, medio. En los fourball cuenta para los dos de la pareja.</div></section>';
+  if(sb.length) h+='<section class="card flush"><div class="lbl" style="padding:12px 14px 6px">PRUEBAS STABLEFORD · '+esc(titulo)+'</div>'+
+    sb.map(function(r,i){return '<a href="#/jugador/'+encodeURIComponent(r.n)+'" class="row" style="min-height:44px;color:var(--ink)"><span class="disp" style="width:24px;color:var(--navy)">'+(i+1)+'</span><span class="grow"><span class="name" style="font-weight:500">'+esc(r.n)+'</span><span class="sub">'+r.stb.length+' prueba'+(r.stb.length>1?'s':'')+' · mejor '+Math.max.apply(null,r.stb)+'</span></span><b>'+cscNum(r.media)+'</b></a>';}).join('')+
+    '<div class="xs muted" style="padding:8px 14px 12px">Media de puntos Stableford en las jornadas por puntos y el Campeonato de Madrid, cuando la Federación publicó las tarjetas.</div></section>';
+  return h;
+}
 VISTAS.cschist=function(arg){
-  var anos=[2022,2023,2024,2025,2026], A=+String(arg||'').split('-')[0]||S.cscHistA||2026; if(anos.indexOf(A)<0)A=2026; S.cscHistA=A;
+  var anos=[2022,2023,2024,2025,2026];
+  if(/^jugadores/.test(arg||'')){var Y=+String(arg).split('-')[1]||0;
+    return Promise.all(anos.map(function(y){return load('csc/'+y+'.json');}).concat([load('csc/clubes.json')])).then(function(x){
+      var ds=x.slice(0,anos.length).filter(function(d){return d&&(!Y||d.temporada===Y);});
+      var h='<div class="pagehead"><div class="wrap">'+back('#/cschist','Histórico')+'<h1>Jugadores en las ligas</h1><div class="sm" style="color:var(--on-navy);margin-top:4px">Cuartillos en las ligas de clubes sin campo</div>'+
+        '<div style="display:flex;gap:6px;overflow-x:auto;margin-top:12px;scrollbar-width:none">'+[0].concat(anos.slice().reverse()).map(function(y){var on=y===Y;return '<a href="#/cschist/jugadores'+(y?'-'+y:'')+'" style="flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;'+(on?'background:var(--gold);color:var(--navy2)':'background:rgba(255,255,255,.12);color:#fff')+'">'+(y||'Todas')+'</a>';}).join('')+'</div></div></div>';
+      return h+'<main><div class="wrap stack" style="max-width:720px">'+cscRankingHtml(cscRanking(ds),Y?String(Y):'2022–2026')+'</div></main>';});
+  }
+  var A=+String(arg||'').split('-')[0]||S.cscHistA||2026; if(anos.indexOf(A)<0)A=2026; S.cscHistA=A;
   return Promise.all([load('csc/'+A+'.json'),load('csc/clubes.json')]).then(function(x){
     var d=x[0]; if(x[1]&&!CSC_ALIAS){CSC_ALIAS={};(x[1].clubes||[]).forEach(function(c){[c.nombre].concat(c.alias||[]).forEach(function(n){CSC_ALIAS[norm(n)]=c.nombre;});});}
     if(!d) return '<main><div class="wrap card">No hay datos de '+A+'.</div></main>';
     var comps=d.competiciones||[], cid=String(arg||'').split('-')[1]||S.cscHistC, C=comps.filter(function(c){return c.id===cid;})[0]||comps[0]; S.cscHistC=C&&C.id;
     var h='<div class="pagehead"><div class="wrap">'+back('#/csc','Ligas CSC')+'<h1>Histórico de las ligas</h1><div class="sm" style="color:var(--on-navy);margin-top:4px">Clubes sin Campo · Federación de Golf de Madrid</div>'+
       '<div style="display:flex;gap:6px;overflow-x:auto;margin-top:12px;scrollbar-width:none">'+anos.slice().reverse().map(function(y){return '<a href="#/cschist/'+y+'" style="flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;'+(y===A?'background:var(--gold);color:var(--navy2)':'background:rgba(255,255,255,.12);color:#fff')+'">'+y+'</a>';}).join('')+'</div>'+
-      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+comps.map(function(c){var on=C&&c.id===C.id;return '<a href="#/cschist/'+A+'-'+c.id+'" style="display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;'+(on?'background:#fff;color:var(--navy)':'border:1px solid rgba(255,255,255,.35);color:#fff')+'">'+esc(c.nombre.replace(/^Liga de /,'').replace(/ de Clubes sin Campo/,''))+'</a>';}).join('')+'</div></div></div>';
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+comps.map(function(c){var on=C&&c.id===C.id;return '<a href="#/cschist/'+A+'-'+c.id+'" style="display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;'+(on?'background:#fff;color:var(--navy)':'border:1px solid rgba(255,255,255,.35);color:#fff')+'">'+esc(c.nombre.replace(/^Liga de /,'').replace(/ de Clubes sin Campo/,''))+'</a>';}).join('')+'<a href="#/cschist/jugadores-'+A+'" style="display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;background:var(--gold);color:var(--navy2)">Jugadores</a></div></div></div>';
     h+='<main><div class="wrap stack" style="max-width:720px">';
     if(!C) return h+'<div class="card">Sin competiciones.</div></div></main>';
     var camp=C.campeon?cscClub(C.campeon):null;

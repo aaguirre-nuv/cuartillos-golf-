@@ -84,6 +84,6 @@ calcular (clasificación de un grupo, balance de un jugador) no se guarda.
 - `puntos` es el resultado del encuentro (4-0, 2,5-1,5…) y `ups`, los ups oficiales.
 - **Nombres de club**: en forma legible («Banco de España», «Golf de Golfos», «Sultanes del Swing»), no en
   mayúsculas, y siempre el mismo dentro del año. Los alias entre años los une `datos/csc/clubes.json`.
-- **Nombres de jugadores**: tal cual el acta, en forma legible. Los de Cuartillos, como en `datos/jugadores.json`
-  cuando se reconozcan.
+- **Nombres de jugadores**: tal cual el acta, en forma legible. Los de Cuartillos, con su `nombre` de `datos/jugadores.json`
+  (el de la app; unificados el 2026-12-25), para poder sumar su historial.
 - Fechas ISO (`AAAA-MM-DD`). Campos por su nombre corto habitual («El Encín», «La Faisanera», «Layos»).

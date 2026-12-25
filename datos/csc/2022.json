@@ -161,27 +161,27 @@
          "puntos": 132,
          "jugadores": [
           {
-           "nombre": "Ignacio González Salvador",
+           "nombre": "Nacho Gonzalez",
            "puntos": 31,
            "hcp": 6.9
           },
           {
-           "nombre": "Alvaro Aguirre Rodriguez",
+           "nombre": "Alvaro Aguirre",
            "puntos": 35,
            "hcp": 7.1
           },
           {
-           "nombre": "Alfonso Hidalgo Lopez de Ayala",
+           "nombre": "Alfonso Hidalgo",
            "puntos": 32,
            "hcp": 10.6
           },
           {
-           "nombre": "David Sequera Merino",
+           "nombre": "David Sequera",
            "puntos": 34,
            "hcp": 11.6
           },
           {
-           "nombre": "Francisco Alvarez Oliva",
+           "nombre": "Francisco Alvarez",
            "puntos": 27,
            "hcp": 14.2
           }
@@ -1096,27 +1096,27 @@
          "puntos": 105,
          "jugadores": [
           {
-           "nombre": "Alfonso Hidalgo Lopez de Ayala",
+           "nombre": "Alfonso Hidalgo",
            "puntos": 27,
            "hcp": 11.0
           },
           {
-           "nombre": "Ignacio González Salvador",
+           "nombre": "Nacho Gonzalez",
            "puntos": 31,
            "hcp": 6.8
           },
           {
-           "nombre": "Francisco Javier Lopez Gullón",
+           "nombre": "Javier Lopez Gullón",
            "puntos": 22,
            "hcp": 22.8
           },
           {
-           "nombre": "Jesus Rodriguez Touceda",
+           "nombre": "Jesus Touceda",
            "puntos": 19,
            "hcp": 25.6
           },
           {
-           "nombre": "Pablo Enrique Gonzalez Ramirez",
+           "nombre": "Enrique Gonzalez R",
            "puntos": 25,
            "hcp": 15.5
           }
@@ -1615,27 +1615,27 @@
          "puntos": 121,
          "jugadores": [
           {
-           "nombre": "Pablo Enrique Gonzalez Ramirez",
+           "nombre": "Enrique Gonzalez R",
            "puntos": 23,
            "hcp": 15.6
           },
           {
-           "nombre": "Ignacio González Salvador",
+           "nombre": "Nacho Gonzalez",
            "puntos": 28,
            "hcp": 6.6
           },
           {
-           "nombre": "Alvaro Aguirre Rodriguez",
+           "nombre": "Alvaro Aguirre",
            "puntos": 36,
            "hcp": 7.2
           },
           {
-           "nombre": "Angel Hernandez Rilova",
+           "nombre": "Angel Hernandez",
            "puntos": 27,
            "hcp": 7.2
           },
           {
-           "nombre": "Javier Chiralt Perez",
+           "nombre": "Javier Chiralt",
            "puntos": 30,
            "hcp": 9.7
           }
@@ -2408,7 +2408,7 @@
           },
           {
            "jugadores": [
-            "Alvaro Aguirre Rodriguez"
+            "Alvaro Aguirre"
            ]
           }
          ],
@@ -2426,7 +2426,7 @@
           },
           {
            "jugadores": [
-            "Angel Hernandez Rilova"
+            "Angel Hernandez"
            ]
           }
          ],
@@ -2445,8 +2445,8 @@
           },
           {
            "jugadores": [
-            "Javier Chiralt Perez",
-            "Pablo Enrique Gonzalez Ramirez"
+            "Javier Chiralt",
+            "Enrique Gonzalez R"
            ]
           }
          ],
@@ -2465,8 +2465,8 @@
           },
           {
            "jugadores": [
-            "Julio Enrique Gonzalez Salvador",
-            "Francisco Javier Lopez Gullón"
+            "J. Enrique Gonzalez",
+            "Javier Lopez Gullón"
            ]
           }
          ],
@@ -3105,7 +3105,7 @@
           },
           {
            "jugadores": [
-            "Ignacio González Salvador"
+            "Nacho Gonzalez"
            ]
           }
          ],
@@ -3123,7 +3123,7 @@
           },
           {
            "jugadores": [
-            "Ignacio Casas Martín"
+            "Nacho Casas"
            ]
           }
          ],
@@ -3142,8 +3142,8 @@
           },
           {
            "jugadores": [
-            "Alfonso Hidalgo Lopez de Ayala",
-            "Ignacio Cadarso Amador"
+            "Alfonso Hidalgo",
+            "Ignacio Cadarso"
            ]
           }
          ],
@@ -3162,8 +3162,8 @@
           },
           {
            "jugadores": [
-            "David Sequera Merino",
-            "Javier Cervera Rodriguez"
+            "David Sequera",
+            "Javier Cervera"
            ]
           }
          ],
@@ -3920,8 +3920,8 @@
           },
           {
            "jugadores": [
-            "Alvaro Aguirre Rodriguez",
-            "Javier Chiralt Perez"
+            "Alvaro Aguirre",
+            "Javier Chiralt"
            ]
           }
          ],
@@ -3940,8 +3940,8 @@
           },
           {
            "jugadores": [
-            "David Sequera Merino",
-            "Javier Cervera Rodriguez"
+            "David Sequera",
+            "Javier Cervera"
            ]
           }
          ],
@@ -3959,7 +3959,7 @@
           },
           {
            "jugadores": [
-            "Ignacio González Salvador"
+            "Nacho Gonzalez"
            ]
           }
          ],
@@ -3977,7 +3977,7 @@
           },
           {
            "jugadores": [
-            "Ignacio Cadarso Amador"
+            "Ignacio Cadarso"
            ]
           }
          ],
@@ -4169,22 +4169,22 @@
          "puntos": 102,
          "jugadores": [
           {
-           "nombre": "Javier Cervera Rodriguez",
+           "nombre": "Javier Cervera",
            "puntos": 33,
            "hcp": 17.1
           },
           {
-           "nombre": "David Sequera Merino",
+           "nombre": "David Sequera",
            "puntos": 28,
            "hcp": 10.4
           },
           {
-           "nombre": "Alvaro Aguirre Rodriguez",
+           "nombre": "Alvaro Aguirre",
            "puntos": 36,
            "hcp": 7.1
           },
           {
-           "nombre": "Javier Chiralt Perez",
+           "nombre": "Javier Chiralt",
            "puntos": 33,
            "hcp": 11.1
           }
