@@ -749,8 +749,8 @@
          "ups": 11
         }
        ],
-       "estado": "sinActa",
-       "nota": "Sin acta publicada: la alineación sale de la hoja de salidas de NextCaddy (agrupación 3), pero no el resultado de cada partido. El 2-2 y los ups, del cuadro oficial de la Federación.",
+       "estado": "jugado",
+       "nota": "Sin acta publicada: la alineación sale de la hoja de salidas de NextCaddy (agrupación 3) y quién ganó cada partido, de Álvaro Aguirre (2026-12-25); los márgenes no se recuerdan. El 2-2 y los ups, del cuadro oficial de la Federación.",
        "partidos": [
         {
          "orden": 1,
@@ -767,9 +767,8 @@
            ]
           }
          ],
-         "ganador": null,
-         "margen": null,
-         "sinResultado": true
+         "ganador": 0,
+         "margen": null
         },
         {
          "orden": 2,
@@ -786,9 +785,8 @@
            ]
           }
          ],
-         "ganador": null,
-         "margen": null,
-         "sinResultado": true
+         "ganador": 1,
+         "margen": null
         },
         {
          "orden": 3,
@@ -807,9 +805,8 @@
            ]
           }
          ],
-         "ganador": null,
-         "margen": null,
-         "sinResultado": true
+         "ganador": 1,
+         "margen": null
         },
         {
          "orden": 4,
@@ -828,9 +825,8 @@
            ]
           }
          ],
-         "ganador": null,
-         "margen": null,
-         "sinResultado": true
+         "ganador": 0,
+         "margen": null
         }
        ],
        "acta": "docs/fuentes/csc-2025/agrupaciones/ag3-54010119_csc_0916_horarios_montealvar_1_hoja.pdf"
