@@ -1,0 +1,6518 @@
+{
+ "temporada": 2023,
+ "fuentes": [
+  "docs/fuentes/rfgm-csc/2023-07-circular-de-clubes-sin-campo-2023.pdf",
+  "docs/fuentes/rfgm-csc/2023-circuito-anexo-circular-liga-de-clubes-sin-campo.pdf",
+  "docs/fuentes/rfgm-csc/2023-57-campeonato-de-madrid-de-clubes-sin-campo-2023.pdf",
+  "docs/fuentes/rfgm-csc/2023-circuito-calendario-clubes-sin-campo-2023.pdf",
+  "docs/fuentes/rfgm-csc/2023-circuito-calendario-de-enfrentamientos-match-play-liga-entre-semana.pdf",
+  "docs/fuentes/rfgm-csc/2023-circuito-ranking-de-clubes-sin-campo-entre-semana.pdf",
+  "docs/fuentes/rfgm-csc/2023-circuito-ranking-de-clubes-sin-campo-fin-de-semana.pdf",
+  "docs/fuentes/rfgm-csc/2023-circuito-resultados-match-play-liga-entre-semana.pdf",
+  "docs/fuentes/rfgm-csc/2023-circuito-resultados-match-play-liga-fin-de-semana.pdf",
+  "docs/fuentes/rfgm-csc/2023-circuito-actas-la-faisanera-8-junio-es.pdf",
+  "docs/fuentes/rfgm-csc/2023-circuito-actas-torrejon-6-julio-es.pdf",
+  "docs/fuentes/csc-2023/51649-actas_la_dehesa_web.pdf",
+  "docs/fuentes/rfgm-csc/2023-circuito-actas-layos-24-junio-fs.pdf",
+  "docs/fuentes/rfgm-csc/2023-circuito-actas-cabanillas-9-julio-fs.pdf",
+  "docs/fuentes/csc-2023/51625-actas_el_fresnillo_web.pdf",
+  "docs/fuentes/nextcaddy-csc-2023.json",
+  "docs/fuentes/csc-2023/50209-060515264298.pdf.pdf",
+  "docs/fuentes/csc-2023/53003-enfrentamientos_villaitana_-_clasificaciones_finales.pdf"
+ ],
+ "notas": [
+  "Liga de entre semana: solo se inscribieron 13 clubes, así que el anexo a la circular cambió la fase match play: pasaron 12, en 3 grupos de 4, y a la final fueron los tres primeros de grupo y el mejor segundo (Los Lunes al Golf, marcado con ** en la tabla de resultados).",
+  "Fase por puntos: NextCaddy solo tiene clasificación (con jugadores) de Montealvar 08/03 (entre semana) y El Fresnillo 04/06 (fin de semana). De las otras cuatro jornadas solo hay los puntos por club que trae el ranking de la Federación (en «parciales» de la general); por eso van con la clasificación vacía.",
+  "La segunda prueba de entre semana (El Encín) figura el 13/04 en el calendario y en una ficha de NextCaddy, pero el ranking la pone el 10/05, que es la fecha de otra ficha de NextCaddy («Torneo de Clubes sin Campo (entre semana) - El Encín»). Ninguna de las dos tiene datos. Se usa el 10/05.",
+  "Ranking de entre semana: Gentlemen's solo jugó Montealvar y Colmenar Viejo no jugó El Fresnillo (la Federación pone 0). Ranking de fin de semana: Aupa Golf no jugó El Fresnillo (la Federación pone «-», aquí null).",
+  "El Fresnillo 04/06 (fin de semana) sale del PDF de clasificaciones que publicó NextCaddy (con los puntos de cada jugador; el hándicap, de los datos de NextCaddy). Los datos de la ficha de NextCaddy no traen a Arganda (16.º, 134) y ponen en Golf de Golfos a Álvaro Marina Escudero, sin tarjeta, donde el PDF pone a Enrique Pico Burgos, también sin tarjeta; se sigue el PDF. Aupa Golf solo llevó tres jugadores y no tiene resultado de equipo (el PDF los lista sin puesto); no va en la clasificación. El PDF da a Team&Friends y Banco de España el mismo puesto (8.º, 153).",
+  "Los puntos de cada jugador en Montealvar 08/03 (entre semana) y en el Campeonato de Madrid salen de la clasificación individual de NextCaddy. En el Campeonato de Madrid NextCaddy solo trae la clasificación individual de las 7 jugadoras, así que solo ellas llevan puntos.",
+  "Nombres de club unificados: «Ingenieros Industriales» es el que la Federación llama Golf COIIM (o COIIM, COIMM, Colf COIIM); «Somos Octopus» es Octopus Golf en NextCaddy; «Approach y Putt» es Approach&Putt en las tablas de resultados; «Arganda» es Arganda Golf o Club de Golf de Arganda; «Sultanes del Swing» es WAGC Sultanes del Swing; «Golf de Golfos» es C.D.E. Golf de Golfos; «Gentlemen's» es GENTLEMENS; «Galaxia Golf» es GALAXIAGOLF en el Campeonato de Madrid.",
+  "Nombres de jugador: en el texto de las actas se pierden las ligaduras («Mar nez», «Cuar llos», «Se on»); se han restituido con la grafía de NextCaddy cuando el jugador sale allí (p. ej. Mark Andrew Sefton, de Sultanes del Swing, que docs/csc-historico.md escribe «Seton») y con «ti» en el resto. Los nombres en forma «Apellidos, Nombre» se han dado la vuelta. Los de Cuartillos, como en datos/jugadores.json (por licencia).",
+  "Las actas de la fase match play no traen la clasificación de los grupos ni los ups por encuentro: resultado y ups de cada encuentro son los de las tablas de resultados de la Federación. En cuatro encuentros los ups oficiales no cuadran con los márgenes del acta (ver la nota de cada uno); se dejan los oficiales salvo el AEPJG–Putt&Drive de fin de semana, donde la tabla los pone al revés.",
+  "El primer PDF de resultados de NextCaddy (entre semana, tras la jornada 1) ponía los ups de Golf de Golfos–Los Lunes al Golf como 8/1; los siguientes, 1/8, que es lo que da el acta. Se usa 1/8.",
+  "Fase final en Villaitana (16/12/2023, ficha «Superfinal Clubes Sin Campo» de NextCaddy): la única hoja publicada trae dos enfrentamientos por liga, que son las semifinales (la circular reparte semifinales el primer día y final y tercer puesto el segundo). Los cruces no siguen la circular (1.º del grupo 1 contra el del 4 y 2 contra 3): en fin de semana fueron Sultanes del Swing (grupo 4)–Tres Cantos Golf (grupo 3) y Foro 2000 (grupo 1)–Golf de Golfos (grupo 2). La hoja no trae ups. La final y el tercer puesto no están publicados: no se sabe el campeón de ninguna de las dos ligas (en fin de semana la final sería Sultanes del Swing–Foro 2000; en entre semana, AEPJG–Tres Cantos Golf).",
+  "Cuartillos solo jugó la liga de fin de semana: 5.º en la fase por puntos y 3.º del grupo 4 (no pasó a la final). En el Campeonato de Madrid fue 7.º de 19."
+ ],
+ "competiciones": [
+  {
+   "id": "FS",
+   "tipo": "liga",
+   "nombre": "Liga de fin de semana",
+   "circular": "docs/fuentes/rfgm-csc/2023-07-circular-de-clubes-sin-campo-2023.pdf",
+   "reglas": {
+    "limiteHcp": [
+     26.4,
+     30.4
+    ],
+    "pctIndividual": 100,
+    "jugadoresStableford": 6,
+    "partidos": "2 individuales y 2 fourball",
+    "pctFourball": 75,
+    "incomparecencia": "5&4"
+   },
+   "fases": [
+    {
+     "id": "puntos",
+     "tipo": "stableford",
+     "nombre": "Fase por puntos",
+     "pasan": 16,
+     "jornadas": [
+      {
+       "fecha": "2023-03-19",
+       "campo": "Montealvar",
+       "fuente": "docs/fuentes/rfgm-csc/2023-circuito-ranking-de-clubes-sin-campo-fin-de-semana.pdf",
+       "clasificacion": []
+      },
+      {
+       "fecha": "2023-04-23",
+       "campo": "La Faisanera",
+       "fuente": "docs/fuentes/rfgm-csc/2023-circuito-ranking-de-clubes-sin-campo-fin-de-semana.pdf",
+       "clasificacion": []
+      },
+      {
+       "fecha": "2023-06-04",
+       "campo": "El Fresnillo",
+       "fuente": "docs/fuentes/csc-2023/50209-060515264298.pdf.pdf",
+       "clasificacion": [
+        {
+         "puesto": 1,
+         "club": "Ingenieros de Caminos",
+         "puntos": 168,
+         "jugadores": [
+          {
+           "nombre": "Manuel Muelas Peña",
+           "puntos": 34,
+           "hcp": 5.6
+          },
+          {
+           "nombre": "Felix Sancho Colmenarejo",
+           "puntos": 35,
+           "hcp": 9.7
+          },
+          {
+           "nombre": "Miguel Torres Paredes",
+           "puntos": 31,
+           "hcp": 13.8
+          },
+          {
+           "nombre": "Ignacio Marti De Claver",
+           "puntos": 41,
+           "hcp": 14.9
+          },
+          {
+           "nombre": "Gregorio Ortega Castro",
+           "puntos": 10,
+           "hcp": 16.7
+          },
+          {
+           "nombre": "Fernando Alvarez Bermejo",
+           "puntos": 27,
+           "hcp": 16.9
+          }
+         ]
+        },
+        {
+         "puesto": 2,
+         "club": "Tres Cantos Golf",
+         "puntos": 161,
+         "jugadores": [
+          {
+           "nombre": "Jose Jaime Ruz Martinez",
+           "puntos": 28,
+           "hcp": 12.7
+          },
+          {
+           "nombre": "Alfonso Lopez Del Pozo",
+           "puntos": 27,
+           "hcp": 15.0
+          },
+          {
+           "nombre": "Fernando Vila De Muñoa",
+           "puntos": 36,
+           "hcp": 15.3
+          },
+          {
+           "nombre": "Alvaro Aspas Moreno",
+           "puntos": 40,
+           "hcp": 16.2
+          },
+          {
+           "nombre": "Carlos Gomez Barrero",
+           "puntos": 29,
+           "hcp": 17.2
+          },
+          {
+           "nombre": "Manuel Diaz Vega",
+           "puntos": 28,
+           "hcp": 19.7
+          }
+         ]
+        },
+        {
+         "puesto": 3,
+         "club": "AEPJG",
+         "puntos": 160,
+         "jugadores": [
+          {
+           "nombre": "Tomas Muñoz Montijano",
+           "puntos": 22,
+           "hcp": 8.3
+          },
+          {
+           "nombre": "Ignacio Visiers Echeveste",
+           "puntos": 36,
+           "hcp": 12.2
+          },
+          {
+           "nombre": "Jesus Pastor Camacho",
+           "puntos": 23,
+           "hcp": 13.7
+          },
+          {
+           "nombre": "Oscar Carreira Perez",
+           "puntos": 36,
+           "hcp": 18.4
+          },
+          {
+           "nombre": "Jose Maria Sanjurjo Rubio",
+           "puntos": 32,
+           "hcp": 23.5
+          },
+          {
+           "nombre": "Alfonso Gutierrez De Teran Gonzalez",
+           "puntos": 33,
+           "hcp": 24.1
+          }
+         ]
+        },
+        {
+         "puesto": 4,
+         "club": "Sultanes del Swing",
+         "puntos": 158,
+         "jugadores": [
+          {
+           "nombre": "Miguel Angel Aguilera Rivas",
+           "puntos": 32,
+           "hcp": 6.3
+          },
+          {
+           "nombre": "Mark Andrew Sefton",
+           "puntos": 34,
+           "hcp": 6.5
+          },
+          {
+           "nombre": "Borja Lopez Fondevila",
+           "puntos": 27,
+           "hcp": 8.6
+          },
+          {
+           "nombre": "David Pozo Ortega",
+           "puntos": 26,
+           "hcp": 9.8
+          },
+          {
+           "nombre": "Fernando Ruiz Morales",
+           "puntos": 36,
+           "hcp": 12.6
+          },
+          {
+           "nombre": "Andres Daganzo Adan",
+           "puntos": 29,
+           "hcp": 21.6
+          }
+         ]
+        },
+        {
+         "puesto": 5,
+         "club": "Cuartillos",
+         "puntos": 157,
+         "jugadores": [
+          {
+           "nombre": "Nacho Gonzalez",
+           "puntos": 34,
+           "hcp": 6.3
+          },
+          {
+           "nombre": "Alvaro Aguirre",
+           "puntos": 38,
+           "hcp": 6.4
+          },
+          {
+           "nombre": "David Sequera",
+           "puntos": 17,
+           "hcp": 11.4
+          },
+          {
+           "nombre": "Francisco Alvarez",
+           "puntos": 21,
+           "hcp": 14.6
+          },
+          {
+           "nombre": "J. Enrique Gonzalez",
+           "puntos": 36,
+           "hcp": 17.9
+          },
+          {
+           "nombre": "Jesus Touceda",
+           "puntos": 28,
+           "hcp": 23.2
+          }
+         ]
+        },
+        {
+         "puesto": 6,
+         "club": "Foro 2000",
+         "puntos": 155,
+         "jugadores": [
+          {
+           "nombre": "Antonio Aboy Sáez",
+           "puntos": 32,
+           "hcp": 6.3
+          },
+          {
+           "nombre": "Cristian Camiña Montes",
+           "puntos": 30,
+           "hcp": 6.6
+          },
+          {
+           "nombre": "Daniel Hernan Cristobal",
+           "puntos": 32,
+           "hcp": 9.3
+          },
+          {
+           "nombre": "Julian De Lago Lopez",
+           "puntos": 31,
+           "hcp": 9.9
+          },
+          {
+           "nombre": "Antonio Saguar Fernandez",
+           "puntos": 28,
+           "hcp": 12.8
+          },
+          {
+           "nombre": "David De Mingo De Miguel",
+           "puntos": 30,
+           "hcp": 15.2
+          }
+         ]
+        },
+        {
+         "puesto": 7,
+         "club": "Golf Getafe",
+         "puntos": 154,
+         "jugadores": [
+          {
+           "nombre": "Jose Angel Rubio Ramiro",
+           "puntos": 35,
+           "hcp": 10.2
+          },
+          {
+           "nombre": "Jose Manuel Gonzalez Civicos",
+           "puntos": 26,
+           "hcp": 13.0
+          },
+          {
+           "nombre": "Jose Antonio Cordoba Simon",
+           "puntos": 24,
+           "hcp": 14.4
+          },
+          {
+           "nombre": "Javier Lopez Garcia",
+           "puntos": 22,
+           "hcp": 18.0
+          },
+          {
+           "nombre": "Sergio Celada Elorz",
+           "puntos": 37,
+           "hcp": 19.4
+          },
+          {
+           "nombre": "Jose David Rodriguez Diaz",
+           "puntos": 32,
+           "hcp": 22.1
+          }
+         ]
+        },
+        {
+         "puesto": 8,
+         "club": "Team&Friends",
+         "puntos": 153,
+         "jugadores": [
+          {
+           "nombre": "Victor Manuel Moreno Perez",
+           "puntos": 29,
+           "hcp": 11.2
+          },
+          {
+           "nombre": "Jose Ramon Laorden Pacheco",
+           "puntos": 32,
+           "hcp": 14.4
+          },
+          {
+           "nombre": "Ignacio Oviedo Delgado",
+           "puntos": 30,
+           "hcp": 14.4
+          },
+          {
+           "nombre": "Juan Sanagustin Rapun",
+           "puntos": 30,
+           "hcp": 15.1
+          },
+          {
+           "nombre": "Jorge Barrera Cordero",
+           "puntos": 32,
+           "hcp": 19.7
+          },
+          {
+           "nombre": "Fernando Manuel Falero Mendez",
+           "puntos": 24,
+           "hcp": 23.5
+          }
+         ]
+        },
+        {
+         "puesto": 8,
+         "club": "Banco de España",
+         "puntos": 153,
+         "jugadores": [
+          {
+           "nombre": "Alex Barra Morris",
+           "puntos": 34,
+           "hcp": 6.8
+          },
+          {
+           "nombre": "David Barra Rodriguez",
+           "puntos": 33,
+           "hcp": 14.4
+          },
+          {
+           "nombre": "Javier Cavanillas Fernandez",
+           "puntos": 28,
+           "hcp": 18.3
+          },
+          {
+           "nombre": "Javier De La Mata Peña",
+           "puntos": 28,
+           "hcp": 18.0
+          },
+          {
+           "nombre": "David Del Vado Cerrillo",
+           "puntos": 21,
+           "hcp": 26.6
+          },
+          {
+           "nombre": "Lucas Garcia Calvo",
+           "puntos": 30,
+           "hcp": 27.0
+          }
+         ]
+        },
+        {
+         "puesto": 10,
+         "club": "Approach y Putt",
+         "puntos": 152,
+         "jugadores": [
+          {
+           "nombre": "Antonio De Andres Labrandero",
+           "puntos": 30,
+           "hcp": 7.3
+          },
+          {
+           "nombre": "Alvaro Sanz Alvarez",
+           "puntos": 29,
+           "hcp": 11.4
+          },
+          {
+           "nombre": "David Duran Perez",
+           "puntos": 32,
+           "hcp": 12.6
+          },
+          {
+           "nombre": "Francisco Jose Sastre Gutierrez",
+           "puntos": 30,
+           "hcp": 13.3
+          },
+          {
+           "nombre": "Luis Miguel Castaño Nuñez",
+           "puntos": 22,
+           "hcp": 14.8
+          },
+          {
+           "nombre": "Oscar Diaz Garcia",
+           "puntos": 31,
+           "hcp": 24.7
+          }
+         ]
+        },
+        {
+         "puesto": 11,
+         "club": "Somos Octopus",
+         "puntos": 143,
+         "jugadores": [
+          {
+           "nombre": "Santiago Morales Portillo",
+           "puntos": 37,
+           "hcp": 17.0
+          },
+          {
+           "nombre": "Juan Gallardo Vila",
+           "puntos": 22,
+           "hcp": 18.4
+          },
+          {
+           "nombre": "David Sancha Ramirez",
+           "puntos": 23,
+           "hcp": 18.9
+          },
+          {
+           "nombre": "Jaime Arribas Gomez",
+           "puntos": 33,
+           "hcp": 23.6
+          },
+          {
+           "nombre": "Jose Asensio Estevez",
+           "puntos": 15,
+           "hcp": 26.0
+          },
+          {
+           "nombre": "Manuel Salas Serna",
+           "puntos": 28,
+           "hcp": 27.1
+          }
+         ]
+        },
+        {
+         "puesto": 12,
+         "club": "Putt&Drive",
+         "puntos": 142,
+         "jugadores": [
+          {
+           "nombre": "Fernando Chaparro Reboredo",
+           "puntos": 26,
+           "hcp": 9.6
+          },
+          {
+           "nombre": "Manuel Rodriguez Nuñez",
+           "puntos": 24,
+           "hcp": 11.2
+          },
+          {
+           "nombre": "Francisco Herencias Lopez",
+           "puntos": 29,
+           "hcp": 20.0
+          },
+          {
+           "nombre": "David Escudero Carmona",
+           "puntos": 28,
+           "hcp": 22.6
+          },
+          {
+           "nombre": "Alvaro Santacruz Sanchez",
+           "puntos": 32,
+           "hcp": 24.2
+          },
+          {
+           "nombre": "Ignacio Yaguez Perez",
+           "puntos": 27,
+           "hcp": 27.8
+          }
+         ]
+        },
+        {
+         "puesto": 12,
+         "club": "Ingenieros Industriales",
+         "puntos": 142,
+         "jugadores": [
+          {
+           "nombre": "Enrique Lorente Ramos",
+           "puntos": 33,
+           "hcp": 20.3
+          },
+          {
+           "nombre": "Javier Duran Barieraud",
+           "puntos": 14,
+           "hcp": 21.1
+          },
+          {
+           "nombre": "Leyre Peñalba Balbontin",
+           "puntos": 33,
+           "hcp": 22.7
+          },
+          {
+           "nombre": "Luis Alberto Dominguez Escauriaza",
+           "puntos": 27,
+           "hcp": 26.5
+          },
+          {
+           "nombre": "Pablo Garayalde Lopez",
+           "puntos": 27,
+           "hcp": 29.0
+          },
+          {
+           "nombre": "Pablo Andina De La Fuente",
+           "puntos": 22,
+           "hcp": 30.8
+          }
+         ]
+        },
+        {
+         "puesto": 14,
+         "club": "Colmenar Viejo",
+         "puntos": 140,
+         "jugadores": [
+          {
+           "nombre": "Victor Garcia Boza",
+           "hcp": 14.4
+          },
+          {
+           "nombre": "Pawel Zygmunt Orlowski Orlowski",
+           "puntos": 24,
+           "hcp": 14.9
+          },
+          {
+           "nombre": "Javier Perez Garcia",
+           "puntos": 26,
+           "hcp": 18.8
+          },
+          {
+           "nombre": "Arturo Alonso Moreno",
+           "puntos": 25,
+           "hcp": 20.9
+          },
+          {
+           "nombre": "Pedro Garcia Comendador",
+           "puntos": 27,
+           "hcp": 29.8
+          },
+          {
+           "nombre": "Alberto Llorente Carabaño",
+           "puntos": 38,
+           "hcp": 32.1
+          }
+         ]
+        },
+        {
+         "puesto": 15,
+         "club": "Galaxia Golf",
+         "puntos": 138,
+         "jugadores": [
+          {
+           "nombre": "Daniel Perez Lopez-Brea",
+           "puntos": 27,
+           "hcp": 5.8
+          },
+          {
+           "nombre": "David Crego Garrido",
+           "puntos": 32,
+           "hcp": 9.2
+          },
+          {
+           "nombre": "Angel Luis Jimeno Zaragoza",
+           "puntos": 27,
+           "hcp": 10.4
+          },
+          {
+           "nombre": "Daniel Oroz Suarez",
+           "puntos": 21,
+           "hcp": 12.0
+          },
+          {
+           "nombre": "Guillermo Uribe Pons",
+           "puntos": 26,
+           "hcp": 14.3
+          },
+          {
+           "nombre": "Macarena Garcia De Castro Ruiz De Velasco",
+           "puntos": 26,
+           "hcp": 18.2
+          }
+         ]
+        },
+        {
+         "puesto": 16,
+         "club": "Arganda",
+         "puntos": 134,
+         "jugadores": [
+          {
+           "nombre": "Jose Ignacio Alonso Calzada",
+           "puntos": 28,
+           "hcp": 13.5
+          },
+          {
+           "nombre": "Jose Maria Grueso Sanchez"
+          },
+          {
+           "nombre": "Julian Bellisco Gonzalez",
+           "puntos": 25,
+           "hcp": 16.9
+          },
+          {
+           "nombre": "Juan Carlos Ruiz Morales",
+           "puntos": 31,
+           "hcp": 17.1
+          },
+          {
+           "nombre": "Pedro Esteras Bustos",
+           "puntos": 23,
+           "hcp": 23.2
+          },
+          {
+           "nombre": "Silvia Calvo Entio",
+           "puntos": 27,
+           "hcp": 29.2
+          }
+         ]
+        },
+        {
+         "puesto": 17,
+         "club": "Golf de Golfos",
+         "puntos": 131,
+         "jugadores": [
+          {
+           "nombre": "Enrique Pico Burgos"
+          },
+          {
+           "nombre": "Mariano Velasco Fernandez",
+           "puntos": 27,
+           "hcp": 13.2
+          },
+          {
+           "nombre": "Gabriel Garcia Lopez",
+           "puntos": 28,
+           "hcp": 16.0
+          },
+          {
+           "nombre": "Oscar Lopez De Pablos",
+           "puntos": 27,
+           "hcp": 19.2
+          },
+          {
+           "nombre": "Alfonso Jose Piña Huidobro",
+           "puntos": 24,
+           "hcp": 20.4
+          },
+          {
+           "nombre": "Julian Morcillo Moreno",
+           "puntos": 25,
+           "hcp": 24.2
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "clasificacion": [
+      {
+       "puesto": 1,
+       "club": "Banco de España",
+       "puntos": 500,
+       "parciales": [
+        182,
+        165,
+        153
+       ]
+      },
+      {
+       "puesto": 2,
+       "club": "AEPJG",
+       "puntos": 498,
+       "parciales": [
+        179,
+        159,
+        160
+       ]
+      },
+      {
+       "puesto": 3,
+       "club": "Golf Getafe",
+       "puntos": 483,
+       "parciales": [
+        172,
+        157,
+        154
+       ]
+      },
+      {
+       "puesto": 4,
+       "club": "Sultanes del Swing",
+       "puntos": 482,
+       "parciales": [
+        151,
+        173,
+        158
+       ]
+      },
+      {
+       "puesto": 5,
+       "club": "Cuartillos",
+       "puntos": 481,
+       "parciales": [
+        162,
+        162,
+        157
+       ]
+      },
+      {
+       "puesto": 6,
+       "club": "Tres Cantos Golf",
+       "puntos": 480,
+       "parciales": [
+        156,
+        163,
+        161
+       ]
+      },
+      {
+       "puesto": 7,
+       "club": "Approach y Putt",
+       "puntos": 477,
+       "parciales": [
+        165,
+        160,
+        152
+       ]
+      },
+      {
+       "puesto": 8,
+       "club": "Foro 2000",
+       "puntos": 476,
+       "parciales": [
+        153,
+        168,
+        155
+       ]
+      },
+      {
+       "puesto": 9,
+       "club": "Arganda",
+       "puntos": 467,
+       "parciales": [
+        165,
+        168,
+        134
+       ]
+      },
+      {
+       "puesto": 10,
+       "club": "Team&Friends",
+       "puntos": 460,
+       "parciales": [
+        156,
+        151,
+        153
+       ]
+      },
+      {
+       "puesto": 11,
+       "club": "Putt&Drive",
+       "puntos": 456,
+       "parciales": [
+        153,
+        161,
+        142
+       ]
+      },
+      {
+       "puesto": 12,
+       "club": "Galaxia Golf",
+       "puntos": 452,
+       "parciales": [
+        146,
+        168,
+        138
+       ]
+      },
+      {
+       "puesto": 13,
+       "club": "Somos Octopus",
+       "puntos": 444,
+       "parciales": [
+        145,
+        156,
+        143
+       ]
+      },
+      {
+       "puesto": 14,
+       "club": "Ingenieros de Caminos",
+       "puntos": 443,
+       "parciales": [
+        151,
+        124,
+        168
+       ]
+      },
+      {
+       "puesto": 15,
+       "club": "Golf de Golfos",
+       "puntos": 442,
+       "parciales": [
+        136,
+        175,
+        131
+       ]
+      },
+      {
+       "puesto": 16,
+       "club": "Colmenar Viejo",
+       "puntos": 439,
+       "parciales": [
+        143,
+        156,
+        140
+       ]
+      },
+      {
+       "puesto": 17,
+       "club": "Ingenieros Industriales",
+       "puntos": 414,
+       "parciales": [
+        114,
+        158,
+        142
+       ]
+      },
+      {
+       "puesto": 18,
+       "club": "Aupa Golf",
+       "puntos": 295,
+       "parciales": [
+        148,
+        147,
+        null
+       ]
+      }
+     ]
+    },
+    {
+     "id": "grupos",
+     "tipo": "grupos",
+     "nombre": "Fase match play",
+     "pasan": "primero de cada grupo",
+     "grupos": [
+      {
+       "id": "g1",
+       "nombre": "Grupo 1",
+       "clubes": [
+        "Banco de España",
+        "Foro 2000",
+        "Galaxia Golf",
+        "Colmenar Viejo"
+       ]
+      },
+      {
+       "id": "g2",
+       "nombre": "Grupo 2",
+       "clubes": [
+        "AEPJG",
+        "Approach y Putt",
+        "Putt&Drive",
+        "Golf de Golfos"
+       ]
+      },
+      {
+       "id": "g3",
+       "nombre": "Grupo 3",
+       "clubes": [
+        "Golf Getafe",
+        "Tres Cantos Golf",
+        "Team&Friends",
+        "Ingenieros de Caminos"
+       ]
+      },
+      {
+       "id": "g4",
+       "nombre": "Grupo 4",
+       "clubes": [
+        "Sultanes del Swing",
+        "Cuartillos",
+        "Arganda",
+        "Somos Octopus"
+       ]
+      }
+     ],
+     "encuentros": [
+      {
+       "id": "2023-FS-g1-1",
+       "grupo": "g1",
+       "jornada": 1,
+       "fecha": "2023-06-24",
+       "campo": "Layos",
+       "equipos": [
+        {
+         "club": "Banco de España",
+         "puntos": 4,
+         "ups": 14
+        },
+        {
+         "club": "Colmenar Viejo",
+         "puntos": 0,
+         "ups": 0
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-layos-24-junio-fs.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Jesús Machín Calle"
+           ]
+          },
+          {
+           "jugadores": [
+            "Pawel Zigmunt Orlowski Orlowski"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "4/3"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Francisco Javier de la Mata Peña"
+           ]
+          },
+          {
+           "jugadores": [
+            "Alberto Llorente Carabaño"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "1 up"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Alberto Ríos López-Laguna",
+            "Juan Francisco Herrero Olea"
+           ]
+          },
+          {
+           "jugadores": [
+            "Ricardo Majó Checa",
+            "Miguel Ángel Diego Alonso"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "4/3"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Arturo Antón Cebrecos",
+            "Alberto Sanchez Mazarro"
+           ]
+          },
+          {
+           "jugadores": []
+          }
+         ],
+         "ganador": 0,
+         "margen": "5/4",
+         "nota": "incomparecencia"
+        }
+       ],
+       "nota": "Colmenar Viejo no presentó pareja en el segundo fourball (perdido 5/4)."
+      },
+      {
+       "id": "2023-FS-g1-2",
+       "grupo": "g1",
+       "jornada": 1,
+       "fecha": "2023-06-24",
+       "campo": "Layos",
+       "equipos": [
+        {
+         "club": "Foro 2000",
+         "puntos": 3,
+         "ups": 7
+        },
+        {
+         "club": "Galaxia Golf",
+         "puntos": 1,
+         "ups": 5
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-layos-24-junio-fs.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Rubén Sánchez Diaz"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jesus Borjas Astorga"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2/1"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "José Luis Saguar Fernández"
+           ]
+          },
+          {
+           "jugadores": [
+            "Antonio Antelo Cano"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3/2"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Cristian Carmiña Montes",
+            "Álvaro López Montaña"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Vicente Albert Reig",
+            "Daniel Pérez López-Brea"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2 up"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Marcos Regidor Gil",
+            "José Ropero Poliz"
+           ]
+          },
+          {
+           "jugadores": [
+            "Daniel Oroz Suarez",
+            "Antonio Javier Lancho Nogal"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "5/4"
+        }
+       ]
+      },
+      {
+       "id": "2023-FS-g1-3",
+       "grupo": "g1",
+       "jornada": 2,
+       "fecha": "2023-07-09",
+       "campo": "Cabanillas",
+       "equipos": [
+        {
+         "club": "Banco de España",
+         "puntos": 3,
+         "ups": 7
+        },
+        {
+         "club": "Galaxia Golf",
+         "puntos": 1,
+         "ups": 3
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-cabanillas-9-julio-fs.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Jesus Machin Calle"
+           ]
+          },
+          {
+           "jugadores": [
+            "Rodrigo Martinez Carvajal"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "3/1"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Florencio Martinez Moriano"
+           ]
+          },
+          {
+           "jugadores": [
+            "Angel Luis Jimeno Zaragoza"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3/1"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Alex Barra Morris",
+            "David Barra Rodriguez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Vicente Albert Reig",
+            "Daniel Perez Lopez-Brea"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "1 up"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Ramon Rodriguez Ramos",
+            "Javier De La Mata Peña"
+           ]
+          },
+          {
+           "jugadores": [
+            "Antonio Antelo Cano",
+            "Julio Domingo Garcia Bernal"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3/2"
+        }
+       ]
+      },
+      {
+       "id": "2023-FS-g1-4",
+       "grupo": "g1",
+       "jornada": 2,
+       "fecha": "2023-07-09",
+       "campo": "Cabanillas",
+       "equipos": [
+        {
+         "club": "Foro 2000",
+         "puntos": 4,
+         "ups": 22
+        },
+        {
+         "club": "Colmenar Viejo",
+         "puntos": 0,
+         "ups": 0
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-cabanillas-9-julio-fs.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Daniel Hernan Cristobal"
+           ]
+          },
+          {
+           "jugadores": [
+            "Juan Maria Jimenez Acevedo"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "7/6"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Roberto Canzobre Rodriguez"
+           ]
+          },
+          {
+           "jugadores": []
+          }
+         ],
+         "ganador": 0,
+         "margen": "5/4",
+         "nota": "incomparecencia"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Cristian Camiña Montes",
+            "Antonio Saguar Fernandez"
+           ]
+          },
+          {
+           "jugadores": []
+          }
+         ],
+         "ganador": 0,
+         "margen": "5/4",
+         "nota": "incomparecencia"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "David Lopez Gallardo",
+            "Mario Torices Fernandez"
+           ]
+          },
+          {
+           "jugadores": []
+          }
+         ],
+         "ganador": 0,
+         "margen": "5/4",
+         "nota": "incomparecencia"
+        }
+       ],
+       "nota": "Colmenar Viejo solo presentó un jugador (primer individual); el resto de partidos, perdidos 5/4 por incomparecencia."
+      },
+      {
+       "id": "2023-FS-g1-5",
+       "grupo": "g1",
+       "jornada": 3,
+       "fecha": "2023-09-16",
+       "campo": "El Fresnillo",
+       "equipos": [
+        {
+         "club": "Banco de España",
+         "puntos": 1,
+         "ups": 1
+        },
+        {
+         "club": "Foro 2000",
+         "puntos": 3,
+         "ups": 7
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2023/51625-actas_el_fresnillo_web.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Javier De La Mata Peña"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Luis Saguar Fernandez"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "2&1"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Arturo Anton Cebrecos"
+           ]
+          },
+          {
+           "jugadores": [
+            "Julian De Lago Lopez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "1 up"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Ramon Rodriguez Ramos",
+            "Mariano Posadas Jimenez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Antonio Montes Alonso",
+            "David Gorroño Ruiz"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "2&1"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Alex Barra Morris",
+            "David Barra Rodriguez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jesper Schou",
+            "Mario Torices Fernandez"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "2&1"
+        }
+       ],
+       "nota": "Ups oficiales 1-7; los márgenes del acta (2&1, 1 up, 2&1 y 2&1) suman 1-6."
+      },
+      {
+       "id": "2023-FS-g1-6",
+       "grupo": "g1",
+       "jornada": 3,
+       "fecha": "2023-09-16",
+       "campo": "El Fresnillo",
+       "equipos": [
+        {
+         "club": "Galaxia Golf",
+         "puntos": 4,
+         "ups": 20
+        },
+        {
+         "club": "Colmenar Viejo",
+         "puntos": 0,
+         "ups": 0
+        }
+       ],
+       "estado": "sinActa",
+       "nota": "No hay acta: falta en el PDF de actas de El Fresnillo que publicó NextCaddy (trae los otros siete enfrentamientos). Los 20 ups equivalen a cuatro partidos ganados 5&4, lo que cuadraría con una incomparecencia de Colmenar Viejo, pero no consta."
+      },
+      {
+       "id": "2023-FS-g2-1",
+       "grupo": "g2",
+       "jornada": 1,
+       "fecha": "2023-06-24",
+       "campo": "Layos",
+       "equipos": [
+        {
+         "club": "AEPJG",
+         "puntos": 1.5,
+         "ups": 1
+        },
+        {
+         "club": "Golf de Golfos",
+         "puntos": 2.5,
+         "ups": 6
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-layos-24-junio-fs.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Cresecencio Argueso Muñoz"
+           ]
+          },
+          {
+           "jugadores": [
+            "Juan Manuel Blazquez Artola"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "1 up"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Mario Vazquez Díaz"
+           ]
+          },
+          {
+           "jugadores": [
+            "Gabriel García López"
+           ]
+          }
+         ],
+         "ganador": null,
+         "margen": "A/S"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Jesús Pastor Camacho",
+            "Laureano Suarez del Canto"
+           ]
+          },
+          {
+           "jugadores": [
+            "Antonio Pascual de la Concepción",
+            "Cesar Roch Vergara"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "1 up"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Mario Díaz Camacho",
+            "Jose María Sanjurjo"
+           ]
+          },
+          {
+           "jugadores": [
+            "Alfonso Jose Piña Huidobro",
+            "Julian Morcillo Moreno"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "5/4"
+        }
+       ]
+      },
+      {
+       "id": "2023-FS-g2-2",
+       "grupo": "g2",
+       "jornada": 1,
+       "fecha": "2023-06-24",
+       "campo": "Layos",
+       "equipos": [
+        {
+         "club": "Approach&Putt",
+         "puntos": 2,
+         "ups": 8
+        },
+        {
+         "club": "Putt&Drive",
+         "puntos": 2,
+         "ups": 7
+        }
+       ],
+       "estado": "sinActa"
+      },
+      {
+       "id": "2023-FS-g2-3",
+       "grupo": "g2",
+       "jornada": 2,
+       "fecha": "2023-07-09",
+       "campo": "Cabanillas",
+       "equipos": [
+        {
+         "club": "AEPJG",
+         "puntos": 0.5,
+         "ups": 0
+        },
+        {
+         "club": "Putt&Drive",
+         "puntos": 3.5,
+         "ups": 13
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-cabanillas-9-julio-fs.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Tomas Muñoz Montijano"
+           ]
+          },
+          {
+           "jugadores": [
+            "Marcos Al Filgueira Garcia"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "7/5"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Crescencio Argüeso Muñoz"
+           ]
+          },
+          {
+           "jugadores": [
+            "Cristina Lopez Diaz"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "3/2"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Mario Vazquez Diaz",
+            "Mario Diaz Camacho"
+           ]
+          },
+          {
+           "jugadores": [
+            "Alberto Ruiz Lopez",
+            "Patricia Largo Maluenda"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "3/1"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Jesus Pastor Camacho",
+            "Laureano Suarez Del Canto"
+           ]
+          },
+          {
+           "jugadores": [
+            "David Gonzalez Garcia",
+            "Francisco Herencias Lopez"
+           ]
+          }
+         ],
+         "ganador": null,
+         "margen": "A/S"
+        }
+       ],
+       "nota": "La tabla de resultados de la Federación pone los ups como 13/0 (al revés): el acta da los cuatro partidos a Putt&Drive o empatados (7/5, 3/2, 3/1 y A/S), 0-13."
+      },
+      {
+       "id": "2023-FS-g2-4",
+       "grupo": "g2",
+       "jornada": 2,
+       "fecha": "2023-07-09",
+       "campo": "Cabanillas",
+       "equipos": [
+        {
+         "club": "Approach&Putt",
+         "puntos": 1,
+         "ups": 3
+        },
+        {
+         "club": "Golf de Golfos",
+         "puntos": 3,
+         "ups": 11
+        }
+       ],
+       "estado": "sinActa"
+      },
+      {
+       "id": "2023-FS-g2-5",
+       "grupo": "g2",
+       "jornada": 3,
+       "fecha": "2023-09-16",
+       "campo": "El Fresnillo",
+       "equipos": [
+        {
+         "club": "AEPJG",
+         "puntos": 1,
+         "ups": 0
+        },
+        {
+         "club": "Approach&Putt",
+         "puntos": 3,
+         "ups": 5
+        }
+       ],
+       "estado": "sinActa"
+      },
+      {
+       "id": "2023-FS-g2-6",
+       "grupo": "g2",
+       "jornada": 3,
+       "fecha": "2023-09-16",
+       "campo": "El Fresnillo",
+       "equipos": [
+        {
+         "club": "Putt&Drive",
+         "puntos": 2,
+         "ups": 11
+        },
+        {
+         "club": "Golf de Golfos",
+         "puntos": 2,
+         "ups": 7
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2023/51625-actas_el_fresnillo_web.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Fernando Chaparro Reboredo"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Miguel Hermosel Santos"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "5/4"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Francisco Herencias Lopez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Alfonso Jose Piña Huidobro"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "5/3"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Manuel Rodriguez Nuñez",
+            "David Gonzalez Garcia"
+           ]
+          },
+          {
+           "jugadores": [
+            "Emilio Griño Diaz",
+            "Antonio Pascual De La Concepcion"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "6/5"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Alvaro Santacruz Sanchez",
+            "Ignacio Yaguez Perez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Alvaro Marina Escudero",
+            "Gabriel Garcia Lopez"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "2 up"
+        }
+       ]
+      },
+      {
+       "id": "2023-FS-g3-1",
+       "grupo": "g3",
+       "jornada": 1,
+       "fecha": "2023-06-24",
+       "campo": "Layos",
+       "equipos": [
+        {
+         "club": "Golf Getafe",
+         "puntos": 2,
+         "ups": 6
+        },
+        {
+         "club": "Ingenieros de Caminos",
+         "puntos": 2,
+         "ups": 4
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-layos-24-junio-fs.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Aitana Rubio Sevilla"
+           ]
+          },
+          {
+           "jugadores": [
+            "Manuel Muelas Peña"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "1 up"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Javier López García"
+           ]
+          },
+          {
+           "jugadores": [
+            "Felix Sancho Colmenarejo"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "2/1"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Roberto Córdoba Torrente",
+            "Sergio Celada Elorz"
+           ]
+          },
+          {
+           "jugadores": [
+            "Javier Marcos Cano",
+            "Miguel Torres Paredes"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "2/1"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "José Manuel Gonzalez Civicos",
+            "José David Rodríguez Díaz"
+           ]
+          },
+          {
+           "jugadores": [
+            "Fernando Álvarez Bermejo",
+            "Gregorio Ortega Castro"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "5/3"
+        }
+       ]
+      },
+      {
+       "id": "2023-FS-g3-2",
+       "grupo": "g3",
+       "jornada": 1,
+       "fecha": "2023-06-24",
+       "campo": "Layos",
+       "equipos": [
+        {
+         "club": "Tres Cantos Golf",
+         "puntos": 3.5,
+         "ups": 17
+        },
+        {
+         "club": "Team&Friends",
+         "puntos": 0.5,
+         "ups": 0
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-layos-24-junio-fs.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Ángel Lapido Montalvo"
+           ]
+          },
+          {
+           "jugadores": [
+            "Victor Manuel Moreno Pérez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "8/7"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Juan Jose Yusty"
+           ]
+          },
+          {
+           "jugadores": [
+            "Ismael Fernandez Martin"
+           ]
+          }
+         ],
+         "ganador": null,
+         "margen": "A/S"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Juan Fonfría Aos",
+            "Jose Luis Yus Respaldiza"
+           ]
+          },
+          {
+           "jugadores": [
+            "José Ramón Laorden Pacheco",
+            "Jose Joaquín Robres Escribano"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "6/5"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Fernando Vila de Muñoa",
+            "Manuel Díaz Vega"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jorge Barrera Cordero",
+            "Fernando Falero Méndez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3/1"
+        }
+       ]
+      },
+      {
+       "id": "2023-FS-g3-3",
+       "grupo": "g3",
+       "jornada": 2,
+       "fecha": "2023-07-09",
+       "campo": "Cabanillas",
+       "equipos": [
+        {
+         "club": "Golf Getafe",
+         "puntos": 2,
+         "ups": 5
+        },
+        {
+         "club": "Team&Friends",
+         "puntos": 2,
+         "ups": 10
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-cabanillas-9-julio-fs.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Roberto Cordoba Torrente"
+           ]
+          },
+          {
+           "jugadores": [
+            "Victor Manuel Moreno Perez"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "3/2"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Christian Ezequiel Rivao"
+           ]
+          },
+          {
+           "jugadores": [
+            "Ignacio Oviedo Delgado"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "7/6"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Jose Angel Rubio Ramiro",
+            "Javier Lopez Garcia"
+           ]
+          },
+          {
+           "jugadores": [
+            "Daniel Fonfria Sagaz",
+            "Eugenio De La Hoz Alcalde"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2/1"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Sergio Celada Elorz",
+            "Jose David Rodriguez Diaz"
+           ]
+          },
+          {
+           "jugadores": [
+            "Miguel Angel Martinez Ibort",
+            "Fernando Manuel Falero Mendez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3/2"
+        }
+       ]
+      },
+      {
+       "id": "2023-FS-g3-4",
+       "grupo": "g3",
+       "jornada": 2,
+       "fecha": "2023-07-09",
+       "campo": "Cabanillas",
+       "equipos": [
+        {
+         "club": "Tres Cantos Golf",
+         "puntos": 3,
+         "ups": 11
+        },
+        {
+         "club": "Ingenieros de Caminos",
+         "puntos": 1,
+         "ups": 1
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-cabanillas-9-julio-fs.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Angel Lapido Montalvo"
+           ]
+          },
+          {
+           "jugadores": [
+            "Javier Marcos Cano"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "5/4"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "David Lancho Cano"
+           ]
+          },
+          {
+           "jugadores": [
+            "Alvaro Ruiz Avila"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "4/2"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Juan Jose Yusty Rios",
+            "Jose Jaime Ruz Martinez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Manuel Muelas Peña",
+            "Alvaro Mateo Milan"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2 up"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Roberto Espinosa Gila",
+            "Jose Manuel Fernandez Cobo"
+           ]
+          },
+          {
+           "jugadores": [
+            "Felix Sancho Colmenarejo",
+            "Alejandra Castillo Sierra"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "1 up"
+        }
+       ]
+      },
+      {
+       "id": "2023-FS-g3-5",
+       "grupo": "g3",
+       "jornada": 3,
+       "fecha": "2023-09-16",
+       "campo": "El Fresnillo",
+       "equipos": [
+        {
+         "club": "Golf Getafe",
+         "puntos": 2,
+         "ups": 6
+        },
+        {
+         "club": "Tres Cantos Golf",
+         "puntos": 2,
+         "ups": 4
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2023/51625-actas_el_fresnillo_web.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Christian Ezequiel Rivao"
+           ]
+          },
+          {
+           "jugadores": [
+            "Angel Lapido Montalvo"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2/1",
+         "nota": "el acta pone «44958»; 2/1 sale de los ups oficiales"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Jose Antonio Cordoba Simon"
+           ]
+          },
+          {
+           "jugadores": [
+            "David Lancho Cano"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "3/2"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Roberto Cordoba Torrente",
+            "Jose David Rodriguez Diaz"
+           ]
+          },
+          {
+           "jugadores": [
+            "Tabata Bergareche Lucas",
+            "Ako Pavia Fernandez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "4/3"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Jose Angel Rubio Ramiro",
+            "Miguel Angel Lopez Carrillo"
+           ]
+          },
+          {
+           "jugadores": [
+            "Fernando Vila De Muñoa",
+            "Juan Jose Yusty Rios"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "1 up"
+        }
+       ],
+       "nota": "En el acta, el margen del primer individual sale como «44958» (la hoja de cálculo lo convirtió en fecha); 2/1 es lo que cuadra con los ups oficiales (6-4)."
+      },
+      {
+       "id": "2023-FS-g3-6",
+       "grupo": "g3",
+       "jornada": 3,
+       "fecha": "2023-09-16",
+       "campo": "El Fresnillo",
+       "equipos": [
+        {
+         "club": "Team&Friends",
+         "puntos": 1,
+         "ups": 1
+        },
+        {
+         "club": "Ingenieros de Caminos",
+         "puntos": 3,
+         "ups": 7
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2023/51625-actas_el_fresnillo_web.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Ignacio Oviedo Delgado"
+           ]
+          },
+          {
+           "jugadores": [
+            "Felix Sancho Colmenarejo"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "1 up"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Jose Miguel Hierro Martin"
+           ]
+          },
+          {
+           "jugadores": [
+            "Ignacio Marti De Claver"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "2/1"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Jorge Barrera Cordero",
+            "Fernando Manuel Falero Mendez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Javier Marcos Cano",
+            "Gregorio Ortega Castro"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "4/3"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Juan Sanagustin Rapun",
+            "Jose Manuel Temiño Obregon"
+           ]
+          },
+          {
+           "jugadores": [
+            "Miguel Torres Paredes",
+            "Pablo Ladrero Caballero"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "1 up"
+        }
+       ]
+      },
+      {
+       "id": "2023-FS-g4-1",
+       "grupo": "g4",
+       "jornada": 1,
+       "fecha": "2023-06-24",
+       "campo": "Layos",
+       "equipos": [
+        {
+         "club": "Sultanes del Swing",
+         "puntos": 2,
+         "ups": 7
+        },
+        {
+         "club": "Somos Octopus",
+         "puntos": 2,
+         "ups": 7
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-layos-24-junio-fs.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Francisco Javier Sierra Sopranis"
+           ]
+          },
+          {
+           "jugadores": [
+            "Santiago Morales Portillo"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "3/2"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Fernando Ruiz Morales"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jorge Navio Abad"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3/2"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Mark Andrew Sefton",
+            "Miguel Ángel Aguilera Rivas"
+           ]
+          },
+          {
+           "jugadores": [
+            "David Sancha Ramirez",
+            "Raul Roldan Almunia"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "4/3"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "David Pozo Ortega",
+            "Andres Daganzo Adan"
+           ]
+          },
+          {
+           "jugadores": [
+            "David Díaz Hernandez",
+            "Francisco Javier Casado Herranz"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "4/3"
+        }
+       ]
+      },
+      {
+       "id": "2023-FS-g4-2",
+       "grupo": "g4",
+       "jornada": 1,
+       "fecha": "2023-06-24",
+       "campo": "Layos",
+       "equipos": [
+        {
+         "club": "Cuartillos",
+         "puntos": 1,
+         "ups": 2
+        },
+        {
+         "club": "Arganda",
+         "puntos": 3,
+         "ups": 16
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-layos-24-junio-fs.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Ignacio Cadarso"
+           ]
+          },
+          {
+           "jugadores": [
+            "Francisco García Ramirez"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "6/5"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Javier Arcos"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Ignacio Alonso Calzada"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "5/4"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Enrique Gonzalez R",
+            "Eduardo Buendía"
+           ]
+          },
+          {
+           "jugadores": [
+            "Julian Bellisco Gonzalez",
+            "Francisco Javier Hortal Iglesias"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2/1"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Miche Lopez",
+            "Jesus Touceda"
+           ]
+          },
+          {
+           "jugadores": [
+            "Juan Carlos Ruiz Morales",
+            "Juan Carlos García Tornero"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "5/4"
+        }
+       ]
+      },
+      {
+       "id": "2023-FS-g4-3",
+       "grupo": "g4",
+       "jornada": 2,
+       "fecha": "2023-07-09",
+       "campo": "Cabanillas",
+       "equipos": [
+        {
+         "club": "Sultanes del Swing",
+         "puntos": 3,
+         "ups": 8
+        },
+        {
+         "club": "Arganda",
+         "puntos": 1,
+         "ups": 5
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-cabanillas-9-julio-fs.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Juan Antonio Sacristan Barrios"
+           ]
+          },
+          {
+           "jugadores": [
+            "Francisco Garcia Ramirez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "4/2"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Roberto Posada Almendrote"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Ignacio Alonso Calzada"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "5/4"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Alvaro Ballesteros Blanco",
+            "Javier Sierra Sopranis"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Maria Grueso Sanchez",
+            "Francisco Javier Hortal Iglesias"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3/2"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Miguel Angel Aguilera Rivas",
+            "Borja Lopez Fondevila"
+           ]
+          },
+          {
+           "jugadores": [
+            "Juan Carlos Ruiz Morales",
+            "Juan Carlos Garcia Tornero"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "1 up"
+        }
+       ]
+      },
+      {
+       "id": "2023-FS-g4-4",
+       "grupo": "g4",
+       "jornada": 2,
+       "fecha": "2023-07-09",
+       "campo": "Cabanillas",
+       "equipos": [
+        {
+         "club": "Cuartillos",
+         "puntos": 4,
+         "ups": 10
+        },
+        {
+         "club": "Somos Octopus",
+         "puntos": 0,
+         "ups": 0
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-cabanillas-9-julio-fs.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Alvaro Aguirre"
+           ]
+          },
+          {
+           "jugadores": [
+            "Lutgardo Jimenez Gomez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3/1"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Nacho Casas"
+           ]
+          },
+          {
+           "jugadores": [
+            "Lutgardo Jimenez Gomez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3/1"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Alvaro Montoya",
+            "Eduardo Buendía"
+           ]
+          },
+          {
+           "jugadores": [
+            "Fernando Garcia Mayo",
+            "Javier De La Iglesia Cervera"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3/2"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Javier Cervera",
+            "Miche Lopez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jorge Navio Abad",
+            "Claudio Fernandez Barrios"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "1 up"
+        }
+       ],
+       "nota": "El acta pone a Lutgardo Jiménez en los dos individuales."
+      },
+      {
+       "id": "2023-FS-g4-5",
+       "grupo": "g4",
+       "jornada": 3,
+       "fecha": "2023-09-16",
+       "campo": "El Fresnillo",
+       "equipos": [
+        {
+         "club": "Sultanes del Swing",
+         "puntos": 2.5,
+         "ups": 7
+        },
+        {
+         "club": "Cuartillos",
+         "puntos": 1.5,
+         "ups": 4
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2023/51625-actas_el_fresnillo_web.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Mark Andrew Sefton"
+           ]
+          },
+          {
+           "jugadores": [
+            "Nacho Casas"
+           ]
+          }
+         ],
+         "ganador": null,
+         "margen": "A/S"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Juan Antonio Sacristan Barrios"
+           ]
+          },
+          {
+           "jugadores": [
+            "Alvaro Montoya"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "4/3"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Miguel Angel Aguilera Rivas",
+            "Borja Lopez Fondevila"
+           ]
+          },
+          {
+           "jugadores": [
+            "Alvaro Nieto",
+            "Javier Gonzalez Salvador"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "1 up"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Javier Sierra Sopranis",
+            "David Pozo Ortega"
+           ]
+          },
+          {
+           "jugadores": [
+            "Javier Cervera",
+            "Jesus Touceda"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "6/5"
+        }
+       ]
+      },
+      {
+       "id": "2023-FS-g4-6",
+       "grupo": "g4",
+       "jornada": 3,
+       "fecha": "2023-09-16",
+       "campo": "El Fresnillo",
+       "equipos": [
+        {
+         "club": "Arganda",
+         "puntos": 2,
+         "ups": 8
+        },
+        {
+         "club": "Somos Octopus",
+         "puntos": 2,
+         "ups": 6
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2023/51625-actas_el_fresnillo_web.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Francisco Garcia Ramirez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Santiago Morales Portillo"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "3/2"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Jose Ignacio Alonso Calzada"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jorge Navio Abad"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "3/2"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Juan Carlos Ruiz Morales",
+            "Javier Villalmanzo Bonilla"
+           ]
+          },
+          {
+           "jugadores": [
+            "David Sancha Ramirez",
+            "David Diaz Hernandez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2/1"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Julian Bellisco Gonzalez",
+            "Silvia Calvo Entio"
+           ]
+          },
+          {
+           "jugadores": [
+            "Alfredo Portillo Garcia",
+            "Francisco Javier Casado Herranz"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "6/4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "final",
+     "tipo": "cuadro",
+     "nombre": "Fase final (Villaitana)",
+     "rondas": [
+      "semifinal",
+      "final",
+      "tercer puesto"
+     ],
+     "encuentros": [
+      {
+       "fecha": "2023-12-16",
+       "campo": "Villaitana",
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2023/53003-enfrentamientos_villaitana_-_clasificaciones_finales.pdf",
+       "ronda": "semifinal",
+       "id": "2023-FS-semifinal-1",
+       "equipos": [
+        {
+         "club": "Sultanes del Swing",
+         "puntos": 3
+        },
+        {
+         "club": "Tres Cantos Golf",
+         "puntos": 1
+        }
+       ],
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Miguel Angel Aguilera Rivas",
+            "Borja Lopez Fondevila"
+           ]
+          },
+          {
+           "jugadores": [
+            "Roberto Espinosa Gila",
+            "Carlos Gomez Barrero"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "1 up"
+        },
+        {
+         "orden": 2,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Roberto Posada Almendrote",
+            "David Pozo Ortega"
+           ]
+          },
+          {
+           "jugadores": [
+            "David Lancho Cano",
+            "Alfonso Lopez Del Pozo"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "1 up"
+        },
+        {
+         "orden": 3,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Juan Antonio Sacristan Barrios"
+           ]
+          },
+          {
+           "jugadores": [
+            "Juan Francisco Fonfria Aos"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "5/4"
+        },
+        {
+         "orden": 4,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Fernando Ruiz Morales"
+           ]
+          },
+          {
+           "jugadores": [
+            "Tabata Bergareche Lucas"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "4/3"
+        }
+       ]
+      },
+      {
+       "fecha": "2023-12-16",
+       "campo": "Villaitana",
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2023/53003-enfrentamientos_villaitana_-_clasificaciones_finales.pdf",
+       "ronda": "semifinal",
+       "id": "2023-FS-semifinal-2",
+       "equipos": [
+        {
+         "club": "Foro 2000",
+         "puntos": 4
+        },
+        {
+         "club": "Golf de Golfos",
+         "puntos": 0
+        }
+       ],
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Jose Antonio Montes Alonso",
+            "Cristian Camiña Montes"
+           ]
+          },
+          {
+           "jugadores": [
+            "Emilio Griño Diaz",
+            "Jose Miguel Hermosel Santos"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "7/5"
+        },
+        {
+         "orden": 2,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Antonio Aboy Saez",
+            "Daniel Hernan Cristobal"
+           ]
+          },
+          {
+           "jugadores": [
+            "Rafael Sanchiz De La Infiesta",
+            "Angel Cogolludo Rojas"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "6/4"
+        },
+        {
+         "orden": 3,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Julian De Lago Lopez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Cesar Roch Vergara"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3/2"
+        },
+        {
+         "orden": 4,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "David Gorroño Ruiz"
+           ]
+          },
+          {
+           "jugadores": [
+            "Agustin Otero Romero"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "4/2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ES",
+   "tipo": "liga",
+   "nombre": "Liga de entre semana",
+   "circular": "docs/fuentes/rfgm-csc/2023-07-circular-de-clubes-sin-campo-2023.pdf",
+   "reglas": {
+    "limiteHcp": [
+     26.4,
+     30.4
+    ],
+    "pctIndividual": 100,
+    "jugadoresStableford": 6,
+    "partidos": "2 individuales y 2 fourball",
+    "pctFourball": 75,
+    "incomparecencia": "5&4"
+   },
+   "fases": [
+    {
+     "id": "puntos",
+     "tipo": "stableford",
+     "nombre": "Fase por puntos",
+     "pasan": 12,
+     "jornadas": [
+      {
+       "fecha": "2023-03-08",
+       "campo": "Montealvar",
+       "fuente": "docs/fuentes/nextcaddy-csc-2023.json",
+       "clasificacion": [
+        {
+         "puesto": 1,
+         "club": "Tres Cantos Golf",
+         "puntos": 161,
+         "jugadores": [
+          {
+           "nombre": "Eduardo Galban Dios",
+           "puntos": 35,
+           "hcp": 11.9
+          },
+          {
+           "nombre": "Chuan Cen",
+           "puntos": 28,
+           "hcp": 13.5
+          },
+          {
+           "nombre": "Alejandro Gallego Garcia",
+           "puntos": 25,
+           "hcp": 9.5
+          },
+          {
+           "nombre": "Ignacio Martin Garcia",
+           "puntos": 37,
+           "hcp": 14.2
+          },
+          {
+           "nombre": "Manuel Arroyo Naranjo",
+           "puntos": 19,
+           "hcp": 23.6
+          },
+          {
+           "nombre": "Ricardo Estevez Torres",
+           "puntos": 36,
+           "hcp": 21.2
+          }
+         ]
+        },
+        {
+         "puesto": 2,
+         "club": "Sierra Norte",
+         "puntos": 152,
+         "jugadores": [
+          {
+           "nombre": "Antonio Moya Catena",
+           "puntos": 30,
+           "hcp": 23.3
+          },
+          {
+           "nombre": "Arturo Hernandez Navarro",
+           "puntos": 26,
+           "hcp": 10.4
+          },
+          {
+           "nombre": "Angel Diego Hernandez Mula",
+           "puntos": 31,
+           "hcp": 14.8
+          },
+          {
+           "nombre": "Raúl Moreno Artalejo",
+           "puntos": 34,
+           "hcp": 15.5
+          },
+          {
+           "nombre": "Rodolfo Primo Garcia",
+           "puntos": 27,
+           "hcp": 18.6
+          },
+          {
+           "nombre": "Jose Miguel Sanchez Mayoral",
+           "puntos": 30,
+           "hcp": 20.4
+          }
+         ]
+        },
+        {
+         "puesto": 3,
+         "club": "Gentlemen's",
+         "puntos": 149,
+         "jugadores": [
+          {
+           "nombre": "Adolfo Ramirez Uzcategui",
+           "puntos": 25,
+           "hcp": 5.7
+          },
+          {
+           "nombre": "Eduardo Ramirez Cegarra",
+           "puntos": 27,
+           "hcp": 5.7
+          },
+          {
+           "nombre": "Juan Guillermo Alamo",
+           "puntos": 30,
+           "hcp": 13.8
+          },
+          {
+           "nombre": "Guillermo Belloso Conde",
+           "puntos": 32,
+           "hcp": 7.8
+          },
+          {
+           "nombre": "Armando Delgado Rodriguez",
+           "puntos": 35,
+           "hcp": 18.9
+          },
+          {
+           "nombre": "Juan Carlos Dominguez Rodriguez-Madridejos",
+           "puntos": 24,
+           "hcp": 7.8
+          }
+         ]
+        },
+        {
+         "puesto": 4,
+         "club": "Foro 2000",
+         "puntos": 148,
+         "jugadores": [
+          {
+           "nombre": "Antonio Linares Rodriguez",
+           "puntos": 24,
+           "hcp": 17.0
+          },
+          {
+           "nombre": "Jose Manuel Garcia Bellido",
+           "puntos": 30,
+           "hcp": 20.5
+          },
+          {
+           "nombre": "Fco. Javier Garcia-Quijada Luaces",
+           "puntos": 30,
+           "hcp": 9.4
+          },
+          {
+           "nombre": "Ruben Alvarez Fernandez",
+           "puntos": 32,
+           "hcp": 13.0
+          },
+          {
+           "nombre": "Laura Schack San Pio",
+           "puntos": 23,
+           "hcp": 21.6
+          },
+          {
+           "nombre": "Alfonso Hernando Jimeno",
+           "puntos": 32,
+           "hcp": 26.5
+          }
+         ]
+        },
+        {
+         "puesto": 5,
+         "club": "Los Lunes al Golf",
+         "puntos": 146,
+         "jugadores": [
+          {
+           "nombre": "Luis Fernando Palacios Page",
+           "puntos": 32,
+           "hcp": 23.4
+          },
+          {
+           "nombre": "Luis Narvaez Villa",
+           "puntos": 24,
+           "hcp": 13.6
+          },
+          {
+           "nombre": "Jose Luis Bejar Gutierrez",
+           "puntos": 28,
+           "hcp": 17.6
+          },
+          {
+           "nombre": "Jose Blanco Alonso",
+           "puntos": 27,
+           "hcp": 18.0
+          },
+          {
+           "nombre": "Ricardo Calviño Tilves",
+           "puntos": 26,
+           "hcp": 12.2
+          },
+          {
+           "nombre": "Michael Retzler Loeffler",
+           "puntos": 33,
+           "hcp": 20.1
+          }
+         ]
+        },
+        {
+         "puesto": 6,
+         "club": "Colmenar Viejo",
+         "puntos": 145,
+         "jugadores": [
+          {
+           "nombre": "Daniel Ferreras Navarro",
+           "puntos": 30,
+           "hcp": 19.5
+          },
+          {
+           "nombre": "Jose Cañas Vassallo",
+           "puntos": 25,
+           "hcp": 22.2
+          },
+          {
+           "nombre": "Javier Jacinto Martinez Martinez",
+           "puntos": 26,
+           "hcp": 20.5
+          },
+          {
+           "nombre": "Juan Millan Navio",
+           "puntos": 14,
+           "hcp": 18.6
+          },
+          {
+           "nombre": "Eusebio Sanz Martin",
+           "puntos": 28,
+           "hcp": 8.6
+          },
+          {
+           "nombre": "Miguel Angel Valdes Fernandez",
+           "puntos": 36,
+           "hcp": 17.9
+          }
+         ]
+        },
+        {
+         "puesto": 7,
+         "club": "Putt&Drive",
+         "puntos": 140,
+         "jugadores": [
+          {
+           "nombre": "Antonio Canton Rubio",
+           "puntos": 28,
+           "hcp": 8.7
+          },
+          {
+           "nombre": "Javier Romo Martinez",
+           "puntos": 28,
+           "hcp": 18.1
+          },
+          {
+           "nombre": "Victor Villas Torrubia",
+           "puntos": 25,
+           "hcp": 15.4
+          },
+          {
+           "nombre": "Rosa Caja Santiago",
+           "puntos": 20,
+           "hcp": 15.1
+          },
+          {
+           "nombre": "Luis Calvo Lopez",
+           "puntos": 28,
+           "hcp": 27.8
+          },
+          {
+           "nombre": "Francisco Javier Bullon De Diego",
+           "puntos": 31,
+           "hcp": 17.1
+          }
+         ]
+        },
+        {
+         "puesto": 8,
+         "club": "Sultanes del Swing",
+         "puntos": 139,
+         "jugadores": [
+          {
+           "nombre": "Ignacio Samaniego Centenera",
+           "puntos": 33,
+           "hcp": 14.5
+          },
+          {
+           "nombre": "Pablo Lario Gomez",
+           "puntos": 28,
+           "hcp": 14.0
+          },
+          {
+           "nombre": "Juan Luis Salom Moreno",
+           "puntos": 22,
+           "hcp": 16.2
+          },
+          {
+           "nombre": "Emiliano Palomar Gonzalez",
+           "puntos": 23,
+           "hcp": 18.7
+          },
+          {
+           "nombre": "Indalecio Muñoz Pardo",
+           "puntos": 29,
+           "hcp": 19.9
+          },
+          {
+           "nombre": "Jose Luis Rodriguez Pascual",
+           "puntos": 26,
+           "hcp": 21.3
+          }
+         ]
+        },
+        {
+         "puesto": 9,
+         "club": "AEPJG",
+         "puntos": 139,
+         "jugadores": [
+          {
+           "nombre": "Francisco Javier Hernandez Mateos",
+           "puntos": 25,
+           "hcp": 18.9
+          },
+          {
+           "nombre": "Miguel Carnero Meco",
+           "puntos": 24,
+           "hcp": 17.7
+          },
+          {
+           "nombre": "Carlos Lopez Portaña",
+           "puntos": 30,
+           "hcp": 26.1
+          },
+          {
+           "nombre": "Jose Gonzalez Moreno",
+           "puntos": 33,
+           "hcp": 10.2
+          },
+          {
+           "nombre": "Fernando Herranz Sanchez",
+           "puntos": 25,
+           "hcp": 23.5
+          },
+          {
+           "nombre": "Antonio Lopez Perez",
+           "puntos": 26,
+           "hcp": 20.5
+          }
+         ]
+        },
+        {
+         "puesto": 10,
+         "club": "Ingenieros de Caminos",
+         "puntos": 136,
+         "jugadores": [
+          {
+           "nombre": "Alberto Viana Lopez",
+           "puntos": 29,
+           "hcp": 12.4
+          },
+          {
+           "nombre": "Juan Manuel Fernandez Rubio",
+           "puntos": 24,
+           "hcp": 26.5
+          },
+          {
+           "nombre": "Jose Javier Garces Catalan",
+           "puntos": 26,
+           "hcp": 24.0
+          },
+          {
+           "nombre": "Julio Gomez Laguna",
+           "puntos": 31,
+           "hcp": 17.7
+          },
+          {
+           "nombre": "Jose Luis Garcia Segura",
+           "puntos": 26,
+           "hcp": 26.7
+          },
+          {
+           "nombre": "Jose Luis Lopez Regueiro",
+           "puntos": 24,
+           "hcp": 20.5
+          }
+         ]
+        },
+        {
+         "puesto": 11,
+         "club": "Aupa Golf",
+         "puntos": 136,
+         "jugadores": [
+          {
+           "nombre": "Andres Sierra Bustos",
+           "puntos": 25,
+           "hcp": 19.1
+          },
+          {
+           "nombre": "Luis Martinez Briones",
+           "puntos": 39,
+           "hcp": 20.7
+          },
+          {
+           "nombre": "Luis Perez Rodriguez",
+           "puntos": 23,
+           "hcp": 24.2
+          },
+          {
+           "nombre": "Carlos Cano Marfil",
+           "puntos": 15,
+           "hcp": 29.0
+          },
+          {
+           "nombre": "Jose Maria Yoldi Lafuente",
+           "puntos": 19,
+           "hcp": 24.1
+          },
+          {
+           "nombre": "Jaime Bernabeu Abad",
+           "puntos": 30,
+           "hcp": 26.5
+          }
+         ]
+        },
+        {
+         "puesto": 12,
+         "club": "Ingenieros Industriales",
+         "puntos": 134,
+         "jugadores": [
+          {
+           "nombre": "Emilio Alberto Bachiller Sanchez",
+           "puntos": 25,
+           "hcp": 13.0
+          },
+          {
+           "nombre": "Ignacio Loredo Groizard",
+           "puntos": 26,
+           "hcp": 10.7
+          },
+          {
+           "nombre": "Carlos Olalla Hevia",
+           "puntos": 27,
+           "hcp": 12.8
+          },
+          {
+           "nombre": "Eduardo Fernandez Roldan",
+           "puntos": 27,
+           "hcp": 14.4
+          },
+          {
+           "nombre": "Jaime Sabau Graziati",
+           "puntos": 23,
+           "hcp": 20.0
+          },
+          {
+           "nombre": "Francisco Javier Yañez Garcia",
+           "puntos": 29,
+           "hcp": 11.6
+          }
+         ]
+        },
+        {
+         "puesto": 13,
+         "club": "Golf de Golfos",
+         "puntos": 127,
+         "jugadores": [
+          {
+           "nombre": "Raul De La Flor Contreras",
+           "puntos": 15,
+           "hcp": 14.0
+          },
+          {
+           "nombre": "Maximo Perez Duran",
+           "puntos": 27,
+           "hcp": 18.9
+          },
+          {
+           "nombre": "Jose Maria Carreño Parisi",
+           "puntos": 26,
+           "hcp": 20.3
+          },
+          {
+           "nombre": "Alfredo Fernandez Hidalgo",
+           "puntos": 20,
+           "hcp": 14.1
+          },
+          {
+           "nombre": "Oscar Gonzalez Lopez",
+           "puntos": 21,
+           "hcp": 11.6
+          },
+          {
+           "nombre": "Juan Pedro Blazquez Barrio",
+           "puntos": 33,
+           "hcp": 21.6
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "fecha": "2023-05-10",
+       "campo": "El Encín",
+       "fuente": "docs/fuentes/rfgm-csc/2023-circuito-ranking-de-clubes-sin-campo-entre-semana.pdf",
+       "clasificacion": []
+      },
+      {
+       "fecha": "2023-05-24",
+       "campo": "El Fresnillo",
+       "fuente": "docs/fuentes/rfgm-csc/2023-circuito-ranking-de-clubes-sin-campo-entre-semana.pdf",
+       "clasificacion": []
+      }
+     ],
+     "clasificacion": [
+      {
+       "puesto": 1,
+       "club": "Putt&Drive",
+       "puntos": 483,
+       "parciales": [
+        140,
+        171,
+        172
+       ]
+      },
+      {
+       "puesto": 2,
+       "club": "Foro 2000",
+       "puntos": 482,
+       "parciales": [
+        148,
+        172,
+        162
+       ]
+      },
+      {
+       "puesto": 3,
+       "club": "Tres Cantos Golf",
+       "puntos": 478,
+       "parciales": [
+        161,
+        155,
+        162
+       ]
+      },
+      {
+       "puesto": 4,
+       "club": "Golf de Golfos",
+       "puntos": 471,
+       "parciales": [
+        127,
+        164,
+        180
+       ]
+      },
+      {
+       "puesto": 5,
+       "club": "Sierra Norte",
+       "puntos": 465,
+       "parciales": [
+        152,
+        163,
+        150
+       ]
+      },
+      {
+       "puesto": 6,
+       "club": "AEPJG",
+       "puntos": 463,
+       "parciales": [
+        139,
+        164,
+        160
+       ]
+      },
+      {
+       "puesto": 7,
+       "club": "Los Lunes al Golf",
+       "puntos": 460,
+       "parciales": [
+        146,
+        158,
+        156
+       ]
+      },
+      {
+       "puesto": 8,
+       "club": "Sultanes del Swing",
+       "puntos": 457,
+       "parciales": [
+        139,
+        160,
+        158
+       ]
+      },
+      {
+       "puesto": 9,
+       "club": "Ingenieros de Caminos",
+       "puntos": 444,
+       "parciales": [
+        136,
+        157,
+        151
+       ]
+      },
+      {
+       "puesto": 10,
+       "club": "Aupa Golf",
+       "puntos": 419,
+       "parciales": [
+        136,
+        164,
+        119
+       ]
+      },
+      {
+       "puesto": 11,
+       "club": "Ingenieros Industriales",
+       "puntos": 417,
+       "parciales": [
+        134,
+        140,
+        143
+       ]
+      },
+      {
+       "puesto": 12,
+       "club": "Colmenar Viejo",
+       "puntos": 295,
+       "parciales": [
+        145,
+        150,
+        0
+       ]
+      },
+      {
+       "puesto": 13,
+       "club": "Gentlemen's",
+       "puntos": 149,
+       "parciales": [
+        149,
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "id": "grupos",
+     "tipo": "grupos",
+     "nombre": "Fase match play",
+     "pasan": "primero de cada grupo y el mejor segundo",
+     "grupos": [
+      {
+       "id": "g1",
+       "nombre": "Grupo 1",
+       "clubes": [
+        "Putt&Drive",
+        "AEPJG",
+        "Ingenieros de Caminos",
+        "Colmenar Viejo"
+       ]
+      },
+      {
+       "id": "g2",
+       "nombre": "Grupo 2",
+       "clubes": [
+        "Foro 2000",
+        "Sierra Norte",
+        "Sultanes del Swing",
+        "Ingenieros Industriales"
+       ]
+      },
+      {
+       "id": "g3",
+       "nombre": "Grupo 3",
+       "clubes": [
+        "Tres Cantos Golf",
+        "Golf de Golfos",
+        "Los Lunes al Golf",
+        "Aupa Golf"
+       ]
+      }
+     ],
+     "encuentros": [
+      {
+       "id": "2023-ES-g1-1",
+       "grupo": "g1",
+       "jornada": 1,
+       "fecha": "2023-06-08",
+       "campo": "La Faisanera",
+       "equipos": [
+        {
+         "club": "Putt&Drive",
+         "puntos": 4,
+         "ups": 16
+        },
+        {
+         "club": "Colmenar Viejo",
+         "puntos": 0,
+         "ups": 0
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-la-faisanera-8-junio-es.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Francisco Javier Jimenez Flores"
+           ]
+          },
+          {
+           "jugadores": [
+            "Miguel Angel Valdes Fernandez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2/1"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Eduardo Garcia Llan"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Cañas Vassallo"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "7/5"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Juan Carlos Cortes Ferreras",
+            "Francisco Javier Bullon De Diego"
+           ]
+          },
+          {
+           "jugadores": [
+            "Javier Jacinto Martinez Martinez",
+            "Eusebio Sanz Martin"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "6/5"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Javier Romo Martinez",
+            "Luis Calvo Lopez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Juan Millan Navio",
+            "Jesus Rodriguez-Bobada Nuñez De Arenas"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "1 up"
+        }
+       ]
+      },
+      {
+       "id": "2023-ES-g1-2",
+       "grupo": "g1",
+       "jornada": 1,
+       "fecha": "2023-06-08",
+       "campo": "La Faisanera",
+       "equipos": [
+        {
+         "club": "AEPJG",
+         "puntos": 2.5,
+         "ups": 9
+        },
+        {
+         "club": "Ingenieros de Caminos",
+         "puntos": 1.5,
+         "ups": 2
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-la-faisanera-8-junio-es.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Pedro Bernardo Sanchez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Ricardo Sanchez Lastra"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "2/1"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Jose Gonzalez Moreno"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Luis Garcia Segura"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "6/5"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Francisco Javier Hernandez Mateos",
+            "Miguel Carnero Meco"
+           ]
+          },
+          {
+           "jugadores": [
+            "Valeriano Garcia Garcia",
+            "Pedro Garcia Fernandez"
+           ]
+          }
+         ],
+         "ganador": null,
+         "margen": "A/S"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Juan Alegre Herreros",
+            "Francisco Angel Domenech Rubio"
+           ]
+          },
+          {
+           "jugadores": [
+            "Fernando Perona Larraz",
+            "Juan Manuel Fernandez Rubio"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3/2"
+        }
+       ]
+      },
+      {
+       "id": "2023-ES-g1-3",
+       "grupo": "g1",
+       "jornada": 2,
+       "fecha": "2023-07-06",
+       "campo": "Torrejón",
+       "equipos": [
+        {
+         "club": "Putt&Drive",
+         "puntos": 2.5,
+         "ups": 5
+        },
+        {
+         "club": "Ingenieros de Caminos",
+         "puntos": 1.5,
+         "ups": 2
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-torrejon-6-julio-es.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Antonio Canton Rubio"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Javier Garces Catalan"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3&2"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Juan Carlos Cortes Ferreras"
+           ]
+          },
+          {
+           "jugadores": [
+            "Pedro Garcia Fernandez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2 up"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Rosa Caja Santiago",
+            "Victor Manuel Villas Torrubia"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Luis Lopez Regueiro",
+            "Ignacio Lopez Martin"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "2 up"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Mª Del Rosario Rodriguez Mendez",
+            "Francisco Javier Bullon De Diego"
+           ]
+          },
+          {
+           "jugadores": [
+            "Valeriano Garcia Garcia",
+            "Julio Gomez Laguna"
+           ]
+          }
+         ],
+         "ganador": null,
+         "margen": "A/S"
+        }
+       ]
+      },
+      {
+       "id": "2023-ES-g1-4",
+       "grupo": "g1",
+       "jornada": 2,
+       "fecha": "2023-07-06",
+       "campo": "Torrejón",
+       "equipos": [
+        {
+         "club": "AEPJG",
+         "puntos": 3.5,
+         "ups": 10
+        },
+        {
+         "club": "Colmenar Viejo",
+         "puntos": 0.5,
+         "ups": 0
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-torrejon-6-julio-es.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Pedro Bernardo Sanchez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Eusebio Sanz Martin"
+           ]
+          }
+         ],
+         "ganador": null,
+         "margen": "A/S"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Jose Gonzalez Moreno"
+           ]
+          },
+          {
+           "jugadores": [
+            "Daniel Ferreras Navarro"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "4&3"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Francisco Javier Hernandez Mateos",
+            "Gerardo Corral Cuadrado"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Cañas Vassallo",
+            "Javier Jacinto Martinez Martinez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2&1"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Miguel Carnero Meco",
+            "Carlos Palomo Fernandez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jesus Salinas De La Fuente",
+            "Juan Millan Navio"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "4&3"
+        }
+       ]
+      },
+      {
+       "id": "2023-ES-g1-5",
+       "grupo": "g1",
+       "jornada": 3,
+       "fecha": "2023-09-18",
+       "campo": "La Dehesa",
+       "equipos": [
+        {
+         "club": "Putt&Drive",
+         "puntos": 0.5,
+         "ups": 0
+        },
+        {
+         "club": "AEPJG",
+         "puntos": 3.5,
+         "ups": 4
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2023/51649-actas_la_dehesa_web.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Antonio Canton Rubio"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Gonzalez Moreno"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "3/2"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Juan Carlos Cortes Ferreras"
+           ]
+          },
+          {
+           "jugadores": [
+            "Javier Angulo Tuset"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "1 up"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Rosa Caja Santiago",
+            "Victor Manuel Villas Torrubia"
+           ]
+          },
+          {
+           "jugadores": [
+            "Miguel Carnero Meco",
+            "Juan Antonio Villanueva Zubeldia"
+           ]
+          }
+         ],
+         "ganador": null,
+         "margen": "A/S"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Mª Del Rosario Rodriguez Mendez",
+            "Francisco Javier Jimenez Flores"
+           ]
+          },
+          {
+           "jugadores": [
+            "Gerardo Corral Cuadrado",
+            "Francisco Angel Domenech Rubio"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "1 up"
+        }
+       ],
+       "nota": "Ups oficiales 0-4; los márgenes del acta (3/2, 1 up, A/S y 1 up) suman 0-5."
+      },
+      {
+       "id": "2023-ES-g1-6",
+       "grupo": "g1",
+       "jornada": 3,
+       "fecha": "2023-09-18",
+       "campo": "La Dehesa",
+       "equipos": [
+        {
+         "club": "Ingenieros de Caminos",
+         "puntos": 4,
+         "ups": 18
+        },
+        {
+         "club": "Colmenar Viejo",
+         "puntos": 0,
+         "ups": 0
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2023/51649-actas_la_dehesa_web.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Julio Gomez Laguna"
+           ]
+          },
+          {
+           "jugadores": [
+            "Javier Jacinto Martinez Martinez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2&1"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Jose Javier Garces Catalan"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Cañas Vassallo"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "5&4"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Alberto Viana Lopez",
+            "Juan Manuel Fernandez Rubio"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jesus Salinas De La Fuente"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "8&6",
+         "nota": "la pareja se presentó con un solo jugador"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Valeriano Garcia Garcia",
+            "Pedro Garcia Fernandez"
+           ]
+          },
+          {
+           "jugadores": []
+          }
+         ],
+         "ganador": 0,
+         "margen": "5&4",
+         "nota": "incomparecencia"
+        }
+       ],
+       "nota": "Colmenar Viejo se presentó con tres jugadores: uno solo en el primer fourball y nadie en el segundo. Ups oficiales 18-0; los márgenes del acta (2&1, 5&4, 8&6 y 5&4) suman 20-0."
+      },
+      {
+       "id": "2023-ES-g2-1",
+       "grupo": "g2",
+       "jornada": 1,
+       "fecha": "2023-06-08",
+       "campo": "La Faisanera",
+       "equipos": [
+        {
+         "club": "Foro 2000",
+         "puntos": 3.5,
+         "ups": 13
+        },
+        {
+         "club": "Ingenieros Industriales",
+         "puntos": 0.5,
+         "ups": 0
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-la-faisanera-8-junio-es.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Almudena De Santiago"
+           ]
+          },
+          {
+           "jugadores": [
+            "Eduardo Fernandez Roldan"
+           ]
+          }
+         ],
+         "ganador": null,
+         "margen": "A/S"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Alejandro Nieto Gonzalez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Fernando Prieto Plaza"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "4/3"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Fco. Javier Garcia-Quijada Luaces",
+            "Ruben Alvarez Fernandez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jaime Sabau Grazia",
+            "Francisco Javier Yañez Garcia"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "5/4"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Antonio Linares Rodriguez",
+            "Alicia Torrubia Diaz"
+           ]
+          },
+          {
+           "jugadores": [
+            "Fco. Jose Merino Ramonell",
+            "Ignacio Loredo Groizard"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "4/3"
+        }
+       ]
+      },
+      {
+       "id": "2023-ES-g2-2",
+       "grupo": "g2",
+       "jornada": 1,
+       "fecha": "2023-06-08",
+       "campo": "La Faisanera",
+       "equipos": [
+        {
+         "club": "Sierra Norte",
+         "puntos": 2,
+         "ups": 10
+        },
+        {
+         "club": "Sultanes del Swing",
+         "puntos": 2,
+         "ups": 4
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-la-faisanera-8-junio-es.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Jose Manuel Fernandez-Quintas Arias"
+           ]
+          },
+          {
+           "jugadores": [
+            "Felipe Antonio Herranz Perez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3/1"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Antonio Perales Triguero"
+           ]
+          },
+          {
+           "jugadores": [
+            "Ignacio Samaniego Centenera"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "7/5"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Jose Miguel Sanchez Mayoral",
+            "Rodolfo Primo Garcia"
+           ]
+          },
+          {
+           "jugadores": [
+            "Emilio Diaz Palomo",
+            "Luis Ramirez Fernandez"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "2/1"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Luis Guillermo Conde Maillo",
+            "Antonio Moya Catena"
+           ]
+          },
+          {
+           "jugadores": [
+            "Indalecio Muñoz Pardo",
+            "Blas Lopez Fernandez"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "2/1"
+        }
+       ]
+      },
+      {
+       "id": "2023-ES-g2-3",
+       "grupo": "g2",
+       "jornada": 2,
+       "fecha": "2023-07-06",
+       "campo": "Torrejón",
+       "equipos": [
+        {
+         "club": "Foro 2000",
+         "puntos": 1.5,
+         "ups": 2
+        },
+        {
+         "club": "Sultanes del Swing",
+         "puntos": 2.5,
+         "ups": 10
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-torrejon-6-julio-es.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Fco. Javier Garcia-Quijada Luaces"
+           ]
+          },
+          {
+           "jugadores": [
+            "Felipe Antonio Herranz Perez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2 up"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Ruben Alvarez Fernandez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Emilio Diaz Palomo"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "7&5"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Antonio Linares Rodriguez",
+            "Jose Manuel Garcia Bellido"
+           ]
+          },
+          {
+           "jugadores": [
+            "Ignacio Samaniego Centenera",
+            "Pablo Lario Gómez"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "3&2"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Pedro Ferrond Lopez",
+            "Alejandro Nieto Gonzalez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Indalecio Muñoz Pardo",
+            "Juan Luis Salom Moreno"
+           ]
+          }
+         ],
+         "ganador": null,
+         "margen": "A/S"
+        }
+       ]
+      },
+      {
+       "id": "2023-ES-g2-4",
+       "grupo": "g2",
+       "jornada": 2,
+       "fecha": "2023-07-06",
+       "campo": "Torrejón",
+       "equipos": [
+        {
+         "club": "Sierra Norte",
+         "puntos": 3.5,
+         "ups": 11
+        },
+        {
+         "club": "Ingenieros Industriales",
+         "puntos": 0.5,
+         "ups": 0
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-torrejon-6-julio-es.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Jose Manuel Fernandez-Quintas Arias"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Luis Del Prado Anton"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "4&3"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Raúl Moreno Artalejo"
+           ]
+          },
+          {
+           "jugadores": []
+          }
+         ],
+         "ganador": 0,
+         "margen": "5&4",
+         "nota": "incomparecencia"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Jose Miguel Sanchez Mayoral",
+            "Antonio Moya Catena"
+           ]
+          },
+          {
+           "jugadores": [
+            "Francisco Javier Yañez Garcia",
+            "Carlos Olalla Hevia"
+           ]
+          }
+         ],
+         "ganador": null,
+         "margen": "A/S"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Rodolfo Primo Garcia",
+            "Iñigo Arregui Aguirre"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jaime Sabau Grazia",
+            "Julian Piedrafita Martin"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2&1"
+        }
+       ],
+       "nota": "Ingenieros Industriales no presentó jugador en el segundo individual (perdido 5&4)."
+      },
+      {
+       "id": "2023-ES-g2-5",
+       "grupo": "g2",
+       "jornada": 3,
+       "fecha": "2023-09-18",
+       "campo": "La Dehesa",
+       "equipos": [
+        {
+         "club": "Foro 2000",
+         "puntos": 1,
+         "ups": 1
+        },
+        {
+         "club": "Sierra Norte",
+         "puntos": 3,
+         "ups": 14
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2023/51649-actas_la_dehesa_web.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Fco. Javier Garcia-Quijada Luaces"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Manuel Fernandez-Quintas Arias"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "1 up"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Alfonso Hernando Jimeno"
+           ]
+          },
+          {
+           "jugadores": [
+            "Angel Diego Hernandez Mula"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "2/1"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Almudena de Santiago Peña",
+            "Susana Gallardo Fernandez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Rodolfo Primo Garcia",
+            "Luis Guillermo Conde Maillo"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "8/7"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Alfonso Perez Echague",
+            "Jose Ramon Gutierrez Marcos"
+           ]
+          },
+          {
+           "jugadores": [
+            "Agustin Paredes Ortega",
+            "Antonio Moya Catena"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "4/3"
+        }
+       ]
+      },
+      {
+       "id": "2023-ES-g2-6",
+       "grupo": "g2",
+       "jornada": 3,
+       "fecha": "2023-09-18",
+       "campo": "La Dehesa",
+       "equipos": [
+        {
+         "club": "Sultanes del Swing",
+         "puntos": 2.5,
+         "ups": 7
+        },
+        {
+         "club": "Ingenieros Industriales",
+         "puntos": 1.5,
+         "ups": 6
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2023/51649-actas_la_dehesa_web.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Emilio Diaz Palomo"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jaime Sabau Grazia"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "4/2"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Indalecio Muñoz Pardo"
+           ]
+          },
+          {
+           "jugadores": [
+            "Fco. Jose Merino Ramonell"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3/1"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Felipe Antonio Herranz Perez",
+            "Fernando Martin Perez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Carlos Olalla Hevia",
+            "Blanca Fernandez De Soto Morales"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "6/5"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Ignacio Samaniego Centenera",
+            "Blas Lopez Fernandez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Francisco Javier Yañez Garcia",
+            "Jose Maria Saez Vicente-Mazariegos"
+           ]
+          }
+         ],
+         "ganador": null,
+         "margen": "A/S"
+        }
+       ]
+      },
+      {
+       "id": "2023-ES-g3-1",
+       "grupo": "g3",
+       "jornada": 1,
+       "fecha": "2023-06-08",
+       "campo": "La Faisanera",
+       "equipos": [
+        {
+         "club": "Tres Cantos Golf",
+         "puntos": 3.5,
+         "ups": 16
+        },
+        {
+         "club": "Aupa Golf",
+         "puntos": 0.5,
+         "ups": 0
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-la-faisanera-8-junio-es.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Gerardo Marco Martin"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jesus Lopez Villalba"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "5/3"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Chuan Cen"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Rodriguez Muñoz"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "6/4"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Guillermo Ubierna Jimenez",
+            "Eduardo Galban Dios"
+           ]
+          },
+          {
+           "jugadores": [
+            "Eduardo Manuel Gerru Polo",
+            "Antonio Martinez Santana"
+           ]
+          }
+         ],
+         "ganador": null,
+         "margen": "A/S"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Francisco Sanz Andres",
+            "Jorge Sergio Martin Torres"
+           ]
+          },
+          {
+           "jugadores": [
+            "Carlos Cano Marfil",
+            "Juan Manuel Fernandez De Sosa"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "5/3"
+        }
+       ]
+      },
+      {
+       "id": "2023-ES-g3-2",
+       "grupo": "g3",
+       "jornada": 1,
+       "fecha": "2023-06-08",
+       "campo": "La Faisanera",
+       "equipos": [
+        {
+         "club": "Golf de Golfos",
+         "puntos": 1,
+         "ups": 1
+        },
+        {
+         "club": "Los Lunes al Golf",
+         "puntos": 3,
+         "ups": 8
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-la-faisanera-8-junio-es.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Marcelino Muñoz Ramos"
+           ]
+          },
+          {
+           "jugadores": [
+            "Cesar de Gongora Escriva De Romani"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "1 up"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Oscar Gonzalez Lopez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Ricardo Calviño Tilves"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "2/1"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Fernando Pingarron Tirado",
+            "Jose M Carreño Parisi"
+           ]
+          },
+          {
+           "jugadores": [
+            "Juan Jose Santos-Garcia Torres",
+            "Jose Maria de Antonio Chaves"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "2/1"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Maria Del Mar Alvarez Mugica",
+            "Fco. Machin Fdez.de La Puente"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Maria Paños Tornero",
+            "Jose Blanco Alonso"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "4/2"
+        }
+       ]
+      },
+      {
+       "id": "2023-ES-g3-3",
+       "grupo": "g3",
+       "jornada": 2,
+       "fecha": "2023-07-06",
+       "campo": "Torrejón",
+       "equipos": [
+        {
+         "club": "Tres Cantos Golf",
+         "puntos": 2,
+         "ups": 5
+        },
+        {
+         "club": "Los Lunes al Golf",
+         "puntos": 2,
+         "ups": 7
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-torrejon-6-julio-es.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Ignacio Martin Garcia"
+           ]
+          },
+          {
+           "jugadores": [
+            "Juan Jose Santos-Garcia Torres"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "6&4"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Ricardo Estevez Torres"
+           ]
+          },
+          {
+           "jugadores": [
+            "Nestor Gonzalez Brasero"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3&2"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Guillermo Ubierna Jimenez",
+            "Francisco Sanz Andres"
+           ]
+          },
+          {
+           "jugadores": [
+            "Hilario Colmenarejo Lara",
+            "Jose Blanco Alonso"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "1 up"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Eduardo Galban Dios",
+            "Jorge Sergio Martin Torres"
+           ]
+          },
+          {
+           "jugadores": [
+            "Angel Manuel Lumeras De La Puente",
+            "Pedro Blazquez Casillas"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2&1"
+        }
+       ]
+      },
+      {
+       "id": "2023-ES-g3-4",
+       "grupo": "g3",
+       "jornada": 2,
+       "fecha": "2023-07-06",
+       "campo": "Torrejón",
+       "equipos": [
+        {
+         "club": "Golf de Golfos",
+         "puntos": 4,
+         "ups": 18
+        },
+        {
+         "club": "Aupa Golf",
+         "puntos": 0,
+         "ups": 0
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/rfgm-csc/2023-circuito-actas-torrejon-6-julio-es.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Juan Pedro Blazquez Barrio"
+           ]
+          },
+          {
+           "jugadores": [
+            "Juan Manuel Losada Gonzalez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "8&6"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Jose M Carreño Parisi"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jaime Bernabeu Abad"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3&1"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Fco. Machin Fdez.de La Puente",
+            "Marcelino Muñoz Ramos"
+           ]
+          },
+          {
+           "jugadores": [
+            "Vicente Garcia Rodriguez",
+            "Maria Jose Muñoz Mioño"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2&1"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Raul De La Flor Contreras",
+            "Francisco Javier Del Pueyo Exposito"
+           ]
+          },
+          {
+           "jugadores": [
+            "Juan Antonio Mardomingo Jimeno",
+            "Rafael Gonzalez Guarido"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "5&4"
+        }
+       ]
+      },
+      {
+       "id": "2023-ES-g3-5",
+       "grupo": "g3",
+       "jornada": 3,
+       "fecha": "2023-09-18",
+       "campo": "La Dehesa",
+       "equipos": [
+        {
+         "club": "Tres Cantos Golf",
+         "puntos": 4,
+         "ups": 8
+        },
+        {
+         "club": "Golf de Golfos",
+         "puntos": 0,
+         "ups": 0
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2023/51649-actas_la_dehesa_web.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Alejandro Gallego Garcia"
+           ]
+          },
+          {
+           "jugadores": [
+            "Raul De La Flor Contreras"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3/2"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Guillermo Ubierna Jimenez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose M Carreño Parisi"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2/1"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Ignacio Martin Garcia",
+            "Nicolas Aguilera Sevilla"
+           ]
+          },
+          {
+           "jugadores": [
+            "Fco. Machin Fdez.de La Puente",
+            "Oscar Gonzalez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2/1"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Ricardo Estevez Torres",
+            "Ignacio Aguirreche Schaafsma"
+           ]
+          },
+          {
+           "jugadores": [
+            "Valentin Gonzalez Rosado",
+            "Francisco Valverde Lorenzo"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "1 up"
+        }
+       ]
+      },
+      {
+       "id": "2023-ES-g3-6",
+       "grupo": "g3",
+       "jornada": 3,
+       "fecha": "2023-09-18",
+       "campo": "La Dehesa",
+       "equipos": [
+        {
+         "club": "Los Lunes al Golf",
+         "puntos": 3.5,
+         "ups": 11
+        },
+        {
+         "club": "Aupa Golf",
+         "puntos": 0.5,
+         "ups": 0
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2023/51649-actas_la_dehesa_web.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Juan Jose Santos-Garcia Torres"
+           ]
+          },
+          {
+           "jugadores": [
+            "Andres Sierra Bustos"
+           ]
+          }
+         ],
+         "ganador": null,
+         "margen": "A/S"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Ricardo Calviño Tilves"
+           ]
+          },
+          {
+           "jugadores": [
+            "Luis Martinez Briones"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3/2"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Cesar de Gongora Escriva De Romani",
+            "Jose Blanco Alonso"
+           ]
+          },
+          {
+           "jugadores": [
+            "Juan Manuel Fernandez De Sosa",
+            "Emilio Mancebo Marin"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "4/2"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Jesus Rodriguez Sacristan",
+            "Hilario Colmenarejo Lara"
+           ]
+          },
+          {
+           "jugadores": [
+            "Juan Antonio Mardomingo Jimeno",
+            "Luis Perez Rodriguez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "4/2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "final",
+     "tipo": "cuadro",
+     "nombre": "Fase final (Villaitana)",
+     "rondas": [
+      "semifinal",
+      "final",
+      "tercer puesto"
+     ],
+     "encuentros": [
+      {
+       "fecha": "2023-12-16",
+       "campo": "Villaitana",
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2023/53003-enfrentamientos_villaitana_-_clasificaciones_finales.pdf",
+       "ronda": "semifinal",
+       "id": "2023-ES-semifinal-1",
+       "equipos": [
+        {
+         "club": "AEPJG",
+         "puntos": 3.5
+        },
+        {
+         "club": "Sierra Norte",
+         "puntos": 0.5
+        }
+       ],
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Francisco Javier Hernandez Mateos",
+            "Miguel Carnero Meco"
+           ]
+          },
+          {
+           "jugadores": [
+            "Rodolfo Primo Garcia",
+            "Jose Miguel Sanchez Mayoral"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2/1"
+        },
+        {
+         "orden": 2,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Juan Alegre Herreros",
+            "Francisco Angel Domenech Rubio"
+           ]
+          },
+          {
+           "jugadores": [
+            "Antonio Moya Catena",
+            "Manuel Jesus Trevejo Mendez"
+           ]
+          }
+         ],
+         "ganador": null,
+         "margen": "A/S"
+        },
+        {
+         "orden": 3,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Jose Gonzalez Moreno"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Manuel Fernandez-Quintas Arias"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "5/4"
+        },
+        {
+         "orden": 4,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Gerardo Corral Cuadrado"
+           ]
+          },
+          {
+           "jugadores": [
+            "Angel Diego Hernandez Mula"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3/2"
+        }
+       ],
+       "nota": "La hoja pone 3 a 0,5 en el total, pero sus cuatro partidos suman 3,5 a 0,5 (tres ganados y uno empatado)."
+      },
+      {
+       "fecha": "2023-12-16",
+       "campo": "Villaitana",
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2023/53003-enfrentamientos_villaitana_-_clasificaciones_finales.pdf",
+       "ronda": "semifinal",
+       "id": "2023-ES-semifinal-2",
+       "equipos": [
+        {
+         "club": "Tres Cantos Golf",
+         "puntos": 4
+        },
+        {
+         "club": "Los Lunes al Golf",
+         "puntos": 0
+        }
+       ],
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Ignacio Martin Garcia",
+            "Nicolas Aguilera Sevilla"
+           ]
+          },
+          {
+           "jugadores": [
+            "Ricardo Calviño Tilves",
+            "Jurgen Krux"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "4/3"
+        },
+        {
+         "orden": 2,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Ricardo Estevez Torres",
+            "Manuel Arroyo Naranjo"
+           ]
+          },
+          {
+           "jugadores": [
+            "Luis Narvaez Villa",
+            "Hilario Colmenarejo Lara"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3/2"
+        },
+        {
+         "orden": 3,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Alejandro Gallego Garcia"
+           ]
+          },
+          {
+           "jugadores": [
+            "Juan Jose Santos-Garcia Torres"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3/1"
+        },
+        {
+         "orden": 4,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Eduardo Galban Dios"
+           ]
+          },
+          {
+           "jugadores": [
+            "Cesar de Gongora Escriva De Romani"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "4/3"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CM",
+   "tipo": "prueba",
+   "nombre": "Campeonato de Madrid de Clubes sin Campo",
+   "circular": "docs/fuentes/rfgm-csc/2023-57-campeonato-de-madrid-de-clubes-sin-campo-2023.pdf",
+   "reglas": {
+    "limiteHcp": [
+     26.4,
+     30.4
+    ],
+    "jugadoresStableford": 6
+   },
+   "campeon": "Galaxia Golf",
+   "fases": [
+    {
+     "id": "prueba",
+     "tipo": "stableford",
+     "nombre": "Prueba única",
+     "jornadas": [
+      {
+       "fecha": "2023-10-28",
+       "campo": "Centro Nacional",
+       "fuente": "docs/fuentes/nextcaddy-csc-2023.json",
+       "clasificacion": [
+        {
+         "puesto": 1,
+         "club": "Galaxia Golf",
+         "puntos": 164,
+         "jugadores": [
+          {
+           "nombre": "Daniel Perez Lopez-Brea",
+           "hcp": 6.6
+          },
+          {
+           "nombre": "Antonio Javier Lancho Nogal",
+           "hcp": 10.6
+          },
+          {
+           "nombre": "Angel Luis Jimeno Zaragoza",
+           "hcp": 10.1
+          },
+          {
+           "nombre": "Daniel Oroz Suarez",
+           "hcp": 11.9
+          },
+          {
+           "nombre": "David Crego Garrido",
+           "hcp": 10.1
+          },
+          {
+           "nombre": "Jesus Borjas Astorga",
+           "hcp": 8.7
+          }
+         ]
+        },
+        {
+         "puesto": 2,
+         "club": "Ingenieros de Caminos",
+         "puntos": 157,
+         "jugadores": [
+          {
+           "nombre": "Gregorio Ortega Castro",
+           "hcp": 18.1
+          },
+          {
+           "nombre": "Alberto Viana Lopez",
+           "hcp": 13.5
+          },
+          {
+           "nombre": "Mariano Calabuig Vergara",
+           "hcp": 8.1
+          },
+          {
+           "nombre": "Felix Sancho Colmenarejo",
+           "hcp": 8.8
+          },
+          {
+           "nombre": "Pablo Ladrero Caballero",
+           "hcp": 20.3
+          },
+          {
+           "nombre": "Alvaro Mateo Milan",
+           "hcp": 14.1
+          }
+         ]
+        },
+        {
+         "puesto": 3,
+         "club": "Putt&Drive",
+         "puntos": 151,
+         "jugadores": [
+          {
+           "nombre": "David Gonzalez Garcia",
+           "hcp": 17.2
+          },
+          {
+           "nombre": "Fco.javier Jimenez Flores",
+           "hcp": 14.6
+          },
+          {
+           "nombre": "Eduardo Garcia Llan",
+           "hcp": 14.2
+          },
+          {
+           "nombre": "Fernando Chaparro Reboredo",
+           "hcp": 9.0
+          },
+          {
+           "nombre": "Cristina Lopez Diaz",
+           "puntos": 23,
+           "hcp": 15.9
+          },
+          {
+           "nombre": "Marcos Al Filgueira Garcia",
+           "hcp": 13.9
+          }
+         ]
+        },
+        {
+         "puesto": 4,
+         "club": "Foro 2000",
+         "puntos": 151,
+         "jugadores": [
+          {
+           "nombre": "Jose Juan Beltran Aparicio",
+           "hcp": 21.5
+          },
+          {
+           "nombre": "Mario Torices Fernandez",
+           "hcp": 22.4
+          },
+          {
+           "nombre": "Jose Luis Gutierrez Comas",
+           "hcp": 13.3
+          },
+          {
+           "nombre": "Carlos Calvo Calvo",
+           "hcp": 19.6
+          },
+          {
+           "nombre": "Jose Luis Saguar Fernandez",
+           "hcp": 10.3
+          },
+          {
+           "nombre": "Alicia Torrubia Diaz",
+           "puntos": 18,
+           "hcp": 23.2
+          }
+         ]
+        },
+        {
+         "puesto": 5,
+         "club": "Banco de España",
+         "puntos": 147,
+         "jugadores": [
+          {
+           "nombre": "Florencio Martinez Moriano",
+           "hcp": 20.7
+          },
+          {
+           "nombre": "Lucas Garcia Calvo",
+           "hcp": 27.0
+          },
+          {
+           "nombre": "Alejandro De La Hoz De Miguel",
+           "hcp": 9.9
+          },
+          {
+           "nombre": "Flaviano Garcia Alvarado",
+           "hcp": 17.4
+          },
+          {
+           "nombre": "Alberto Sanchez Mazarro",
+           "hcp": 21.9
+          },
+          {
+           "nombre": "Maria Luisa Leyva Salmeron",
+           "puntos": 31,
+           "hcp": 24.5
+          }
+         ]
+        },
+        {
+         "puesto": 6,
+         "club": "Tres Cantos Golf",
+         "puntos": 146,
+         "jugadores": [
+          {
+           "nombre": "David Lancho Cano",
+           "hcp": 12.1
+          },
+          {
+           "nombre": "Angel Lapido Montalvo",
+           "hcp": 9.7
+          },
+          {
+           "nombre": "Jose Jaime Ruz Martinez",
+           "hcp": 13.1
+          },
+          {
+           "nombre": "Fernando Vila De Muñoa",
+           "hcp": 13.6
+          },
+          {
+           "nombre": "Alvaro Aspas Moreno",
+           "hcp": 15.4
+          },
+          {
+           "nombre": "Manuel Arroyo Naranjo",
+           "hcp": 22.8
+          }
+         ]
+        },
+        {
+         "puesto": 7,
+         "club": "Cuartillos",
+         "puntos": 145,
+         "jugadores": [
+          {
+           "nombre": "Alvaro Aguirre",
+           "hcp": 5.6
+          },
+          {
+           "nombre": "David Sequera",
+           "hcp": 10.8
+          },
+          {
+           "nombre": "Eduardo Buendía",
+           "hcp": 12.5
+          },
+          {
+           "nombre": "Francisco Alvarez",
+           "hcp": 15.0
+          },
+          {
+           "nombre": "Alfonso Hidalgo",
+           "hcp": 11.3
+          },
+          {
+           "nombre": "Francisco Hidalgo",
+           "hcp": 12.2
+          }
+         ]
+        },
+        {
+         "puesto": 8,
+         "club": "Los Lunes al Golf",
+         "puntos": 144,
+         "jugadores": [
+          {
+           "nombre": "Miguel Del Val Alonso",
+           "hcp": 12.9
+          },
+          {
+           "nombre": "Jose Maria Paños Tornero",
+           "hcp": 21.2
+          },
+          {
+           "nombre": "Hilario Colmenarejo Lara",
+           "hcp": 19.5
+          },
+          {
+           "nombre": "Jurgen Krux",
+           "hcp": 16.8
+          },
+          {
+           "nombre": "Ricardo Calviño Tilves",
+           "hcp": 13.9
+          },
+          {
+           "nombre": "Jose Maria De Antonio Chaves",
+           "hcp": 21.7
+          }
+         ]
+        },
+        {
+         "puesto": 9,
+         "club": "Golf Getafe",
+         "puntos": 142,
+         "jugadores": [
+          {
+           "nombre": "Jose Angel Rubio Ramiro",
+           "hcp": 11.5
+          },
+          {
+           "nombre": "Jose Manuel Gonzalez Civicos",
+           "hcp": 12.6
+          },
+          {
+           "nombre": "Jose Antonio Cordoba Simon",
+           "hcp": 12.8
+          },
+          {
+           "nombre": "Roberto Cordoba Torrente",
+           "hcp": 2.8
+          },
+          {
+           "nombre": "Jose David Rodriguez Diaz",
+           "hcp": 20.6
+          },
+          {
+           "nombre": "Javier Lopez Garcia",
+           "hcp": 16.1
+          }
+         ]
+        },
+        {
+         "puesto": 10,
+         "club": "Team&Friends",
+         "puntos": 139,
+         "jugadores": [
+          {
+           "nombre": "Victor Manuel Moreno Perez",
+           "hcp": 11.8
+          },
+          {
+           "nombre": "Ignacio Oviedo Delgado",
+           "hcp": 14.8
+          },
+          {
+           "nombre": "Jose Ramon Laorden Pacheco",
+           "hcp": 14.7
+          },
+          {
+           "nombre": "Jorge Barrera Cordero",
+           "hcp": 19.9
+          },
+          {
+           "nombre": "Jesus Antonio Fernandez Benavente",
+           "hcp": 14.9
+          },
+          {
+           "nombre": "Miguel Angel Martinez Ibort",
+           "hcp": 19.0
+          }
+         ]
+        },
+        {
+         "puesto": 11,
+         "club": "Golf de Golfos",
+         "puntos": 137,
+         "jugadores": [
+          {
+           "nombre": "Cesar Roch Vergara",
+           "hcp": 20.2
+          },
+          {
+           "nombre": "Dario Mauricio Ocampo Aguirre",
+           "hcp": 23.5
+          },
+          {
+           "nombre": "Raul De La Flor Contreras",
+           "hcp": 15.8
+          },
+          {
+           "nombre": "Raul Leon Diez",
+           "hcp": 4.1
+          },
+          {
+           "nombre": "Alexis Rosa Pinedo",
+           "hcp": 20.1
+          },
+          {
+           "nombre": "Julian Morcillo Moreno",
+           "hcp": 24.4
+          }
+         ]
+        },
+        {
+         "puesto": 12,
+         "club": "Approach y Putt",
+         "puntos": 130,
+         "jugadores": [
+          {
+           "nombre": "Alvaro Sanz Alvarez",
+           "hcp": 12.0
+          },
+          {
+           "nombre": "Oscar Diaz Garcia",
+           "hcp": 24.5
+          },
+          {
+           "nombre": "Luis Miguel Castaño Nuñez",
+           "hcp": 15.1
+          },
+          {
+           "nombre": "Ivan Luis Ramiro",
+           "hcp": 10.0
+          },
+          {
+           "nombre": "Luis Alberto Puertas Pedrosa",
+           "hcp": 11.6
+          },
+          {
+           "nombre": "Vicente Lopez Porras",
+           "hcp": 23.9
+          }
+         ]
+        },
+        {
+         "puesto": 13,
+         "club": "Sultanes del Swing",
+         "puntos": 126,
+         "jugadores": [
+          {
+           "nombre": "Indalecio Muñoz Pardo",
+           "hcp": 19.3
+          },
+          {
+           "nombre": "Emilio Diaz Palomo",
+           "hcp": 12.5
+          },
+          {
+           "nombre": "Juan Antonio Sacristan Barrios",
+           "hcp": 8.1
+          },
+          {
+           "nombre": "David Pozo Ortega",
+           "hcp": 10.4
+          },
+          {
+           "nombre": "Juan Luis Salom Moreno",
+           "hcp": 18.0
+          },
+          {
+           "nombre": "Pablo Lario Gomez",
+           "hcp": 16.3
+          }
+         ]
+        },
+        {
+         "puesto": 14,
+         "club": "Arganda",
+         "puntos": 125,
+         "jugadores": [
+          {
+           "nombre": "Julian Bellisco Gonzalez",
+           "hcp": 16.5
+          },
+          {
+           "nombre": "Jose Ignacio Alonso Calzada",
+           "hcp": 13.0
+          },
+          {
+           "nombre": "Juan Carlos Garcia Tornero",
+           "hcp": 19.6
+          },
+          {
+           "nombre": "Javier Villalmanzo Bonilla",
+           "hcp": 21.2
+          },
+          {
+           "nombre": "Juan Carlos Ruiz Morales",
+           "hcp": 16.1
+          },
+          {
+           "nombre": "Francisco Garcia Ramirez",
+           "hcp": 13.2
+          }
+         ]
+        },
+        {
+         "puesto": 15,
+         "club": "AEPJG",
+         "puntos": 125,
+         "jugadores": [
+          {
+           "nombre": "Francisco Javier Hernandez Mateos",
+           "hcp": 18.4
+          },
+          {
+           "nombre": "Tomas Muñoz Montijano",
+           "hcp": 8.0
+          },
+          {
+           "nombre": "Alfonso Gutierrez De Teran Gonzalez",
+           "hcp": 23.1
+          },
+          {
+           "nombre": "Carlos Palomo Fernandez",
+           "hcp": 15.5
+          },
+          {
+           "nombre": "Carlos Lopez Portaña",
+           "hcp": 24.4
+          },
+          {
+           "nombre": "Jose Maria Sanjurjo Rubio",
+           "hcp": 23.3
+          }
+         ]
+        },
+        {
+         "puesto": 16,
+         "club": "Sierra Norte",
+         "puntos": 118,
+         "jugadores": [
+          {
+           "nombre": "Juan Antonio Madrid Miralles",
+           "hcp": 17.8
+          },
+          {
+           "nombre": "Maximino Fernandez Nava",
+           "hcp": 19.4
+          },
+          {
+           "nombre": "Maria Alonso Iriarte",
+           "puntos": 24,
+           "hcp": 31.0
+          },
+          {
+           "nombre": "Antonio Moya Catena",
+           "hcp": 23.5
+          },
+          {
+           "nombre": "Jose Antonio Sanchez Paredes",
+           "hcp": 26.5
+          },
+          {
+           "nombre": "Jose Miguel Sanchez Mayoral",
+           "hcp": 17.6
+          }
+         ]
+        },
+        {
+         "puesto": 17,
+         "club": "Somos Octopus",
+         "puntos": 116,
+         "jugadores": [
+          {
+           "nombre": "Santiago Morales Portillo",
+           "hcp": 16.1
+          },
+          {
+           "nombre": "Jorge Navio Abad",
+           "hcp": 17.7
+          },
+          {
+           "nombre": "Fernando Garcia Mayo",
+           "hcp": 12.2
+          },
+          {
+           "nombre": "Raul Roldan Almunia",
+           "hcp": 18.5
+          },
+          {
+           "nombre": "Claudio Fernandez Barrios",
+           "hcp": 19.7
+          },
+          {
+           "nombre": "Alfredo Portillo Garcia",
+           "hcp": 28.4
+          }
+         ]
+        },
+        {
+         "puesto": 18,
+         "club": "De Par en Par",
+         "puntos": 115,
+         "jugadores": [
+          {
+           "nombre": "Isidro Martinez Gonzalez",
+           "hcp": 26.0
+          },
+          {
+           "nombre": "Angel España Herranz",
+           "hcp": 29.4
+          },
+          {
+           "nombre": "Luis De Frutos Fernandez",
+           "hcp": 23.9
+          },
+          {
+           "nombre": "Jose Villanueva Rabadan",
+           "hcp": 18.6
+          },
+          {
+           "nombre": "Cristian Monserrat Naranjo",
+           "hcp": 27.8
+          },
+          {
+           "nombre": "Beatriz Julia Alvarez",
+           "puntos": 16,
+           "hcp": 26.5
+          }
+         ]
+        },
+        {
+         "puesto": 19,
+         "club": "Puerta del Sol",
+         "puntos": 112,
+         "jugadores": [
+          {
+           "nombre": "Juan Madrid Gutierrez",
+           "hcp": 15.9
+          },
+          {
+           "nombre": "Agustina Maria Olarra Goiriena",
+           "puntos": 20,
+           "hcp": 26.0
+          },
+          {
+           "nombre": "Pilar Diez Jimeno",
+           "puntos": 20,
+           "hcp": 26.5
+          },
+          {
+           "nombre": "Frank Postiglioni Botana",
+           "hcp": 17.3
+          },
+          {
+           "nombre": "Diego Callejon Lirola",
+           "hcp": 26.5
+          },
+          {
+           "nombre": "Juan Domingo Corbalan Portillo",
+           "hcp": 25.5
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

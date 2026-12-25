@@ -1,0 +1,4787 @@
+{
+ "temporada": 2022,
+ "fuentes": [
+  "docs/fuentes/rfgm-csc/2022-22-liga-de-clubes-sin-campo-fgm-2022.pdf",
+  "docs/fuentes/rfgm-csc/2022-circuito-anexo-a-la-normativa.pdf",
+  "docs/fuentes/rfgm-csc/2022-circuito-ranking-clubes-sin-campo-2022.pdf",
+  "docs/fuentes/rfgm-csc/2022-circuito-grupos-fase-match-play.pdf",
+  "docs/fuentes/rfgm-csc/2022-circuito-resultados-fase-match-play.pdf",
+  "docs/fuentes/nextcaddy-csc-2022.json",
+  "docs/fuentes/csc-2022/42229-clasificaciones_por_equipos.pdf",
+  "docs/fuentes/csc-2022/42231-clasificacion_robledal_web.pdf",
+  "docs/fuentes/csc-2022/42232-resultados_1ª_ronda_match_play_(actas).pdf",
+  "docs/fuentes/csc-2022/42233-071219030105.pdf.pdf",
+  "docs/fuentes/csc-2022/46723-clasificacion_final.pdf"
+ ],
+ "notas": [
+  "La Liga de 2022 era una sola (sin entre semana y fin de semana): 19 equipos en la fase por puntos, los 16 primeros a la fase de liga en 4 grupos de 4 y los primeros de grupo a la final en La Manga Club (3 y 4 de diciembre).",
+  "Valdeluz: la clasificación de la prueba dice «6 de marzo de 2022» y NextCaddy, 2022-03-06; el ranking de la Federación pone «9-Mar». Se toma el 6. NextCaddy pone como campo «Montealvar Golf Club», pero el torneo se llama Valdeluz y la clasificación dice Valdeluz.",
+  "Fase por puntos: en cada prueba hay 5 jugadores por equipo y cuentan 4 (se descarta la peor tarjeta); las clasificaciones de Valdeluz y El Robledal salen de sus PDF y la de Layos de NextCaddy (los puntos de cada jugador, de su clasificación individual). Las tres cuadran con el ranking de la Federación.",
+  "Jugadores con 0 puntos en la fase por puntos, tal cual las clasificaciones: Angel Cogolludo Rojas (Golf de Golfos) y Julian Piedrafita Martin (Ingenieros Industriales) en Valdeluz, y Jaime Sabau Graziati (Ingenieros Industriales) en El Robledal, que en la clasificación individual figura como «Nop» (no presentado). En los tres casos es la tarjeta descartada.",
+  "El Robledal: la columna de hándicap de la clasificación por equipos se titula «HJU», pero son los hándicaps exactos (la individual da el de juego aparte); se cargan como hcp.",
+  "Colmenar Viejo e Ingenieros de Caminos no jugaron en El Robledal (0 puntos en el ranking).",
+  "Desempates del ranking, tal cual el PDF: Sierra Norte (3.º) y Tres Cantos Golf (4.º), con 379, por la mejor vuelta desechada (29 a 28); Golf Getafe (5.º) y Sultanes del Swing (6.º), con 376, por lo mismo (29 a 20).",
+  "«Golf COIIM» en los documentos de la fase de liga es Ingenieros Industriales (Colegio Oficial de Ingenieros Industriales de Madrid); los puntos del ranking coinciden con los de Ingenieros Industriales en las tres pruebas.",
+  "Grupo 4: Approach y Putt y Tres Cantos Golf acabaron empatados a 2,5; pasa Approach y Putt por ups en el enfrentamiento directo (7-3), según el documento de resultados.",
+  "Las actas de El Fresnillo (17/09/2022, tercera jornada de la fase de liga) no se publicaron: se cargan los resultados y ups del documento de resultados de la Federación.",
+  "Las semifinales (3/12/2022) no tienen acta ni resultado publicados; los cruces y los ganadores se deducen de la final y del 3.º y 4.º puesto. Las actas de la final y del 3.º y 4.º puesto no dan ups.",
+  "Las fechas de la final y del 3.º y 4.º puesto (4/12) salen de la circular (semifinales el primer día, final y 3.º-4.º el segundo); el acta solo dice «3 y 4 de diciembre».",
+  "Los nombres de los jugadores van como en las actas, con mayúsculas normales; los de Cuartillos, como en datos/jugadores.json. En la final y el 3.º y 4.º puesto el acta da nombres abreviados (Julian Bellisco, Francisco García…).",
+  "En las actas de El Encín el resultado de algunos partidos ganados en el 18 va solo como número («1»), y se pone «1 UP»; los ups oficiales cuadran.",
+  "Campeonato de Madrid (22/10/2022, Centro Nacional de Golf): no hay circular de 2022 en el repo. Equipos de 4; de los totales se deduce que cuentan las 3 mejores tarjetas. La clasificación individual de NextCaddy no trae a las jugadoras, así que falta la puntuación de Isabel Higueras Losilla (Foro 2000), Clara Isabel Alonso de Pablo (Puerta del Sol), Maria Jose de Pablo Olivares (Puerta del Sol), Alicia Morant Lopez (Ingenieros Industriales), Silvia Calvo Entio (Arganda), Concepcion Garcia Diez (De Par en Par), Mª Luisa de Frutos Serrano (De Par en Par)."
+ ],
+ "competiciones": [
+  {
+   "id": "L",
+   "tipo": "liga",
+   "nombre": "Liga de Clubes sin Campo («destino La Manga Club»)",
+   "circular": "docs/fuentes/rfgm-csc/2022-22-liga-de-clubes-sin-campo-fgm-2022.pdf",
+   "reglas": {
+    "limiteHcp": [
+     26.4,
+     30.4
+    ],
+    "pctIndividual": 75,
+    "jugadoresStableford": 5,
+    "partidos": "2 individuales y 2 fourball"
+   },
+   "campeon": "Cuartillos",
+   "fases": [
+    {
+     "id": "puntos",
+     "tipo": "stableford",
+     "nombre": "Fase por puntos",
+     "pasan": 16,
+     "nota": "En cada prueba cuenta la suma de las tarjetas del equipo (5 jugadores, por haber 19 equipos) descartando la peor; la general suma las tres pruebas. Desempate: la mejor vuelta desechada.",
+     "jornadas": [
+      {
+       "fecha": "2022-03-06",
+       "campo": "Valdeluz",
+       "fuente": "docs/fuentes/csc-2022/42229-clasificaciones_por_equipos.pdf",
+       "clasificacion": [
+        {
+         "puesto": 1,
+         "club": "Foro 2000",
+         "puntos": 144,
+         "jugadores": [
+          {
+           "nombre": "Jose Luis Saguar Fernandez",
+           "puntos": 33,
+           "hcp": 9.1
+          },
+          {
+           "nombre": "Danyl Perez Sanchez",
+           "puntos": 32,
+           "hcp": 9.7
+          },
+          {
+           "nombre": "Jesper Schou",
+           "puntos": 39,
+           "hcp": 11.7
+          },
+          {
+           "nombre": "Marco Garcia Shiers",
+           "puntos": 33,
+           "hcp": 20.6
+          },
+          {
+           "nombre": "Isabel Higueras Losilla",
+           "puntos": 39,
+           "hcp": 22.0
+          }
+         ]
+        },
+        {
+         "puesto": 2,
+         "club": "Golf Getafe",
+         "puntos": 139,
+         "jugadores": [
+          {
+           "nombre": "Roberto Cordoba Torrente",
+           "puntos": 31,
+           "hcp": 3.4
+          },
+          {
+           "nombre": "Jose Angel Rubio Ramiro",
+           "puntos": 29,
+           "hcp": 9.4
+          },
+          {
+           "nombre": "Jose Manuel Gonzalez Civicos",
+           "puntos": 36,
+           "hcp": 14.1
+          },
+          {
+           "nombre": "Luis Fernando Martin Garcia",
+           "puntos": 39,
+           "hcp": 14.1
+          },
+          {
+           "nombre": "Juan Carlos de la Fuente Lopez",
+           "puntos": 33,
+           "hcp": 20.9
+          }
+         ]
+        },
+        {
+         "puesto": 3,
+         "club": "Banco de España",
+         "puntos": 137,
+         "jugadores": [
+          {
+           "nombre": "Juan Carlos Aragones Congostrina",
+           "puntos": 27,
+           "hcp": 10.3
+          },
+          {
+           "nombre": "Angel David Barra Rodriguez",
+           "puntos": 34,
+           "hcp": 15.1
+          },
+          {
+           "nombre": "Jesus Machin Calle",
+           "puntos": 31,
+           "hcp": 15.6
+          },
+          {
+           "nombre": "Florencio Martinez Moriano",
+           "puntos": 38,
+           "hcp": 19.8
+          },
+          {
+           "nombre": "Alberto Rios Lopez-Laguna",
+           "puntos": 34,
+           "hcp": 20.5
+          }
+         ]
+        },
+        {
+         "puesto": 4,
+         "club": "Cuartillos",
+         "puntos": 132,
+         "jugadores": [
+          {
+           "nombre": "Ignacio González Salvador",
+           "puntos": 31,
+           "hcp": 6.9
+          },
+          {
+           "nombre": "Alvaro Aguirre Rodriguez",
+           "puntos": 35,
+           "hcp": 7.1
+          },
+          {
+           "nombre": "Alfonso Hidalgo Lopez de Ayala",
+           "puntos": 32,
+           "hcp": 10.6
+          },
+          {
+           "nombre": "David Sequera Merino",
+           "puntos": 34,
+           "hcp": 11.6
+          },
+          {
+           "nombre": "Francisco Alvarez Oliva",
+           "puntos": 27,
+           "hcp": 14.2
+          }
+         ]
+        },
+        {
+         "puesto": 5,
+         "club": "Arganda",
+         "puntos": 129,
+         "jugadores": [
+          {
+           "nombre": "Diego Giron Casares",
+           "puntos": 32,
+           "hcp": 9.1
+          },
+          {
+           "nombre": "Francisco Javier Hortal Iglesias",
+           "puntos": 30,
+           "hcp": 11.9
+          },
+          {
+           "nombre": "Jose Ignacio Alonso Calzada",
+           "puntos": 29,
+           "hcp": 13.5
+          },
+          {
+           "nombre": "Jose Maria Grueso Sanchez",
+           "puntos": 35,
+           "hcp": 15.4
+          },
+          {
+           "nombre": "Juan Carlos Ruiz Morales",
+           "puntos": 32,
+           "hcp": 15.5
+          }
+         ]
+        },
+        {
+         "puesto": 6,
+         "club": "Sierra Norte",
+         "puntos": 128,
+         "jugadores": [
+          {
+           "nombre": "Guillermo Alarcon Mohedano",
+           "puntos": 34,
+           "hcp": 5.7
+          },
+          {
+           "nombre": "Jose Miguel Sanchez Mayoral",
+           "puntos": 29,
+           "hcp": 17.9
+          },
+          {
+           "nombre": "Maria Alonso Iriarte",
+           "puntos": 29,
+           "hcp": 21.1
+          },
+          {
+           "nombre": "Rodolfo Primo Garcia",
+           "puntos": 35,
+           "hcp": 21.4
+          },
+          {
+           "nombre": "Antonio Moya Catena",
+           "puntos": 30,
+           "hcp": 22.7
+          }
+         ]
+        },
+        {
+         "puesto": 7,
+         "club": "Aupa Golf",
+         "puntos": 127,
+         "jugadores": [
+          {
+           "nombre": "Jose Rodriguez Muñoz",
+           "puntos": 19,
+           "hcp": 17.7
+          },
+          {
+           "nombre": "Pedro Pablo Osuna Jimenez",
+           "puntos": 25,
+           "hcp": 20.3
+          },
+          {
+           "nombre": "Luis Miguel Ruiz Guadalajara",
+           "puntos": 33,
+           "hcp": 20.5
+          },
+          {
+           "nombre": "Francisco Javier Canto Sancho",
+           "puntos": 29,
+           "hcp": 20.6
+          },
+          {
+           "nombre": "Jaime Bernabeu Abad",
+           "puntos": 40,
+           "hcp": 24.9
+          }
+         ]
+        },
+        {
+         "puesto": 8,
+         "club": "Tres Cantos Golf",
+         "puntos": 126,
+         "jugadores": [
+          {
+           "nombre": "David Lancho Cano",
+           "puntos": 34,
+           "hcp": 11.8
+          },
+          {
+           "nombre": "Francisco Sanz Andres",
+           "puntos": 28,
+           "hcp": 12.5
+          },
+          {
+           "nombre": "Nicolas Aguilera Sevilla",
+           "puntos": 25,
+           "hcp": 15.2
+          },
+          {
+           "nombre": "Ignacio Martin Garcia",
+           "puntos": 32,
+           "hcp": 16.4
+          },
+          {
+           "nombre": "Carlos Gomez Barrero",
+           "puntos": 32,
+           "hcp": 18.3
+          }
+         ]
+        },
+        {
+         "puesto": 9,
+         "club": "AEPJG",
+         "puntos": 125,
+         "jugadores": [
+          {
+           "nombre": "Jose Gonzalez Moreno",
+           "puntos": 31,
+           "hcp": 9.7
+          },
+          {
+           "nombre": "Tomas Muñoz Montijano",
+           "puntos": 32,
+           "hcp": 10.0
+          },
+          {
+           "nombre": "Juan Antonio Villanueva Zubeldia",
+           "puntos": 29,
+           "hcp": 15.7
+          },
+          {
+           "nombre": "Miguel Carnero Meco",
+           "puntos": 28,
+           "hcp": 16.3
+          },
+          {
+           "nombre": "Francisco Javier Hernandez Mateos",
+           "puntos": 33,
+           "hcp": 19.4
+          }
+         ]
+        },
+        {
+         "puesto": 10,
+         "club": "Approach y Putt",
+         "puntos": 125,
+         "jugadores": [
+          {
+           "nombre": "Antonio de Andres Labrandero",
+           "puntos": 30,
+           "hcp": 7.1
+          },
+          {
+           "nombre": "Daniel Rodriguez Martinez",
+           "puntos": 36,
+           "hcp": 8.8
+          },
+          {
+           "nombre": "Luis Miguel Castaño Nuñez",
+           "puntos": 25,
+           "hcp": 15.2
+          },
+          {
+           "nombre": "David Duran Perez",
+           "puntos": 34,
+           "hcp": 15.9
+          },
+          {
+           "nombre": "Clemente Ausocua Merino",
+           "puntos": 21,
+           "hcp": 19.1
+          }
+         ]
+        },
+        {
+         "puesto": 11,
+         "club": "Sultanes del Swing",
+         "puntos": 125,
+         "jugadores": [
+          {
+           "nombre": "Miguel Angel Aguilera Rivas",
+           "puntos": 28,
+           "hcp": 3.3
+          },
+          {
+           "nombre": "Juan Antonio Sacristan Barrios",
+           "puntos": 37,
+           "hcp": 10.3
+          },
+          {
+           "nombre": "Ignacio Samaniego Centenera",
+           "puntos": 33,
+           "hcp": 12.1
+          },
+          {
+           "nombre": "Fernando Martin Perez",
+           "puntos": 17,
+           "hcp": 18.4
+          },
+          {
+           "nombre": "Indalecio Muñoz Pardo",
+           "puntos": 27,
+           "hcp": 20.4
+          }
+         ]
+        },
+        {
+         "puesto": 12,
+         "club": "Somos Octopus",
+         "puntos": 124,
+         "jugadores": [
+          {
+           "nombre": "Lutgardo Jimenez Gomez",
+           "puntos": 29,
+           "hcp": 15.5
+          },
+          {
+           "nombre": "Javier de la Iglesia Cervera",
+           "puntos": 25,
+           "hcp": 18.6
+          },
+          {
+           "nombre": "Juan Gallardo Vila",
+           "puntos": 22,
+           "hcp": 21.4
+          },
+          {
+           "nombre": "David Diaz Hernandez",
+           "puntos": 31,
+           "hcp": 22.3
+          },
+          {
+           "nombre": "Claudio Fernandez Barrios",
+           "puntos": 39,
+           "hcp": 32.9
+          }
+         ]
+        },
+        {
+         "puesto": 13,
+         "club": "Golf de Golfos",
+         "puntos": 124,
+         "jugadores": [
+          {
+           "nombre": "Emilio Griño Diaz",
+           "puntos": 36,
+           "hcp": 12.0
+          },
+          {
+           "nombre": "Jose M Carreño Parisi",
+           "puntos": 28,
+           "hcp": 21.3
+          },
+          {
+           "nombre": "Angel Cogolludo Rojas",
+           "puntos": 0,
+           "hcp": 24.3
+          },
+          {
+           "nombre": "Andres Martin",
+           "puntos": 34,
+           "hcp": 26.0
+          },
+          {
+           "nombre": "Andres Garcia-Arroyo Martin",
+           "puntos": 26,
+           "hcp": 26.7
+          }
+         ]
+        },
+        {
+         "puesto": 14,
+         "club": "Colmenar Viejo",
+         "puntos": 120,
+         "jugadores": [
+          {
+           "nombre": "Victor Garcia Boza",
+           "puntos": 24,
+           "hcp": 9.1
+          },
+          {
+           "nombre": "Juan Maria Jimenez Acevedo",
+           "puntos": 30,
+           "hcp": 15.5
+          },
+          {
+           "nombre": "Juan Millan Navio",
+           "puntos": 25,
+           "hcp": 18.8
+          },
+          {
+           "nombre": "Javier Perez Garcia",
+           "puntos": 32,
+           "hcp": 22.1
+          },
+          {
+           "nombre": "Alberto Ferreras Lopez",
+           "puntos": 33,
+           "hcp": 25.5
+          }
+         ]
+        },
+        {
+         "puesto": 15,
+         "club": "Los Lunes al Golf",
+         "puntos": 117,
+         "jugadores": [
+          {
+           "nombre": "Luis Narvaez Villa",
+           "puntos": 29,
+           "hcp": 14.6
+          },
+          {
+           "nombre": "Jurgen Krux",
+           "puntos": 26,
+           "hcp": 15.9
+          },
+          {
+           "nombre": "Jose Luis Bejar Gutierrez",
+           "puntos": 25,
+           "hcp": 17.5
+          },
+          {
+           "nombre": "Carlos Gonzalez Novo Hernandez",
+           "puntos": 25,
+           "hcp": 24.5
+          },
+          {
+           "nombre": "Alfonso Sicilia Lopez",
+           "puntos": 37,
+           "hcp": 25.2
+          }
+         ]
+        },
+        {
+         "puesto": 16,
+         "club": "Putt&Drive",
+         "puntos": 115,
+         "jugadores": [
+          {
+           "nombre": "Francisco Javier Bullon de Diego",
+           "puntos": 29,
+           "hcp": 15.8
+          },
+          {
+           "nombre": "Rosa Caja Santiago",
+           "puntos": 14,
+           "hcp": 19.4
+          },
+          {
+           "nombre": "David Escudero Carmona",
+           "puntos": 33,
+           "hcp": 23.5
+          },
+          {
+           "nombre": "Mª del Rosario Rodriguez Mendez",
+           "puntos": 31,
+           "hcp": 25.8
+          },
+          {
+           "nombre": "Ignacio Yaguez Perez",
+           "puntos": 22,
+           "hcp": 35.0
+          }
+         ]
+        },
+        {
+         "puesto": 17,
+         "club": "Team&Friends",
+         "puntos": 114,
+         "jugadores": [
+          {
+           "nombre": "Santos Martin Espinosa",
+           "puntos": 34,
+           "hcp": 12.3
+          },
+          {
+           "nombre": "Jesus Antonio Fernandez Benavente",
+           "puntos": 28,
+           "hcp": 16.8
+          },
+          {
+           "nombre": "Jorge Barrera Cordero",
+           "puntos": 28,
+           "hcp": 20.9
+          },
+          {
+           "nombre": "Gonzalo Juan Suardiaz Roig",
+           "puntos": 12,
+           "hcp": 21.2
+          },
+          {
+           "nombre": "Jose Joaquin Robres Escribano",
+           "puntos": 24,
+           "hcp": 26.5
+          }
+         ]
+        },
+        {
+         "puesto": 18,
+         "club": "Ingenieros Industriales",
+         "puntos": 113,
+         "jugadores": [
+          {
+           "nombre": "Emilio Alberto Bachiller Sanchez",
+           "puntos": 28,
+           "hcp": 11.8
+          },
+          {
+           "nombre": "Ignacio Loredo Groizard",
+           "puntos": 27,
+           "hcp": 12.0
+          },
+          {
+           "nombre": "Julian Piedrafita Martin",
+           "puntos": 0,
+           "hcp": 14.9
+          },
+          {
+           "nombre": "Javier Lillo Cebrian",
+           "puntos": 30,
+           "hcp": 16.7
+          },
+          {
+           "nombre": "Mariano Lillo Cebrian",
+           "puntos": 28,
+           "hcp": 17.4
+          }
+         ]
+        },
+        {
+         "puesto": 19,
+         "club": "Ingenieros de Caminos",
+         "puntos": 111,
+         "jugadores": [
+          {
+           "nombre": "Ignacio Pardo Martinez",
+           "puntos": 27,
+           "hcp": 4.7
+          },
+          {
+           "nombre": "Felix Sancho Colmenarejo",
+           "puntos": 27,
+           "hcp": 9.6
+          },
+          {
+           "nombre": "Miguel Torres Paredes",
+           "puntos": 27,
+           "hcp": 12.4
+          },
+          {
+           "nombre": "Gregorio Ortega Castro",
+           "puntos": 30,
+           "hcp": 13.8
+          },
+          {
+           "nombre": "Juan Manuel Fernandez Rubio",
+           "puntos": 25,
+           "hcp": 26.0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "fecha": "2022-04-02",
+       "campo": "Layos",
+       "fuente": "docs/fuentes/nextcaddy-csc-2022.json",
+       "clasificacion": [
+        {
+         "puesto": 1,
+         "club": "Golf Getafe",
+         "puntos": 126,
+         "jugadores": [
+          {
+           "nombre": "Jose Angel Rubio Ramiro",
+           "puntos": 38,
+           "hcp": 9.4
+          },
+          {
+           "nombre": "Luis Fernando Martin Garcia",
+           "puntos": 22,
+           "hcp": 13.3
+          },
+          {
+           "nombre": "Jose Manuel Gonzalez Civicos",
+           "puntos": 23,
+           "hcp": 14.3
+          },
+          {
+           "nombre": "Miguel Angel Lopez Carrillo",
+           "puntos": 35,
+           "hcp": 22.9
+          },
+          {
+           "nombre": "Juan Carlos de la Fuente Lopez",
+           "puntos": 30,
+           "hcp": 20.7
+          }
+         ]
+        },
+        {
+         "puesto": 2,
+         "club": "Banco de España",
+         "puntos": 125,
+         "jugadores": [
+          {
+           "nombre": "Mariano Posadas Jimenez",
+           "puntos": 32,
+           "hcp": 4.7
+          },
+          {
+           "nombre": "Flaviano Garcia Alvarado",
+           "puntos": 21,
+           "hcp": 16.7
+          },
+          {
+           "nombre": "Roberto Paredes Pinteño",
+           "puntos": 27,
+           "hcp": 16.7
+          },
+          {
+           "nombre": "Javier de la Mata Peña",
+           "puntos": 35,
+           "hcp": 20.1
+          },
+          {
+           "nombre": "Jesus Machin Calle",
+           "puntos": 31,
+           "hcp": 16.1
+          }
+         ]
+        },
+        {
+         "puesto": 3,
+         "club": "Sultanes del Swing",
+         "puntos": 123,
+         "jugadores": [
+          {
+           "nombre": "Alvaro Ballesteros Blanco",
+           "puntos": 34,
+           "hcp": 5.5
+          },
+          {
+           "nombre": "Juan Antonio Sacristan Barrios",
+           "puntos": 31,
+           "hcp": 10.3
+          },
+          {
+           "nombre": "Borja Lopez Fondevila",
+           "puntos": 33,
+           "hcp": 9.8
+          },
+          {
+           "nombre": "Juan Luis Salom Moreno",
+           "puntos": 25,
+           "hcp": 17.7
+          },
+          {
+           "nombre": "Indalecio Muñoz Pardo",
+           "puntos": 18,
+           "hcp": 21.5
+          }
+         ]
+        },
+        {
+         "puesto": 4,
+         "club": "Foro 2000",
+         "puntos": 121,
+         "jugadores": [
+          {
+           "nombre": "Alvaro Lopez Montaña",
+           "puntos": 31,
+           "hcp": 12.8
+          },
+          {
+           "nombre": "Antonio Linares Rodriguez",
+           "puntos": 33,
+           "hcp": 17.5
+          },
+          {
+           "nombre": "Daniel Hernan Cristobal",
+           "puntos": 23,
+           "hcp": 9.2
+          },
+          {
+           "nombre": "Pedro Ferrond Lopez",
+           "puntos": 31,
+           "hcp": 10.3
+          },
+          {
+           "nombre": "Ruben Sanchez Diaz",
+           "puntos": 26,
+           "hcp": 10.4
+          }
+         ]
+        },
+        {
+         "puesto": 5,
+         "club": "Tres Cantos Golf",
+         "puntos": 120,
+         "jugadores": [
+          {
+           "nombre": "Angel Lapido Montalvo",
+           "puntos": 25,
+           "hcp": 10.5
+          },
+          {
+           "nombre": "Juan Francisco Fonfria Aos",
+           "puntos": 32,
+           "hcp": 6.0
+          },
+          {
+           "nombre": "Guillermo Ubierna Jimenez",
+           "puntos": 20,
+           "hcp": 7.2
+          },
+          {
+           "nombre": "David Lancho Cano",
+           "puntos": 30,
+           "hcp": 11.7
+          },
+          {
+           "nombre": "Jose Jaime Ruz Martinez",
+           "puntos": 33,
+           "hcp": 13.4
+          }
+         ]
+        },
+        {
+         "puesto": 6,
+         "club": "Sierra Norte",
+         "puntos": 120,
+         "jugadores": [
+          {
+           "nombre": "Guillermo Alarcon Mohedano",
+           "puntos": 30,
+           "hcp": 6.2
+          },
+          {
+           "nombre": "Maria Alonso Iriarte",
+           "puntos": 26,
+           "hcp": 21.3
+          },
+          {
+           "nombre": "Angel Diego Hernandez Mula",
+           "puntos": 36,
+           "hcp": 13.7
+          },
+          {
+           "nombre": "Juan Carlos Sanchez del Arco",
+           "puntos": 25,
+           "hcp": 16.3
+          },
+          {
+           "nombre": "Carlos Losada Aroca",
+           "puntos": 28,
+           "hcp": 22.3
+          }
+         ]
+        },
+        {
+         "puesto": 7,
+         "club": "Los Lunes al Golf",
+         "puntos": 118,
+         "jugadores": [
+          {
+           "nombre": "Cesar de Gongora Escriva de Romani",
+           "puntos": 23,
+           "hcp": 9.3
+          },
+          {
+           "nombre": "Jose Maria Paños Tornero",
+           "puntos": 18,
+           "hcp": 20.9
+          },
+          {
+           "nombre": "Jurgen Krux",
+           "puntos": 30,
+           "hcp": 15.9
+          },
+          {
+           "nombre": "Jose Sales Muñoz",
+           "puntos": 35,
+           "hcp": 22.5
+          },
+          {
+           "nombre": "Jesus Rodriguez Sacristan",
+           "puntos": 30,
+           "hcp": 9.9
+          }
+         ]
+        },
+        {
+         "puesto": 8,
+         "club": "Golf de Golfos",
+         "puntos": 115,
+         "jugadores": [
+          {
+           "nombre": "Javier Quiros Fernandez",
+           "puntos": 20,
+           "hcp": 28.2
+          },
+          {
+           "nombre": "Francisco Javier Mora Garcia",
+           "puntos": 8,
+           "hcp": 28.0
+          },
+          {
+           "nombre": "Cesar Roch Vergara",
+           "puntos": 37,
+           "hcp": 19.4
+          },
+          {
+           "nombre": "Fernando Rodriguez Lopez de Andujar",
+           "puntos": 30,
+           "hcp": 22.3
+          },
+          {
+           "nombre": "Julian Morcillo Moreno",
+           "puntos": 28,
+           "hcp": 24.6
+          }
+         ]
+        },
+        {
+         "puesto": 9,
+         "club": "Approach y Putt",
+         "puntos": 114,
+         "jugadores": [
+          {
+           "nombre": "David Duran Perez",
+           "puntos": 31,
+           "hcp": 15.8
+          },
+          {
+           "nombre": "Antonio de Andres Labrandero",
+           "puntos": 26,
+           "hcp": 7.2
+          },
+          {
+           "nombre": "Daniel Rodriguez Martinez",
+           "puntos": 25,
+           "hcp": 8.5
+          },
+          {
+           "nombre": "Fco. Javier Gil Rubio",
+           "puntos": 19,
+           "hcp": 18.0
+          },
+          {
+           "nombre": "Ivan Luis Ramiro",
+           "puntos": 32,
+           "hcp": 9.5
+          }
+         ]
+        },
+        {
+         "puesto": 10,
+         "club": "AEPJG",
+         "puntos": 112,
+         "jugadores": [
+          {
+           "nombre": "Jesus Pastor Camacho",
+           "puntos": 26,
+           "hcp": 12.0
+          },
+          {
+           "nombre": "Tomas Muñoz Montijano",
+           "puntos": 24,
+           "hcp": 8.9
+          },
+          {
+           "nombre": "Juan Antonio Villanueva Zubeldia",
+           "puntos": 34,
+           "hcp": 15.9
+          },
+          {
+           "nombre": "Francisco Javier Hernandez Mateos",
+           "puntos": 28,
+           "hcp": 19.9
+          },
+          {
+           "nombre": "Jose Maria Sanjurjo Rubio",
+           "puntos": 21,
+           "hcp": 25.5
+          }
+         ]
+        },
+        {
+         "puesto": 11,
+         "club": "Colmenar Viejo",
+         "puntos": 112,
+         "jugadores": [
+          {
+           "nombre": "Javier Perez Garcia",
+           "puntos": 31,
+           "hcp": 21.5
+          },
+          {
+           "nombre": "Juan Millan Navio",
+           "puntos": 26,
+           "hcp": 20.9
+          },
+          {
+           "nombre": "Juan Maria Jimenez Acevedo",
+           "puntos": 28,
+           "hcp": 15.6
+          },
+          {
+           "nombre": "Jorge Dominguez Jimenez",
+           "puntos": 27,
+           "hcp": 25.1
+          },
+          {
+           "nombre": "Arturo Alonso Moreno",
+           "puntos": 26,
+           "hcp": 22.6
+          }
+         ]
+        },
+        {
+         "puesto": 12,
+         "club": "Aupa Golf",
+         "puntos": 111,
+         "jugadores": [
+          {
+           "nombre": "Pelayo Garcia Comas Miranda",
+           "puntos": 23,
+           "hcp": 21.5
+          },
+          {
+           "nombre": "Eduardo Manuel Gerru Polo",
+           "puntos": 33,
+           "hcp": 25.1
+          },
+          {
+           "nombre": "Luis Martinez Briones",
+           "puntos": 30,
+           "hcp": 20.8
+          },
+          {
+           "nombre": "Luis Miguel Ruiz Guadalajara",
+           "puntos": 20,
+           "hcp": 20.1
+          },
+          {
+           "nombre": "Rafael Guillen Bajo",
+           "puntos": 25,
+           "hcp": 22.1
+          }
+         ]
+        },
+        {
+         "puesto": 13,
+         "club": "Arganda",
+         "puntos": 105,
+         "jugadores": [
+          {
+           "nombre": "Francisco Javier Hortal Iglesias",
+           "puntos": 34,
+           "hcp": 12.1
+          },
+          {
+           "nombre": "Jose Maria Grueso Sanchez",
+           "puntos": 30,
+           "hcp": 15.0
+          },
+          {
+           "nombre": "Diego Giron Casares",
+           "puntos": 23,
+           "hcp": 9.7
+          },
+          {
+           "nombre": "Juan Carlos Ruiz Morales",
+           "puntos": 18,
+           "hcp": 15.3
+          },
+          {
+           "nombre": "Julian Bellisco Gonzalez",
+           "puntos": 16,
+           "hcp": 15.7
+          }
+         ]
+        },
+        {
+         "puesto": 14,
+         "club": "Cuartillos",
+         "puntos": 105,
+         "jugadores": [
+          {
+           "nombre": "Alfonso Hidalgo Lopez de Ayala",
+           "puntos": 27,
+           "hcp": 11.0
+          },
+          {
+           "nombre": "Ignacio González Salvador",
+           "puntos": 31,
+           "hcp": 6.8
+          },
+          {
+           "nombre": "Francisco Javier Lopez Gullón",
+           "puntos": 22,
+           "hcp": 22.8
+          },
+          {
+           "nombre": "Jesus Rodriguez Touceda",
+           "puntos": 19,
+           "hcp": 25.6
+          },
+          {
+           "nombre": "Pablo Enrique Gonzalez Ramirez",
+           "puntos": 25,
+           "hcp": 15.5
+          }
+         ]
+        },
+        {
+         "puesto": 15,
+         "club": "Team&Friends",
+         "puntos": 105,
+         "jugadores": [
+          {
+           "nombre": "Victor Manuel Moreno Perez",
+           "puntos": 30,
+           "hcp": 11.4
+          },
+          {
+           "nombre": "Ignacio Oviedo Delgado",
+           "puntos": 23,
+           "hcp": 13.7
+          },
+          {
+           "nombre": "Jesus Antonio Fernandez Benavente",
+           "puntos": 25,
+           "hcp": 17.0
+          },
+          {
+           "nombre": "Eugenio de la Hoz Alcalde",
+           "puntos": 27,
+           "hcp": 18.6
+          },
+          {
+           "nombre": "Jorge Barrera Cordero",
+           "puntos": 23,
+           "hcp": 20.9
+          }
+         ]
+        },
+        {
+         "puesto": 16,
+         "club": "Ingenieros Industriales",
+         "puntos": 102,
+         "jugadores": [
+          {
+           "nombre": "Francisco Javier Yañez Garcia",
+           "puntos": 25,
+           "hcp": 11.4
+          },
+          {
+           "nombre": "Eduardo Fernandez Roldan",
+           "puntos": 26,
+           "hcp": 15.4
+          },
+          {
+           "nombre": "Julian Piedrafita Martin",
+           "puntos": 26,
+           "hcp": 13.2
+          },
+          {
+           "nombre": "Francisco Borreguero Pablos",
+           "puntos": 25,
+           "hcp": 20.1
+          },
+          {
+           "nombre": "Antonio Rosa Rey",
+           "puntos": 20,
+           "hcp": 23.3
+          }
+         ]
+        },
+        {
+         "puesto": 17,
+         "club": "Ingenieros de Caminos",
+         "puntos": 99,
+         "jugadores": [
+          {
+           "nombre": "Felix Sancho Colmenarejo",
+           "puntos": 33,
+           "hcp": 9.6
+          },
+          {
+           "nombre": "Gregorio Ortega Castro",
+           "puntos": 20,
+           "hcp": 14.9
+          },
+          {
+           "nombre": "Luis de la Rubia Mir",
+           "puntos": 30,
+           "hcp": 20.7
+          },
+          {
+           "nombre": "Pablo Ladrero Caballero",
+           "puntos": 16,
+           "hcp": 21.3
+          },
+          {
+           "nombre": "Juan Manuel Fernandez Rubio",
+           "puntos": 16,
+           "hcp": 26.5
+          }
+         ]
+        },
+        {
+         "puesto": 18,
+         "club": "Somos Octopus",
+         "puntos": 94,
+         "jugadores": [
+          {
+           "nombre": "Juan Gallardo Vila",
+           "puntos": 18,
+           "hcp": 22.7
+          },
+          {
+           "nombre": "Jorge Navio Abad",
+           "puntos": 20,
+           "hcp": 22.1
+          },
+          {
+           "nombre": "Santiago Morales Portillo",
+           "puntos": 11,
+           "hcp": 15.4
+          },
+          {
+           "nombre": "Alfredo Portillo Garcia",
+           "puntos": 18,
+           "hcp": 30.7
+          },
+          {
+           "nombre": "Raul Roldan Almunia",
+           "puntos": 38,
+           "hcp": 20.2
+          }
+         ]
+        },
+        {
+         "puesto": 19,
+         "club": "Putt&Drive",
+         "puntos": 85,
+         "jugadores": [
+          {
+           "nombre": "Isabel Gayo Martin-Nieto",
+           "puntos": 25,
+           "hcp": 30.2
+          },
+          {
+           "nombre": "Antonio Canton Rubio",
+           "puntos": 22,
+           "hcp": 10.0
+          },
+          {
+           "nombre": "Francisco Javier Bullon de Diego",
+           "puntos": 18,
+           "hcp": 15.7
+          },
+          {
+           "nombre": "Luis Calvo Lopez",
+           "puntos": 20,
+           "hcp": 28.0
+          },
+          {
+           "nombre": "Ignacio Yaguez Perez",
+           "puntos": 16,
+           "hcp": 32.5
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "fecha": "2022-05-21",
+       "campo": "El Robledal",
+       "fuente": "docs/fuentes/csc-2022/42231-clasificacion_robledal_web.pdf",
+       "clasificacion": [
+        {
+         "puesto": 1,
+         "club": "Los Lunes al Golf",
+         "puntos": 138,
+         "jugadores": [
+          {
+           "nombre": "Ricardo Calviño Tilves",
+           "puntos": 33,
+           "hcp": 13.1
+          },
+          {
+           "nombre": "Jose Blanco Alonso",
+           "puntos": 38,
+           "hcp": 19.3
+          },
+          {
+           "nombre": "Hilario Colmenarejo Lara",
+           "puntos": 28,
+           "hcp": 19.8
+          },
+          {
+           "nombre": "Jesus Rodriguez Sacristan",
+           "puntos": 32,
+           "hcp": 9.7
+          },
+          {
+           "nombre": "Nestor Gonzalez Brasero",
+           "puntos": 35,
+           "hcp": 9.8
+          }
+         ]
+        },
+        {
+         "puesto": 2,
+         "club": "Banco de España",
+         "puntos": 134,
+         "jugadores": [
+          {
+           "nombre": "Florencio Martinez Moriano",
+           "puntos": 31,
+           "hcp": 19.2
+          },
+          {
+           "nombre": "Alberto Rios Lopez-Laguna",
+           "puntos": 33,
+           "hcp": 20.3
+          },
+          {
+           "nombre": "Arturo Anton Cebrecos",
+           "puntos": 30,
+           "hcp": 23.6
+          },
+          {
+           "nombre": "Juan Francisco Herrero Olea",
+           "puntos": 37,
+           "hcp": 24.3
+          },
+          {
+           "nombre": "David del Vado Cerrillo",
+           "puntos": 33,
+           "hcp": 28.2
+          }
+         ]
+        },
+        {
+         "puesto": 3,
+         "club": "Tres Cantos Golf",
+         "puntos": 133,
+         "jugadores": [
+          {
+           "nombre": "Eduardo Galban Dios",
+           "puntos": 32,
+           "hcp": 11.3
+          },
+          {
+           "nombre": "Ignacio Martin Garcia",
+           "puntos": 34,
+           "hcp": 17.0
+          },
+          {
+           "nombre": "Alfonso Lopez del Pozo",
+           "puntos": 32,
+           "hcp": 17.5
+          },
+          {
+           "nombre": "Carlos Gomez Barrero",
+           "puntos": 35,
+           "hcp": 18.6
+          },
+          {
+           "nombre": "Juan Jose Yusty Rios",
+           "puntos": 28,
+           "hcp": 9.9
+          }
+         ]
+        },
+        {
+         "puesto": 4,
+         "club": "Somos Octopus",
+         "puntos": 131,
+         "jugadores": [
+          {
+           "nombre": "Fernando Garcia Mayo",
+           "puntos": 30,
+           "hcp": 11.8
+          },
+          {
+           "nombre": "Jorge Navio Abad",
+           "puntos": 34,
+           "hcp": 22.2
+          },
+          {
+           "nombre": "David Sancha Ramirez",
+           "puntos": 35,
+           "hcp": 25.4
+          },
+          {
+           "nombre": "Francisco Javier Casado Herranz",
+           "puntos": 32,
+           "hcp": 26.5
+          },
+          {
+           "nombre": "Alfredo Portillo Garcia",
+           "puntos": 29,
+           "hcp": 30.7
+          }
+         ]
+        },
+        {
+         "puesto": 5,
+         "club": "Sierra Norte",
+         "puntos": 131,
+         "jugadores": [
+          {
+           "nombre": "Angel Diego Hernandez Mula",
+           "puntos": 34,
+           "hcp": 13.6
+          },
+          {
+           "nombre": "Juan Carlos Sanchez del Arco",
+           "puntos": 38,
+           "hcp": 16.5
+          },
+          {
+           "nombre": "Raúl Moreno Artalejo",
+           "puntos": 28,
+           "hcp": 16.5
+          },
+          {
+           "nombre": "Antonio Moya Catena",
+           "puntos": 31,
+           "hcp": 23.2
+          },
+          {
+           "nombre": "Jose Antonio Sanchez Paredes",
+           "puntos": 17,
+           "hcp": 26.5
+          }
+         ]
+        },
+        {
+         "puesto": 6,
+         "club": "Golf de Golfos",
+         "puntos": 130,
+         "jugadores": [
+          {
+           "nombre": "Francisco Valverde Lorenzo",
+           "puntos": 37,
+           "hcp": 11.9
+          },
+          {
+           "nombre": "Cesar Roch Vergara",
+           "puntos": 36,
+           "hcp": 19.4
+          },
+          {
+           "nombre": "Fernando Rodriguez Lopez de Andujar",
+           "puntos": 32,
+           "hcp": 23.0
+          },
+          {
+           "nombre": "Julian Morcillo Moreno",
+           "puntos": 25,
+           "hcp": 24.9
+          },
+          {
+           "nombre": "Javier Quiros Fernandez",
+           "puntos": 25,
+           "hcp": 25.4
+          }
+         ]
+        },
+        {
+         "puesto": 7,
+         "club": "Foro 2000",
+         "puntos": 129,
+         "jugadores": [
+          {
+           "nombre": "Marcos A. Regidor Gil",
+           "puntos": 19,
+           "hcp": 12.0
+          },
+          {
+           "nombre": "Yolanda Pecharroman Lobo",
+           "puntos": 35,
+           "hcp": 18.8
+          },
+          {
+           "nombre": "Juan Carlos Hoyos Peña",
+           "puntos": 23,
+           "hcp": 19.4
+          },
+          {
+           "nombre": "Julian de Lago Lopez",
+           "puntos": 37,
+           "hcp": 8.7
+          },
+          {
+           "nombre": "Jesper Schou",
+           "puntos": 34,
+           "hcp": 9.1
+          }
+         ]
+        },
+        {
+         "puesto": 8,
+         "club": "Sultanes del Swing",
+         "puntos": 128,
+         "jugadores": [
+          {
+           "nombre": "Emilio Diaz Palomo",
+           "puntos": 35,
+           "hcp": 13.0
+          },
+          {
+           "nombre": "Ignacio Samaniego Centenera",
+           "puntos": 20,
+           "hcp": 13.7
+          },
+          {
+           "nombre": "Juan Luis Salom Moreno",
+           "puntos": 24,
+           "hcp": 16.5
+          },
+          {
+           "nombre": "Alvaro Ballesteros Blanco",
+           "puntos": 32,
+           "hcp": 3.9
+          },
+          {
+           "nombre": "Borja Lopez Fondevila",
+           "puntos": 37,
+           "hcp": 9.3
+          }
+         ]
+        },
+        {
+         "puesto": 9,
+         "club": "Approach y Putt",
+         "puntos": 127,
+         "jugadores": [
+          {
+           "nombre": "Angel Daroca Garcia",
+           "puntos": 26,
+           "hcp": 12.7
+          },
+          {
+           "nombre": "Luis Miguel Castaño Nuñez",
+           "puntos": 26,
+           "hcp": 15.2
+          },
+          {
+           "nombre": "David Duran Perez",
+           "puntos": 41,
+           "hcp": 15.8
+          },
+          {
+           "nombre": "Vicente Lopez Porras",
+           "puntos": 30,
+           "hcp": 22.1
+          },
+          {
+           "nombre": "Antonio de Andres Labrandero",
+           "puntos": 30,
+           "hcp": 7.0
+          }
+         ]
+        },
+        {
+         "puesto": 10,
+         "club": "AEPJG",
+         "puntos": 127,
+         "jugadores": [
+          {
+           "nombre": "Jose Gonzalez Moreno",
+           "puntos": 32,
+           "hcp": 10.4
+          },
+          {
+           "nombre": "Jesus Pastor Camacho",
+           "puntos": 34,
+           "hcp": 12.9
+          },
+          {
+           "nombre": "Gerardo Corral Cuadrado",
+           "puntos": 28,
+           "hcp": 16.8
+          },
+          {
+           "nombre": "Oscar Carreira Perez",
+           "puntos": 16,
+           "hcp": 19.0
+          },
+          {
+           "nombre": "Crescencio Argüeso Muñoz",
+           "puntos": 33,
+           "hcp": 9.3
+          }
+         ]
+        },
+        {
+         "puesto": 11,
+         "club": "Cuartillos",
+         "puntos": 121,
+         "jugadores": [
+          {
+           "nombre": "Pablo Enrique Gonzalez Ramirez",
+           "puntos": 23,
+           "hcp": 15.6
+          },
+          {
+           "nombre": "Ignacio González Salvador",
+           "puntos": 28,
+           "hcp": 6.6
+          },
+          {
+           "nombre": "Alvaro Aguirre Rodriguez",
+           "puntos": 36,
+           "hcp": 7.2
+          },
+          {
+           "nombre": "Angel Hernandez Rilova",
+           "puntos": 27,
+           "hcp": 7.2
+          },
+          {
+           "nombre": "Javier Chiralt Perez",
+           "puntos": 30,
+           "hcp": 9.7
+          }
+         ]
+        },
+        {
+         "puesto": 12,
+         "club": "Arganda",
+         "puntos": 119,
+         "jugadores": [
+          {
+           "nombre": "Francisco Garcia Ramirez",
+           "puntos": 29,
+           "hcp": 10.8
+          },
+          {
+           "nombre": "Jose Ignacio Alonso Calzada",
+           "puntos": 30,
+           "hcp": 14.6
+          },
+          {
+           "nombre": "Jose Maria Grueso Sanchez",
+           "puntos": 29,
+           "hcp": 15.0
+          },
+          {
+           "nombre": "Emiliano Garcia Vioque",
+           "puntos": 24,
+           "hcp": 17.8
+          },
+          {
+           "nombre": "Javier Villalmanzo Bonilla",
+           "puntos": 31,
+           "hcp": 21.9
+          }
+         ]
+        },
+        {
+         "puesto": 13,
+         "club": "Team&Friends",
+         "puntos": 119,
+         "jugadores": [
+          {
+           "nombre": "Victor Manuel Moreno Perez",
+           "puntos": 36,
+           "hcp": 11.4
+          },
+          {
+           "nombre": "Juan Sanagustin Rapun",
+           "puntos": 29,
+           "hcp": 12.2
+          },
+          {
+           "nombre": "Ignacio Oviedo Delgado",
+           "puntos": 22,
+           "hcp": 13.7
+          },
+          {
+           "nombre": "Jorge Barrera Cordero",
+           "puntos": 32,
+           "hcp": 20.4
+          },
+          {
+           "nombre": "Fernando Manuel Falero Mendez",
+           "puntos": 21,
+           "hcp": 22.7
+          }
+         ]
+        },
+        {
+         "puesto": 14,
+         "club": "Putt&Drive",
+         "puntos": 117,
+         "jugadores": [
+          {
+           "nombre": "Fco. Javier Jimenez Flores",
+           "puntos": 35,
+           "hcp": 16.1
+          },
+          {
+           "nombre": "Rosa Caja Santiago",
+           "puntos": 21,
+           "hcp": 17.0
+          },
+          {
+           "nombre": "Javier Romo Martinez",
+           "puntos": 26,
+           "hcp": 18.2
+          },
+          {
+           "nombre": "David Escudero Carmona",
+           "puntos": 24,
+           "hcp": 23.2
+          },
+          {
+           "nombre": "Alvaro Santacruz Sanchez",
+           "puntos": 32,
+           "hcp": 23.2
+          }
+         ]
+        },
+        {
+         "puesto": 15,
+         "club": "Golf Getafe",
+         "puntos": 111,
+         "jugadores": [
+          {
+           "nombre": "Luis Fernando Martin Garcia",
+           "puntos": 25,
+           "hcp": 13.1
+          },
+          {
+           "nombre": "Luis Miguel Marin Morillas",
+           "puntos": 24,
+           "hcp": 13.7
+          },
+          {
+           "nombre": "Jose Manuel Gonzalez Civicos",
+           "puntos": 27,
+           "hcp": 14.2
+          },
+          {
+           "nombre": "Arturo Mora Gonzalez",
+           "puntos": 29,
+           "hcp": 15.3
+          },
+          {
+           "nombre": "Juan Carlos de la Fuente Lopez",
+           "puntos": 30,
+           "hcp": 19.5
+          }
+         ]
+        },
+        {
+         "puesto": 16,
+         "club": "Aupa Golf",
+         "puntos": 109,
+         "jugadores": [
+          {
+           "nombre": "Emilio Mancebo Marin",
+           "puntos": 24,
+           "hcp": 14.8
+          },
+          {
+           "nombre": "Antonio Martinez Santana",
+           "puntos": 18,
+           "hcp": 18.5
+          },
+          {
+           "nombre": "Luis Miguel Ruiz Guadalajara",
+           "puntos": 33,
+           "hcp": 20.5
+          },
+          {
+           "nombre": "Juan Carlos Fraile Neira",
+           "puntos": 26,
+           "hcp": 24.6
+          },
+          {
+           "nombre": "Juan Manuel Losada Gonzalez",
+           "puntos": 26,
+           "hcp": 24.8
+          }
+         ]
+        },
+        {
+         "puesto": 17,
+         "club": "Ingenieros Industriales",
+         "puntos": 106,
+         "jugadores": [
+          {
+           "nombre": "Julian Piedrafita Martin",
+           "puntos": 24,
+           "hcp": 10.8
+          },
+          {
+           "nombre": "Francisco Javier Yañez Garcia",
+           "puntos": 25,
+           "hcp": 11.0
+          },
+          {
+           "nombre": "Emilio Alberto Bachiller Sanchez",
+           "puntos": 28,
+           "hcp": 11.8
+          },
+          {
+           "nombre": "Ignacio Loredo Groizard",
+           "puntos": 29,
+           "hcp": 12.2
+          },
+          {
+           "nombre": "Jaime Sabau Graziati",
+           "puntos": 0,
+           "hcp": 21.1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "clasificacion": [
+      {
+       "puesto": 1,
+       "club": "Banco de España",
+       "puntos": 396,
+       "parciales": [
+        137,
+        125,
+        134
+       ]
+      },
+      {
+       "puesto": 2,
+       "club": "Foro 2000",
+       "puntos": 394,
+       "parciales": [
+        144,
+        121,
+        129
+       ]
+      },
+      {
+       "puesto": 3,
+       "club": "Sierra Norte",
+       "puntos": 379,
+       "parciales": [
+        128,
+        120,
+        131
+       ]
+      },
+      {
+       "puesto": 4,
+       "club": "Tres Cantos Golf",
+       "puntos": 379,
+       "parciales": [
+        126,
+        120,
+        133
+       ]
+      },
+      {
+       "puesto": 5,
+       "club": "Golf Getafe",
+       "puntos": 376,
+       "parciales": [
+        139,
+        126,
+        111
+       ]
+      },
+      {
+       "puesto": 6,
+       "club": "Sultanes del Swing",
+       "puntos": 376,
+       "parciales": [
+        125,
+        123,
+        128
+       ]
+      },
+      {
+       "puesto": 7,
+       "club": "Los Lunes al Golf",
+       "puntos": 373,
+       "parciales": [
+        117,
+        118,
+        138
+       ]
+      },
+      {
+       "puesto": 8,
+       "club": "Golf de Golfos",
+       "puntos": 369,
+       "parciales": [
+        124,
+        115,
+        130
+       ]
+      },
+      {
+       "puesto": 9,
+       "club": "Approach y Putt",
+       "puntos": 366,
+       "parciales": [
+        125,
+        114,
+        127
+       ]
+      },
+      {
+       "puesto": 10,
+       "club": "AEPJG",
+       "puntos": 364,
+       "parciales": [
+        125,
+        112,
+        127
+       ]
+      },
+      {
+       "puesto": 11,
+       "club": "Cuartillos",
+       "puntos": 358,
+       "parciales": [
+        132,
+        105,
+        121
+       ]
+      },
+      {
+       "puesto": 12,
+       "club": "Arganda",
+       "puntos": 353,
+       "parciales": [
+        129,
+        105,
+        119
+       ]
+      },
+      {
+       "puesto": 13,
+       "club": "Somos Octopus",
+       "puntos": 349,
+       "parciales": [
+        124,
+        94,
+        131
+       ]
+      },
+      {
+       "puesto": 14,
+       "club": "Aupa Golf",
+       "puntos": 347,
+       "parciales": [
+        127,
+        111,
+        109
+       ]
+      },
+      {
+       "puesto": 15,
+       "club": "Team&Friends",
+       "puntos": 338,
+       "parciales": [
+        114,
+        105,
+        119
+       ]
+      },
+      {
+       "puesto": 16,
+       "club": "Ingenieros Industriales",
+       "puntos": 321,
+       "parciales": [
+        113,
+        102,
+        106
+       ]
+      },
+      {
+       "puesto": 17,
+       "club": "Putt&Drive",
+       "puntos": 317,
+       "parciales": [
+        115,
+        85,
+        117
+       ]
+      },
+      {
+       "puesto": 18,
+       "club": "Colmenar Viejo",
+       "puntos": 232,
+       "parciales": [
+        120,
+        112,
+        0
+       ]
+      },
+      {
+       "puesto": 19,
+       "club": "Ingenieros de Caminos",
+       "puntos": 210,
+       "parciales": [
+        111,
+        99,
+        0
+       ]
+      }
+     ],
+     "fuente": "docs/fuentes/rfgm-csc/2022-circuito-ranking-clubes-sin-campo-2022.pdf"
+    },
+    {
+     "id": "grupos",
+     "tipo": "grupos",
+     "nombre": "Fase de liga (match play)",
+     "pasan": "primero de cada grupo",
+     "fuente": "docs/fuentes/rfgm-csc/2022-circuito-resultados-fase-match-play.pdf",
+     "grupos": [
+      {
+       "id": "g1",
+       "nombre": "Grupo 1",
+       "clubes": [
+        "Banco de España",
+        "Golf de Golfos",
+        "Arganda",
+        "Ingenieros Industriales"
+       ]
+      },
+      {
+       "id": "g2",
+       "nombre": "Grupo 2",
+       "clubes": [
+        "Foro 2000",
+        "Los Lunes al Golf",
+        "Cuartillos",
+        "Team&Friends"
+       ]
+      },
+      {
+       "id": "g3",
+       "nombre": "Grupo 3",
+       "clubes": [
+        "Sierra Norte",
+        "Sultanes del Swing",
+        "AEPJG",
+        "Aupa Golf"
+       ]
+      },
+      {
+       "id": "g4",
+       "nombre": "Grupo 4",
+       "clubes": [
+        "Tres Cantos Golf",
+        "Golf Getafe",
+        "Approach y Putt",
+        "Somos Octopus"
+       ]
+      }
+     ],
+     "encuentros": [
+      {
+       "id": "2022-L-g1-1",
+       "grupo": "g1",
+       "jornada": 1,
+       "fecha": "2022-06-11",
+       "campo": "La Faisanera",
+       "equipos": [
+        {
+         "club": "Banco de España",
+         "puntos": 3,
+         "ups": 5
+        },
+        {
+         "club": "Ingenieros Industriales",
+         "puntos": 1,
+         "ups": 4
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2022/42232-resultados_1ª_ronda_match_play_(actas).pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Mariano Posadas Jimenez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Julian Piedrafita Martin"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3&2"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Fco. Javier de la Mata Peña"
+           ]
+          },
+          {
+           "jugadores": [
+            "Eduardo Fernandez Roldán"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "4&3"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Flaviano Garcia Alvarado",
+            "Mª Luisa Leyva Salmeron"
+           ]
+          },
+          {
+           "jugadores": [
+            "Francisco Yañez García",
+            "Antonio Rey Rosa"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "1 UP"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Alberto Rios Lopez-Laguna",
+            "David del Vado Cerrillo"
+           ]
+          },
+          {
+           "jugadores": [
+            "Fernando Prieto Plaza",
+            "Francisco Borreguero Pablos"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "1 UP"
+        }
+       ]
+      },
+      {
+       "id": "2022-L-g1-2",
+       "grupo": "g1",
+       "jornada": 1,
+       "fecha": "2022-06-11",
+       "campo": "La Faisanera",
+       "equipos": [
+        {
+         "club": "Golf de Golfos",
+         "puntos": 1.5,
+         "ups": 6
+        },
+        {
+         "club": "Arganda",
+         "puntos": 2.5,
+         "ups": 9
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2022/42232-resultados_1ª_ronda_match_play_(actas).pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Antonio Pascual de la Concepcion"
+           ]
+          },
+          {
+           "jugadores": [
+            "Francisco García Ramirez"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "7&5"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Oscar Gonzalez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Francisco Javier Hortal Iglesias"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "2&1"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Jose Miguel Hermosel",
+            "Mariano Velasco"
+           ]
+          },
+          {
+           "jugadores": [
+            "Julian Bellisco",
+            "David García Galindo"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "6&5"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Raul de la Flor",
+            "Gabriel Garcia Lopez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Ignacio Alonso Calzada",
+            "Juan Carlos Ruiz Morales"
+           ]
+          }
+         ],
+         "ganador": null,
+         "margen": "A/S"
+        }
+       ]
+      },
+      {
+       "id": "2022-L-g2-1",
+       "grupo": "g2",
+       "jornada": 1,
+       "fecha": "2022-06-11",
+       "campo": "La Faisanera",
+       "equipos": [
+        {
+         "club": "Foro 2000",
+         "puntos": 4,
+         "ups": 12
+        },
+        {
+         "club": "Team&Friends",
+         "puntos": 0,
+         "ups": 0
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2022/42232-resultados_1ª_ronda_match_play_(actas).pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Jose Antonio Montes Alonso"
+           ]
+          },
+          {
+           "jugadores": [
+            "Victor Manuel Moreno Perez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "5&4"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Julian de Lago Lopez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Fernando Falero Mendez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "4&2"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Daniel Hernan Cristobal",
+            "Antonio Saguar"
+           ]
+          },
+          {
+           "jugadores": [
+            "Eugenio de la Hoz Alcalde",
+            "Jorge Barrera Cordero"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2&1"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Danyl Perez Sanchez",
+            "Isabel Higueras Losilla"
+           ]
+          },
+          {
+           "jugadores": [
+            "Juan Sanagustín Rapún",
+            "Jose Joaquin Robres Escribano"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "1 UP"
+        }
+       ]
+      },
+      {
+       "id": "2022-L-g2-2",
+       "grupo": "g2",
+       "jornada": 1,
+       "fecha": "2022-06-11",
+       "campo": "La Faisanera",
+       "equipos": [
+        {
+         "club": "Los Lunes al Golf",
+         "puntos": 2,
+         "ups": 3
+        },
+        {
+         "club": "Cuartillos",
+         "puntos": 2,
+         "ups": 5
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2022/42232-resultados_1ª_ronda_match_play_(actas).pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Nestor Gonzalez Brasero"
+           ]
+          },
+          {
+           "jugadores": [
+            "Alvaro Aguirre Rodriguez"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "2&1"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Jesus Rodriguez Sacristan"
+           ]
+          },
+          {
+           "jugadores": [
+            "Angel Hernandez Rilova"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "1 UP"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Ricardo Calviño Tilves",
+            "Hilario Colmenarejo Lara"
+           ]
+          },
+          {
+           "jugadores": [
+            "Javier Chiralt Perez",
+            "Pablo Enrique Gonzalez Ramirez"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "3&2"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Jose Maria Paños Tornero",
+            "Pedro Blazquez Casillas"
+           ]
+          },
+          {
+           "jugadores": [
+            "Julio Enrique Gonzalez Salvador",
+            "Francisco Javier Lopez Gullón"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2 UP",
+         "nota": "El acta pone «(hoyo 12)» junto a Pedro Blazquez Casillas, sin más explicación."
+        }
+       ]
+      },
+      {
+       "id": "2022-L-g3-1",
+       "grupo": "g3",
+       "jornada": 1,
+       "fecha": "2022-06-11",
+       "campo": "La Faisanera",
+       "equipos": [
+        {
+         "club": "Sierra Norte",
+         "puntos": 4,
+         "ups": 18
+        },
+        {
+         "club": "Aupa Golf",
+         "puntos": 0,
+         "ups": 0
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2022/42232-resultados_1ª_ronda_match_play_(actas).pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Armando Escobar Sanz"
+           ]
+          },
+          {
+           "jugadores": [
+            "Andres Sierra Bustos"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "5&3"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Juan Carlos Sanchez del Arco"
+           ]
+          },
+          {
+           "jugadores": [
+            "Pedro Pablo Osuna Jimenez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3&2"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Guillermo Alarcon Mohedano",
+            "Angel Diego Hernandez Mula"
+           ]
+          },
+          {
+           "jugadores": [
+            "Rafael Guillen Bajo",
+            "Alejandro Trampal Vinuesa"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "5&3"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Rafael Dominguez Fernandez",
+            "Juan Carlos Marchamalo Martinez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Luis Carlos García Muñoz",
+            "Pelayo García-Comas Miranda"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "5&4",
+         "nota": "El acta pone el resultado entre paréntesis, «(5&4)», sin explicar por qué."
+        }
+       ]
+      },
+      {
+       "id": "2022-L-g3-2",
+       "grupo": "g3",
+       "jornada": 1,
+       "fecha": "2022-06-11",
+       "campo": "La Faisanera",
+       "equipos": [
+        {
+         "club": "Sultanes del Swing",
+         "puntos": 2.5,
+         "ups": 10
+        },
+        {
+         "club": "AEPJG",
+         "puntos": 1.5,
+         "ups": 3
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2022/42232-resultados_1ª_ronda_match_play_(actas).pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Alvaro Ballesteros Blanco"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Gonzalez Moreno"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "3&2",
+         "nota": "El acta pone el resultado entre paréntesis, «(3&2)», sin explicar por qué."
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Miguel Angel Aguilera"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jesus Pastor"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "5&4"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Felipe Antonio Herranz Perez",
+            "Emilio Diaz Palomo"
+           ]
+          },
+          {
+           "jugadores": [
+            "Crescencio Argueso",
+            "Francisco Javier Hernandez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "5&4"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Ignacio Samaniego Centenera",
+            "Indalencio Muñoz Pardo"
+           ]
+          },
+          {
+           "jugadores": [
+            "Juan Alegre Herreros",
+            "Francisco Doménech Rubio"
+           ]
+          }
+         ],
+         "ganador": null,
+         "margen": "A/S"
+        }
+       ]
+      },
+      {
+       "id": "2022-L-g4-1",
+       "grupo": "g4",
+       "jornada": 1,
+       "fecha": "2022-06-11",
+       "campo": "La Faisanera",
+       "equipos": [
+        {
+         "club": "Tres Cantos Golf",
+         "puntos": 3.5,
+         "ups": 13
+        },
+        {
+         "club": "Somos Octopus",
+         "puntos": 0.5,
+         "ups": 0
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2022/42232-resultados_1ª_ronda_match_play_(actas).pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Juan Fonfría Aos"
+           ]
+          },
+          {
+           "jugadores": [
+            "Fernando García Mayo"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "8&6"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "David Lancho Cano"
+           ]
+          },
+          {
+           "jugadores": [
+            "Lutgardo Jimenez Gomez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2 UP"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Alejandro Gallego García",
+            "Carlos Gomez Barrero"
+           ]
+          },
+          {
+           "jugadores": [
+            "Santiago Morales Portillo",
+            "Raul Roldan Almunia"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3&2"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Alfonso Lopez del Pozo",
+            "Ignacio Martin Garcia"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jorge Navio Abad",
+            "Juan Gallardo Vila"
+           ]
+          }
+         ],
+         "ganador": null,
+         "margen": "A/S"
+        }
+       ]
+      },
+      {
+       "id": "2022-L-g4-2",
+       "grupo": "g4",
+       "jornada": 1,
+       "fecha": "2022-06-11",
+       "campo": "La Faisanera",
+       "equipos": [
+        {
+         "club": "Golf Getafe",
+         "puntos": 1,
+         "ups": 2
+        },
+        {
+         "club": "Approach y Putt",
+         "puntos": 3,
+         "ups": 7
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2022/42232-resultados_1ª_ronda_match_play_(actas).pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Roberto Cordoba Torrente"
+           ]
+          },
+          {
+           "jugadores": [
+            "Carlos Casal Cañizares"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "2 UP"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Fernando Mozas Valverde"
+           ]
+          },
+          {
+           "jugadores": [
+            "David Durán Pérez"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "3&2"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Jose Angel Rubio Ramiro",
+            "Jose Alberto Muñoz Arroyo"
+           ]
+          },
+          {
+           "jugadores": [
+            "Angel Daroca García",
+            "Clemente Ausocua"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2&1"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Javier Lopez García",
+            "Miguel Angel Lopez Carrillo"
+           ]
+          },
+          {
+           "jugadores": [
+            "Luis Alberto Puesras Pedrosa",
+            "Vicente Lopez Porras"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "2&1"
+        }
+       ]
+      },
+      {
+       "id": "2022-L-g1-3",
+       "grupo": "g1",
+       "jornada": 2,
+       "fecha": "2022-07-02",
+       "campo": "El Encín",
+       "equipos": [
+        {
+         "club": "Banco de España",
+         "puntos": 0,
+         "ups": 0
+        },
+        {
+         "club": "Arganda",
+         "puntos": 4,
+         "ups": 18
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2022/42233-071219030105.pdf.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Juan Carlos Aragones Congostrina"
+           ]
+          },
+          {
+           "jugadores": [
+            "Francis Garcia-Miguel Garcia-Arias"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "5&3"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Florencio Martinez Moriano"
+           ]
+          },
+          {
+           "jugadores": [
+            "Francisco Garcia Ramirez"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "6&5"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Jesus Machin Calle",
+            "Flaviano Garcia Alvarado"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Ignacio Alonso Calzada",
+            "Juan Carlos Ruiz Morales"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "6&5"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Javier de la Mata Peña",
+            "Arturo Anton Cebrecos"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Maria Grueso Sanchez",
+            "Julian Bellisco Gonzalez"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "1 UP",
+         "nota": "El acta pone solo «1»."
+        }
+       ]
+      },
+      {
+       "id": "2022-L-g1-4",
+       "grupo": "g1",
+       "jornada": 2,
+       "fecha": "2022-07-02",
+       "campo": "El Encín",
+       "equipos": [
+        {
+         "club": "Golf de Golfos",
+         "puntos": 2,
+         "ups": 11
+        },
+        {
+         "club": "Ingenieros Industriales",
+         "puntos": 2,
+         "ups": 6
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2022/42233-071219030105.pdf.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Francisco Valverde Lorenzo"
+           ]
+          },
+          {
+           "jugadores": [
+            "Francisco Javier Yañez Garcia"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "5&4"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Fernando Rodriguez Lopez de Andujar"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Luis del Prado Anton"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "7&6"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Antonio Pascual de la Concepcion",
+            "Fco. Machin Fdez. de la Puente"
+           ]
+          },
+          {
+           "jugadores": [
+            "Emilio Alberto Bachiller Sanchez",
+            "Ignacio Loredo Groizard"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "4&2"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Gabriel Garcia Lopez",
+            "Jose M Carreño Parisi"
+           ]
+          },
+          {
+           "jugadores": [
+            "Julian Piedrafita Martin",
+            "Javier Lillo Cebrian"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "1 UP"
+        }
+       ]
+      },
+      {
+       "id": "2022-L-g2-3",
+       "grupo": "g2",
+       "jornada": 2,
+       "fecha": "2022-07-02",
+       "campo": "El Encín",
+       "equipos": [
+        {
+         "club": "Foro 2000",
+         "puntos": 1,
+         "ups": 1
+        },
+        {
+         "club": "Cuartillos",
+         "puntos": 3,
+         "ups": 7
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2022/42233-071219030105.pdf.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Antonio Aboy Sáez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Ignacio González Salvador"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "2&1"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Jose Antonio Montes Alonso"
+           ]
+          },
+          {
+           "jugadores": [
+            "Ignacio Casas Martín"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "3&2"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Daniel Hernan Cristobal",
+            "Julian de Lago"
+           ]
+          },
+          {
+           "jugadores": [
+            "Alfonso Hidalgo Lopez de Ayala",
+            "Ignacio Cadarso Amador"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "2&1"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Jose Luis Saguar Fernandez",
+            "Angel Gabino Estebaranz Casla"
+           ]
+          },
+          {
+           "jugadores": [
+            "David Sequera Merino",
+            "Javier Cervera Rodriguez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "1 UP",
+         "nota": "El acta pone solo «1»."
+        }
+       ]
+      },
+      {
+       "id": "2022-L-g2-4",
+       "grupo": "g2",
+       "jornada": 2,
+       "fecha": "2022-07-02",
+       "campo": "El Encín",
+       "equipos": [
+        {
+         "club": "Los Lunes al Golf",
+         "puntos": 3,
+         "ups": 14
+        },
+        {
+         "club": "Team&Friends",
+         "puntos": 1,
+         "ups": 3
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2022/42233-071219030105.pdf.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Jesus Rodriguez Sacristan"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Ramon Laorden Pacheco"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "3 UP"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Ricardo Calviño Tilves"
+           ]
+          },
+          {
+           "jugadores": [
+            "Eugenio de la Hoz Alcalde"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "3 UP"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Cesar de Gongora Escriva de Romani",
+            "Jose Maria de Antonio Chaves"
+           ]
+          },
+          {
+           "jugadores": [
+            "Juan Sanagustin Rapun",
+            "Jorge Barrera Cordero"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "5 UP"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Jose Maria Paños Tornero",
+            "Hilario Colmenarejo Lara"
+           ]
+          },
+          {
+           "jugadores": [
+            "Ignacio Oviedo Delgado",
+            "Fernando Manuel Falero Mendez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "6 UP"
+        }
+       ]
+      },
+      {
+       "id": "2022-L-g3-3",
+       "grupo": "g3",
+       "jornada": 2,
+       "fecha": "2022-07-02",
+       "campo": "El Encín",
+       "equipos": [
+        {
+         "club": "Sierra Norte",
+         "puntos": 1,
+         "ups": 5
+        },
+        {
+         "club": "AEPJG",
+         "puntos": 3,
+         "ups": 14
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2022/42233-071219030105.pdf.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Guillermo Alarcon Mohedano"
+           ]
+          },
+          {
+           "jugadores": [
+            "Tomas Muñoz Montijano"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "4&2"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Angel Diego Hernandez Mula"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jose Gonzalez Moreno"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "4&3"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Rafael Dominguez Fernandez",
+            "Jose Miguel Sanchez Mayoral"
+           ]
+          },
+          {
+           "jugadores": [
+            "Juan Antonio Villanueva Zubeldia",
+            "Gerardo Corral Cuadrado"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "5&4"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Antonio Moya Catena",
+            "Raúl Moreno Artalejo"
+           ]
+          },
+          {
+           "jugadores": [
+            "Francisco Javier Hernandez Mateos",
+            "Mario Vazquez Diaz"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "6&4"
+        }
+       ]
+      },
+      {
+       "id": "2022-L-g3-4",
+       "grupo": "g3",
+       "jornada": 2,
+       "fecha": "2022-07-02",
+       "campo": "El Encín",
+       "equipos": [
+        {
+         "club": "Sultanes del Swing",
+         "puntos": 2,
+         "ups": 6
+        },
+        {
+         "club": "Aupa Golf",
+         "puntos": 2,
+         "ups": 3
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2022/42233-071219030105.pdf.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Miguel Angel Aguilera Rivas"
+           ]
+          },
+          {
+           "jugadores": [
+            "Juan Antonio Martin Carbelo"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "2&1"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Juan Antonio Sacristan Barrios"
+           ]
+          },
+          {
+           "jugadores": [
+            "Jaime Bernabeu Abad"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "1 UP"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Borja Lopez Fondevila",
+            "Javier Sierra Sopranis"
+           ]
+          },
+          {
+           "jugadores": [
+            "Pedro Pablo Osuna Jimenez",
+            "Francisco Javier Canto Sancho"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "5&4"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Ignacio Samaniego Centenera",
+            "Alfonso Ureña Carrasco"
+           ]
+          },
+          {
+           "jugadores": [
+            "Pelayo Garcia Comas Miranda",
+            "Eduardo Manuel Gerru Polo"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "1 UP"
+        }
+       ]
+      },
+      {
+       "id": "2022-L-g4-3",
+       "grupo": "g4",
+       "jornada": 2,
+       "fecha": "2022-07-02",
+       "campo": "El Encín",
+       "equipos": [
+        {
+         "club": "Tres Cantos Golf",
+         "puntos": 2,
+         "ups": 3
+        },
+        {
+         "club": "Approach y Putt",
+         "puntos": 2,
+         "ups": 7
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2022/42233-071219030105.pdf.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Juan Francisco Fonfria Aos"
+           ]
+          },
+          {
+           "jugadores": [
+            "Daniel Rodriguez Martinez"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "6&5"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Angel Lapido Montalvo"
+           ]
+          },
+          {
+           "jugadores": [
+            "David Duran Perez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "2&1"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Guillermo Ubierna Jimenez",
+            "Jose Jaime Ruz Martinez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Angel Daroca Garcia",
+            "Oscar Diaz Garcia"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "1 UP"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Eduardo Galban Dios",
+            "Juan Jose Yusty Rios"
+           ]
+          },
+          {
+           "jugadores": [
+            "Vicente Lopez Porras",
+            "Carlos Lopez-Huerta Madrigal"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "1 UP"
+        }
+       ]
+      },
+      {
+       "id": "2022-L-g4-4",
+       "grupo": "g4",
+       "jornada": 2,
+       "fecha": "2022-07-02",
+       "campo": "El Encín",
+       "equipos": [
+        {
+         "club": "Golf Getafe",
+         "puntos": 4,
+         "ups": 17
+        },
+        {
+         "club": "Somos Octopus",
+         "puntos": 0,
+         "ups": 0
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2022/42233-071219030105.pdf.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Roberto Cordoba Torrente"
+           ]
+          },
+          {
+           "jugadores": [
+            "Javier de la Iglesia Cervera"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "4 UP"
+        },
+        {
+         "orden": 2,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "David Rubio Aparicio"
+           ]
+          },
+          {
+           "jugadores": [
+            "David Sancha Ramirez"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "4 UP"
+        },
+        {
+         "orden": 3,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Javier Lopez Garcia",
+            "Jose Antonio Cordoba Simon"
+           ]
+          },
+          {
+           "jugadores": [
+            "David Diaz Hernandez",
+            "Francisco Javier Casado Herranz"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "5 UP"
+        },
+        {
+         "orden": 4,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Felipe Ruiz Maroto",
+            "Sergio Monteagudo Donaire"
+           ]
+          },
+          {
+           "jugadores": [
+            "Claudio Fernandez Barrios",
+            "Manuel Salas Serna"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "4 UP"
+        }
+       ]
+      },
+      {
+       "id": "2022-L-g1-5",
+       "grupo": "g1",
+       "jornada": 3,
+       "fecha": "2022-09-17",
+       "campo": "El Fresnillo",
+       "equipos": [
+        {
+         "club": "Banco de España",
+         "puntos": 3,
+         "ups": 5
+        },
+        {
+         "club": "Golf de Golfos",
+         "puntos": 1,
+         "ups": 2
+        }
+       ],
+       "estado": "sinActa",
+       "nota": "Acta no publicada (ni en NextCaddy ni en la web de la Federación); resultado y ups del documento de resultados de la fase match play."
+      },
+      {
+       "id": "2022-L-g1-6",
+       "grupo": "g1",
+       "jornada": 3,
+       "fecha": "2022-09-17",
+       "campo": "El Fresnillo",
+       "equipos": [
+        {
+         "club": "Arganda",
+         "puntos": 4,
+         "ups": 20
+        },
+        {
+         "club": "Ingenieros Industriales",
+         "puntos": 0,
+         "ups": 0
+        }
+       ],
+       "estado": "sinActa",
+       "nota": "Acta no publicada (ni en NextCaddy ni en la web de la Federación); resultado y ups del documento de resultados de la fase match play."
+      },
+      {
+       "id": "2022-L-g2-5",
+       "grupo": "g2",
+       "jornada": 3,
+       "fecha": "2022-09-17",
+       "campo": "El Fresnillo",
+       "equipos": [
+        {
+         "club": "Foro 2000",
+         "puntos": 3.5,
+         "ups": 9
+        },
+        {
+         "club": "Los Lunes al Golf",
+         "puntos": 0.5,
+         "ups": 0
+        }
+       ],
+       "estado": "sinActa",
+       "nota": "Acta no publicada (ni en NextCaddy ni en la web de la Federación); resultado y ups del documento de resultados de la fase match play."
+      },
+      {
+       "id": "2022-L-g2-6",
+       "grupo": "g2",
+       "jornada": 3,
+       "fecha": "2022-09-17",
+       "campo": "El Fresnillo",
+       "equipos": [
+        {
+         "club": "Cuartillos",
+         "puntos": 4,
+         "ups": 14
+        },
+        {
+         "club": "Team&Friends",
+         "puntos": 0,
+         "ups": 0
+        }
+       ],
+       "estado": "sinActa",
+       "nota": "Acta no publicada (ni en NextCaddy ni en la web de la Federación); resultado y ups del documento de resultados de la fase match play."
+      },
+      {
+       "id": "2022-L-g3-5",
+       "grupo": "g3",
+       "jornada": 3,
+       "fecha": "2022-09-17",
+       "campo": "El Fresnillo",
+       "equipos": [
+        {
+         "club": "Sierra Norte",
+         "puntos": 0,
+         "ups": 0
+        },
+        {
+         "club": "Sultanes del Swing",
+         "puntos": 4,
+         "ups": 14
+        }
+       ],
+       "estado": "sinActa",
+       "nota": "Acta no publicada (ni en NextCaddy ni en la web de la Federación); resultado y ups del documento de resultados de la fase match play."
+      },
+      {
+       "id": "2022-L-g3-6",
+       "grupo": "g3",
+       "jornada": 3,
+       "fecha": "2022-09-17",
+       "campo": "El Fresnillo",
+       "equipos": [
+        {
+         "club": "AEPJG",
+         "puntos": 2.5,
+         "ups": 5
+        },
+        {
+         "club": "Aupa Golf",
+         "puntos": 1.5,
+         "ups": 2
+        }
+       ],
+       "estado": "sinActa",
+       "nota": "Acta no publicada (ni en NextCaddy ni en la web de la Federación); resultado y ups del documento de resultados de la fase match play."
+      },
+      {
+       "id": "2022-L-g4-5",
+       "grupo": "g4",
+       "jornada": 3,
+       "fecha": "2022-09-17",
+       "campo": "El Fresnillo",
+       "equipos": [
+        {
+         "club": "Tres Cantos Golf",
+         "puntos": 2.5,
+         "ups": 4
+        },
+        {
+         "club": "Golf Getafe",
+         "puntos": 1.5,
+         "ups": 2
+        }
+       ],
+       "estado": "sinActa",
+       "nota": "Acta no publicada (ni en NextCaddy ni en la web de la Federación); resultado y ups del documento de resultados de la fase match play."
+      },
+      {
+       "id": "2022-L-g4-6",
+       "grupo": "g4",
+       "jornada": 3,
+       "fecha": "2022-09-17",
+       "campo": "El Fresnillo",
+       "equipos": [
+        {
+         "club": "Approach y Putt",
+         "puntos": 3.5,
+         "ups": 16
+        },
+        {
+         "club": "Somos Octopus",
+         "puntos": 0.5,
+         "ups": 0
+        }
+       ],
+       "estado": "sinActa",
+       "nota": "Acta no publicada (ni en NextCaddy ni en la web de la Federación); resultado y ups del documento de resultados de la fase match play."
+      }
+     ]
+    },
+    {
+     "id": "final",
+     "tipo": "cuadro",
+     "nombre": "Fase final (La Manga Club)",
+     "rondas": [
+      "semifinal",
+      "final",
+      "tercer puesto"
+     ],
+     "encuentros": [
+      {
+       "id": "2022-L-semifinal-1",
+       "ronda": "semifinal",
+       "fecha": "2022-12-03",
+       "campo": "La Manga Club",
+       "equipos": [
+        {
+         "club": "Arganda",
+         "puntos": null,
+         "ups": null
+        },
+        {
+         "club": "Approach y Putt",
+         "puntos": null,
+         "ups": null
+        }
+       ],
+       "estado": "sinActa",
+       "nota": "Primero del grupo 1 contra primero del grupo 4 (circular). No se publicó ni el acta ni el resultado; ganó Arganda, que jugó la final (Approach y Putt jugó el 3.º y 4.º puesto)."
+      },
+      {
+       "id": "2022-L-semifinal-2",
+       "ronda": "semifinal",
+       "fecha": "2022-12-03",
+       "campo": "La Manga Club",
+       "equipos": [
+        {
+         "club": "Cuartillos",
+         "puntos": null,
+         "ups": null
+        },
+        {
+         "club": "Sultanes del Swing",
+         "puntos": null,
+         "ups": null
+        }
+       ],
+       "estado": "sinActa",
+       "nota": "Primero del grupo 2 contra primero del grupo 3 (circular). No se publicó ni el acta ni el resultado; ganó Cuartillos, que jugó la final (Sultanes del Swing jugó el 3.º y 4.º puesto)."
+      },
+      {
+       "id": "2022-L-final-1",
+       "ronda": "final",
+       "fecha": "2022-12-04",
+       "campo": "La Manga Club",
+       "equipos": [
+        {
+         "club": "Arganda",
+         "puntos": 1,
+         "ups": null
+        },
+        {
+         "club": "Cuartillos",
+         "puntos": 3,
+         "ups": null
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2022/46723-clasificacion_final.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Julian Bellisco",
+            "Jose María Grueso"
+           ]
+          },
+          {
+           "jugadores": [
+            "Alvaro Aguirre Rodriguez",
+            "Javier Chiralt Perez"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "4/3"
+        },
+        {
+         "orden": 2,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Juan Carlos Ruiz",
+            "Javier Villalmanzo"
+           ]
+          },
+          {
+           "jugadores": [
+            "David Sequera Merino",
+            "Javier Cervera Rodriguez"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "1 UP"
+        },
+        {
+         "orden": 3,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Francisco García"
+           ]
+          },
+          {
+           "jugadores": [
+            "Ignacio González Salvador"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "1 UP"
+        },
+        {
+         "orden": 4,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Jose Ignacio Alonso"
+           ]
+          },
+          {
+           "jugadores": [
+            "Ignacio Cadarso Amador"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "5/3"
+        }
+       ],
+       "nota": "El acta no da los ups. Gana Cuartillos, campeón de la Liga 2022."
+      },
+      {
+       "id": "2022-L-tercer-1",
+       "ronda": "tercer puesto",
+       "fecha": "2022-12-04",
+       "campo": "La Manga Club",
+       "equipos": [
+        {
+         "club": "Approach y Putt",
+         "puntos": 2,
+         "ups": null
+        },
+        {
+         "club": "Sultanes del Swing",
+         "puntos": 2,
+         "ups": null
+        }
+       ],
+       "estado": "jugado",
+       "acta": "docs/fuentes/csc-2022/46723-clasificacion_final.pdf",
+       "partidos": [
+        {
+         "orden": 1,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Luis Miguel Castaño",
+            "David Durán"
+           ]
+          },
+          {
+           "jugadores": [
+            "Felipe A. Herranz",
+            "Emilio Díaz"
+           ]
+          }
+         ],
+         "ganador": 1,
+         "margen": "1 UP"
+        },
+        {
+         "orden": 2,
+         "tipo": "fourball",
+         "lados": [
+          {
+           "jugadores": [
+            "Angel Daroca",
+            "Oscar Díaz"
+           ]
+          },
+          {
+           "jugadores": [
+            "Francisco J. Sierra",
+            "Juan Luis Salom"
+           ]
+          }
+         ],
+         "ganador": null,
+         "margen": "A/S"
+        },
+        {
+         "orden": 3,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Daniel Rodriguez"
+           ]
+          },
+          {
+           "jugadores": [
+            "Miguel Ángel Aguilera"
+           ]
+          }
+         ],
+         "ganador": 0,
+         "margen": "1 UP"
+        },
+        {
+         "orden": 4,
+         "tipo": "individual",
+         "lados": [
+          {
+           "jugadores": [
+            "Iván Luis Ramiro"
+           ]
+          },
+          {
+           "jugadores": [
+            "Borja López"
+           ]
+          }
+         ],
+         "ganador": null,
+         "margen": "A/S"
+        }
+       ],
+       "nota": "Empate 2-2; el acta dice «Gana Approach&Putt en play off» (tercer puesto para Approach y Putt, cuarto para Sultanes del Swing). El acta no da los ups."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CM",
+   "tipo": "prueba",
+   "nombre": "Campeonato de Madrid de Clubes sin Campo",
+   "reglas": {
+    "jugadoresStableford": 4
+   },
+   "campeon": "La Piña",
+   "fases": [
+    {
+     "id": "prueba",
+     "tipo": "stableford",
+     "nombre": "Clasificación por equipos",
+     "jornadas": [
+      {
+       "fecha": "2022-10-22",
+       "campo": "Centro Nacional de Golf",
+       "fuente": "docs/fuentes/nextcaddy-csc-2022.json",
+       "clasificacion": [
+        {
+         "puesto": 1,
+         "club": "La Piña",
+         "puntos": 108,
+         "jugadores": [
+          {
+           "nombre": "Guillermo Gil Caja",
+           "puntos": 33,
+           "hcp": 15.0
+          },
+          {
+           "nombre": "Enrique Buitron Susaeta",
+           "puntos": 39,
+           "hcp": 10.6
+          },
+          {
+           "nombre": "Jorge Alvarez Martinez",
+           "puntos": 33,
+           "hcp": 16.2
+          },
+          {
+           "nombre": "Alvaro Tertre Toran",
+           "puntos": 36,
+           "hcp": 13.6
+          }
+         ]
+        },
+        {
+         "puesto": 2,
+         "club": "Tres Cantos Golf",
+         "puntos": 106,
+         "jugadores": [
+          {
+           "nombre": "Angel Lapido Montalvo",
+           "puntos": 38,
+           "hcp": 11.5
+          },
+          {
+           "nombre": "Carlos Gomez Barrero",
+           "puntos": 35,
+           "hcp": 17.4
+          },
+          {
+           "nombre": "Juan Francisco Fonfria Aos",
+           "puntos": 31,
+           "hcp": 4.0
+          },
+          {
+           "nombre": "Eduardo Galban Dios",
+           "puntos": 33,
+           "hcp": 11.6
+          }
+         ]
+        },
+        {
+         "puesto": 3,
+         "club": "Cuartillos",
+         "puntos": 102,
+         "jugadores": [
+          {
+           "nombre": "Javier Cervera Rodriguez",
+           "puntos": 33,
+           "hcp": 17.1
+          },
+          {
+           "nombre": "David Sequera Merino",
+           "puntos": 28,
+           "hcp": 10.4
+          },
+          {
+           "nombre": "Alvaro Aguirre Rodriguez",
+           "puntos": 36,
+           "hcp": 7.1
+          },
+          {
+           "nombre": "Javier Chiralt Perez",
+           "puntos": 33,
+           "hcp": 11.1
+          }
+         ]
+        },
+        {
+         "puesto": 4,
+         "club": "Putt&Drive",
+         "puntos": 102,
+         "jugadores": [
+          {
+           "nombre": "Alberto Ruiz Lopez",
+           "puntos": 32,
+           "hcp": 19.4
+          },
+          {
+           "nombre": "Ignacio Yaguez Perez",
+           "puntos": 31,
+           "hcp": 28.4
+          },
+          {
+           "nombre": "David Escudero Carmona",
+           "puntos": 36,
+           "hcp": 23.6
+          },
+          {
+           "nombre": "Fernando Chaparro Reboredo",
+           "puntos": 34,
+           "hcp": 9.4
+          }
+         ]
+        },
+        {
+         "puesto": 5,
+         "club": "Amigos del Hoyo 19",
+         "puntos": 101,
+         "jugadores": [
+          {
+           "nombre": "Fernando Santamaría Tejedor",
+           "puntos": 31,
+           "hcp": 7.2
+          },
+          {
+           "nombre": "Virgilio Navarro Zapatero",
+           "puntos": 36,
+           "hcp": 10.9
+          },
+          {
+           "nombre": "Salvador Castejón Torralba",
+           "puntos": 34,
+           "hcp": 14.8
+          },
+          {
+           "nombre": "Francisco Gomis Barrio",
+           "puntos": 24,
+           "hcp": 19.4
+          }
+         ]
+        },
+        {
+         "puesto": 6,
+         "club": "Hierro 7",
+         "puntos": 99,
+         "jugadores": [
+          {
+           "nombre": "Eliseo Villaseca Perez",
+           "puntos": 32,
+           "hcp": 16.7
+          },
+          {
+           "nombre": "Enrique Dominguez Ramos",
+           "puntos": 35,
+           "hcp": 15.2
+          },
+          {
+           "nombre": "Victor Takeshi Martin Hayashida",
+           "puntos": 31,
+           "hcp": 6.9
+          },
+          {
+           "nombre": "Ramon Romero Redondo",
+           "puntos": 32,
+           "hcp": 18.2
+          }
+         ]
+        },
+        {
+         "puesto": 7,
+         "club": "Galaxia Golf",
+         "puntos": 95,
+         "jugadores": [
+          {
+           "nombre": "Ignacio Belio Torrecilla",
+           "puntos": 22,
+           "hcp": 4.7
+          },
+          {
+           "nombre": "David Crego Garrido",
+           "puntos": 32,
+           "hcp": 9.1
+          },
+          {
+           "nombre": "Cesar Javier Pastor Montero",
+           "puntos": 33,
+           "hcp": 13.1
+          },
+          {
+           "nombre": "Jose Manuel Alvarez Valverde",
+           "puntos": 30,
+           "hcp": 3.9
+          }
+         ]
+        },
+        {
+         "puesto": 8,
+         "club": "Ingenieros de Caminos",
+         "puntos": 95,
+         "jugadores": [
+          {
+           "nombre": "Felix Sancho Colmenarejo",
+           "puntos": 32,
+           "hcp": 10.1
+          },
+          {
+           "nombre": "Miguel Torres Paredes",
+           "puntos": 32,
+           "hcp": 12.5
+          },
+          {
+           "nombre": "Gregorio Ortega Castro",
+           "puntos": 31,
+           "hcp": 16.0
+          },
+          {
+           "nombre": "Fernando Alvarez Bermejo",
+           "puntos": 24,
+           "hcp": 17.0
+          }
+         ]
+        },
+        {
+         "puesto": 9,
+         "club": "Foro 2000",
+         "puntos": 95,
+         "jugadores": [
+          {
+           "nombre": "Jose Luis Saguar Fernandez",
+           "puntos": 26,
+           "hcp": 8.5
+          },
+          {
+           "nombre": "Danyl Perez Sanchez",
+           "puntos": 25,
+           "hcp": 10.1
+          },
+          {
+           "nombre": "Angel Gabino Estebaranz Casla",
+           "puntos": 36,
+           "hcp": 15.0
+          },
+          {
+           "nombre": "Isabel Higueras Losilla",
+           "hcp": 19.3
+          }
+         ]
+        },
+        {
+         "puesto": 10,
+         "club": "Los Lunes al Golf",
+         "puntos": 93,
+         "jugadores": [
+          {
+           "nombre": "Ricardo Calviño Tilves",
+           "puntos": 30,
+           "hcp": 12.5
+          },
+          {
+           "nombre": "Jurgen Krux",
+           "puntos": 30,
+           "hcp": 17.4
+          },
+          {
+           "nombre": "Jose Blanco Alonso",
+           "puntos": 31,
+           "hcp": 18.2
+          },
+          {
+           "nombre": "Cesar de Gongora Escriva de Romani",
+           "puntos": 32,
+           "hcp": 7.8
+          }
+         ]
+        },
+        {
+         "puesto": 11,
+         "club": "Banco de España",
+         "puntos": 93,
+         "jugadores": [
+          {
+           "nombre": "Lucas Garcia Calvo",
+           "puntos": 23,
+           "hcp": 27.0
+          },
+          {
+           "nombre": "Jesus Machin Calle",
+           "puntos": 33,
+           "hcp": 15.2
+          },
+          {
+           "nombre": "Arturo Anton Cebrecos",
+           "puntos": 30,
+           "hcp": 22.5
+          },
+          {
+           "nombre": "Juan Francisco Herrero Olea",
+           "puntos": 30,
+           "hcp": 23.9
+          }
+         ]
+        },
+        {
+         "puesto": 12,
+         "club": "Sultanes del Swing",
+         "puntos": 91,
+         "jugadores": [
+          {
+           "nombre": "Borja Lopez Fondevila",
+           "puntos": 30,
+           "hcp": 8.7
+          },
+          {
+           "nombre": "Emilio Diaz Palomo",
+           "puntos": 22,
+           "hcp": 10.7
+          },
+          {
+           "nombre": "Juan Antonio Sacristan Barrios",
+           "puntos": 34,
+           "hcp": 8.6
+          },
+          {
+           "nombre": "Indalecio Muñoz Pardo",
+           "puntos": 27,
+           "hcp": 19.2
+          }
+         ]
+        },
+        {
+         "puesto": 13,
+         "club": "Golf Getafe",
+         "puntos": 90,
+         "jugadores": [
+          {
+           "nombre": "Jose Angel Rubio Ramiro",
+           "puntos": 30,
+           "hcp": 8.6
+          },
+          {
+           "nombre": "Jose Manuel Gonzalez Civicos",
+           "puntos": 19,
+           "hcp": 14.2
+          },
+          {
+           "nombre": "Miguel Angel Lopez Carrillo",
+           "puntos": 30,
+           "hcp": 23.4
+          },
+          {
+           "nombre": "Fernando Mozas Valverde",
+           "puntos": 30,
+           "hcp": 19.4
+          }
+         ]
+        },
+        {
+         "puesto": 14,
+         "club": "Team&Friends",
+         "puntos": 88,
+         "jugadores": [
+          {
+           "nombre": "Victor Manuel Moreno Perez",
+           "puntos": 29,
+           "hcp": 10.6
+          },
+          {
+           "nombre": "Ignacio Oviedo Delgado",
+           "puntos": 27,
+           "hcp": 15.1
+          },
+          {
+           "nombre": "Jorge Barrera Cordero",
+           "puntos": 32,
+           "hcp": 19.6
+          },
+          {
+           "nombre": "Fernando Manuel Falero Mendez",
+           "puntos": 23,
+           "hcp": 24.4
+          }
+         ]
+        },
+        {
+         "puesto": 15,
+         "club": "Somos Octopus",
+         "puntos": 87,
+         "jugadores": [
+          {
+           "nombre": "Claudio Fernandez Barrios",
+           "puntos": 14,
+           "hcp": 25.2
+          },
+          {
+           "nombre": "Jorge Navio Abad",
+           "puntos": 33,
+           "hcp": 22.3
+          },
+          {
+           "nombre": "Santiago Morales Portillo",
+           "puntos": 25,
+           "hcp": 16.5
+          },
+          {
+           "nombre": "Juan Gallardo Vila",
+           "puntos": 29,
+           "hcp": 20.9
+          }
+         ]
+        },
+        {
+         "puesto": 16,
+         "club": "Golf de Golfos",
+         "puntos": 85,
+         "jugadores": [
+          {
+           "nombre": "Raul Leon Diez",
+           "puntos": 29,
+           "hcp": 2.5
+          },
+          {
+           "nombre": "Cesar Roch Vergara",
+           "puntos": 34,
+           "hcp": 17.4
+          },
+          {
+           "nombre": "Raul de la Flor Contreras",
+           "puntos": 22,
+           "hcp": 14.0
+          },
+          {
+           "nombre": "Javier Quiros Fernandez",
+           "puntos": 18,
+           "hcp": 23.1
+          }
+         ]
+        },
+        {
+         "puesto": 17,
+         "club": "AEPJG",
+         "puntos": 85,
+         "jugadores": [
+          {
+           "nombre": "Tomas Muñoz Montijano",
+           "puntos": 33,
+           "hcp": 8.6
+          },
+          {
+           "nombre": "Jesus Pastor Camacho",
+           "puntos": 23,
+           "hcp": 14.1
+          },
+          {
+           "nombre": "Jose Gonzalez Moreno",
+           "puntos": 29,
+           "hcp": 10.7
+          },
+          {
+           "nombre": "Francisco Javier Hernandez Mateos",
+           "puntos": 21,
+           "hcp": 18.9
+          }
+         ]
+        },
+        {
+         "puesto": 18,
+         "club": "Approach y Putt",
+         "puntos": 83,
+         "jugadores": [
+          {
+           "nombre": "Luis Miguel Castaño Nuñez",
+           "puntos": 28,
+           "hcp": 14.9
+          },
+          {
+           "nombre": "Fco. Javier Gil Rubio",
+           "puntos": 22,
+           "hcp": 20.2
+          },
+          {
+           "nombre": "Ivan Luis Ramiro",
+           "puntos": 28,
+           "hcp": 10.2
+          },
+          {
+           "nombre": "Alvaro Sanz Alvarez",
+           "puntos": 27,
+           "hcp": 9.4
+          }
+         ]
+        },
+        {
+         "puesto": 19,
+         "club": "Tres Picos",
+         "puntos": 82,
+         "jugadores": [
+          {
+           "nombre": "Ramon Valero Fernandez",
+           "puntos": 30,
+           "hcp": 2.7
+          },
+          {
+           "nombre": "Jose Ortiz Revuelta",
+           "puntos": 23,
+           "hcp": 7.8
+          },
+          {
+           "nombre": "Luis Bazaga Nieto",
+           "puntos": 15,
+           "hcp": 6.7
+          },
+          {
+           "nombre": "Tomas Segura Collado",
+           "puntos": 29,
+           "hcp": 5.2
+          }
+         ]
+        },
+        {
+         "puesto": 20,
+         "club": "Puerta del Sol",
+         "puntos": 82,
+         "jugadores": [
+          {
+           "nombre": "Clara Isabel Alonso de Pablo",
+           "hcp": 26.5
+          },
+          {
+           "nombre": "Tomas Gutierrez Garcia",
+           "puntos": 22,
+           "hcp": 21.1
+          },
+          {
+           "nombre": "Juan Miguel Redondo Toral",
+           "puntos": 27,
+           "hcp": 16.1
+          },
+          {
+           "nombre": "Maria Jose de Pablo Olivares",
+           "hcp": 26.5
+          }
+         ]
+        },
+        {
+         "puesto": 21,
+         "club": "Sierra Norte",
+         "puntos": 81,
+         "jugadores": [
+          {
+           "nombre": "Armando Escobar Sanz",
+           "puntos": 27,
+           "hcp": 10.7
+          },
+          {
+           "nombre": "Juan Carlos Sanchez del Arco",
+           "puntos": 27,
+           "hcp": 15.0
+          },
+          {
+           "nombre": "Rafael Dominguez Fernandez",
+           "puntos": 27,
+           "hcp": 14.9
+          },
+          {
+           "nombre": "Angel Diego Hernandez Mula",
+           "puntos": 24,
+           "hcp": 12.5
+          }
+         ]
+        },
+        {
+         "puesto": 22,
+         "club": "Ingenieros Industriales",
+         "puntos": 79,
+         "jugadores": [
+          {
+           "nombre": "Alicia Morant Lopez",
+           "hcp": 9.8
+          },
+          {
+           "nombre": "Eduardo Fernandez Roldan",
+           "puntos": 29,
+           "hcp": 15.5
+          },
+          {
+           "nombre": "Francisco Borreguero Pablos",
+           "puntos": 26,
+           "hcp": 18.9
+          },
+          {
+           "nombre": "Jaime Sabau Graziati",
+           "puntos": 24,
+           "hcp": 19.6
+          }
+         ]
+        },
+        {
+         "puesto": 23,
+         "club": "Arganda",
+         "puntos": 79,
+         "jugadores": [
+          {
+           "nombre": "Jose Ignacio Alonso Calzada",
+           "puntos": 30,
+           "hcp": 14.7
+          },
+          {
+           "nombre": "Francis Garcia-Miguel Garcia-Arias",
+           "puntos": 21,
+           "hcp": 11.6
+          },
+          {
+           "nombre": "Silvia Calvo Entio",
+           "hcp": 29.2
+          },
+          {
+           "nombre": "Julian Bellisco Gonzalez",
+           "puntos": 23,
+           "hcp": 16.7
+          }
+         ]
+        },
+        {
+         "puesto": 24,
+         "club": "De Par en Par",
+         "puntos": 74,
+         "jugadores": [
+          {
+           "nombre": "Concepcion Garcia Diez",
+           "hcp": 20.6
+          },
+          {
+           "nombre": "Mª Luisa de Frutos Serrano",
+           "hcp": 34.2
+          },
+          {
+           "nombre": "Angel España Herranz",
+           "puntos": 18,
+           "hcp": 29.4
+          },
+          {
+           "nombre": "Rafael Peñafiel Montenegro",
+           "puntos": 29,
+           "hcp": 17.2
+          }
+         ]
+        },
+        {
+         "puesto": 25,
+         "club": "Colmenar Viejo",
+         "puntos": 71,
+         "jugadores": [
+          {
+           "nombre": "Victor Garcia Boza",
+           "puntos": 18,
+           "hcp": 14.4
+          },
+          {
+           "nombre": "Javier Perez Garcia",
+           "puntos": 26,
+           "hcp": 20.4
+          },
+          {
+           "nombre": "Pawel Zygmunt Orlowski Orlowski",
+           "puntos": 19,
+           "hcp": 13.1
+          },
+          {
+           "nombre": "Arturo Alonso Moreno",
+           "puntos": 26,
+           "hcp": 21.7
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

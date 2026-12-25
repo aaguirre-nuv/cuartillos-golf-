@@ -161,6 +161,11 @@ por partido y la convocatoria arriba. **Antes de tocar nada de ahí, leer
 [`docs/rediseno-csc.md`](docs/rediseno-csc.md)**, que trae el modelo nuevo, los siete fallos que lo
 motivan y cómo se migra sin romper la temporada en curso.
 
+**Histórico publicado (2026-12-25):** `datos/csc/<año>.json` de 2022 a 2026 con todo lo publicado de todos los clubes
+(formato en [`docs/csc-formato.md`](docs/csc-formato.md); un nombre por club en `datos/csc/clubes.json`), en la app en
+`#/cschist/<año>-<competición>`. Máxima de Álvaro: **toda la información que tengamos, publicada**. Decisiones de la
+reforma, en [`docs/modelo-csc.md`](docs/modelo-csc.md) («Decidido por Álvaro el 2026-12-25»).
+
 **Freno (Álvaro, 2026-12-05): las CSC hay que reformarlas por completo, y no se desarrolla nada más de
 la sección CSC (pantallas, datos, flujo de convocatoria) sin definir antes esa reforma.** Lo que hay de
 la app y de las inscripciones es provisional; el Worker y su base D1 valen para cualquier diseño.
