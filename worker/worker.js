@@ -96,6 +96,7 @@ export default {
       if (url.pathname === '/comite/renombrar-jugador' && request.method === 'POST') return await renombrarJugador(request, env, cors);
       if (url.pathname === '/comite/handicaps/borrar' && request.method === 'POST') return await borrarHandicaps(request, env, cors);
       if (url.pathname === '/comite/calendario') return await calendarioBorrador(request, env, cors);
+      if (url.pathname === '/comite/contactos-socio' && request.method === 'POST') return await contactosSocio(request, env, cors);
       if (url.pathname === '/comite/torneo-hcp' && request.method === 'POST') return await torneoHcp(request, env, datos, cors, ctx);
       const ahcp = url.pathname.match(/^\/comite\/actualizar-hcp\/([0-9a-f]{24})$/);
       if (ahcp && request.method === 'POST') return await actualizarHcp(request, env, datos, cors, ahcp[1]);
@@ -1403,6 +1404,76 @@ async function calendarioBorrador(request, env, cors) {
     return json({ ok: true, filas: await listar(temp) }, 200, nc);
   }
   throw new Fallo(400, 'acción no válida');
+}
+
+// POST /comite/contactos-socio {numeros:{licencia: nº}, dniDe?: <game>, aplicar?} (con clave del comité). Álvaro,
+// 2026-12-25: golfdirecto es la fuente de verdad de los datos de cada socio. Pone el número de socio
+// (membershipNumber) en la ficha de contacto de cada licencia y, si se da dniDe, rellena el DNI (idNumber) que
+// está vacío con el que dio el socio al inscribirse en ese torneo. Los DNI no salen nunca del Worker: la respuesta
+// solo dice si se pone, si ya estaba o si falta. Sin aplicar, simula. Nunca cambia un DNI que ya tenga la ficha.
+async function contactosSocio(request, env, cors) {
+  const quien = organizador(request, env);
+  if (!quien) throw new Fallo(401, 'clave no válida');
+  const b = await cuerpo(request, 20000);
+  const numeros = b.numeros && typeof b.numeros === 'object' ? b.numeros : {};
+  const s = await gdSesion(env);
+  if (!s.cookie) throw new Fallo(502, 'sin sesión en golfdirecto');
+  const cl = await gdCliente(s.cookie), cliente = cl.clubes[0] && cl.clubes[0].id;
+  const cab = { ...GD_CAB, 'Content-Type': 'application/json', Cookie: s.cookie, ...(cliente ? { client: cliente } : {}) };
+  const contactos = [];
+  for (let pag = 1; pag <= 10; pag++) {
+    const l = await gdLeer(s.cookie, '/consumer/contact?page=' + pag + '&limit=100', cliente);
+    const d = l.json && l.json.data;
+    if (l.status !== 200 || !d || !Array.isArray(d.docs)) throw new Fallo(502, 'lista de contactos: ' + l.status);
+    contactos.push(...d.docs);
+    if (contactos.length >= (d.totalDocs || 0) || !d.docs.length) break;
+  }
+  const dni = {};
+  if (b.dniDe) {
+    if (!/^[0-9a-f]{24}$/.test(String(b.dniDe))) throw new Fallo(400, 'dniDe no válido');
+    const ins = await gdInscritos(env, b.dniDe);
+    (ins.jugadores || ins || []).forEach(j => { if (j && j.licencia && j.dni) dni[j.licencia] = String(j.dni).trim().toUpperCase(); });
+  }
+  const plan = contactos.map(c => {
+    const lic = c.federated && c.federated.license;
+    const nombre = titulo([c.firstName || (c.federated && c.federated.firstName), c.surname || (c.federated && c.federated.surname)].filter(Boolean).join(' '));
+    const nuevoN = lic && numeros[lic] != null ? String(numeros[lic]) : null;
+    const actN = c.membershipNumber == null ? null : String(c.membershipNumber);
+    const tieneDni = !!(c.idNumber && String(c.idNumber).trim());
+    return { id: c._id, licencia: lic || null, nombre, numero: { actual: actN, nuevo: nuevoN, cambia: !!nuevoN && nuevoN !== actN },
+      dni: tieneDni ? 'ya tiene' : (lic && dni[lic] ? 'se pone' : 'sin dato'), _dni: !tieneDni && lic ? dni[lic] : null };
+  });
+  const resumen = { contactos: plan.length, numerosQueCambian: plan.filter(p => p.numero.cambia).length,
+    sinNumero: plan.filter(p => !p.numero.nuevo).map(p => p.nombre), dniSePone: plan.filter(p => p.dni === 'se pone').length,
+    dniYaTiene: plan.filter(p => p.dni === 'ya tiene').length, dniSinDato: plan.filter(p => p.dni === 'sin dato').length,
+    licenciasSinFicha: Object.keys(numeros).filter(l => !plan.some(p => p.licencia === l)) };
+  const publico = plan.map(({ _dni, id, ...r }) => r);
+  if (!b.aplicar) return json({ simulacion: true, resumen, plan: publico }, 200, { ...cors, 'Cache-Control': 'no-store' });
+  // En tandas (límite de 50 llamadas por petición del plan gratuito): se repite hasta que pendientes sea 0.
+  const lote = Math.min(Math.max(Number(b.lote) || 10, 1), 12);
+  const todos = plan.filter(p => p.numero.cambia || p.dni === 'se pone');
+  const hechos = [], fallos = [];
+  for (const p of todos.slice(0, lote)) {
+    const g = await gdLeer(s.cookie, '/consumer/contact/' + p.id, cliente);
+    const doc = g.json && g.json.data;
+    if (!doc) { fallos.push({ nombre: p.nombre, error: 'no se pudo leer la ficha (' + g.status + ')' }); continue; }
+    if (p.numero.cambia) doc.membershipNumber = p.numero.nuevo;
+    if (p.dni === 'se pone' && !(doc.idNumber && String(doc.idNumber).trim())) doc.idNumber = p._dni;
+    const quitados = [];
+    const limpiar = (obj, errs, ruta) => { for (const e of errs || []) { if (!obj || typeof obj !== 'object') continue; const k = e.property;
+      if ((e.errors || []).some(x => /Unknown property name/i.test(x))) { delete obj[k]; quitados.push((ruta + '.' + k).slice(1)); }
+      else if (e.children && e.children.length) limpiar(obj[k], e.children, ruta + '.' + k); } };
+    let r = null, j = null;
+    for (let i = 0; i < 6; i++) {
+      r = await fetch(GD + '/api/v2/consumer/contact/' + p.id, { method: 'POST', headers: cab, body: JSON.stringify(doc) });
+      j = null; try { j = await r.json(); } catch (e) { /* */ }
+      if (r.ok || r.status !== 400 || !j || j.code !== 19 || !Array.isArray(j.data)) break;
+      const n0 = quitados.length; limpiar(doc, j.data, ''); if (quitados.length === n0) break;
+    }
+    if (r.ok) hechos.push({ nombre: p.nombre, numero: p.numero.cambia ? p.numero.nuevo : undefined, dni: p.dni === 'se pone' ? 'puesto' : undefined });
+    else fallos.push({ nombre: p.nombre, status: r.status, error: JSON.stringify(j).replace(/\b[0-9XYZ]\d{7}[A-Z]\b/g, '[DNI]').slice(0, 400) });
+  }
+  return json({ aplicado: true, por: quien, hechos, fallos, pendientes: Math.max(0, todos.length - lote) }, fallos.length ? 207 : 200, { ...cors, 'Cache-Control': 'no-store' });
 }
 
 // GET /comite/gd-meta/<id> (con clave del comité, solo lee): quién y cuándo tocó un torneo de golfdirecto y su estado
