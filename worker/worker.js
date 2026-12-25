@@ -91,6 +91,7 @@ export default {
       if (fin && request.method === 'POST') return await finalizarRonda(request, env, datos, cors, fin[1]);
       const ron = url.pathname.match(/^\/comite\/anadir-ronda\/([0-9a-f]{24})$/);
       if (ron && request.method === 'POST') return await anadirRonda(request, env, datos, cors, ron[1]);
+      if (url.pathname === '/comite/gd-juegos' && request.method === 'GET') return await gdJuegos(request, env, cors, url);
       const gmeta = url.pathname.match(/^\/comite\/gd-meta\/([0-9a-f]{24})$/);
       if (gmeta && request.method === 'GET') return await gdMeta(request, env, cors, gmeta[1]);
       const aud = url.pathname.match(/^\/comite\/auditoria(?:\/([0-9a-f]{24}))?$/);
@@ -1492,6 +1493,23 @@ async function contactosSocio(request, env, cors) {
     else fallos.push({ nombre: p.nombre, status: r.status, error: JSON.stringify(j).replace(/\b[0-9XYZ]\d{7}[A-Z]\b/g, '[DNI]').slice(0, 400) });
   }
   return json({ aplicado: true, por: quien, hechos, saltados, fallos, siguiente: i < todos.length ? i : null }, fallos.length ? 207 : 200, { ...cors, 'Cache-Control': 'no-store' });
+}
+
+// GET /comite/gd-juegos[?page=n: los 50·n últimos] (con clave del comité, solo lee): los torneos del club en golfdirecto, con id, nombre,
+// fecha, campo y el texto de información (donde va el precio). Para encontrar torneos sin enlace en el calendario.
+async function gdJuegos(request, env, cors, url) {
+  if (!organizador(request, env)) throw new Fallo(401, 'clave no válida');
+  const s = await gdSesion(env);
+  if (!s.cookie) throw new Fallo(502, 'sin sesión en golfdirecto');
+  const cl = await gdCliente(s.cookie), cliente = cl.clubes[0] && cl.clubes[0].id;
+  const page = Math.max(1, Number(url.searchParams.get('page')) || 1);
+  const r = await gdLeer(s.cookie, '/consumer/game?limit=' + (50 * page) + '&sort=-scheduleStartDate', cliente);
+  const d = r.json && (r.json.data ?? r.json);
+  const docs = d && (d.docs || (Array.isArray(d) ? d : null));
+  if (!docs) return json({ status: r.status, error: 'respuesta inesperada de golfdirecto' }, 502, cors);
+  const txt = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  return json({ page, total: d.totalDocs ?? d.total, juegos: docs.map(g => ({ id: g._id, nombre: g.name, fecha: g.scheduleStartDate,
+    campo: g.club && g.club.name, info: txt(g.microsite && g.microsite.information).slice(0, 600) })) }, 200, { ...cors, 'Cache-Control': 'no-store' });
 }
 
 // GET /comite/gd-meta/<id> (con clave del comité, solo lee): quién y cuándo tocó un torneo de golfdirecto y su estado

@@ -436,3 +436,10 @@ sirven para la ronda de inscripción de una Final del calendario** y que, sin `a
   sus propios jugadores (ningún identificador en común), así que no afecta a la 1. Devuelve quién cambió,
   comparando antes y después. Hecho el 2026-12-18: 3 cambios, 28 al día.
 
+## Lista de torneos del club y precios (2026-12-25)
+
+`GET /comite/gd-juegos` (clave del comité, solo lee; `?page=n` trae los 50·n últimos) lista los torneos del club en
+golfdirecto: id, nombre, fecha, campo. golfdirecto rechaza `page` en `/consumer/game`: solo `limit` y `sort`. El
+precio del green fee no está en ningún campo propio (`booking.priceForGeneral` es 0): va en el texto de información
+del torneo (`microsite.information`, «PRECIO GF: …»), que da la API pública `/api/v2/public/game/<id>/active`.
+Así se completaron los precios de 2026 en `datos/calendario.json`.
