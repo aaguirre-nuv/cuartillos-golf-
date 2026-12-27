@@ -69,6 +69,7 @@ export default {
     try {
       const gd = url.pathname.match(/^\/golfdirecto\/([0-9a-f]{24})$/);
       if (gd && request.method === 'GET') return await golfdirecto(gd[1], datos, cors, ctx);
+      if (url.pathname === '/calendario.ics' && (request.method === 'GET' || request.method === 'HEAD')) return await calendarioIcs(url, datos);
       const rit = url.pathname.match(/^\/ritmo\/([0-9a-f]{24})$/);
       if (rit && request.method === 'GET') return await ritmo(rit[1], env, datos, cors, ctx);
       if (url.pathname === '/comite/quien' && request.method === 'GET') {
@@ -181,6 +182,70 @@ async function golfdirecto(game, datos, cors, ctx) {
 }
 
 /* ============================== ritmo de juego ============================== */
+// GET /calendario.ics[?que=todo][&torneo=<id>] (público): el calendario del club en formato iCalendar, para
+// suscribirse desde el móvil (webcal://…) o añadir un torneo suelto (Álvaro, 2026-12-25). Solo lo publicado: los
+// torneos de datos/calendario.json (del año pasado en adelante) y, con que=todo, los partidos de Cuartillos en las CSC
+// (datos/csc.json). Nunca el borrador del comité. Con hora, 5 h desde la salida; sin hora, día entero.
+const APP_URL = 'https://aaguirre-nuv.github.io/cuartillos-golf-/app.html';
+// Nombre del campo como lo busca un mapa (el calendario usa nombres cortos).
+const LUGARES = { 'Santander': 'Golf Santander, Boadilla del Monte', 'Layos': 'Campo de Golf Layos, Toledo', 'El Encin': 'El Encín Golf, Alcalá de Henares',
+  'Naturávila': 'Naturávila Golf, Ávila', 'Saldaña': 'Golf Saldaña, Saldaña de Burgos', 'Lerma': 'Club de Golf de Lerma, Burgos',
+  'Palomarejos': 'Palomarejos Golf, Talavera de la Reina', 'La Faisanera': 'La Faisanera Golf, Segovia', 'Calatayud': 'Augusta Golf Calatayud',
+  'Olivar': 'Golf Olivar de la Hinojosa, Madrid', 'Desert Springs': 'Desert Springs Golf Club, Cuevas del Almanzora', 'Aguilón': 'Aguilón Golf, Pulpí',
+  'Retamares': 'Golf Retamares, Alalpardo', 'Cabanillas': 'Cabanillas Golf, Cabanillas del Campo', 'Valdecañas': 'Golf Valdecañas, El Gordo (Cáceres)',
+  'Valdeluz': 'Golf Valdeluz, Guadalajara', 'Barberan': 'Golf Barberán y Collar, Cuatro Vientos', 'C Nacional': 'Centro Nacional de Golf, Madrid' };
+async function calendarioIcs(url, datos) {
+  const leer = async f => { const r = await fetch(datos + f, { cf: { cacheTtl: 300, cacheEverything: true } }); if (!r.ok) throw new Fallo(502, 'sin ' + f); return r.json(); };
+  const que = url.searchParams.get('que') === 'todo' ? 'todo' : 'liga', uno = url.searchParams.get('torneo');
+  const cal = await leer('calendario.json');
+  const desde = String(new Date().getUTCFullYear() - 1);
+  const esc = t => String(t == null ? '' : t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  const dia = f => f.replace(/-/g, '');
+  const sig = f => { const d = new Date(f + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10).replace(/-/g, ''); };
+  const hhmm = h => { const m = String(h || '').match(/^(\d{1,2})[:.h](\d{2})/); return m ? [+m[1], +m[2]] : null; };
+  const ahora = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const evs = [];
+  const ev = (uid, fecha, hora, titulo, lugar, desc, enlace) => {
+    lugar = LUGARES[lugar] || lugar;
+    const h = hhmm(hora), l = ['BEGIN:VEVENT', 'UID:' + uid + '@cuartillos-golf', 'DTSTAMP:' + ahora];
+    if (h) { const fin = Math.min(h[0] * 60 + h[1] + 300, 23 * 60 + 59), p2 = n => String(n).padStart(2, '0');
+      l.push('DTSTART;TZID=Europe/Madrid:' + dia(fecha) + 'T' + p2(h[0]) + p2(h[1]) + '00', 'DTEND;TZID=Europe/Madrid:' + dia(fecha) + 'T' + p2(Math.floor(fin / 60)) + p2(fin % 60) + '00'); }
+    else l.push('DTSTART;VALUE=DATE:' + dia(fecha), 'DTEND;VALUE=DATE:' + sig(fecha));
+    l.push('SUMMARY:' + esc(titulo));
+    if (lugar) l.push('LOCATION:' + esc(lugar));
+    if (desc) l.push('DESCRIPTION:' + esc(desc));
+    if (enlace) l.push('URL:' + enlace);
+    l.push('END:VEVENT'); evs.push(l);
+  };
+  for (const t of cal) {
+    if (!t.fecha || t.fecha.slice(0, 4) < desde || (uno && t.id !== uno)) continue;
+    const nombre = t.tipoTorneo === 1 ? 'The Final' : 'T' + t.nTorneo, enlace = APP_URL + '#/torneo/' + encodeURIComponent(t.id);
+    const desc = [(t.tipoNombre ? 'Torneo ' + t.tipoNombre : '') + ' · Liga Cuartillos ' + t.temporada,
+      t.precio != null ? 'Green fee: ' + String(t.precio).replace('.', ',') + ' €' : '', t.observaciones || '', 'Ficha e inscripción: ' + enlace].filter(Boolean).join('\n');
+    if (t.dobleVuelta && t.fechaFin) {
+      ev('liga-' + t.id + '-r1', t.fecha, t.hora, 'Cuartillos ' + nombre + ' (ronda 1) · ' + (t.campoR1 || t.campo), t.campoR1 || t.campo, desc, enlace);
+      ev('liga-' + t.id + '-r2', t.fechaFin, null, 'Cuartillos ' + nombre + ' (ronda 2) · ' + (t.campoR2 || t.campo), t.campoR2 || t.campo, desc, enlace);
+    } else ev('liga-' + t.id, t.fecha, t.hora, 'Cuartillos ' + nombre + ' · ' + t.campo, t.campo, desc, enlace);
+  }
+  if (que === 'todo' && !uno) {
+    const csc = await leer('csc.json').catch(() => null);
+    for (const m of (csc && csc.modalidades) || []) for (const p of m.partidos || []) {
+      if (!p.fecha || p.fecha.slice(0, 4) < desde) continue;
+      ev('csc-' + p.fecha.slice(0, 4) + '-' + p.id, p.fecha, p.hora, 'CSC ' + (m.id === 'ES' ? 'entre semana' : 'fin de semana') + ' · Cuartillos - ' + (p.rival || ''), p.campo,
+        'Liga de Clubes sin Campo de la Federación de Madrid' + (p.formato ? '\nFormato: ' + p.formato : ''), APP_URL + '#/csc');
+    }
+  }
+  const tz = ['BEGIN:VTIMEZONE', 'TZID:Europe/Madrid', 'BEGIN:DAYLIGHT', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0200', 'TZNAME:CEST', 'DTSTART:19700329T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'END:DAYLIGHT',
+    'BEGIN:STANDARD', 'TZOFFSETFROM:+0200', 'TZOFFSETTO:+0100', 'TZNAME:CET', 'DTSTART:19701025T030000', 'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU', 'END:STANDARD', 'END:VTIMEZONE'];
+  const pliega = l => { const out = []; let s = l; while (new TextEncoder().encode(s).length > 73) { let n = 73; while (new TextEncoder().encode(s.slice(0, n)).length > 73) n--; out.push(s.slice(0, n)); s = ' ' + s.slice(n); } out.push(s); return out.join('\r\n'); };
+  const cuerpo = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Cuartillos Club de Golf//Calendario//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'X-WR-CALNAME:' + (uno ? 'Cuartillos' : que === 'todo' ? 'Cuartillos · Liga y CSC' : 'Cuartillos · Liga'), 'X-WR-TIMEZONE:Europe/Madrid',
+    'REFRESH-INTERVAL;VALUE=DURATION:PT12H', 'X-PUBLISHED-TTL:PT12H', ...tz, ...evs.flat(), 'END:VCALENDAR'].map(pliega).join('\r\n') + '\r\n';
+  if (uno && !evs.length) throw new Fallo(404, 'torneo no encontrado');
+  return new Response(cuerpo, { headers: { 'Content-Type': 'text/calendar; charset=utf-8', 'Cache-Control': 'public, max-age=900',
+    'Content-Disposition': (uno ? 'attachment' : 'inline') + '; filename="' + (uno ? 'cuartillos-' + uno.replace(':', '-') : 'cuartillos') + '.ics"', 'Access-Control-Allow-Origin': '*' } });
+}
+
 // GET /ritmo/<id>: el ritmo de juego de un torneo del calendario del club (jugado o no), leído de
 // golfdirecto con la cuenta de organizador (/consumer/game/<id>/pace-of-play, docs/golfdirecto.md).
 // Público: devuelve solo tiempos y los nombres del club de cada partida (las partidas ya son públicas

@@ -446,6 +446,20 @@ function cscPartidos(){
 }
 function faseCsc(id){var m=String(id).match(/(QF|SF|F|\d+)$/);if(!m)return '';var f=m[1];return f==='QF'?'Cuartos':f==='SF'?'Semifinal':f==='F'?'Final':'Jornada '+f;}
 function finDeSemana(s){var d=fecha(s);var w=d.getDay();var lunes=new Date(d);lunes.setDate(d.getDate()-((w+6)%7));return lunes.toISOString().slice(0,10);}
+// Suscribirse al calendario del club (Álvaro, 2026-12-25): el Worker sirve /calendario.ics con lo publicado; el móvil
+// lo vuelve a leer solo, así que un cambio de fecha, campo u hora le llega a todo el que esté suscrito.
+function calSuscribir(){
+  var w=WORKER.replace(/^https:\/\//,'');
+  var fila=function(tit,sub,q){var u=w+'/calendario.ics'+(q?'?que='+q:'');
+    return '<div style="padding:10px 0;border-top:1px solid var(--line)"><div style="font-weight:700">'+tit+'</div><div class="xs muted" style="margin:2px 0 8px">'+sub+'</div>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn line" style="flex:1;min-width:140px" href="webcal://'+u+'">iPhone, Mac u Outlook</a>'+
+      '<a class="btn line" style="flex:1;min-width:140px" href="https://calendar.google.com/calendar/render?cid='+encodeURIComponent('webcal://'+u)+'" target="_blank" rel="noopener">Google Calendar</a></div></div>';};
+  return '<details class="card" style="padding:12px 14px"><summary style="cursor:pointer;font-weight:700;color:var(--navy);list-style:none;display:flex;justify-content:space-between;align-items:center">Añadir a mi calendario <span class="xs muted" style="font-weight:400">Suscribirme ›</span></summary>'+
+    '<p class="xs muted" style="margin:8px 0 2px;line-height:1.5">Te suscribes una vez y los torneos aparecen en el calendario de tu móvil. Si cambia una fecha, un campo o la hora de salida, se actualiza solo.</p>'+
+    fila('Liga del club','Los torneos de la Liga y la Final.','')+
+    fila('Liga y clubes sin campo','Lo mismo, más los partidos de Cuartillos en las ligas de la Federación.','todo')+
+    '</details>';
+}
 VISTAS.calendario=function(){
   return Promise.all([base(),cscPartidos(),load('clasificacion_'+S.temp+'.json')]).then(function(x){
     var cal=x[0],csc=x[1],cl=x[2]||[],T=S.temp;
@@ -478,7 +492,7 @@ VISTAS.calendario=function(){
     var chips=[['todo','Todo'],['circuito','Liga'],['ES','CSC entre semana'],['FS','CSC fin de semana']];
     var h='<div class="pagehead"><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h1>Calendario</h1>'+selTemp()+'</div>'+
       '<div class="chips">'+chips.map(function(c){return '<button class="chip'+(f===c[0]?' on':'')+'" data-act="calF" data-v="'+c[0]+'" aria-pressed="'+(f===c[0])+'" style="'+(f===c[0]?'background:var(--gold);color:var(--navy2)':'background:transparent;color:#fff;border-color:rgba(255,255,255,.35)')+'">'+c[1]+'</button>';}).join('')+'</div></div></div>';
-    h+='<main><div class="wrap stack" style="gap:8px;max-width:720px">';
+    h+='<main><div class="wrap stack" style="gap:8px;max-width:720px">'+calSuscribir();
     if(fut.length) h+='<div class="month" style="color:var(--navy)">PRÓXIMAMENTE</div>'+fut.map(item).join('');
     h+=grupos(pas);
     if(!lista.length) h+='<div class="card">No hay nada en este filtro.</div>';
@@ -1129,7 +1143,8 @@ function torneoPrevio(t){
       // Con la inscripción cerrada (calendario.json → inscripcionCerrada) el botón lleva a seguir el torneo en
       // golfdirecto; en la Final, a la ronda 2, la que se juega (Álvaro, 2026-12-18).
       (t.urlGolfDirecto?(t.inscripcionCerrada?'<a class="btn gold" href="'+esc((fin&&t.urlGolfDirectoFinalR2)||t.urlGolfDirecto)+'" target="_blank" rel="noopener">Ver '+(fin?'la Final':'el torneo')+' en golfdirecto</a>'
-        :'<a class="btn gold" href="'+esc(t.urlGolfDirecto)+'" target="_blank" rel="noopener">Inscribirme en golfdirecto</a>'):'<div class="note">La inscripción aún no está abierta. Saldrá aquí en cuanto se publique.</div>');
+        :'<a class="btn gold" href="'+esc(t.urlGolfDirecto)+'" target="_blank" rel="noopener">Inscribirme en golfdirecto</a>'):'<div class="note">La inscripción aún no está abierta. Saldrá aquí en cuanto se publique.</div>')+
+      '<a class="btn line" style="margin-top:8px" href="'+WORKER+'/calendario.ics?torneo='+encodeURIComponent(t.id)+'">Añadir a mi calendario</a>';
     if(t.observaciones) extras.push({t:'Información práctica',ico:'doc',html:P+esc(t.observaciones)+'</p>'});
     if(fin) extras.push({t:'Cómo funciona la Final',ico:'cup',html:P+'Cada jugador sale con los <b>golpes de ventaja</b> que ha ganado en la liga: 1 golpe por cada 100 puntos de la clasificación general. <b>Gana el mejor neto menos los golpes de ventaja.</b></p>'});
     // Comida o cena del torneo (calendario.json → comida): menú, precio y lo que pone el club.
