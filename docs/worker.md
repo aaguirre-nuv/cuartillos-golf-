@@ -185,7 +185,9 @@ proxy la pone; no está en el repo ni en variables).
 
 `GET /calendario.ics` (público) sirve el calendario del club en iCalendar, a partir de lo publicado en `datos/`:
 tres calendarios: por defecto los torneos de `calendario.json` desde el año pasado (la doble jornada, un evento por
-ronda); con `?que=ES` o `?que=FS`, solo los partidos de Cuartillos en esa liga CSC (`csc.json`). `?que=todo` lo junta
+ronda); con `?que=ES` o `?que=FS`, solo los partidos de Cuartillos en esa liga CSC (`csc.json`). Los calendarios CSC llevan además las jornadas ya
+cerradas por la Federación (`eventos_<año>.json`, tipos `cscES` y `cscFS`, este año y el siguiente), aunque aún no se
+sepa rival; si ese día hay partido en `csc.json`, sale el partido. `?que=todo` lo junta
 todo (primera versión, por si alguien se suscribió). `?torneo=<id>` da un solo torneo (botón «Añadir a mi
 calendario» de la ficha del torneo sin jugar). Nunca el borrador del comité. Con hora de salida, evento de 5 h; sin
 ella, día entero. El lugar sale de `LUGARES` (nombre del campo como lo busca un mapa): un campo nuevo se añade ahí.

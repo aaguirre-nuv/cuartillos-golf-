@@ -193,7 +193,7 @@ const LUGARES = { 'Santander': 'Golf Santander, Boadilla del Monte', 'Layos': 'C
   'Palomarejos': 'Palomarejos Golf, Talavera de la Reina', 'La Faisanera': 'La Faisanera Golf, Segovia', 'Calatayud': 'Augusta Golf Calatayud',
   'Olivar': 'Golf Olivar de la Hinojosa, Madrid', 'Desert Springs': 'Desert Springs Golf Club, Cuevas del Almanzora', 'Aguilón': 'Aguilón Golf, Pulpí',
   'Retamares': 'Golf Retamares, Alalpardo', 'Cabanillas': 'Cabanillas Golf, Cabanillas del Campo', 'Valdecañas': 'Golf Valdecañas, El Gordo (Cáceres)',
-  'Valdeluz': 'Golf Valdeluz, Guadalajara', 'Barberan': 'Golf Barberán y Collar, Cuatro Vientos', 'C Nacional': 'Centro Nacional de Golf, Madrid' };
+  'Valdeluz': 'Golf Valdeluz, Guadalajara', 'El Encín': 'El Encín Golf, Alcalá de Henares', 'El Robledal': 'El Robledal Golf, Villalbilla', 'Barberan': 'Golf Barberán y Collar, Cuatro Vientos', 'C Nacional': 'Centro Nacional de Golf, Madrid' };
 async function calendarioIcs(url, datos) {
   const leer = async f => { const r = await fetch(datos + f, { cf: { cacheTtl: 300, cacheEverything: true } }); if (!r.ok) throw new Fallo(502, 'sin ' + f); return r.json(); };
   // que: liga (por defecto), ES o FS (solo los partidos de esa liga CSC) o todo (todo junto; de la primera versión).
@@ -235,6 +235,22 @@ async function calendarioIcs(url, datos) {
       if (!p.fecha || p.fecha.slice(0, 4) < desde) continue;
       ev('csc-' + p.fecha.slice(0, 4) + '-' + p.id, p.fecha, p.hora, 'CSC ' + (m.id === 'ES' ? 'entre semana' : 'fin de semana') + ' · Cuartillos - ' + (p.rival || ''), p.campo,
         'Liga de Clubes sin Campo de la Federación de Madrid' + (p.formato ? '\nFormato: ' + p.formato : ''), APP_URL + '#/csc');
+    }
+  }
+  // Jornadas de la Federación ya cerradas (datos/eventos_<año>.json, tipos cscES y cscFS): salen aunque aún no se sepa
+  // rival ni convocatoria. Si ese día ya hay partido de Cuartillos en csc.json, manda el partido.
+  if (que !== 'liga' && !uno) {
+    const hay = new Set(evs.map(l => (l.find(x => x.startsWith('UID:csc-')) ? (l.find(x => x.startsWith('DTSTART')) || '').replace(/\D/g, '').slice(0, 8) : null)).filter(Boolean));
+    const y = new Date().getUTCFullYear();
+    for (const an of [y, y + 1]) {
+      const ev2 = await leer('eventos_' + an + '.json').catch(() => null);
+      for (const e of (ev2 && ev2.eventos) || []) {
+        const m = e.tipo === 'cscES' ? 'ES' : e.tipo === 'cscFS' ? 'FS' : null;
+        if (!m || !conCsc(m) || !e.desde || hay.has(dia(e.desde))) continue;
+        const partes = String(e.nombre || '').split(' · ');
+        ev('cscfed-' + e.desde + '-' + m, e.desde, null, e.nombre || 'CSC', partes.length > 2 ? partes[1] : '',
+          'Jornada de la Liga de Clubes sin Campo de la Federación de Madrid' + (partes.length > 2 ? ' (' + partes.slice(2).join(' · ') + ')' : '') + '.\nRival y convocatoria, en la app cuando se sepan.', APP_URL + '#/csc');
+      }
     }
   }
   const tz = ['BEGIN:VTIMEZONE', 'TZID:Europe/Madrid', 'BEGIN:DAYLIGHT', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0200', 'TZNAME:CEST', 'DTSTART:19700329T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'END:DAYLIGHT',
