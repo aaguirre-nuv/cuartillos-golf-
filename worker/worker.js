@@ -196,7 +196,9 @@ const LUGARES = { 'Santander': 'Golf Santander, Boadilla del Monte', 'Layos': 'C
   'Valdeluz': 'Golf Valdeluz, Guadalajara', 'Barberan': 'Golf Barberán y Collar, Cuatro Vientos', 'C Nacional': 'Centro Nacional de Golf, Madrid' };
 async function calendarioIcs(url, datos) {
   const leer = async f => { const r = await fetch(datos + f, { cf: { cacheTtl: 300, cacheEverything: true } }); if (!r.ok) throw new Fallo(502, 'sin ' + f); return r.json(); };
-  const que = url.searchParams.get('que') === 'todo' ? 'todo' : 'liga', uno = url.searchParams.get('torneo');
+  // que: liga (por defecto), ES o FS (solo los partidos de esa liga CSC) o todo (todo junto; de la primera versión).
+  const q = url.searchParams.get('que'), que = ['ES', 'FS', 'todo'].includes(q) ? q : 'liga', uno = url.searchParams.get('torneo');
+  const conLiga = que === 'liga' || que === 'todo', conCsc = m => !uno && (que === 'todo' || que === m);
   const cal = await leer('calendario.json');
   const desde = String(new Date().getUTCFullYear() - 1);
   const esc = t => String(t == null ? '' : t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
@@ -217,7 +219,7 @@ async function calendarioIcs(url, datos) {
     if (enlace) l.push('URL:' + enlace);
     l.push('END:VEVENT'); evs.push(l);
   };
-  for (const t of cal) {
+  for (const t of conLiga ? cal : []) {
     if (!t.fecha || t.fecha.slice(0, 4) < desde || (uno && t.id !== uno)) continue;
     const nombre = t.tipoTorneo === 1 ? 'The Final' : 'T' + t.nTorneo, enlace = APP_URL + '#/torneo/' + encodeURIComponent(t.id);
     const desc = [(t.tipoNombre ? 'Torneo ' + t.tipoNombre : '') + ' · Liga Cuartillos ' + t.temporada,
@@ -227,9 +229,9 @@ async function calendarioIcs(url, datos) {
       ev('liga-' + t.id + '-r2', t.fechaFin, null, 'Cuartillos ' + nombre + ' (ronda 2) · ' + (t.campoR2 || t.campo), t.campoR2 || t.campo, desc, enlace);
     } else ev('liga-' + t.id, t.fecha, t.hora, 'Cuartillos ' + nombre + ' · ' + t.campo, t.campo, desc, enlace);
   }
-  if (que === 'todo' && !uno) {
+  if (que !== 'liga' && !uno) {
     const csc = await leer('csc.json').catch(() => null);
-    for (const m of (csc && csc.modalidades) || []) for (const p of m.partidos || []) {
+    for (const m of (csc && csc.modalidades) || []) if (conCsc(m.id)) for (const p of m.partidos || []) {
       if (!p.fecha || p.fecha.slice(0, 4) < desde) continue;
       ev('csc-' + p.fecha.slice(0, 4) + '-' + p.id, p.fecha, p.hora, 'CSC ' + (m.id === 'ES' ? 'entre semana' : 'fin de semana') + ' · Cuartillos - ' + (p.rival || ''), p.campo,
         'Liga de Clubes sin Campo de la Federación de Madrid' + (p.formato ? '\nFormato: ' + p.formato : ''), APP_URL + '#/csc');
@@ -239,7 +241,7 @@ async function calendarioIcs(url, datos) {
     'BEGIN:STANDARD', 'TZOFFSETFROM:+0200', 'TZOFFSETTO:+0100', 'TZNAME:CET', 'DTSTART:19701025T030000', 'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU', 'END:STANDARD', 'END:VTIMEZONE'];
   const pliega = l => { const out = []; let s = l; while (new TextEncoder().encode(s).length > 73) { let n = 73; while (new TextEncoder().encode(s.slice(0, n)).length > 73) n--; out.push(s.slice(0, n)); s = ' ' + s.slice(n); } out.push(s); return out.join('\r\n'); };
   const cuerpo = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Cuartillos Club de Golf//Calendario//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-    'X-WR-CALNAME:' + (uno ? 'Cuartillos' : que === 'todo' ? 'Cuartillos · Liga y CSC' : 'Cuartillos · Liga'), 'X-WR-TIMEZONE:Europe/Madrid',
+    'X-WR-CALNAME:' + (uno ? 'Cuartillos' : { todo: 'Cuartillos · Liga y CSC', ES: 'Cuartillos · CSC entre semana', FS: 'Cuartillos · CSC fin de semana' }[que] || 'Cuartillos · Liga'), 'X-WR-TIMEZONE:Europe/Madrid',
     'REFRESH-INTERVAL;VALUE=DURATION:PT12H', 'X-PUBLISHED-TTL:PT12H', ...tz, ...evs.flat(), 'END:VCALENDAR'].map(pliega).join('\r\n') + '\r\n';
   if (uno && !evs.length) throw new Fallo(404, 'torneo no encontrado');
   return new Response(cuerpo, { headers: { 'Content-Type': 'text/calendar; charset=utf-8', 'Cache-Control': 'public, max-age=900',

@@ -457,7 +457,9 @@ function calSuscribir(){
   return '<details class="card" style="padding:12px 14px"><summary style="cursor:pointer;font-weight:700;color:var(--navy);list-style:none;display:flex;justify-content:space-between;align-items:center">Añadir a mi calendario <span class="xs muted" style="font-weight:400">Suscribirme ›</span></summary>'+
     '<p class="xs muted" style="margin:8px 0 2px;line-height:1.5">Te suscribes una vez y los torneos aparecen en el calendario de tu móvil. Si cambia una fecha, un campo o la hora de salida, se actualiza solo.</p>'+
     fila('Liga del club','Los torneos de la Liga y la Final.','')+
-    fila('Liga y clubes sin campo','Lo mismo, más los partidos de Cuartillos en las ligas de la Federación.','todo')+
+    fila('CSC entre semana','Los partidos de Cuartillos en la liga de clubes sin campo entre semana.','ES')+
+    fila('CSC fin de semana','Los partidos de Cuartillos en la liga de clubes sin campo de fin de semana.','FS')+
+    '<p class="xs muted" style="margin:8px 0 0;line-height:1.5">Son tres calendarios: apúntate solo a los que juegues. En el móvil cada uno sale con su color.</p>'+
     '</details>';
 }
 VISTAS.calendario=function(){

@@ -184,10 +184,11 @@ proxy la pone; no está en el repo ni en variables).
 ## Calendario para el móvil (2026-12-25)
 
 `GET /calendario.ics` (público) sirve el calendario del club en iCalendar, a partir de lo publicado en `datos/`:
-los torneos de `calendario.json` desde el año pasado (la doble jornada, un evento por ronda) y, con `?que=todo`,
-los partidos de Cuartillos en las CSC de `csc.json`. `?torneo=<id>` da un solo torneo (botón «Añadir a mi
+tres calendarios: por defecto los torneos de `calendario.json` desde el año pasado (la doble jornada, un evento por
+ronda); con `?que=ES` o `?que=FS`, solo los partidos de Cuartillos en esa liga CSC (`csc.json`). `?que=todo` lo junta
+todo (primera versión, por si alguien se suscribió). `?torneo=<id>` da un solo torneo (botón «Añadir a mi
 calendario» de la ficha del torneo sin jugar). Nunca el borrador del comité. Con hora de salida, evento de 5 h; sin
 ella, día entero. El lugar sale de `LUGARES` (nombre del campo como lo busca un mapa): un campo nuevo se añade ahí.
-En la app, «Calendario → Añadir a mi calendario»: suscripción `webcal://` (iPhone, Mac, Outlook) o Google Calendar;
+En la app, «Calendario → Añadir a mi calendario»: tres filas (Liga, CSC entre semana, CSC fin de semana), cada una con suscripción `webcal://` (iPhone, Mac, Outlook) o Google Calendar;
 el móvil lo vuelve a leer solo (cada 12 h, o cuando decida Google), así que un cambio le llega a todos.
 
