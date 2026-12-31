@@ -462,14 +462,32 @@ function calSuscribir(){
     '<p class="xs muted" style="margin:8px 0 0;line-height:1.5">Son tres calendarios: apúntate solo a los que juegues. En el móvil cada uno sale con su color.</p>'+
     '</details>';
 }
+// Jornadas CSC que la Federación ya ha cerrado (datos/eventos_<año>.json) y aún no son un partido de csc.json (Álvaro,
+// 2026-12-31). Solo las que quedan por jugar, y solo con la última temporada en pantalla: la siguiente no se puede
+// elegir en el selector hasta que se juega algo. No enlazan a #/csc, que enseña la temporada de csc.json.
+function cscJornadas(T){
+  if(T<Math.max.apply(null,S.temps)) return Promise.resolve([]);
+  return Promise.all([T,T+1].map(function(y){return load('eventos_'+y+'.json');})).then(function(x){
+    var out=[];
+    x.forEach(function(d){((d&&d.eventos)||[]).forEach(function(e){
+      var liga=e.tipo==='cscES'?'ES':e.tipo==='cscFS'?'FS':null;
+      if(!liga||!e.desde||dias(e.desde)<0) return;
+      var n=String(e.nombre||'').split(' · ');
+      out.push({liga:liga,fecha:e.desde,campo:n[1]||'',fase:n[2]||''});
+    });});
+    return out;
+  });
+}
 VISTAS.calendario=function(){
-  return Promise.all([base(),cscPartidos(),load('clasificacion_'+S.temp+'.json')]).then(function(x){
+  return base().then(function(cal){return Promise.all([cal,cscPartidos(),load('clasificacion_'+S.temp+'.json'),cscJornadas(S.temp)]);}).then(function(x){
     var cal=x[0],csc=x[1],cl=x[2]||[],T=S.temp;
     var gan={},nj={};
     cl.forEach(function(r){nj[r.idTorneo]=(nj[r.idTorneo]||0)+1;if(r.rankingSocios===1)gan[r.idTorneo]=r;});
     var ev=[];
     torneosDe(cal,T).forEach(function(t){ev.push({f:t.fecha,tipo:t.tipoTorneo===1?'F':t.tipoTorneo===3?'M':'C',t:t});});
     csc.filter(function(p){return p.fecha&&+p.fecha.slice(0,4)===T;}).forEach(function(p){ev.push({f:p.fecha,tipo:p.liga,p:p});});
+    var conPartido={};ev.forEach(function(e){if(e.p)conPartido[e.tipo+e.f]=1;});
+    x[3].forEach(function(j){if(!conPartido[j.liga+j.fecha])ev.push({f:j.fecha,tipo:j.liga,j:j});});
     var semCirc={},semCsc={};
     ev.forEach(function(e){var dw=fecha(e.f).getDay();if(dw!==0&&dw!==6)return;(e.t?semCirc:semCsc)[finDeSemana(e.f)]=1;});
     var f=S.calF;
@@ -487,15 +505,20 @@ VISTAS.calendario=function(){
         var der=t.jugado&&g?'<span class="disp" style="font-size:18px;color:var(--navy)">'+g.neto+'</span>':(!t.jugado?'<span class="xs" style="font-weight:700;color:'+(fin?'var(--gold)':'var(--navy)')+'">'+(dias(t.fecha)<=60?'en '+dias(t.fecha)+' d':'')+'</span>':'');
         return '<a class="ev'+(fin?' final':'')+'" href="#/torneo/'+encodeURIComponent(t.id)+'">'+dt+'<div style="flex:1;min-width:0"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">'+tag+'<span class="t">'+esc(fin?'The Final · '+t.campo:'T'+t.nTorneo+' · '+t.campo)+'</span>'+aviso+'</div><div class="s">'+sub+'</div></div>'+der+'</a>';
       }
+      if(e.j){
+        var j=e.j, mp=j.fase==='match play', cu=/cuartos/.test(j.fase);
+        return '<div class="ev csc">'+dt+'<div style="flex:1;min-width:0"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="tag t-csc">CSC · '+(j.liga==='ES'?'ENTRE SEMANA':'FIN DE SEMANA')+'</span><span class="t">'+(mp?'Rival por saber':esc(j.fase.replace(/^./,function(c){return c.toUpperCase();})))+'</span>'+aviso+'</div><div class="s">'+(mp?'Match play · ':'')+esc(j.campo)+(cu?' · si nos clasificamos':'')+'</div></div></div>';
+      }
       var p=e.p;
       return '<a class="ev csc" href="#/csc/'+p.liga+'">'+dt+'<div style="flex:1;min-width:0"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="tag t-csc">CSC · '+(p.liga==='ES'?'ENTRE SEMANA':'FIN DE SEMANA')+'</span><span class="t">'+esc(p.rival||'')+'</span>'+aviso+'</div><div class="s">'+faseCsc(p.id)+' · '+esc(p.campo||'')+'</div></div>'+(p.resultado?'<span class="res '+p.resultado+'">'+p.resultado+'</span>':'')+'</a>';
     };
-    var grupos=function(arr){var h='',m=null;arr.forEach(function(e){var mm=fecha(e.f).getMonth();if(mm!==m){m=mm;h+='<div class="month">'+MES[mm].toUpperCase()+'</div>';}h+=item(e);});return h;};
+    var grupos=function(arr){var h='',m=null;arr.forEach(function(e){var d=fecha(e.f),mm=d.getFullYear()*12+d.getMonth();if(mm!==m){m=mm;h+='<div class="month">'+MES[d.getMonth()].toUpperCase()+(d.getFullYear()!==T?' '+d.getFullYear():'')+'</div>';}h+=item(e);});return h;};
     var chips=[['todo','Todo'],['circuito','Liga'],['ES','CSC entre semana'],['FS','CSC fin de semana']];
     var h='<div class="pagehead"><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h1>Calendario</h1>'+selTemp()+'</div>'+
       '<div class="chips">'+chips.map(function(c){return '<button class="chip'+(f===c[0]?' on':'')+'" data-act="calF" data-v="'+c[0]+'" aria-pressed="'+(f===c[0])+'" style="'+(f===c[0]?'background:var(--gold);color:var(--navy2)':'background:transparent;color:#fff;border-color:rgba(255,255,255,.35)')+'">'+c[1]+'</button>';}).join('')+'</div></div></div>';
     h+='<main><div class="wrap stack" style="gap:8px;max-width:720px">'+calSuscribir();
-    if(fut.length) h+='<div class="month" style="color:var(--navy)">PRÓXIMAMENTE</div>'+fut.map(item).join('');
+    if(fut.length) h+='<div class="month" style="color:var(--navy)">PRÓXIMAMENTE</div>'+grupos(fut);
+    if(fut.length&&pas.length) h+='<div class="month" style="color:var(--navy)">YA JUGADO</div>';
     h+=grupos(pas);
     if(!lista.length) h+='<div class="card">No hay nada en este filtro.</div>';
     h+='</div></main>';

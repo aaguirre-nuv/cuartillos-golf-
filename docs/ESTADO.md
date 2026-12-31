@@ -2,6 +2,15 @@
 
 **Al 2026-12-31.** Los estados anteriores están en el historial de git.
 
+**2026-12-31 · Jornadas CSC de 2027 en la pantalla Calendario.** A petición de Álvaro, como excepción al freno de las CSC
+(solo esa pantalla; ni la sección CSC ni `csc.json` se tocan). `#/calendario` enseña en «Próximamente», por meses, las
+jornadas que la Federación ya ha cerrado (`datos/eventos_<año>.json`, tipos `cscES` y `cscFS`): 8 por liga, con los
+cuartos el 21/10 en Layos (entre semana) y el 31/10 en El Encín (fin de semana). Salen con la última temporada elegida,
+porque 2027 no está en el selector hasta que se juegue un torneo; desaparecen al pasar la fecha, o cuando ese día ya hay partido
+en `csc.json`. Sin enlace, porque `#/csc` enseña aún 2026 (decisión de Claude, revisable). Probado en local con Edge a
+390 px: filtros, temporada 2025 (no salen) y fecha simulada del 20/4/2027 (quedan 13). **Pendiente:** semifinales y
+finales, por anunciar.
+
 **2026-12-31 · Calendario de 2027.** David ha escrito a los campos (31/12) pidiendo fechas y precios. Leído el hilo y
 cruzado con la propuesta sembrada en «Comité → Calendario de la temporada»; el detalle, en
 `privado/2026-12-31-campos-calendario-2027.md` (solo en el portátil de Álvaro). Pasado el mismo día al
