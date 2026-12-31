@@ -229,4 +229,7 @@ la «Petición de datos al campo» ya rellena. **De dónde salen los datos:** el
 `datos/eventos_<año>.json` (público: festivos de las noticias del decreto de la Comunidad, por confirmar en el BOCM;
 calendario CSC 2027 de la Federación, del 25-11-2026; el viaje al WAGC de Vietnam). **Publicar** un torneo confirmado en
 `calendario.json` lo hace Claude cuando se le pide. Sembrado el 2026-12-25 con la propuesta de Álvaro: asamblea el jueves
-21 de enero (Teams) y 11 torneos, con la Final el 11 de diciembre.
+21 de enero (Teams) y 11 torneos, con la Final el 11 de diciembre. **Rellenarlo desde un fichero** (2026-12-31):
+`python herramientas/calendario_borrador.py --temp <año> --cambios privado/<fichero>.json`, que simula y con `--aplicar`
+guarda; solo rellena lo vacío, nunca pisa lo escrito. Lee la clave de `privado/clave-comite.txt` sin enseñarla; Claude lo
+usa cuando Álvaro lo pide.

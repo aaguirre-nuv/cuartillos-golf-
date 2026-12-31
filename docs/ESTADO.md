@@ -2,10 +2,11 @@
 
 **Al 2026-12-31.** Los estados anteriores están en el historial de git.
 
-**2026-12-31 · Calendario de 2027.** David ha escrito a los campos (30 y 31/12) pidiendo fechas y precios. Leído el hilo y
+**2026-12-31 · Calendario de 2027.** David ha escrito a los campos (31/12) pidiendo fechas y precios. Leído el hilo y
 cruzado con la propuesta sembrada en «Comité → Calendario de la temporada»; el detalle, en
-`privado/2026-12-31-campos-calendario-2027.md` (solo en el portátil de Álvaro). **Sin leer el borrador vivo de D1**, que pide la
-clave del comité. **Pendiente:** pasar al borrador campos, estado y precios, y pedir el campo de julio.
+`privado/2026-12-31-campos-calendario-2027.md` (solo en el portátil de Álvaro). Pasado el mismo día al
+borrador del comité, a petición de Álvaro, con `herramientas/calendario_borrador.py` (10 torneos en «Pedido al campo»,
+releídos). **Pendiente:** ir anotando las respuestas de los campos y pedir el de julio.
 
 **2026-12-20 (sesión de Álvaro en el portátil), cierre.** Hecho: copia local alineada con GitHub (era de antes
 de la reescritura del 15/12) y ramas integradas borradas; podio de la portada y desempate de «Cómo fue el
