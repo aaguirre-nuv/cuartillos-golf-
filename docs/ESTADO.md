@@ -10,6 +10,9 @@ porque 2027 no está en el selector hasta que se juegue un torneo; desaparecen a
 en `csc.json`. Sin enlace, porque `#/csc` enseña aún 2026 (decisión de Claude, revisable). Probado en local con Edge a
 390 px: filtros, temporada 2025 (no salen) y fecha simulada del 20/4/2027 (quedan 13). **Pendiente:** semifinales y
 finales, por anunciar.
+**Cada liga con su color** en esa pantalla (Álvaro: con el mismo no se distinguían): entre semana en naranja, fin de semana
+en verde. El calendario del comité sigue con los suyos (turquesa y verde), porque allí el naranja quedaría entre el
+amarillo de la Liga y el rojo de los festivos (decisión de Claude, revisable).
 
 **2026-12-31 · Calendario de 2027.** David ha escrito a los campos (31/12) pidiendo fechas y precios. Leído el hilo y
 cruzado con la propuesta sembrada en «Comité → Calendario de la temporada»; el detalle, en

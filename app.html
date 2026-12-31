@@ -116,6 +116,8 @@ input.sel[type=date]{-webkit-appearance:none;appearance:none;display:block;text-
 .month{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--muted);padding:12px 2px 2px}
 .ev{display:flex;gap:12px;align-items:center;border-radius:14px;padding:10px 12px;background:#fff;border:1px solid var(--line);color:var(--ink)}
 .ev.csc{border:1px dashed var(--csc-line)}
+/* Entre semana en naranja y fin de semana en verde (Álvaro, 2026-12-31: con el mismo color no se distinguían) */
+.ev.csc.liga-es{--csc:#9A4300;--csc-bg:#FFE3CC;--csc-line:#E8A878}
 .ev.final{background:var(--navy2);color:#fff;border-color:var(--navy2)}
 .ev .date{flex:0 0 46px;text-align:center;border-radius:10px;padding:6px 0;background:var(--tint);color:var(--navy)}
 .ev.csc .date{background:var(--csc-bg);color:var(--csc)}
@@ -507,10 +509,10 @@ VISTAS.calendario=function(){
       }
       if(e.j){
         var j=e.j, mp=j.fase==='match play', cu=/cuartos/.test(j.fase);
-        return '<div class="ev csc">'+dt+'<div style="flex:1;min-width:0"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="tag t-csc">CSC · '+(j.liga==='ES'?'ENTRE SEMANA':'FIN DE SEMANA')+'</span><span class="t">'+(mp?'Rival por saber':esc(j.fase.replace(/^./,function(c){return c.toUpperCase();})))+'</span>'+aviso+'</div><div class="s">'+(mp?'Match play · ':'')+esc(j.campo)+(cu?' · si nos clasificamos':'')+'</div></div></div>';
+        return '<div class="ev csc liga-'+j.liga.toLowerCase()+'">'+dt+'<div style="flex:1;min-width:0"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="tag t-csc">CSC · '+(j.liga==='ES'?'ENTRE SEMANA':'FIN DE SEMANA')+'</span><span class="t">'+(mp?'Rival por saber':esc(j.fase.replace(/^./,function(c){return c.toUpperCase();})))+'</span>'+aviso+'</div><div class="s">'+(mp?'Match play · ':'')+esc(j.campo)+(cu?' · si nos clasificamos':'')+'</div></div></div>';
       }
       var p=e.p;
-      return '<a class="ev csc" href="#/csc/'+p.liga+'">'+dt+'<div style="flex:1;min-width:0"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="tag t-csc">CSC · '+(p.liga==='ES'?'ENTRE SEMANA':'FIN DE SEMANA')+'</span><span class="t">'+esc(p.rival||'')+'</span>'+aviso+'</div><div class="s">'+faseCsc(p.id)+' · '+esc(p.campo||'')+'</div></div>'+(p.resultado?'<span class="res '+p.resultado+'">'+p.resultado+'</span>':'')+'</a>';
+      return '<a class="ev csc liga-'+p.liga.toLowerCase()+'" href="#/csc/'+p.liga+'">'+dt+'<div style="flex:1;min-width:0"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="tag t-csc">CSC · '+(p.liga==='ES'?'ENTRE SEMANA':'FIN DE SEMANA')+'</span><span class="t">'+esc(p.rival||'')+'</span>'+aviso+'</div><div class="s">'+faseCsc(p.id)+' · '+esc(p.campo||'')+'</div></div>'+(p.resultado?'<span class="res '+p.resultado+'">'+p.resultado+'</span>':'')+'</a>';
     };
     var grupos=function(arr){var h='',m=null;arr.forEach(function(e){var d=fecha(e.f),mm=d.getFullYear()*12+d.getMonth();if(mm!==m){m=mm;h+='<div class="month">'+MES[d.getMonth()].toUpperCase()+(d.getFullYear()!==T?' '+d.getFullYear():'')+'</div>';}h+=item(e);});return h;};
     var chips=[['todo','Todo'],['circuito','Liga'],['ES','CSC entre semana'],['FS','CSC fin de semana']];
